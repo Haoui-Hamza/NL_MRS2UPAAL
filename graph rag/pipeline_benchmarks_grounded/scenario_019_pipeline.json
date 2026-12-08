@@ -1,0 +1,1665 @@
+{
+  "id": "scenario_019",
+  "domain": "healthcare",
+  "prompt": "A medication robot delivers supplies across hospital floors. If elevator is busy, it waits; otherwise it proceeds. Every request should eventually be fulfilled, and the robot should always remain within safe areas.",
+  "robots": [
+    "MediBot"
+  ],
+  "constraints": [
+    "MediBot waits if elevator busy",
+    "Each delivery request eventually fulfilled",
+    "MediBot never leaves safe areas"
+  ],
+  "reference_properties": [
+    "A[] MediBot.RidingElevator imply !elevator_busy",
+    "Hospital.RequestPending --> MediBot.RequestFulfilled",
+    "A[] MediBot.zone != RESTRICTED_ZONE"
+  ],
+  "uppaal_model": "scenario_019.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "MediBot waits if elevator busy",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.917020320892334,
+            "tokens": 1899,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"waits\", \"if\", \"busy\"],\n  \"cues\": [\"waits\", \"if\", \"busy\"],\n  \"trigger_text/response_text\": \"MediBot waits if elevator busy\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.690964698791504,
+            "tokens": 2956,
+            "prompt_chars": 10508,
+            "raw_text": "{\n  \"query\": \"A[] Elevator.BusyOther imply MediBot.WaitingForElevator\",\n  \"explanation\": \"The constraint 'MediBot waits if elevator busy' indicates that whenever the elevator is busy, MediBot should be in a waiting state. In the UPPAAL model, the 'BusyOther' location of the Elevator template represents the elevator being busy, and the 'WaitingForElevator' location of the MediBot template represents MediBot waiting. The query ensures that whenever the elevator is busy, MediBot is in the waiting state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] Elevator.BusyOther imply MediBot.WaitingForElevator",
+              "explanation": "The constraint 'MediBot waits if elevator busy' indicates that whenever the elevator is busy, MediBot should be in a waiting state. In the UPPAAL model, the 'BusyOther' location of the Elevator template represents the elevator being busy, and the 'WaitingForElevator' location of the MediBot template represents MediBot waiting. The query ensures that whenever the elevator is busy, MediBot is in the waiting state.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Elevator.BusyOther imply MediBot.WaitingForElevator"
+          },
+          "total_time": 2.644496202468872,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Each delivery request eventually fulfilled",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.8050713539123535,
+            "tokens": 1888,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"must complete\", \"finish\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text/response_text\": \"Each delivery request eventually fulfilled\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.54002046585083,
+            "tokens": 2284,
+            "prompt_chars": 7854,
+            "raw_text": "{\n  \"query\": \"A<> MediBot.RequestFulfilled\",\n  \"explanation\": \"The constraint 'Each delivery request eventually fulfilled' aligns with the 'eventual_completion' pattern, which is used for liveness properties where something must eventually happen. In the UPPAAL model, the location 'RequestFulfilled' in the 'MediBot' template represents the state where a delivery request is fulfilled. Therefore, the query 'A<> MediBot.RequestFulfilled' ensures that the system will eventually reach this state, fulfilling the constraint.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> MediBot.RequestFulfilled",
+              "explanation": "The constraint 'Each delivery request eventually fulfilled' aligns with the 'eventual_completion' pattern, which is used for liveness properties where something must eventually happen. In the UPPAAL model, the location 'RequestFulfilled' in the 'MediBot' template represents the state where a delivery request is fulfilled. Therefore, the query 'A<> MediBot.RequestFulfilled' ensures that the system will eventually reach this state, fulfilling the constraint.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> MediBot.RequestFulfilled"
+          },
+          "total_time": 2.380911111831665,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "MediBot never leaves safe areas",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.7360293865203857,
+            "tokens": 1891,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\", \"must not\", \"prohibited\"],\n  \"cues\": [\"never\"],\n  \"trigger_text/response_text\": \"MediBot never leaves safe areas\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.457380771636963,
+            "tokens": 2341,
+            "prompt_chars": 8071,
+            "raw_text": "{\n  \"query\": \"A[] not (MediBot.zone == RESTRICTED_ZONE)\",\n  \"explanation\": \"The constraint specifies that MediBot must never leave safe areas, which implies it must not enter the restricted zone. In the UPPAAL model, the restricted zone is represented by the constant RESTRICTED_ZONE. Therefore, the query ensures that MediBot's zone is never equal to RESTRICTED_ZONE.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[] not(...)\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (MediBot.zone == RESTRICTED_ZONE)",
+              "explanation": "The constraint specifies that MediBot must never leave safe areas, which implies it must not enter the restricted zone. In the UPPAAL model, the restricted zone is represented by the constant RESTRICTED_ZONE. Therefore, the query ensures that MediBot's zone is never equal to RESTRICTED_ZONE.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[] not(...)"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (MediBot.zone == RESTRICTED_ZONE)"
+          },
+          "total_time": 2.2272627353668213,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "MediBot waits if elevator busy",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.5985360145568848,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"waits\",\"if\",\"busy\"],\"cues\":[\"if\"],\"trigger_text\":\"elevator busy\",\"response_text\":\"MediBot waits / is not entering the elevator\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.22019362449646,
+            "tokens": 0,
+            "prompt_chars": 10540,
+            "raw_text": "{\"query\":\"A[] elevator_busy imply MediBot.WaitingForElevator\",\"explanation\":\"The constraint says that when the elevator is busy, MediBot must wait / not enter the elevator. In the model, `elevator_busy` is a global boolean indicating the elevator is currently used by someone else, and `MediBot.WaitingForElevator` is the location representing MediBot waiting. Using the safety_immediate_response pattern, we encode this as an invariant: at all times, if `elevator_busy` holds, MediBot must be in the waiting state, i.e., `A[] (condition imply required_state)`.\",\"confidence\":0.7,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] elevator_busy imply MediBot.WaitingForElevator",
+              "explanation": "The constraint says that when the elevator is busy, MediBot must wait / not enter the elevator. In the model, `elevator_busy` is a global boolean indicating the elevator is currently used by someone else, and `MediBot.WaitingForElevator` is the location representing MediBot waiting. Using the safety_immediate_response pattern, we encode this as an invariant: at all times, if `elevator_busy` holds, MediBot must be in the waiting state, i.e., `A[] (condition imply required_state)`.",
+              "confidence": 0.7,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] elevator_busy imply MediBot.WaitingForElevator"
+          },
+          "total_time": 4.847228050231934,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Each delivery request eventually fulfilled",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.874624490737915,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"each\",\"delivery request\",\"eventually\",\"fulfilled\"],\"cues\":[\"eventually\",\"must\"],\"trigger_text\":\"each delivery request\",\"response_text\":\"delivery request fulfilled\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.7051801681518555,
+            "tokens": 0,
+            "prompt_chars": 7915,
+            "raw_text": "{\"query\":\"A<> MediBot.RequestFulfilled\",\"explanation\":\"The constraint says that each delivery request must eventually be fulfilled. In the model, fulfillment of a delivery request is represented by the MediBot template reaching the location `RequestFulfilled`. Using the eventual completion pattern, `A<> MediBot.RequestFulfilled` states that on all possible runs, the system will eventually reach the state where the MediBot is at `RequestFulfilled`, meaning every initiated delivery request is eventually completed.\",\"confidence\":0.9,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> MediBot.RequestFulfilled",
+              "explanation": "The constraint says that each delivery request must eventually be fulfilled. In the model, fulfillment of a delivery request is represented by the MediBot template reaching the location `RequestFulfilled`. Using the eventual completion pattern, `A<> MediBot.RequestFulfilled` states that on all possible runs, the system will eventually reach the state where the MediBot is at `RequestFulfilled`, meaning every initiated delivery request is eventually completed.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> MediBot.RequestFulfilled"
+          },
+          "total_time": 4.604984998703003,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "MediBot never leaves safe areas",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.7440135478973389,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"never\",\"leaves\",\"safe areas\"],\"cues\":[\"never\"],\"trigger_text\":null,\"response_text\":\"MediBot outside safe areas is forbidden (must never occur)\"}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.7706878185272217,
+            "tokens": 0,
+            "prompt_chars": 8123,
+            "raw_text": "{\"query\":\"A[] not (MediBot.zone == RESTRICTED_ZONE)\",\"explanation\":\"Safe areas are the non-restricted zones; the model designates the restricted area with constant RESTRICTED_ZONE and tracks MediBot\u2019s position using the variable zone. The constraint \u201cMediBot never leaves safe areas\u201d means MediBot must never be in the restricted zone, so we forbid any state where MediBot.zone equals RESTRICTED_ZONE.\",\"confidence\":0.93,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\",\"==\"]}",
+            "uppaal_result": {
+              "query": "A[] not (MediBot.zone == RESTRICTED_ZONE)",
+              "explanation": "Safe areas are the non-restricted zones; the model designates the restricted area with constant RESTRICTED_ZONE and tracks MediBot\u2019s position using the variable zone. The constraint \u201cMediBot never leaves safe areas\u201d means MediBot must never be in the restricted zone, so we forbid any state where MediBot.zone equals RESTRICTED_ZONE.",
+              "confidence": 0.93,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "=="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (MediBot.zone == RESTRICTED_ZONE)"
+          },
+          "total_time": 4.549123764038086,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "MediBot waits if elevator busy",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.696256160736084,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"waits if\",\"elevator busy\",\"waits\",\"only when\"],\"cues\":[\"if\",\"waits\",\"busy\"],\"trigger_text\":\"elevator busy\",\"response_text\":\"MediBot waits\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.768465518951416,
+            "tokens": 0,
+            "prompt_chars": 10554,
+            "raw_text": "{\"query\": \"A[] elevator_busy imply MediBot.WaitingForElevator\", \"explanation\": \"The constraint states that when the elevator is busy, MediBot waits. In the model, elevator_busy is the global condition and MediBot.WaitingForElevator is the state where MediBot waits. The safety invariant checks that whenever elevator_busy holds, MediBot is in the WaitingForElevator location at the same time.\", \"confidence\": 0.95, \"pattern_used\": \"safety_immediate_response\", \"operator_used\": [\"A[]\", \"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] elevator_busy imply MediBot.WaitingForElevator",
+              "explanation": "The constraint states that when the elevator is busy, MediBot waits. In the model, elevator_busy is the global condition and MediBot.WaitingForElevator is the state where MediBot waits. The safety invariant checks that whenever elevator_busy holds, MediBot is in the WaitingForElevator location at the same time.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] elevator_busy imply MediBot.WaitingForElevator"
+          },
+          "total_time": 5.495299816131592,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Each delivery request eventually fulfilled",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.465334415435791,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"each\",\"delivery request\",\"eventually\",\"fulfilled\",\"must complete\"],\"cues\":[\"eventually\",\"must\"],\"trigger_text\":\"delivery request\",\"response_text\":\"fulfilled\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.562298536300659,
+            "tokens": 0,
+            "prompt_chars": 7910,
+            "raw_text": "{\n  \"query\": \"A<> MediBot.RequestFulfilled\",\n  \"explanation\": \"The constraint states a liveness obligation: every delivery request must eventually be fulfilled. Per the eventual_completion pattern (A<> final_state), the only location representing a successfully completed delivery in the MediBot template is RequestFulfilled (reached after DeliveringToWard completes). The query asserts that on all runs the robot inevitably reaches MediBot.RequestFulfilled, i.e. no request is left unfulfilled forever.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> MediBot.RequestFulfilled",
+              "explanation": "The constraint states a liveness obligation: every delivery request must eventually be fulfilled. Per the eventual_completion pattern (A<> final_state), the only location representing a successfully completed delivery in the MediBot template is RequestFulfilled (reached after DeliveringToWard completes). The query asserts that on all runs the robot inevitably reaches MediBot.RequestFulfilled, i.e. no request is left unfulfilled forever.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> MediBot.RequestFulfilled"
+          },
+          "total_time": 6.063534498214722,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "MediBot never leaves safe areas",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.30830717086792,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"never\",\"leaves\",\"safe areas\"],\"cues\":[\"never\"],\"trigger_text\":\"MediBot leaves safe areas\"}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.8141517639160156,
+            "tokens": 0,
+            "prompt_chars": 8090,
+            "raw_text": "{\"query\":\"A[] not (MediBot.zone == RESTRICTED_ZONE)\",\"explanation\":\"The constraint says MediBot must never leave safe areas. In the model, zone 0 (corridor), 1 (elevator), and 2 (ward) are safe, while RESTRICTED_ZONE (3, operating theatre) represents leaving the safe areas. The query asserts that MediBot is never in the restricted zone.\",\"confidence\":0.85,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\"]}",
+            "uppaal_result": {
+              "query": "A[] not (MediBot.zone == RESTRICTED_ZONE)",
+              "explanation": "The constraint says MediBot must never leave safe areas. In the model, zone 0 (corridor), 1 (elevator), and 2 (ward) are safe, while RESTRICTED_ZONE (3, operating theatre) represents leaving the safe areas. The query asserts that MediBot is never in the restricted zone.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (MediBot.zone == RESTRICTED_ZONE)"
+          },
+          "total_time": 4.156680583953857,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "MediBot waits if elevator busy",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0734596252441406,
+            "tokens": 2124,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"waits\", \"when\", \"busy\"],\n  \"cues\": [\"waits\", \"if\"],\n  \"trigger_text\": \"elevator busy\",\n  \"response_text\": \"MediBot waits\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.4796037673950195,
+            "tokens": 3396,
+            "prompt_chars": 10504,
+            "raw_text": "```json\n{\n  \"query\": \"A[] MediBot.WaitingForElevator imply elevator_busy\",\n  \"explanation\": \"The constraint 'MediBot waits if elevator busy' is a same-state requirement: whenever MediBot is in the WaitingForElevator state, the elevator must be busy at that same moment. This follows the immediate response pattern where a required condition (elevator_busy) must hold whenever MediBot performs a specific activity (waiting). The implication captures that MediBot's waiting state can only occur when the elevator_busy flag is true, preventing MediBot from waiting when the elevator is free.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] MediBot.WaitingForElevator imply elevator_busy",
+              "explanation": "The constraint 'MediBot waits if elevator busy' is a same-state requirement: whenever MediBot is in the WaitingForElevator state, the elevator must be busy at that same moment. This follows the immediate response pattern where a required condition (elevator_busy) must hold whenever MediBot performs a specific activity (waiting). The implication captures that MediBot's waiting state can only occur when the elevator_busy flag is true, preventing MediBot from waiting when the elevator is free.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] MediBot.WaitingForElevator imply elevator_busy"
+          },
+          "total_time": 3.5917134284973145,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Each delivery request eventually fulfilled",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1130106449127197,
+            "tokens": 2114,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"fulfilled\", \"completion\"],\n  \"cues\": [\"eventually\", \"must complete\"],\n  \"trigger_text\": \"delivery request\",\n  \"response_text\": \"fulfilled\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.509672164916992,
+            "tokens": 2638,
+            "prompt_chars": 7888,
+            "raw_text": "```json\n{\n  \"query\": \"A<> MediBot.RequestFulfilled\",\n  \"explanation\": \"The constraint 'Each delivery request eventually fulfilled' expresses a liveness property: whenever a delivery request is made, it must eventually reach the fulfilled state. The pattern is 'eventual_completion' with cues 'eventually' and 'must complete'. The model shows that MediBot receives a request (transition id7), travels through various states (traveling, waiting, riding elevator, delivering), and finally reaches the RequestFulfilled committed location (id6). Using A<> ensures that all execution paths must eventually reach this fulfilled state, satisfying the requirement that every delivery request gets fulfilled.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> MediBot.RequestFulfilled",
+              "explanation": "The constraint 'Each delivery request eventually fulfilled' expresses a liveness property: whenever a delivery request is made, it must eventually reach the fulfilled state. The pattern is 'eventual_completion' with cues 'eventually' and 'must complete'. The model shows that MediBot receives a request (transition id7), travels through various states (traveling, waiting, riding elevator, delivering), and finally reaches the RequestFulfilled committed location (id6). Using A<> ensures that all execution paths must eventually reach this fulfilled state, satisfying the requirement that every delivery request gets fulfilled.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> MediBot.RequestFulfilled"
+          },
+          "total_time": 3.653188705444336,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "MediBot never leaves safe areas",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.008509874343872,
+            "tokens": 2115,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\", \"leaves\", \"safe areas\"],\n  \"cues\": [\"never\"],\n  \"trigger_text\": \"MediBot leaves safe areas\",\n  \"response_text\": null\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.420942783355713,
+            "tokens": 2729,
+            "prompt_chars": 8090,
+            "raw_text": "```json\n{\n  \"query\": \"A[] not (MediBot.zone == RESTRICTED_ZONE)\",\n  \"explanation\": \"The constraint 'MediBot never leaves safe areas' means MediBot must never enter the restricted zone (operating theatre, zone 3). The forbidden_state pattern uses A[] not(...) to express that a bad state must never occur. Here, the bad state is MediBot being in the RESTRICTED_ZONE. Safe areas are zones 0 (corridor), 1 (elevator), and 2 (ward); the restricted zone is zone 3. The query enforces that MediBot.zone must never equal RESTRICTED_ZONE at any point in any execution path.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not (MediBot.zone == RESTRICTED_ZONE)",
+              "explanation": "The constraint 'MediBot never leaves safe areas' means MediBot must never enter the restricted zone (operating theatre, zone 3). The forbidden_state pattern uses A[] not(...) to express that a bad state must never occur. Here, the bad state is MediBot being in the RESTRICTED_ZONE. Safe areas are zones 0 (corridor), 1 (elevator), and 2 (ward); the restricted zone is zone 3. The query enforces that MediBot.zone must never equal RESTRICTED_ZONE at any point in any execution path.",
+              "confidence": 0.95,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (MediBot.zone == RESTRICTED_ZONE)"
+          },
+          "total_time": 3.459157705307007,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "MediBot waits if elevator busy",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.030909776687622,
+            "tokens": 2978,
+            "raw_text": "The constraint \"MediBot waits if elevator busy\" is an immediate reaction that restricts an activity, so it fits safety_immediate_response. Its formula would be A[] (elevator.Busy imply MediBot.Waiting). It is a same-state invariant in which the condition and the required state hold at the same moment, and it is not a response that takes time to occur.\n\n```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"waits\", \"elevator busy\", \"MediBot\", \"immediate reaction\", \"same-state invariant\", \"mode switch to waiting\"],\n  \"cues\": [\"waits\", \"if\"],\n  \"trigger_text\": \"elevator busy\",\n  \"response_text\": \"MediBot waits\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.636373281478882,
+            "tokens": 4749,
+            "prompt_chars": 10604,
+            "raw_text": "{\n  \"query\": \"A[] elevator_busy imply MediBot.WaitingForElevator\",\n  \"explanation\": \"This is an immediate mode switch to waiting, so the query uses the same-state shape A[] (condition imply required_state). The condition is the global flag elevator_busy. The required state is MediBot.WaitingForElevator, the model's location for MediBot waiting on the elevator. Because the query follows the pattern literally, it will likely be falsified on this model: MediBot can be Idle or TravelingToElevator while the elevator is busy. I added no extra conjuncts, to stay within what the constraint says.\",\n  \"confidence\": 0.6,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] elevator_busy imply MediBot.WaitingForElevator",
+              "explanation": "This is an immediate mode switch to waiting, so the query uses the same-state shape A[] (condition imply required_state). The condition is the global flag elevator_busy. The required state is MediBot.WaitingForElevator, the model's location for MediBot waiting on the elevator. Because the query follows the pattern literally, it will likely be falsified on this model: MediBot can be Idle or TravelingToElevator while the elevator is busy. I added no extra conjuncts, to stay within what the constraint says.",
+              "confidence": 0.6,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] elevator_busy imply MediBot.WaitingForElevator"
+          },
+          "total_time": 7.6978232860565186,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Each delivery request eventually fulfilled",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.79638671875,
+            "tokens": 2834,
+            "raw_text": "{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\"each\", \"delivery request\", \"eventually\", \"fulfilled\"],\n  \"cues\": [\"each\", \"eventually\"],\n  \"trigger_text\": \"delivery request\",\n  \"response_text\": \"fulfilled\"\n}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.774446487426758,
+            "tokens": 3985,
+            "prompt_chars": 8544,
+            "raw_text": "Trigger: a delivery request. The Hospital template sends `request!` when it moves from RequestPending to Ready. The MediBot receives it and moves from Idle to TravelingToElevator. The best trigger state is therefore a location that shows the request has been issued and is being served.\n\nOptions for the trigger:\n- `Hospital.RequestPending` means a request is about to be issued, but it is not yet a delivery request received by the robot.\n- `MediBot.TravelingToElevator` means the robot has accepted the request.\n\nThe constraint says \"each delivery request eventually fulfilled\". Taking the request as `Hospital.RequestPending` gives `Hospital.RequestPending --> MediBot.RequestFulfilled`. This is a reasonable reading, since the pending request must lead to fulfillment. The `request` channel is urgent, so the request is sent immediately. The robot is in Idle when it receives it, or else it is busy. In this model Hospital can only re-enter RequestPending after h >= 5, and the robot's cycle may take longer, so the robot may not be Idle when the next request is sent. The hospital's `request!` would then block, so the request stays pending until the robot is ready. That is still consistent with the query.\n\n`RequestFulfilled` is a committed location in MediBot, and UPPAAL can still evaluate it as a state, so it is a valid response target.\n\nThe trigger text \"delivery request\" matches `Hospital.RequestPending` best, because that location is literally named after a request.\n\n\n{\"query\":\"Hospital.RequestPending --> MediBot.RequestFulfilled\",\"explanation\":\"Each delivery request (Hospital in RequestPending) must eventually be followed by the robot reaching RequestFulfilled. This is a progress obligation, so the leads-to operator --> is used at top level.\",\"confidence\":0.85,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "Hospital.RequestPending --> MediBot.RequestFulfilled",
+              "explanation": "Each delivery request (Hospital in RequestPending) must eventually be followed by the robot reaching RequestFulfilled. This is a progress obligation, so the leads-to operator --> is used at top level.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "Hospital.RequestPending --> MediBot.RequestFulfilled"
+          },
+          "total_time": 7.609924554824829,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "MediBot never leaves safe areas",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.376025915145874,
+            "tokens": 2854,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\", \"leaves\", \"safe areas\", \"MediBot\", \"must not\", \"forbidden\"],\n  \"cues\": [\"never\"],\n  \"trigger_text\": null,\n  \"response_text\": \"MediBot never leaves safe areas (A[] not (MediBot outside safe area))\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.0691864490509033,
+            "tokens": 3525,
+            "prompt_chars": 8170,
+            "raw_text": "{\n  \"query\": \"A[] not (MediBot.zone == RESTRICTED_ZONE)\",\n  \"explanation\": \"The model has no explicit 'safe area' variable. Zones are 0 = corridor, 1 = elevator, 2 = ward and 3 = restricted (operating theatre), and RESTRICTED_ZONE is the only unsafe zone. 'Leaves safe areas' is therefore read as MediBot.zone being the restricted zone. The forbidden_state template A[] not (bad_state) forbids that state, and the query uses the named constant RESTRICTED_ZONE and the template-local variable MediBot.zone with no extra conjuncts.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\", \"not\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (MediBot.zone == RESTRICTED_ZONE)",
+              "explanation": "The model has no explicit 'safe area' variable. Zones are 0 = corridor, 1 = elevator, 2 = ward and 3 = restricted (operating theatre), and RESTRICTED_ZONE is the only unsafe zone. 'Leaves safe areas' is therefore read as MediBot.zone being the restricted zone. The forbidden_state template A[] not (bad_state) forbids that state, and the query uses the named constant RESTRICTED_ZONE and the template-local variable MediBot.zone with no extra conjuncts.",
+              "confidence": 0.8,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (MediBot.zone == RESTRICTED_ZONE)"
+          },
+          "total_time": 3.4801905155181885,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "MediBot waits if elevator busy",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.10448694229126,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"waits\", \"if\", \"busy\"],\n  \"cues\": [\"if\", \"when\"],\n  \"trigger_text\": \"elevator busy\",\n  \"response_text\": \"waits\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.466993808746338,
+            "tokens": 0,
+            "prompt_chars": 10509,
+            "raw_text": "{\n  \"query\": \"A[] elevator_busy imply MediBot.WaitingForElevator\",\n  \"explanation\": \"safety_immediate_response: elevator_busy (condition) implies MediBot is in WaitingForElevator (required same-state response) per pattern template A[] (condition imply required_state) and model transitions from AtElevator\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] elevator_busy imply MediBot.WaitingForElevator",
+              "explanation": "safety_immediate_response: elevator_busy (condition) implies MediBot is in WaitingForElevator (required same-state response) per pattern template A[] (condition imply required_state) and model transitions from AtElevator",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] elevator_busy imply MediBot.WaitingForElevator"
+          },
+          "total_time": 11.610780477523804,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Each delivery request eventually fulfilled",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.6990723609924316,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"fulfilled\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"Each delivery request eventually fulfilled\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.6107401847839355,
+            "tokens": 0,
+            "prompt_chars": 7878,
+            "raw_text": "{\n  \"query\": \"A<> MediBot.RequestFulfilled\",\n  \"explanation\": \"The constraint requires each delivery request eventually fulfilled, matching the eventual_completion pattern A<> final_state using the RequestFulfilled location of MediBot.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> MediBot.RequestFulfilled",
+              "explanation": "The constraint requires each delivery request eventually fulfilled, matching the eventual_completion pattern A<> final_state using the RequestFulfilled location of MediBot.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> MediBot.RequestFulfilled"
+          },
+          "total_time": 9.34354567527771,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "MediBot never leaves safe areas",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.5312888622283936,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\", \"leaves\", \"safe areas\"],\n  \"cues\": [\"never\"],\n  \"trigger_text\": \"MediBot never leaves safe areas\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.660714626312256,
+            "tokens": 0,
+            "prompt_chars": 8096,
+            "raw_text": "{\n  \"query\": \"A[] not (MediBot.zone == RESTRICTED_ZONE)\",\n  \"explanation\": \"forbidden_state pattern directly encodes 'never' as A[] not (bad_state) where bad_state is MediBot entering the restricted zone (zone==3); zone is the model's only location variable and RESTRICTED_ZONE is the declared constant for unsafe area\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (MediBot.zone == RESTRICTED_ZONE)",
+              "explanation": "forbidden_state pattern directly encodes 'never' as A[] not (bad_state) where bad_state is MediBot entering the restricted zone (zone==3); zone is the model's only location variable and RESTRICTED_ZONE is the declared constant for unsafe area",
+              "confidence": 0.8,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (MediBot.zone == RESTRICTED_ZONE)"
+          },
+          "total_time": 9.221623659133911,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "MediBot waits if elevator busy",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.5791380405426025,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"waits\",\n    \"if\",\n    \"busy\"\n  ],\n  \"cues\": [\n    \"if\"\n  ],\n  \"trigger_text\": \"elevator busy\",\n  \"response_text\": \"MediBot waits\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 43.91015839576721,
+            "tokens": 0,
+            "prompt_chars": 10509,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (elevator_busy imply !MediBot.RidingElevator)\",\n  \"explanation\": \"The constraint \\\"MediBot waits if elevator busy\\\" indicates a safety immediate response. It specifies a condition (`elevator busy`) and a required behavior (`MediBot waits`). In the UPPAAL model, `elevator_busy` is represented by the global boolean variable `elevator_busy`. The action 'MediBot waits' means MediBot is not proceeding to use the elevator. The most direct interpretation that fits the 'safety_immediate_response' pattern's decision rules for immediate reactions that stop or forbid an activity is to assert that MediBot is *not* in the state of 'RidingElevator' when the elevator is busy.\\n\\nSpecifically, the decision rule \\\"Immediate stop reaction 'X stops / pauses / halts <activity> when C': say that X is NOT doing the activity: A[] C imply !X.ActivityLocation\\\" is applied here. \\n- 'X' is MediBot.\\n- '<activity>' is riding the elevator, which corresponds to the location `MediBot.RidingElevator`.\\n- 'C' is `elevator_busy`.\\n\\nThus, the query `A[] (elevator_busy imply !MediBot.RidingElevator)` ensures that whenever the elevator is busy, MediBot is never in the 'RidingElevator' state. This correctly captures the safety aspect of the constraint, as 'waiting' inherently means 'not riding' when the elevator is busy. The model's transitions confirm this: `MediBot` can only enter `RidingElevator` (via `id10` or `id11`) when `elevator_busy` is false.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"!\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (elevator_busy imply !MediBot.RidingElevator)",
+              "explanation": "The constraint \"MediBot waits if elevator busy\" indicates a safety immediate response. It specifies a condition (`elevator busy`) and a required behavior (`MediBot waits`). In the UPPAAL model, `elevator_busy` is represented by the global boolean variable `elevator_busy`. The action 'MediBot waits' means MediBot is not proceeding to use the elevator. The most direct interpretation that fits the 'safety_immediate_response' pattern's decision rules for immediate reactions that stop or forbid an activity is to assert that MediBot is *not* in the state of 'RidingElevator' when the elevator is busy.\n\nSpecifically, the decision rule \"Immediate stop reaction 'X stops / pauses / halts <activity> when C': say that X is NOT doing the activity: A[] C imply !X.ActivityLocation\" is applied here. \n- 'X' is MediBot.\n- '<activity>' is riding the elevator, which corresponds to the location `MediBot.RidingElevator`.\n- 'C' is `elevator_busy`.\n\nThus, the query `A[] (elevator_busy imply !MediBot.RidingElevator)` ensures that whenever the elevator is busy, MediBot is never in the 'RidingElevator' state. This correctly captures the safety aspect of the constraint, as 'waiting' inherently means 'not riding' when the elevator is busy. The model's transitions confirm this: `MediBot` can only enter `RidingElevator` (via `id10` or `id11`) when `elevator_busy` is false.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (elevator_busy imply !MediBot.RidingElevator)"
+          },
+          "total_time": 49.52673578262329,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Each delivery request eventually fulfilled",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.021166801452637,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\",\n    \"fulfilled\"\n  ],\n  \"cues\": [\n    \"eventually\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 19.398181200027466,
+            "tokens": 0,
+            "prompt_chars": 7840,
+            "raw_text": "```json\n{\n  \"query\": \"MediBot.TravelingToElevator --> MediBot.RequestFulfilled\",\n  \"explanation\": \"The constraint 'Each delivery request eventually fulfilled' describes a conditional liveness property: 'whenever a delivery request is initiated, it must eventually be fulfilled'. This falls under the category of 'B after A obligations' as described in the general rules. In the UPPAAL model, a delivery request is initiated when the 'MediBot' process transitions from 'Idle' to 'TravelingToElevator' upon receiving a 'request?' signal. Therefore, 'MediBot.TravelingToElevator' serves as the condition 'p'. The fulfillment of the request is explicitly represented by the 'MediBot.RequestFulfilled' location, which serves as the target state 'q'. The '-->' operator is used to express that whenever state 'p' is reached, it is eventually possible to reach state 'q'.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"-->\"]\n}\n```",
+            "uppaal_result": {
+              "query": "MediBot.TravelingToElevator --> MediBot.RequestFulfilled",
+              "explanation": "The constraint 'Each delivery request eventually fulfilled' describes a conditional liveness property: 'whenever a delivery request is initiated, it must eventually be fulfilled'. This falls under the category of 'B after A obligations' as described in the general rules. In the UPPAAL model, a delivery request is initiated when the 'MediBot' process transitions from 'Idle' to 'TravelingToElevator' upon receiving a 'request?' signal. Therefore, 'MediBot.TravelingToElevator' serves as the condition 'p'. The fulfillment of the request is explicitly represented by the 'MediBot.RequestFulfilled' location, which serves as the target state 'q'. The '-->' operator is used to express that whenever state 'p' is reached, it is eventually possible to reach state 'q'.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "MediBot.TravelingToElevator --> MediBot.RequestFulfilled"
+          },
+          "total_time": 28.455862760543823,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "MediBot never leaves safe areas",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.8832919597625732,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\n    \"never\"\n  ],\n  \"cues\": [\n    \"never\"\n  ],\n  \"trigger_text\": null,\n  \"response_text\": null\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.285166501998901,
+            "tokens": 0,
+            "prompt_chars": 8045,
+            "raw_text": "```json\n{\n  \"query\": \"A[] not (MediBot.zone == RESTRICTED_ZONE)\",\n  \"explanation\": \"The constraint 'MediBot never leaves safe areas' translates to ensuring that MediBot is never in any zone that is considered unsafe. From the model's declaration, 'RESTRICTED_ZONE' (zone 3, operating theatre) is explicitly labeled as restricted, implying it is an unsafe area for MediBot. The `forbidden_state` pattern dictates the use of `A[] not (bad_state)` for 'never' constraints. Therefore, the query asserts that it is always true (`A[]`) that MediBot's current zone (`MediBot.zone`) is NOT equal to the `RESTRICTED_ZONE`.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\", \"not\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not (MediBot.zone == RESTRICTED_ZONE)",
+              "explanation": "The constraint 'MediBot never leaves safe areas' translates to ensuring that MediBot is never in any zone that is considered unsafe. From the model's declaration, 'RESTRICTED_ZONE' (zone 3, operating theatre) is explicitly labeled as restricted, implying it is an unsafe area for MediBot. The `forbidden_state` pattern dictates the use of `A[] not (bad_state)` for 'never' constraints. Therefore, the query asserts that it is always true (`A[]`) that MediBot's current zone (`MediBot.zone`) is NOT equal to the `RESTRICTED_ZONE`.",
+              "confidence": 0.95,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (MediBot.zone == RESTRICTED_ZONE)"
+          },
+          "total_time": 8.205629348754883,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "MediBot waits if elevator busy",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.073668479919434,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"waits\",\"if\",\"when\",\"busy\",\"stops\",\"pauses\"],\"cues\":[\"if\",\"when\",\"waits\",\"busy\"],\"trigger_text\":\"elevator busy\",\"response_text\":\"MediBot waits (MediBot.Waiting)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.510574579238892,
+            "tokens": 0,
+            "prompt_chars": 10592,
+            "raw_text": "{\"query\":\"A[] (elevator_busy imply MediBot.WaitingForElevator)\",\"explanation\":\"This encodes the immediate-safety requirement 'MediBot waits if elevator busy' by stating that whenever the global flag elevator_busy is true, MediBot must be in the WaitingForElevator location. It uses a universal invariant (A[]) with an implication to enforce the same-state requirement (safety_immediate_response).\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (elevator_busy imply MediBot.WaitingForElevator)",
+              "explanation": "This encodes the immediate-safety requirement 'MediBot waits if elevator busy' by stating that whenever the global flag elevator_busy is true, MediBot must be in the WaitingForElevator location. It uses a universal invariant (A[]) with an implication to enforce the same-state requirement (safety_immediate_response).",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (elevator_busy imply MediBot.WaitingForElevator)"
+          },
+          "total_time": 19.639145135879517,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Each delivery request eventually fulfilled",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.922683000564575,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"must complete\",\"fulfilled\",\"finish\",\"will\"],\"cues\":[\"eventually\",\"each\",\"delivery\",\"request\",\"fulfilled\"],\"trigger_text\":\"delivery request\",\"response_text\":\"request fulfilled\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.816529750823975,
+            "tokens": 0,
+            "prompt_chars": 7996,
+            "raw_text": "{\"query\":\"Hospital.RequestPending --> MediBot.RequestFulfilled\",\"explanation\":\"Whenever the Hospital is in RequestPending (a delivery request exists), the property requires that the MediBot eventually reaches its RequestFulfilled location. This uses the response operator (-->), expressing that each delivery request must eventually be fulfilled by MediBot.\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "Hospital.RequestPending --> MediBot.RequestFulfilled",
+              "explanation": "Whenever the Hospital is in RequestPending (a delivery request exists), the property requires that the MediBot eventually reaches its RequestFulfilled location. This uses the response operator (-->), expressing that each delivery request must eventually be fulfilled by MediBot.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "Hospital.RequestPending --> MediBot.RequestFulfilled"
+          },
+          "total_time": 20.775330781936646,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "MediBot never leaves safe areas",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.674391508102417,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"never\",\"must not\",\"prohibited\",\"leaves\",\"safe areas\",\"outside\"],\"cues\":[\"never\",\"leaves\",\"safe\",\"areas\",\"outside\"],\"trigger_text\":\"MediBot outside safe areas\",\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.35038423538208,
+            "tokens": 0,
+            "prompt_chars": 8166,
+            "raw_text": "{\"query\":\"A[] not (MediBot.zone == RESTRICTED_ZONE)\",\"explanation\":\"The constraint forbids MediBot from ever being in the restricted (operating theatre) zone. In the model RESTRICTED_ZONE = 3 represents the unsafe area, and MediBot.zone records the robot's current zone. This safety property (forbidden_state pattern) ensures MediBot never leaves safe areas (zones 0\u20132) by ruling out MediBot.zone == RESTRICTED_ZONE at all times.\",\"confidence\":0.85,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\",\"==\"]}",
+            "uppaal_result": {
+              "query": "A[] not (MediBot.zone == RESTRICTED_ZONE)",
+              "explanation": "The constraint forbids MediBot from ever being in the restricted (operating theatre) zone. In the model RESTRICTED_ZONE = 3 represents the unsafe area, and MediBot.zone records the robot's current zone. This safety property (forbidden_state pattern) ensures MediBot never leaves safe areas (zones 0\u20132) by ruling out MediBot.zone == RESTRICTED_ZONE at all times.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "=="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (MediBot.zone == RESTRICTED_ZONE)"
+          },
+          "total_time": 12.057831525802612,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "MediBot waits if elevator busy",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.194206237792969,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"when\",\"if\",\"elevator busy\",\"waits\",\"MediBot\"],\"cues\":[\"when\",\"if\",\"-->\",\"eventually\",\"takes time\",\"waits\",\"elevator busy\"],\"trigger_text\":\"if elevator busy\",\"response_text\":\"MediBot waits\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 15.359848499298096,
+            "tokens": 0,
+            "prompt_chars": 8832,
+            "raw_text": "{\"query\":\"elevator_busy --> MediBot.WaitingForElevator\",\"explanation\":\"The constraint says: MediBot waits when the elevator is busy. In the model, when elevator_busy becomes true, MediBot transitions to the WaitingForElevator state (a time-taking waiting condition) from the AtElevator state, representing MediBot waiting for the elevator to become available. The top-level conditional response pattern is used: if elevator_busy holds, MediBot eventually reaches WaitingForElevator.\",\"confidence\":0.85,\"pattern_used\":\"conditional_response\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "elevator_busy --> MediBot.WaitingForElevator",
+              "explanation": "The constraint says: MediBot waits when the elevator is busy. In the model, when elevator_busy becomes true, MediBot transitions to the WaitingForElevator state (a time-taking waiting condition) from the AtElevator state, representing MediBot waiting for the elevator to become available. The top-level conditional response pattern is used: if elevator_busy holds, MediBot eventually reaches WaitingForElevator.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "elevator_busy --> MediBot.WaitingForElevator"
+          },
+          "total_time": 26.593285083770752,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Each delivery request eventually fulfilled",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.771596908569336,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"must complete\",\"finish\",\"will\"],\"cues\":[\"eventually\",\"must\",\"finish\",\"fulfill\",\"delivery\"],\"trigger_text\":\"Each delivery request\",\"response_text\":\"fulfilled\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.046434164047241,
+            "tokens": 0,
+            "prompt_chars": 7977,
+            "raw_text": "{\"query\":\"A<> MediBot.RequestFulfilled\",\"explanation\":\"The constraint states that each delivery request must eventually be fulfilled. In the MediBot template, a delivery is considered fulfilled when the automaton reaches the RequestFulfilled location. Therefore, the liveness property is satisfied by asserting that from any reachable state, MediBot will eventually reach RequestFulfilled: A<> MediBot.RequestFulfilled.\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> MediBot.RequestFulfilled",
+              "explanation": "The constraint states that each delivery request must eventually be fulfilled. In the MediBot template, a delivery is considered fulfilled when the automaton reaches the RequestFulfilled location. Therefore, the liveness property is satisfied by asserting that from any reachable state, MediBot will eventually reach RequestFulfilled: A<> MediBot.RequestFulfilled.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> MediBot.RequestFulfilled"
+          },
+          "total_time": 10.845983982086182,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "MediBot never leaves safe areas",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.702046632766724,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"never\",\"cannot\",\"must not\",\"prohibited\"],\"cues\":[\"never\",\"leaves safe areas\",\"safe areas\",\"outside safe areas\",\"MediBot\"],\"trigger_text\":null,\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.789038181304932,
+            "tokens": 0,
+            "prompt_chars": 8127,
+            "raw_text": "{\"query\":\"A[] not (MediBot.zone == RESTRICTED_ZONE)\",\"explanation\":\"The constraint says MediBot never leaves safe areas. In the model, the current area is encoded by the MediBot.zone variable and the only unsafe zone is RESTRICTED_ZONE (3). Expressing that MediBot.zone is never equal to RESTRICTED_ZONE enforces that MediBot stays in safe zones at all times.\",\"confidence\":0.85,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\",\"==\"]}",
+            "uppaal_result": {
+              "query": "A[] not (MediBot.zone == RESTRICTED_ZONE)",
+              "explanation": "The constraint says MediBot never leaves safe areas. In the model, the current area is encoded by the MediBot.zone variable and the only unsafe zone is RESTRICTED_ZONE (3). Expressing that MediBot.zone is never equal to RESTRICTED_ZONE enforces that MediBot stays in safe zones at all times.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "=="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (MediBot.zone == RESTRICTED_ZONE)"
+          },
+          "total_time": 20.529463291168213,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "MediBot waits if elevator busy",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.33834195137024,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"waits\",\n    \"if\"\n  ],\n  \"cues\": [\n    \"if\"\n  ],\n  \"trigger_text\": \"elevator busy\",\n  \"response_text\": \"MediBot waits\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 26.568732976913452,
+            "tokens": 0,
+            "prompt_chars": 10501,
+            "raw_text": "```json\n{\n  \"query\": \"A[] elevator_busy imply !MediBot.RidingElevator\",\n  \"explanation\": \"The constraint \\\"MediBot waits if elevator busy\\\" implies a safety condition: if the elevator is busy, the MediBot must not be using it. This is a same-state invariant that must always hold. The 'safety_immediate_response' pattern applies with the template A[] (condition imply required_state). The condition is 'elevator busy', which corresponds to the global boolean variable `elevator_busy`. The required state is that the MediBot is not using the elevator, which means it is not in the `RidingElevator` location. Therefore, the required state is `!MediBot.RidingElevator`. This leads to the query A[] `elevator_busy` imply `!MediBot.RidingElevator`, which states that it is always true that if the elevator is busy, the MediBot is not riding it.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] elevator_busy imply !MediBot.RidingElevator",
+              "explanation": "The constraint \"MediBot waits if elevator busy\" implies a safety condition: if the elevator is busy, the MediBot must not be using it. This is a same-state invariant that must always hold. The 'safety_immediate_response' pattern applies with the template A[] (condition imply required_state). The condition is 'elevator busy', which corresponds to the global boolean variable `elevator_busy`. The required state is that the MediBot is not using the elevator, which means it is not in the `RidingElevator` location. Therefore, the required state is `!MediBot.RidingElevator`. This leads to the query A[] `elevator_busy` imply `!MediBot.RidingElevator`, which states that it is always true that if the elevator is busy, the MediBot is not riding it.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] elevator_busy imply !MediBot.RidingElevator"
+          },
+          "total_time": 36.94486594200134,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Each delivery request eventually fulfilled",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.782083511352539,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\",\n    \"fulfilled\"\n  ],\n  \"cues\": [\n    \"eventually\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 18.42867612838745,
+            "tokens": 0,
+            "prompt_chars": 7840,
+            "raw_text": "```json\n{\n  \"query\": \"Hospital.RequestPending --> MediBot.RequestFulfilled\",\n  \"explanation\": \"This query uses the 'leads to' operator (`-->`), which is formally `A[] (p imply A<> q)`. It checks if every time the `Hospital` process enters the `RequestPending` state (the trigger for a delivery request), the `MediBot` process will eventually reach the `RequestFulfilled` state. This directly models the requirement that each request must eventually be fulfilled.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"-->\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "Hospital.RequestPending --> MediBot.RequestFulfilled",
+              "explanation": "This query uses the 'leads to' operator (`-->`), which is formally `A[] (p imply A<> q)`. It checks if every time the `Hospital` process enters the `RequestPending` state (the trigger for a delivery request), the `MediBot` process will eventually reach the `RequestFulfilled` state. This directly models the requirement that each request must eventually be fulfilled.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "Hospital.RequestPending --> MediBot.RequestFulfilled"
+          },
+          "total_time": 29.260606050491333,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "MediBot never leaves safe areas",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.7461700439453125,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\n    \"never\"\n  ],\n  \"cues\": [\n    \"never\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.075683355331421,
+            "tokens": 0,
+            "prompt_chars": 8045,
+            "raw_text": "```json\n{\n  \"query\": \"A[] not (MediBot.zone == RESTRICTED_ZONE)\",\n  \"explanation\": \"The constraint \\\"MediBot never leaves safe areas\\\" is a safety property, indicating a state that must never occur. The UPPAAL model defines a variable `MediBot.zone` to track the robot's location and a constant `RESTRICTED_ZONE` (value 3) for the unsafe area. The query uses the `A[] not (...)` pattern to assert that it is always true (`A[]`) that the system is not in a state where `MediBot.zone` is equal to `RESTRICTED_ZONE`. This directly translates the requirement.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\n    \"A[]\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not (MediBot.zone == RESTRICTED_ZONE)",
+              "explanation": "The constraint \"MediBot never leaves safe areas\" is a safety property, indicating a state that must never occur. The UPPAAL model defines a variable `MediBot.zone` to track the robot's location and a constant `RESTRICTED_ZONE` (value 3) for the unsafe area. The query uses the `A[] not (...)` pattern to assert that it is always true (`A[]`) that the system is not in a state where `MediBot.zone` is equal to `RESTRICTED_ZONE`. This directly translates the requirement.",
+              "confidence": 1.0,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (MediBot.zone == RESTRICTED_ZONE)"
+          },
+          "total_time": 15.860617637634277,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "MediBot waits if elevator busy",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.914525032043457,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"waits\", \"if\"],\n  \"cues\": [\"waits\", \"if\"],\n  \"trigger_text\": \"elevator busy\",\n  \"response_text\": \"MediBot waits\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.869935512542725,
+            "tokens": 0,
+            "prompt_chars": 10510,
+            "raw_text": "{\n  \"query\": \"A[] (elevator_busy imply MediBot.WaitingForElevator)\",\n  \"explanation\": \"The safety_immediate_response pattern requires a same-state invariant via A[] (condition imply required_state). Here, 'elevator busy' (elevator_busy) is the condition that must immediately imply the required 'MediBot waits' state (the WaitingForElevator location), matching the immediate mode switch decision rule without adding extraneous elements.\",\n  \"confidence\": 0.75,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (elevator_busy imply MediBot.WaitingForElevator)",
+              "explanation": "The safety_immediate_response pattern requires a same-state invariant via A[] (condition imply required_state). Here, 'elevator busy' (elevator_busy) is the condition that must immediately imply the required 'MediBot waits' state (the WaitingForElevator location), matching the immediate mode switch decision rule without adding extraneous elements.",
+              "confidence": 0.75,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (elevator_busy imply MediBot.WaitingForElevator)"
+          },
+          "total_time": 22.819887161254883,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Each delivery request eventually fulfilled",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 20.250869274139404,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"eventually\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"delivery request\",\n  \"response_text\": \"fulfilled\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 16.710805654525757,
+            "tokens": 0,
+            "prompt_chars": 8742,
+            "raw_text": "{\n  \"query\": \"Hospital.RequestPending --> MediBot.RequestFulfilled\",\n  \"explanation\": \"The constraint matches the conditional_response pattern (delivery request condition must lead to a time-taking fulfillment response). Hospital.RequestPending best represents the delivery request trigger (per model locations and Hospital template logic for pending requests); MediBot.RequestFulfilled represents the response. The --> operator encodes that the response must eventually follow, per pattern rules and without adding extra conjuncts.\",\n  \"confidence\": 0.7,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "Hospital.RequestPending --> MediBot.RequestFulfilled",
+              "explanation": "The constraint matches the conditional_response pattern (delivery request condition must lead to a time-taking fulfillment response). Hospital.RequestPending best represents the delivery request trigger (per model locations and Hospital template logic for pending requests); MediBot.RequestFulfilled represents the response. The --> operator encodes that the response must eventually follow, per pattern rules and without adding extra conjuncts.",
+              "confidence": 0.7,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "Hospital.RequestPending --> MediBot.RequestFulfilled"
+          },
+          "total_time": 37.00375247001648,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "MediBot never leaves safe areas",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.9959962368011475,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\"],\n  \"cues\": [\"never\"]\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.394182920455933,
+            "tokens": 0,
+            "prompt_chars": 8045,
+            "raw_text": "{\n  \"query\": \"A[] not (MediBot.zone == RESTRICTED_ZONE)\",\n  \"explanation\": \"The forbidden_state pattern with template A[] not (bad_state) is applied because the constraint uses 'never' to prohibit MediBot from entering the unsafe restricted zone (outside safe areas 0-2). The query directly encodes the bad state using the model's MediBot.zone variable and RESTRICTED_ZONE constant without adding extra conjuncts.\",\n  \"confidence\": 0.7,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\", \"not\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (MediBot.zone == RESTRICTED_ZONE)",
+              "explanation": "The forbidden_state pattern with template A[] not (bad_state) is applied because the constraint uses 'never' to prohibit MediBot from entering the unsafe restricted zone (outside safe areas 0-2). The query directly encodes the bad state using the model's MediBot.zone variable and RESTRICTED_ZONE constant without adding extra conjuncts.",
+              "confidence": 0.7,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (MediBot.zone == RESTRICTED_ZONE)"
+          },
+          "total_time": 19.429693937301636,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "MediBot waits if elevator busy",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 17.371018409729004,
+            "tokens": 2315,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"waits\", \"if\", \"elevator busy\"],\n  \"cues\": [\"if\", \"waits\", \"busy\"],\n  \"trigger_text\": \"elevator busy\",\n  \"response_text\": \"MediBot waits\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 55.02641415596008,
+            "tokens": 4384,
+            "prompt_chars": 10535,
+            "raw_text": "{\n  \"query\": \"A[] elevator_busy imply MediBot.WaitingForElevator\",\n  \"explanation\": \"The constraint requires that whenever the elevator is busy, MediBot is waiting at the same time. The model represents the condition with the global boolean elevator_busy and the waiting state with the location MediBot.WaitingForElevator, so the same-state safety invariant is A[] elevator_busy imply MediBot.WaitingForElevator.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] elevator_busy imply MediBot.WaitingForElevator",
+              "explanation": "The constraint requires that whenever the elevator is busy, MediBot is waiting at the same time. The model represents the condition with the global boolean elevator_busy and the waiting state with the location MediBot.WaitingForElevator, so the same-state safety invariant is A[] elevator_busy imply MediBot.WaitingForElevator.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] elevator_busy imply MediBot.WaitingForElevator"
+          },
+          "total_time": 72.44050621986389,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Each delivery request eventually fulfilled",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.798121690750122,
+            "tokens": 2177,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"fulfilled\", \"delivery request\"],\n  \"cues\": [\"eventually\", \"fulfilled\", \"request\"],\n  \"trigger_text\": \"Each delivery request\",\n  \"response_text\": \"fulfilled\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 76.89934635162354,
+            "tokens": 4253,
+            "prompt_chars": 7906,
+            "raw_text": "{\n  \"query\": \"A<> MediBot.RequestFulfilled\",\n  \"explanation\": \"The constraint requires that a delivery request eventually reaches fulfillment. In the model, the location that best represents a fulfilled delivery request is MediBot.RequestFulfilled. The eventual_completion pattern maps 'eventually fulfilled' to the universal liveness operator A<> on that final state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A<> MediBot.RequestFulfilled",
+              "explanation": "The constraint requires that a delivery request eventually reaches fulfillment. In the model, the location that best represents a fulfilled delivery request is MediBot.RequestFulfilled. The eventual_completion pattern maps 'eventually fulfilled' to the universal liveness operator A<> on that final state.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> MediBot.RequestFulfilled"
+          },
+          "total_time": 88.73928880691528,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "MediBot never leaves safe areas",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.48858118057251,
+            "tokens": 2115,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\", \"leaves\", \"safe areas\"],\n  \"cues\": [\"never\", \"leaves\", \"safe areas\"],\n  \"trigger_text\": \"MediBot leaves safe areas\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 37.26834273338318,
+            "tokens": 3373,
+            "prompt_chars": 8114,
+            "raw_text": "{\n  \"query\": \"A[] not (MediBot.zone == RESTRICTED_ZONE)\",\n  \"explanation\": \"The constraint forbids MediBot from leaving safe areas. In the model, the only unsafe zone is the restricted operating theatre, represented by the constant RESTRICTED_ZONE. Therefore the forbidden state is MediBot.zone == RESTRICTED_ZONE, and the safety property asserts that this state never occurs.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\n    \"A[]\",\n    \"not\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] not (MediBot.zone == RESTRICTED_ZONE)",
+              "explanation": "The constraint forbids MediBot from leaving safe areas. In the model, the only unsafe zone is the restricted operating theatre, represented by the constant RESTRICTED_ZONE. Therefore the forbidden state is MediBot.zone == RESTRICTED_ZONE, and the safety property asserts that this state never occurs.",
+              "confidence": 0.92,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (MediBot.zone == RESTRICTED_ZONE)"
+          },
+          "total_time": 46.79975247383118,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

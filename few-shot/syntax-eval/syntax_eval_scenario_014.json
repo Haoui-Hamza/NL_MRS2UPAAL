@@ -1,0 +1,410 @@
+{
+  "evaluation": "syntax (verifyta type-check against the scenario model)",
+  "evaluation_date": "2026-11-26T09:09:09+00:00",
+  "scenario_id": "scenario_014",
+  "uppaal_model": "scenario_014.xml",
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (RepairBot.Repairing imply InspectionDrone.Done or InspectionDrone.Stopped)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (vibration > MAX_VIBRATION imply (not InspectionDrone.Inspecting or InspectionDrone.Stopped))",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (vibration > MAX_VIBRATION imply (not RepairBot.Repairing or RepairBot.Stopped))",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "InspectionDrone.Inspecting --> InspectionDrone.Done",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "RepairBot.WaitingForInspection --> RepairBot.Repairing",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (InspectionDrone.Stopped imply vibration > MAX_VIBRATION)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (RepairBot.Stopped imply vibration > MAX_VIBRATION)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 4,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (RepairBot.Repairing imply InspectionDrone.Done)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (InspectionDrone.Stopped imply vibration &gt; MAX_VIBRATION)",
+          "syntax_status": "syntax",
+          "syntax_error": "Unknown identifier: gt.; syntax error: unexpected ';'."
+        },
+        {
+          "index": 2,
+          "text": "A[] (RepairBot.Stopped imply vibration &gt; MAX_VIBRATION)",
+          "syntax_status": "syntax",
+          "syntax_error": "Unknown identifier: gt.; syntax error: unexpected ';'."
+        }
+      ],
+      "syntax_summary": {
+        "valid": 1,
+        "syntax": 2,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (RepairBot.Repairing imply InspectionDrone.Done)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "vibration > MAX_VIBRATION --> InspectionDrone.Stopped",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "vibration > MAX_VIBRATION --> RepairBot.Stopped",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (Repairing imply InspectionDrone.Done)",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: Repairing."
+        },
+        {
+          "index": 1,
+          "text": "vibration > MAX_VIBRATION --> InspectionDrone.Stopped",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "vibration > MAX_VIBRATION --> RepairBot.Stopped",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 2,
+        "syntax": 0,
+        "grounding": 1,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "RepairBot.WaitingForInspection --> InspectionDrone.Done",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (InspectionDrone.Stopped imply vibration >= MAX_VIBRATION)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (RepairBot.Stopped imply vibration >= MAX_VIBRATION)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (RepairBot.Repairing imply InspectionDrone.Done)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (vibration > MAX_VIBRATION imply InspectionDrone.Stopped)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (vibration > MAX_VIBRATION imply RepairBot.Stopped)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (RepairBot.Repairing imply InspectionDrone.Done)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "vibration > MAX_VIBRATION --> InspectionDrone.Stopped",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "vibration > MAX_VIBRATION --> RepairBot.Stopped",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (RepairBot.Repairing imply InspectionDrone.Done)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (vibration > MAX_VIBRATION imply InspectionDrone.Stopped)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (vibration > MAX_VIBRATION imply RepairBot.Stopped)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (RepairBot.Repairing imply InspectionDrone.Done)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "InspectionDrone.Inspecting --> InspectionDrone.Stopped",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "RepairBot.Repairing --> RepairBot.Stopped",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (RepairBot.Repairing imply InspectionDrone.Done)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "vibration > MAX_VIBRATION --> InspectionDrone.Stopped",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "vibration > MAX_VIBRATION --> RepairBot.Stopped",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (RepairBot.Repairing imply InspectionDrone.Done)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "(vibration > MAX_VIBRATION) --> InspectionDrone.Stopped",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "(vibration > MAX_VIBRATION) --> RepairBot.Stopped",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    }
+  ]
+}

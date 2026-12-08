@@ -1,0 +1,178 @@
+{
+  "id": "scenario_031",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
+        "A[] (gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode)",
+        "MaintenanceRover.VentilationMode and gas_level < GAS_CLEAR --> not MaintenanceRover.VentilationMode",
+        "A[] (MaintenanceRover.battery < LOW_BATTERY imply (MaintenanceRover.ReturningToDock or MaintenanceRover.Charging or MaintenanceRover.ReturningToZone))",
+        "A[] (MaintenanceRover.anomaly_pending imply (MaintenanceRover.RecordingAnomaly or MaintenanceRover.VentilationMode))",
+        "A<> MaintenanceRover.ReportsUploaded"
+      ],
+      "timing": 3.848886489868164,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
+        "A[] (gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode)",
+        "gas_level < GAS_CLEAR --> MaintenanceRover.Inspecting",
+        "A[] (MaintenanceRover.battery < LOW_BATTERY imply MaintenanceRover.ReturningToDock)",
+        "A[] (MaintenanceRover.RecordingAnomaly imply MaintenanceRover.anomaly_pending)",
+        "A<> MaintenanceRover.ReportsUploaded"
+      ],
+      "timing": 2.3274195194244385,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
+        "A[] (gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode)",
+        "A[] (MaintenanceRover.VentilationMode imply gas_level > GAS_CLEAR)",
+        "A[] (MaintenanceRover.ReturningToDock imply MaintenanceRover.battery < LOW_BATTERY)",
+        "A[] (MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending)",
+        "A<> MaintenanceRover.ReportsUploaded"
+      ],
+      "timing": 2.3688719272613525,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
+        "gas_level > GAS_ALARM --> MaintenanceRover.VentilationMode",
+        "(MaintenanceRover.VentilationMode && gas_level < GAS_CLEAR) --> !MaintenanceRover.VentilationMode",
+        "MaintenanceRover.battery < LOW_BATTERY --> MaintenanceRover.ReturningToDock",
+        "A[] (MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending)",
+        "A<> MaintenanceRover.ReportsUploaded"
+      ],
+      "timing": 20.32211923599243,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "A[] (MaintenanceRover.MovingToNextZone imply zone_inspected)",
+        "gas_level > GAS_ALARM --> MaintenanceRover.VentilationMode",
+        "gas_level < GAS_CLEAR --> MaintenanceRover.Inspecting",
+        "battery < LOW_BATTERY --> MaintenanceRover.Charging",
+        "anomaly_found --> MaintenanceRover.RecordingAnomaly",
+        "A<> MaintenanceRover.ReportsUploaded"
+      ],
+      "timing": 45.015496492385864,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
+        "A[] (gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode)",
+        "A[] (MaintenanceRover.VentilationMode imply gas_level < GAS_CLEAR)",
+        "A[] (MaintenanceRover.battery < LOW_BATTERY imply MaintenanceRover.ReturningToDock)",
+        "A[] (MaintenanceRover.Inspecting imply !MaintenanceRover.anomaly_pending)",
+        "A<> MaintenanceRover.ReportsUploaded"
+      ],
+      "timing": 1.6886281967163086,
+      "tokens": 4708
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
+        "A[] (gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode)",
+        "(MaintenanceRover.VentilationMode && gas_level < GAS_CLEAR) --> !MaintenanceRover.VentilationMode",
+        "MaintenanceRover.battery < LOW_BATTERY --> MaintenanceRover.Charging",
+        "A[] (MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending)",
+        "A<> MaintenanceRover.ReportsUploaded"
+      ],
+      "timing": 72.38506603240967,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
+        "gas_level > GAS_ALARM --> MaintenanceRover.VentilationMode",
+        "MaintenanceRover.VentilationMode && gas_level < GAS_CLEAR --> not MaintenanceRover.VentilationMode",
+        "MaintenanceRover.battery < LOW_BATTERY --> MaintenanceRover.Charging",
+        "A[] ((MaintenanceRover.MovingToNextZone || MaintenanceRover.UploadingReports) imply not MaintenanceRover.anomaly_pending)",
+        "A<> MaintenanceRover.ReportsUploaded"
+      ],
+      "timing": 48.00878357887268,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
+        "gas_level > GAS_ALARM --> MaintenanceRover.VentilationMode",
+        "A[] (MaintenanceRover.VentilationMode imply gas_level >= GAS_CLEAR)",
+        "MaintenanceRover.MovingToNextZone && MaintenanceRover.battery - MOVE_COST < LOW_BATTERY --> MaintenanceRover.ReturningToDock",
+        "A[] (MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending)",
+        "A<> MaintenanceRover.ReportsUploaded"
+      ],
+      "timing": 16.95356011390686,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
+        "gas_level > GAS_ALARM --> MaintenanceRover.VentilationMode",
+        "MaintenanceRover.VentilationMode --> gas_level < GAS_CLEAR",
+        "MaintenanceRover.battery < LOW_BATTERY --> MaintenanceRover.ReturningToDock",
+        "A[] (MaintenanceRover.anomaly_pending imply MaintenanceRover.RecordingAnomaly)",
+        "A<> MaintenanceRover.ReportsUploaded"
+      ],
+      "timing": 5.11431622505188,
+      "tokens": 5269
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
+        "A[] (gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode)",
+        "(MaintenanceRover.VentilationMode and gas_level < GAS_CLEAR) --> !MaintenanceRover.VentilationMode",
+        "MaintenanceRover.battery < LOW_BATTERY --> MaintenanceRover.ReturningToDock",
+        "A[] ((MaintenanceRover.MovingToNextZone or MaintenanceRover.UploadingReports) imply !MaintenanceRover.anomaly_pending)",
+        "A<> MaintenanceRover.ReportsUploaded"
+      ],
+      "timing": 18.837555170059204,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
+        "(gas_level > GAS_ALARM) --> MaintenanceRover.VentilationMode",
+        "(MaintenanceRover.VentilationMode and gas_level < GAS_CLEAR) --> not MaintenanceRover.VentilationMode",
+        "(MaintenanceRover.battery < LOW_BATTERY) --> MaintenanceRover.Charging",
+        "A[] ((MaintenanceRover.MovingToNextZone or MaintenanceRover.UploadingReports) imply not MaintenanceRover.anomaly_pending)",
+        "A<> MaintenanceRover.ReportsUploaded"
+      ],
+      "timing": 24.894163846969604,
+      "tokens": 0
+    }
+  ]
+}

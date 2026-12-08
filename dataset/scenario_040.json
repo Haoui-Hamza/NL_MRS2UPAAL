@@ -1,0 +1,30 @@
+{
+  "id": "scenario_040",
+  "domain": "urban_service",
+  "prompt": "A street cleaning robot patrols city sidewalks every night. pausing automatically when pedestrians are detected within 2 meters. If debris container is full, it must return to depot for unloading and then resume the same route. If weather sensors detect rain intensity above 30%, it suspends cleaning and waits under shelter. All routes must eventually be cleaned before sunrise.",
+  "robots": ["CleanBot"],
+  "constraints": [
+    "CleanBot pauses when pedestrians < 2 m",
+    "CleanBot returns to depot when debris container full",
+    "CleanBot after unloading container at depot it resume in the same route",
+    "CleanBot suspends operation in rain > 30% intensity",
+    "CleanBot must wait under shelter when rain intensity above 30%",
+    "Eventually all routes cleaned "
+  ],
+  "reference_properties": [
+    "A[] pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE imply !CleanBot.Cleaning",
+    "CleanBot.debris_full --> CleanBot.AtDepot",
+    "CleanBot.AtDepot --> CleanBot.ResumingRoute",
+    "A[] rain_intensity > MAX_RAIN imply !CleanBot.Cleaning",
+    "rain_intensity > MAX_RAIN --> (CleanBot.Sheltering || CleanBot.AtDepot)",
+    "A<> (CleanBot.AllRoutesCleaned && night_clock <= SUNRISE_TIME)"
+  ],
+  "llm_output_constraints": [],
+  "llm_output_properties": [],
+  "metadata": {
+    "annotator": "hamza_haoui",
+    "creation_date": "2025-11-10",
+    "validation_status": "validated"
+  },
+  "uppaal_model": "scenario_040.xml"
+}

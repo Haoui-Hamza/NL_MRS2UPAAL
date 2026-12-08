@@ -1,0 +1,130 @@
+{
+  "id": "scenario_023",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "E<> (RescueDrone.Done && MedicBot.Done)",
+        "A[] (RescueDrone.battery < LOW_BATTERY imply RescueDrone.return_time <= RETURN_LIMIT)"
+      ],
+      "timing": 2.0425608158111572,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "A<> (RescueDrone.Done && MedicBot.Done)",
+        "(RescueDrone.battery < LOW_BATTERY) --> (RescueDrone.ReturningToBase)"
+      ],
+      "timing": 1.075758457183838,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A<> (RescueDrone.Done and MedicBot.Done)",
+        "A[] ((RescueDrone.battery < LOW_BATTERY) imply (RescueDrone.ReturningToBase or RescueDrone.Charging or RescueDrone.Done))"
+      ],
+      "timing": 1.5145263671875,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "E<> (RescueDrone.Done && MedicBot.Done)",
+        "RescueDrone.battery < LOW_BATTERY --> (RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT)"
+      ],
+      "timing": 13.219862699508667,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "E<> (RescueDrone.Done && MedicBot.Done)",
+        "RescueDrone.battery < LOW_BATTERY --> RescueDrone.ReturningToBase"
+      ],
+      "timing": 35.626890659332275,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "E<> RescueDrone.Done and MedicBot.Done",
+        "A[] (RescueDrone.battery < LOW_BATTERY imply RescueDrone.ReturningToBase)"
+      ],
+      "timing": 1.1679973602294922,
+      "tokens": 2272
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "E<> (RescueDrone.Done && MedicBot.Done)",
+        "A[] (RescueDrone.ReturningToBase imply RescueDrone.return_time <= RETURN_LIMIT)"
+      ],
+      "timing": 47.90565729141235,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "E<> (RescueDrone.Done && MedicBot.Done)",
+        "(RescueDrone.battery < LOW_BATTERY && RescueDrone.ReturningToBase) --> (RescueDrone.Charging && RescueDrone.return_time <= RETURN_LIMIT)"
+      ],
+      "timing": 76.76351404190063,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "E<> (RescueDrone.Done && MedicBot.Done)",
+        "A[] (RescueDrone.ReturningToBase imply RescueDrone.return_time <= RETURN_LIMIT)"
+      ],
+      "timing": 31.81597113609314,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "E<> (RescueDrone.Done && MedicBot.Done)",
+        "RescueDrone.battery < LOW_BATTERY --> RescueDrone.ReturningToBase"
+      ],
+      "timing": 2.04911470413208,
+      "tokens": 2529
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "E<> (RescueDrone.Done and MedicBot.Done)",
+        "RescueDrone.battery < LOW_BATTERY --> RescueDrone.ReturningToBase"
+      ],
+      "timing": 17.934674501419067,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "E<> (RescueDrone.Done and MedicBot.Done)",
+        "A[] (RescueDrone.ReturningToBase imply RescueDrone.return_time <= RETURN_LIMIT)"
+      ],
+      "timing": 26.412233591079712,
+      "tokens": 0
+    }
+  ]
+}

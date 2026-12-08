@@ -1,0 +1,1046 @@
+{
+  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
+  "evaluation_date": "2026-11-26T09:14:42+00:00",
+  "scenario_id": "scenario_028",
+  "constraints": [
+    "SprayerDrone starts only after SurveyDrone marks zone safe",
+    "SampleRover1 and SampleRover2 never collect in same zone simultaneously",
+    "TransportAMR starts only after both SampleRovers finish collecting",
+    "Always possible to reach a state where all zones are fertilized and samples collected"
+  ],
+  "gold_properties": [
+    {
+      "index": 0,
+      "text": "A[] SprayerDrone.Spraying imply SprayerDrone.zone < zones_marked_safe"
+    },
+    {
+      "index": 1,
+      "text": "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)"
+    },
+    {
+      "index": 2,
+      "text": "A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)"
+    },
+    {
+      "index": 3,
+      "text": "A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)"
+    }
+  ],
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SprayerDrone.Spraying imply zones_marked_safe > SprayerDrone.zone)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (SampleRover1.Sampling && SampleRover2.Sampling imply SampleRover1.zone != SampleRover2.zone)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (TransportAMR.Transporting imply rovers_done == 2)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 2,
+            "confidence": "high",
+            "reason": "rovers_done is incremented exactly once, on each rover's edge into its absorbing Done location, so rovers_done == 2 holds exactly when both rovers are in Done. The generated property therefore states the same invariant as gold [2]."
+          }
+        },
+        {
+          "index": 3,
+          "text": "A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "SprayerDrone.WaitingForSafeZone --> SprayerDrone.Spraying",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator to assert progress from waiting to spraying. Gold [0] is a safety invariant requiring that spraying only happens on a zone already marked safe, so it states a different requirement with a different operator."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (SampleRover1.Sampling imply !SampleRover2.Sampling)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property forbids both rovers sampling at the same time in any zones, which is stronger than gold [1]. Gold [1] only forbids them sampling simultaneously in the same zone, so the zone-equality condition is missing."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (SampleRover2.Sampling imply !SampleRover1.Sampling)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property forbids both rovers from ever sampling at the same time, in any zones. Gold [1] only forbids simultaneous sampling in the same zone, so the generated property is strictly stronger and expresses a different requirement."
+          }
+        },
+        {
+          "index": 3,
+          "text": "TransportAMR.WaitingForSamples --> TransportAMR.Transporting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to liveness claim that TransportAMR eventually starts transporting. Gold [2] is a safety property that transporting implies both rovers are done, and no other gold property matches."
+          }
+        },
+        {
+          "index": 4,
+          "text": "E<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses E<> (some path reaches the goal) while gold [3] uses A<> (all paths eventually reach it). These are different temporal operators, and E<> is strictly weaker."
+          }
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SprayerDrone.Spraying imply SprayerDrone.zone < zones_marked_safe)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] !((SampleRover1.Sampling && SampleRover2.Sampling) && SampleRover1.zone == SampleRover2.zone)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (TransportAMR.Transporting imply rovers_done == 2)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 2,
+            "confidence": "high",
+            "reason": "rovers_done is incremented exactly once, on each rover's edge into its absorbing Done location, so rovers_done == 2 holds exactly when both rovers are in Done. The generated property therefore states the same invariant as gold [2]."
+          }
+        },
+        {
+          "index": 3,
+          "text": "E<> (SprayerDrone.AllZonesFertilized && samples_collected == NUM_ZONES)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses E<> (some path reaches the state), whereas gold [3] uses A<> (every path eventually reaches it). These are different operators, so the generated property is strictly weaker."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SprayerDrone.Spraying imply SprayerDrone.zone < zones_marked_safe)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (SampleRover1.Sampling imply !(SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (TransportAMR.Transporting imply rovers_done == 2)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 2,
+            "confidence": "high",
+            "reason": "rovers_done is incremented exactly once, on each rover's edge into its absorbing Done location, so rovers_done == 2 holds exactly when both rovers are in Done. The generated property therefore states the same invariant as gold [2]."
+          }
+        },
+        {
+          "index": 3,
+          "text": "A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "SprayerDrone.Spraying --> zones_marked_safe > 0",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (-->) instead of A[] imply. Its condition, zones_marked_safe > 0, is also weaker than the gold condition SprayerDrone.zone < zones_marked_safe."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (SampleRover2.Sampling imply SampleRover1.zone != SampleRover2.zone)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "low",
+            "reason": "The generated property drops the SampleRover1.Sampling condition, so it also requires distinct zones when only Rover2 is sampling, which makes it strictly stronger than gold [1]. Both formulas happen to hold in this model because zone claims are unique, but they state different requirements."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (TransportAMR.Transporting imply rovers_done == 2)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 2,
+            "confidence": "high",
+            "reason": "rovers_done is incremented exactly once, on each rover's edge into its absorbing Done location, so rovers_done == 2 holds exactly when both rovers are in Done. The generated property therefore states the same invariant as gold [2]."
+          }
+        },
+        {
+          "index": 3,
+          "text": "E<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses E<> (some path reaches the goal) while gold [3] uses A<> (all paths eventually reach it). These are different temporal operators, and E<> is strictly weaker."
+          }
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SprayerDrone.Spraying imply SurveyDrone.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property requires SurveyDrone to be Done (all zones marked) whenever spraying occurs, whereas gold [0] only requires the current zone to have been marked safe. Spraying zone 0 can start after only one zone is marked, while the survey is still running, so the generated property is stronger and actually false in this model."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] !(SampleRover1.Sampling && SampleRover2.Sampling)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property forbids both rovers from ever sampling at the same time, in any zones. Gold [1] only forbids simultaneous sampling in the same zone, so the generated property is strictly stronger."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (TransportAMR.Transporting imply SampleRover1.Done && SampleRover2.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "E<> (SprayerDrone.AllZonesFertilized && SampleRover1.Done && SampleRover2.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses E<> (reachability on some path), while gold [3] uses A<> (inevitable on all paths); the operators differ, and the state conditions also differ (location-based vs counter-based)."
+          }
+        }
+      ],
+      "gold_covered": [
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SprayerDrone.Spraying imply zones_marked_safe > SprayerDrone.zone)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] !(SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (TransportAMR.Transporting imply rovers_done == 2)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 2,
+            "confidence": "high",
+            "reason": "rovers_done is incremented exactly once, on each rover's edge into its absorbing Done location, so rovers_done == 2 holds exactly when both rovers are in Done. The generated property therefore states the same invariant as gold [2]."
+          }
+        },
+        {
+          "index": 3,
+          "text": "A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SprayerDrone.Spraying imply zones_marked_safe > 0)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property only requires that some zone has been marked safe (zones_marked_safe > 0), which is weaker than gold [0]. Gold [0] requires that the specific zone being sprayed is safe (SprayerDrone.zone < zones_marked_safe)."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] ((SampleRover1.Sampling && SampleRover2.Sampling) imply SampleRover1.zone != SampleRover2.zone)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "E<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses E<> (some path reaches the goal) while gold [3] uses A<> (all paths eventually reach it). These are different temporal operators, and E<> is strictly weaker."
+          }
+        }
+      ],
+      "gold_covered": [
+        1,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SprayerDrone.Spraying imply zones_marked_safe > SprayerDrone.zone)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] !(SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (TransportAMR.Transporting imply rovers_done == 2)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 2,
+            "confidence": "high",
+            "reason": "rovers_done is incremented exactly once, on each rover's edge into its absorbing Done location, so rovers_done == 2 holds exactly when both rovers are in Done. The generated property therefore states the same invariant as gold [2]."
+          }
+        },
+        {
+          "index": 3,
+          "text": "E<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses E<> (some path reaches the goal) while gold [3] uses A<> (all paths eventually reach it). These are different temporal operators, and E<> is strictly weaker."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SprayerDrone.Spraying imply zones_marked_safe > 0)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property only requires that some zone has been marked safe (zones_marked_safe > 0), which is weaker than gold [0]. Gold [0] requires that the specific zone being sprayed is safe (SprayerDrone.zone < zones_marked_safe)."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] !((SampleRover1.Sampling && SampleRover2.Sampling) && (SampleRover1.zone == SampleRover2.zone))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (TransportAMR.Transporting imply rovers_done == 2)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 2,
+            "confidence": "high",
+            "reason": "rovers_done is incremented exactly once, on each rover's edge into its absorbing Done location, so rovers_done == 2 holds exactly when both rovers are in Done. The generated property therefore states the same invariant as gold [2]."
+          }
+        },
+        {
+          "index": 3,
+          "text": "E<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses E<> (some path reaches the goal) while gold [3] uses A<> (all paths eventually reach it). These are different temporal operators, and E<> is strictly weaker."
+          }
+        }
+      ],
+      "gold_covered": [
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SprayerDrone.Spraying imply zones_marked_safe > 0)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property only requires that some zone has been marked safe (zones_marked_safe > 0), which is weaker than gold [0]. Gold [0] requires that the specific zone being sprayed is safe (SprayerDrone.zone < zones_marked_safe)."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] not (SampleRover1.Sampling and SampleRover2.Sampling and SampleRover1.zone == SampleRover2.zone)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (TransportAMR.Transporting imply rovers_done == 2)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 2,
+            "confidence": "high",
+            "reason": "rovers_done is incremented exactly once, on each rover's edge into its absorbing Done location, so rovers_done == 2 holds exactly when both rovers are in Done. The generated property therefore states the same invariant as gold [2]."
+          }
+        },
+        {
+          "index": 3,
+          "text": "E<> (SprayerDrone.AllZonesFertilized and samples_collected == NUM_ZONES)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses E<>, which only asks that some path reaches the target state. Gold [3] uses A<>, which requires that every path eventually reaches it, so the operators differ and the generated property is weaker."
+          }
+        }
+      ],
+      "gold_covered": [
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SprayerDrone.Spraying imply zones_marked_safe > 0)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property only requires that some zone has been marked safe (zones_marked_safe > 0), which is weaker than gold [0]. Gold [0] requires that the specific zone being sprayed is safe (SprayerDrone.zone < zones_marked_safe)."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] ((SampleRover1.Sampling and SampleRover2.Sampling) imply SampleRover1.zone != SampleRover2.zone)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (TransportAMR.Transporting imply rovers_done == 2)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 2,
+            "confidence": "high",
+            "reason": "rovers_done is incremented exactly once, on each rover's edge into its absorbing Done location, so rovers_done == 2 holds exactly when both rovers are in Done. The generated property therefore states the same invariant as gold [2]."
+          }
+        },
+        {
+          "index": 3,
+          "text": "E<> (zones_fertilized == NUM_ZONES and samples_collected == NUM_ZONES)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses E<>, which only asks whether some path reaches the state. Gold [3] uses A<>, which requires every path to eventually reach it, so the generated property is weaker and uses a different operator."
+          }
+        }
+      ],
+      "gold_covered": [
+        1
+      ]
+    }
+  ]
+}

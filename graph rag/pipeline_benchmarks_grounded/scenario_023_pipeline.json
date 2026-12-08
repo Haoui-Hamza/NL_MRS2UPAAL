@@ -1,0 +1,1147 @@
+{
+  "id": "scenario_023",
+  "domain": "disaster_response",
+  "prompt": "A drone scans for survivors and a ground robot delivers medical kits. It\u2019s always possible to reach a state where both have completed their missions. If battery < 10%, drone must return to base within 20 seconds.",
+  "robots": [
+    "RescueDrone",
+    "MedicBot"
+  ],
+  "constraints": [
+    "Always possible for both to complete missions",
+    "RescueDrone returns to base within 20 seconds when battery < 10%"
+  ],
+  "reference_properties": [
+    "A<> (RescueDrone.Done && MedicBot.Done)",
+    "A[] RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging)"
+  ],
+  "uppaal_model": "scenario_023.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "Always possible for both to complete missions",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.8889400959014893,
+            "tokens": 1894,
+            "raw_text": "{\n  \"pattern\": \"universal_reachability\",\n  \"keywords\": [\"always possible\", \"eventually\", \"must eventually\", \"always possible to reach\"],\n  \"cues\": [\"always possible\", \"eventually\", \"must\", \"complete\"]\n}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.4622583389282227,
+            "tokens": 2070,
+            "prompt_chars": 7193,
+            "raw_text": "{\n  \"query\": \"A<> (RescueDrone.Done and MedicBot.Done)\",\n  \"explanation\": \"The constraint 'Always possible for both to complete missions' implies that both the RescueDrone and MedicBot must eventually reach their respective 'Done' states. The UPPAAL query A<> (RescueDrone.Done and MedicBot.Done) checks that it is always possible for both processes to eventually reach their 'Done' states, satisfying the constraint.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"universal_reachability\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> (RescueDrone.Done and MedicBot.Done)",
+              "explanation": "The constraint 'Always possible for both to complete missions' implies that both the RescueDrone and MedicBot must eventually reach their respective 'Done' states. The UPPAAL query A<> (RescueDrone.Done and MedicBot.Done) checks that it is always possible for both processes to eventually reach their 'Done' states, satisfying the constraint.",
+              "confidence": 0.85,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (RescueDrone.Done and MedicBot.Done)"
+          },
+          "total_time": 2.3928115367889404,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "RescueDrone returns to base within 20 seconds when battery < 10%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.8273026943206787,
+            "tokens": 1914,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"within\", \"when\", \"<\"],\n  \"cues\": [\"within\", \"when\", \"<\"],\n  \"trigger_text\": \"battery < 10%\",\n  \"response_text\": \"RescueDrone returns to base within 20 seconds\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.3766098022460938,
+            "tokens": 2322,
+            "prompt_chars": 8085,
+            "raw_text": "{\n  \"query\": \"A[] RescueDrone.battery < LOW_BATTERY imply (RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT)\",\n  \"explanation\": \"The query checks that whenever the RescueDrone's battery is below the LOW_BATTERY threshold, it must be in the ReturningToBase location and the return_time clock must not exceed the RETURN_LIMIT. This matches the constraint that the RescueDrone returns to base within 20 seconds when the battery is less than 10%.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"imply\", \"A[]\"]\n}",
+            "uppaal_result": {
+              "query": "A[] RescueDrone.battery < LOW_BATTERY imply (RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT)",
+              "explanation": "The query checks that whenever the RescueDrone's battery is below the LOW_BATTERY threshold, it must be in the ReturningToBase location and the return_time clock must not exceed the RETURN_LIMIT. This matches the constraint that the RescueDrone returns to base within 20 seconds when the battery is less than 10%.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "imply",
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] RescueDrone.battery < LOW_BATTERY imply (RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT)"
+          },
+          "total_time": 2.239675521850586,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "Always possible for both to complete missions",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.6241388320922852,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"universal_reachability\",\"keywords\":[\"always possible\",\"complete missions\",\"reachable\"],\"cues\":[\"always possible\"],\"trigger_text\":null,\"response_text\":\"both complete missions\"}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.2189629077911377,
+            "tokens": 0,
+            "prompt_chars": 7150,
+            "raw_text": "{\"query\":\"A<> (RescueDrone.Done && MedicBot.Done)\",\"explanation\":\"The constraint says it must always be possible for both robots to complete their missions. In the model, mission completion corresponds to the locations `Done` of `RescueDrone` and `MedicBot`. The universal reachability pattern uses `A<>` to state that along every possible execution, it is guaranteed that a state where both are in `Done` is eventually reachable. Therefore `A<> (RescueDrone.Done && MedicBot.Done)` captures that it is always possible for both to complete their missions.\",\"confidence\":0.9,\"pattern_used\":\"universal_reachability\",\"operator_used\":[\"A<>\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A<> (RescueDrone.Done && MedicBot.Done)",
+              "explanation": "The constraint says it must always be possible for both robots to complete their missions. In the model, mission completion corresponds to the locations `Done` of `RescueDrone` and `MedicBot`. The universal reachability pattern uses `A<>` to state that along every possible execution, it is guaranteed that a state where both are in `Done` is eventually reachable. Therefore `A<> (RescueDrone.Done && MedicBot.Done)` captures that it is always possible for both to complete their missions.",
+              "confidence": 0.9,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (RescueDrone.Done && MedicBot.Done)"
+          },
+          "total_time": 3.8728818893432617,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "RescueDrone returns to base within 20 seconds when battery < 10%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.626070976257324,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\"within 20 seconds\",\"when\",\"returns to base\",\"battery < 10%\",\"within\"],\"cues\":[\"within\",\"when\",\"<\"],\"trigger_text\":\"battery < 10%\",\"response_text\":\"RescueDrone returns to base (with response time bounded by 20 seconds)\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.66756534576416,
+            "tokens": 0,
+            "prompt_chars": 8162,
+            "raw_text": "{\"query\":\"A[] (RescueDrone.battery < LOW_BATTERY imply (RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT))\",\"explanation\":\"The constraint says: whenever the RescueDrone\u2019s battery is below 10%, it must be in the process of returning to base and must do so within 20 seconds. In the model, LOW_BATTERY is 10, RETURN_LIMIT is 20, ReturningToBase is the location representing returning to base, and return_time is the clock bounded by RETURN_LIMIT in that location. Following the time_bounded_constraint pattern, we encode this as a safety property with A[] and imply: globally, if the trigger condition (battery < LOW_BATTERY) holds, then the drone must be in ReturningToBase and its return_time must not exceed RETURN_LIMIT.\",\"confidence\":0.83,\"pattern_used\":\"time_bounded_constraint\",\"operator_used\":[\"A[]\",\"imply\",\"&&\",\"<=\",\"<\"]}",
+            "uppaal_result": {
+              "query": "A[] (RescueDrone.battery < LOW_BATTERY imply (RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT))",
+              "explanation": "The constraint says: whenever the RescueDrone\u2019s battery is below 10%, it must be in the process of returning to base and must do so within 20 seconds. In the model, LOW_BATTERY is 10, RETURN_LIMIT is 20, ReturningToBase is the location representing returning to base, and return_time is the clock bounded by RETURN_LIMIT in that location. Following the time_bounded_constraint pattern, we encode this as a safety property with A[] and imply: globally, if the trigger condition (battery < LOW_BATTERY) holds, then the drone must be in ReturningToBase and its return_time must not exceed RETURN_LIMIT.",
+              "confidence": 0.83,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "&&",
+                "<=",
+                "<"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (RescueDrone.battery < LOW_BATTERY imply (RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT))"
+          },
+          "total_time": 7.3248560428619385,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "Always possible for both to complete missions",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.4913575649261475,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"universal_reachability\",\n  \"keywords\": [\n    \"always possible\",\n    \"both\",\n    \"complete missions\",\n    \"reach completion\"\n  ],\n  \"cues\": [\n    \"always\",\n    \"possible\",\n    \"complete\"\n  ],\n  \"trigger_text\": \"Always possible\",\n  \"response_text\": \"both complete missions\"\n}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.1179118156433105,
+            "tokens": 0,
+            "prompt_chars": 7191,
+            "raw_text": "{\"query\":\"A<> (RescueDrone.Done && MedicBot.Done)\",\"explanation\":\"The constraint says it is always possible for both robots to complete their missions. Using the universal reachability pattern A<> checks that from every reachable state, there exists a path eventually reaching a state where RescueDrone is Done and MedicBot is Done simultaneously.\",\"confidence\":0.95,\"pattern_used\":\"universal_reachability\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> (RescueDrone.Done && MedicBot.Done)",
+              "explanation": "The constraint says it is always possible for both robots to complete their missions. Using the universal reachability pattern A<> checks that from every reachable state, there exists a path eventually reaching a state where RescueDrone is Done and MedicBot is Done simultaneously.",
+              "confidence": 0.95,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (RescueDrone.Done && MedicBot.Done)"
+          },
+          "total_time": 4.64042067527771,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "RescueDrone returns to base within 20 seconds when battery < 10%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.5557687282562256,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\"within 20 seconds\",\"when\",\"returns to base\",\"battery < 10%\",\"time bound\",\"response deadline\"],\"cues\":[\"within\",\"when\",\"<\"],\"trigger_text\":\"battery < 10%\",\"response_text\":\"RescueDrone returns to base within 20 seconds\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.42492938041687,
+            "tokens": 0,
+            "prompt_chars": 8165,
+            "raw_text": "{\"query\":\"A[] RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging)\",\"explanation\":\"This captures the time-bounded response: whenever RescueDrone's battery is below LOW_BATTERY, it must either already be in ReturningToBase with its return_time bounded by RETURN_LIMIT, or have completed the return by reaching Charging. It uses the model's LOW_BATTERY and RETURN_LIMIT constants and the RescueDrone return_time clock.\",\"confidence\":0.9,\"pattern_used\":\"time_bounded_constraint\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging)",
+              "explanation": "This captures the time-bounded response: whenever RescueDrone's battery is below LOW_BATTERY, it must either already be in ReturningToBase with its return_time bounded by RETURN_LIMIT, or have completed the return by reaching Charging. It uses the model's LOW_BATTERY and RETURN_LIMIT constants and the RescueDrone return_time clock.",
+              "confidence": 0.9,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging)"
+          },
+          "total_time": 8.013778924942017,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "Always possible for both to complete missions",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.175891637802124,
+            "tokens": 2116,
+            "raw_text": "```json\n{\n  \"pattern\": \"universal_reachability\",\n  \"keywords\": [\"always possible\", \"complete\"],\n  \"cues\": [\"always possible\", \"complete\"],\n  \"trigger_text\": null,\n  \"response_text\": \"both complete missions\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.3837244510650635,
+            "tokens": 2404,
+            "prompt_chars": 7140,
+            "raw_text": "```json\n{\n  \"query\": \"A<> (RescueDrone.Done && MedicBot.Done)\",\n  \"explanation\": \"The constraint 'Always possible for both to complete missions' means that from any state, it must be guaranteed that both robots can eventually reach their completion states. RescueDrone completes its mission by reaching the Done location after scanning SCAN_STEPS (8) locations. MedicBot completes its mission by reaching the Done location after delivering kits. The universal reachability pattern A<> ensures that along all execution paths, both robots are guaranteed to eventually complete their missions simultaneously.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"universal_reachability\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> (RescueDrone.Done && MedicBot.Done)",
+              "explanation": "The constraint 'Always possible for both to complete missions' means that from any state, it must be guaranteed that both robots can eventually reach their completion states. RescueDrone completes its mission by reaching the Done location after scanning SCAN_STEPS (8) locations. MedicBot completes its mission by reaching the Done location after delivering kits. The universal reachability pattern A<> ensures that along all execution paths, both robots are guaranteed to eventually complete their missions simultaneously.",
+              "confidence": 0.92,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (RescueDrone.Done && MedicBot.Done)"
+          },
+          "total_time": 3.595201253890991,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "RescueDrone returns to base within 20 seconds when battery < 10%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.7357604503631592,
+            "tokens": 2201,
+            "raw_text": "```json\n{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"returns to\", \"within\", \"time\", \"when\"],\n  \"cues\": [\"returns to\", \"within 20 seconds\", \"when\", \"<\"],\n  \"trigger_text\": \"battery < 10%\",\n  \"response_text\": \"RescueDrone returns to base\",\n  \"note\": \"The constraint specifies a maximum time (20 seconds) for a response (returning to base) that must occur when a condition holds (battery < 10%). This is a time-bounded conditional response.\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.9943759441375732,
+            "tokens": 2788,
+            "prompt_chars": 8109,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging || RescueDrone.Done))\",\n  \"explanation\": \"The constraint requires that whenever the RescueDrone's battery falls below 10% (LOW_BATTERY), it must return to base within 20 seconds (RETURN_LIMIT). The query enforces that if the trigger condition (battery < 10%) becomes true, the drone must either be in the ReturningToBase state with return_time within the limit, or already have reached Charging/Done states. This uses A[] with imply to express an immediate safety requirement: the low battery condition must immediately result in returning behavior with bounded time.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging || RescueDrone.Done))",
+              "explanation": "The constraint requires that whenever the RescueDrone's battery falls below 10% (LOW_BATTERY), it must return to base within 20 seconds (RETURN_LIMIT). The query enforces that if the trigger condition (battery < 10%) becomes true, the drone must either be in the ReturningToBase state with return_time within the limit, or already have reached Charging/Done states. This uses A[] with imply to express an immediate safety requirement: the low battery condition must immediately result in returning behavior with bounded time.",
+              "confidence": 0.92,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging || RescueDrone.Done))"
+          },
+          "total_time": 4.765883445739746,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "Always possible for both to complete missions",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2082197666168213,
+            "tokens": 2806,
+            "raw_text": "{\"pattern\":\"universal_reachability\",\"keywords\":[\"always possible\",\"both\",\"complete\",\"missions\",\"reach\"],\"cues\":[\"always possible\",\"complete\"],\"trigger_text\":\"\",\"response_text\":\"both complete missions\"}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.6645028591156006,
+            "tokens": 3062,
+            "prompt_chars": 7171,
+            "raw_text": "{\n  \"query\": \"A<> (RescueDrone.Done && MedicBot.Done)\",\n  \"explanation\": \"The constraint is 'always possible for both to complete missions', which the universal_reachability pattern maps to A<> target. The target is the conjunction of both robots' completion locations: RescueDrone.Done and MedicBot.Done. Both are named locations in the model. The query requires that every path eventually reaches a state where both robots have completed their missions.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"universal_reachability\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> (RescueDrone.Done && MedicBot.Done)",
+              "explanation": "The constraint is 'always possible for both to complete missions', which the universal_reachability pattern maps to A<> target. The target is the conjunction of both robots' completion locations: RescueDrone.Done and MedicBot.Done. Both are named locations in the model. The query requires that every path eventually reaches a state where both robots have completed their missions.",
+              "confidence": 0.85,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (RescueDrone.Done && MedicBot.Done)"
+          },
+          "total_time": 2.9090709686279297,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "RescueDrone returns to base within 20 seconds when battery < 10%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.355022668838501,
+            "tokens": 2868,
+            "raw_text": "{\"pattern\": \"time_bounded_constraint\", \"keywords\": [\"returns to base\", \"within 20 seconds\", \"when battery < 10%\", \"time limit\", \"deadline\"], \"cues\": [\"within\", \"when\", \"<\", \"returns to\"], \"trigger_text\": \"battery < 10%\", \"response_text\": \"RescueDrone returns to base within 20 seconds\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.4129021167755127,
+            "tokens": 3649,
+            "prompt_chars": 8167,
+            "raw_text": "{\n  \"query\": \"A[] RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging)\",\n  \"explanation\": \"Follows the template 'X does R within T when C': A[] C imply ((X.Responding && X.clock <= LIMIT) || X.ResponseDone). The trigger is battery < 10%, written with the named constant LOW_BATTERY. The response is RescueDrone in ReturningToBase with return_time <= RETURN_LIMIT (20 s). The model has no Docked location, so Charging stands in for the drone having reached base and finished returning. The return_time clock and the battery variable are local to RescueDrone, so both are written RescueDrone.name.\",\n  \"confidence\": 0.72,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging)",
+              "explanation": "Follows the template 'X does R within T when C': A[] C imply ((X.Responding && X.clock <= LIMIT) || X.ResponseDone). The trigger is battery < 10%, written with the named constant LOW_BATTERY. The response is RescueDrone in ReturningToBase with return_time <= RETURN_LIMIT (20 s). The model has no Docked location, so Charging stands in for the drone having reached base and finished returning. The return_time clock and the battery variable are local to RescueDrone, so both are written RescueDrone.name.",
+              "confidence": 0.72,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging)"
+          },
+          "total_time": 3.8033969402313232,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "Always possible for both to complete missions",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.53035569190979,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"universal_reachability\",\n  \"keywords\": [\"always possible\"],\n  \"cues\": [\"always\", \"possible\"],\n  \"trigger_text\": \"complete missions\"\n}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.885233163833618,
+            "tokens": 0,
+            "prompt_chars": 7114,
+            "raw_text": "{\n  \"query\": \"A<> RescueDrone.Done && MedicBot.Done\",\n  \"explanation\": \"Matches universal_reachability pattern A<> target_state for the constraint 'always possible for both to complete missions', where both processes reach their Done locations.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"universal_reachability\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> RescueDrone.Done && MedicBot.Done",
+              "explanation": "Matches universal_reachability pattern A<> target_state for the constraint 'always possible for both to complete missions', where both processes reach their Done locations.",
+              "confidence": 0.8,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> RescueDrone.Done && MedicBot.Done"
+          },
+          "total_time": 10.453466892242432,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "RescueDrone returns to base within 20 seconds when battery < 10%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.904283046722412,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"returns to\", \"within\", \"when\"],\n  \"cues\": [\"within\", \"when\", \"<\"],\n  \"trigger_text\": \"battery < 10%\",\n  \"response_text\": \"returns to base within 20 seconds\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.770572900772095,
+            "tokens": 0,
+            "prompt_chars": 8082,
+            "raw_text": "{\n  \"query\": \"A[] RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging)\",\n  \"explanation\": \"Matches time_bounded_constraint pattern for 'returns to base within 20s when battery<10%': A[] trigger imply ((responding_state && clock<=LIMIT) || done_state), using model's ReturningToBase/return_time/RETURN_LIMIT and Charging as completion, with RescueDrone.battery < LOW_BATTERY as condition.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging)",
+              "explanation": "Matches time_bounded_constraint pattern for 'returns to base within 20s when battery<10%': A[] trigger imply ((responding_state && clock<=LIMIT) || done_state), using model's ReturningToBase/return_time/RETURN_LIMIT and Charging as completion, with RescueDrone.battery < LOW_BATTERY as condition.",
+              "confidence": 0.8,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging)"
+          },
+          "total_time": 17.711997032165527,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "Always possible for both to complete missions",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.8663530349731445,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"universal_reachability\",\n  \"keywords\": [\n    \"Always possible\",\n    \"complete missions\"\n  ],\n  \"cues\": [\n    \"Always\",\n    \"possible\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.7959375381469727,
+            "tokens": 0,
+            "prompt_chars": 7122,
+            "raw_text": "```json\n{\n  \"query\": \"A<> (RescueDrone.Done and MedicBot.Done)\",\n  \"explanation\": \"The constraint 'Always possible for both to complete missions' perfectly aligns with the universal reachability pattern. The phrase 'Always possible' is a direct cue for the `A<>` operator, which checks if a target state is always eventually reachable from any system state. 'Complete missions' for the RescueDrone is represented by its `Done` location, and similarly for the MedicBot by its `Done` location. The word 'both' translates to a logical `and` conjunction between these two conditions.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"universal_reachability\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> (RescueDrone.Done and MedicBot.Done)",
+              "explanation": "The constraint 'Always possible for both to complete missions' perfectly aligns with the universal reachability pattern. The phrase 'Always possible' is a direct cue for the `A<>` operator, which checks if a target state is always eventually reachable from any system state. 'Complete missions' for the RescueDrone is represented by its `Done` location, and similarly for the MedicBot by its `Done` location. The word 'both' translates to a logical `and` conjunction between these two conditions.",
+              "confidence": 1.0,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (RescueDrone.Done and MedicBot.Done)"
+          },
+          "total_time": 10.699485063552856,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "RescueDrone returns to base within 20 seconds when battery < 10%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.348406076431274,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\n    \"returns to\",\n    \"within\",\n    \"when\"\n  ],\n  \"cues\": [\n    \"within\",\n    \"when\",\n    \"<\"\n  ],\n  \"trigger_text\": \"battery < 10%\",\n  \"response_text\": \"RescueDrone returns to base\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.145402193069458,
+            "tokens": 0,
+            "prompt_chars": 8076,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging))\",\n  \"explanation\": \"This query translates the constraint 'RescueDrone returns to base within 20 seconds when battery < 10%' by applying the 'time_bounded_constraint' pattern. The pattern `A[] C imply ((X.Responding && X.clock <= LIMIT) || X.ResponseDone)` is used. \\n- `C` (condition) is `RescueDrone.battery < LOW_BATTERY`.\\n- `X.Responding` (the state where the response is happening) is `RescueDrone.ReturningToBase`.\\n- `X.clock` (the clock tracking the response duration) is `RescueDrone.return_time`.\\n- `LIMIT` (the maximum allowed time) is `RETURN_LIMIT` (which is 20).\\n- `X.ResponseDone` (the state indicating completion of the response) is `RescueDrone.Charging`, as this is the next state after successfully returning to base.\\n\\nThe query ensures that whenever the RescueDrone's battery is below `LOW_BATTERY`, it must either be actively returning to base and still within the `RETURN_LIMIT` for that action, or it must have already completed the return and be in the `Charging` state.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\", \"&&\", \"||\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging))",
+              "explanation": "This query translates the constraint 'RescueDrone returns to base within 20 seconds when battery < 10%' by applying the 'time_bounded_constraint' pattern. The pattern `A[] C imply ((X.Responding && X.clock <= LIMIT) || X.ResponseDone)` is used. \n- `C` (condition) is `RescueDrone.battery < LOW_BATTERY`.\n- `X.Responding` (the state where the response is happening) is `RescueDrone.ReturningToBase`.\n- `X.clock` (the clock tracking the response duration) is `RescueDrone.return_time`.\n- `LIMIT` (the maximum allowed time) is `RETURN_LIMIT` (which is 20).\n- `X.ResponseDone` (the state indicating completion of the response) is `RescueDrone.Charging`, as this is the next state after successfully returning to base.\n\nThe query ensures that whenever the RescueDrone's battery is below `LOW_BATTERY`, it must either be actively returning to base and still within the `RETURN_LIMIT` for that action, or it must have already completed the return and be in the `Charging` state.",
+              "confidence": 0.95,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "&&",
+                "||"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging))"
+          },
+          "total_time": 13.535181999206543,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "Always possible for both to complete missions",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.107257843017578,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"universal_reachability\",\"keywords\":[\"always possible\",\"possible\",\"both\",\"complete\",\"missions\"],\"cues\":[\"always possible\",\"both\",\"complete\",\"missions\",\"possible\",\"always\"],\"trigger_text\":null,\"response_text\":\"both agents have completed their missions\"}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.972453117370605,
+            "tokens": 0,
+            "prompt_chars": 7233,
+            "raw_text": "{\"query\":\"A<> RescueDrone.Done && A<> MedicBot.Done\",\"explanation\":\"Using the universal-reachability operator A<> ensures that from any reachable state it is guaranteed to eventually reach the target. The conjunction A<> RescueDrone.Done && A<> MedicBot.Done asserts that on all paths the RescueDrone can eventually reach its Done location and the MedicBot can eventually reach its Done location (i.e., both agents are guaranteed to be able to complete their missions). This checks each agent's completion is always possible (not necessarily simultaneously).\",\"confidence\":0.85,\"pattern_used\":\"universal_reachability\",\"operator_used\":[\"A<>\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A<> RescueDrone.Done && A<> MedicBot.Done",
+              "explanation": "Using the universal-reachability operator A<> ensures that from any reachable state it is guaranteed to eventually reach the target. The conjunction A<> RescueDrone.Done && A<> MedicBot.Done asserts that on all paths the RescueDrone can eventually reach its Done location and the MedicBot can eventually reach its Done location (i.e., both agents are guaranteed to be able to complete their missions). This checks each agent's completion is always possible (not necessarily simultaneously).",
+              "confidence": 0.85,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": false,
+            "error": "syntax error: unexpected T_AF.",
+            "query": "A<> RescueDrone.Done && A<> MedicBot.Done"
+          },
+          "total_time": 19.11890721321106,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "RescueDrone returns to base within 20 seconds when battery < 10%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.441519260406494,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\"within\",\"returns to base\",\"when\",\"battery < 10%\",\"seconds\",\"<\"],\"cues\":[\"when\",\"within 20 seconds\",\"returns to base\",\"battery < 10%\",\"<\",\"seconds\"],\"trigger_text\":\"battery < 10%\",\"response_text\":\"RescueDrone must return to base within 20 seconds after battery < 10%\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.633310317993164,
+            "tokens": 0,
+            "prompt_chars": 8222,
+            "raw_text": "{\"query\":\"A[] (RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging))\",\"explanation\":\"The property enforces that whenever the RescueDrone's battery drops below the low threshold (RescueDrone.battery < LOW_BATTERY) it must be in the ReturningToBase location with the local clock return_time not exceeding the named limit RETURN_LIMIT, or have already reached Charging (arrival). This uses a universal safety pattern A[] (trigger imply response) and the model's local clock (RescueDrone.return_time) and constant RETURN_LIMIT to express the required \\\"within 20 seconds\\\" bound.\", \"confidence\":0.85, \"pattern_used\":\"time_bounded_constraint\", \"operator_used\":[\"A[]\",\"imply\",\"&&\",\"||\",\"<=\"]}",
+            "uppaal_result": {
+              "query": "A[] (RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging))",
+              "explanation": "The property enforces that whenever the RescueDrone's battery drops below the low threshold (RescueDrone.battery < LOW_BATTERY) it must be in the ReturningToBase location with the local clock return_time not exceeding the named limit RETURN_LIMIT, or have already reached Charging (arrival). This uses a universal safety pattern A[] (trigger imply response) and the model's local clock (RescueDrone.return_time) and constant RETURN_LIMIT to express the required \"within 20 seconds\" bound.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "&&",
+                "||",
+                "<="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging))"
+          },
+          "total_time": 22.11785912513733,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "Always possible for both to complete missions",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.174465656280518,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"universal_reachability\",\"keywords\":[\"all paths\",\"guaranteed reachable\",\"always possible\",\"every path allows\",\"must be able to reach\"],\"cues\":[\"all paths\",\"guaranteed reachable\",\"always possible\",\"every path allows\",\"must be able to reach\"],\"trigger_text\":null,\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.3991618156433105,
+            "tokens": 0,
+            "prompt_chars": 7264,
+            "raw_text": "{\"query\":\"A<> (RescueDrone.Done && MedicBot.Done)\",\"explanation\":\"The constraint states that it is always possible for both missions to complete, i.e., from any reachable state there exists a path along which RescueDrone reaches its Done location and MedicBot reaches its Done location. This is expressed as a universal reachability (A<>) to the conjunction RescueDrone.Done && MedicBot.Done.\",\"confidence\":0.85,\"pattern_used\":\"universal_reachability\",\"operator_used\":[\"A<>\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A<> (RescueDrone.Done && MedicBot.Done)",
+              "explanation": "The constraint states that it is always possible for both missions to complete, i.e., from any reachable state there exists a path along which RescueDrone reaches its Done location and MedicBot reaches its Done location. This is expressed as a universal reachability (A<>) to the conjunction RescueDrone.Done && MedicBot.Done.",
+              "confidence": 0.85,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (RescueDrone.Done && MedicBot.Done)"
+          },
+          "total_time": 13.606409788131714,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "RescueDrone returns to base within 20 seconds when battery < 10%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.0431177616119385,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"when\",\"battery < 10%\",\"returns to base\",\"within 20 seconds\"],\"cues\":[\"when\",\"<\",\"returns to\",\"within\",\"seconds\",\"battery\"],\"trigger_text\":\"battery < 10%\",\"response_text\":\"returns to base within 20 seconds\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.828744173049927,
+            "tokens": 0,
+            "prompt_chars": 7978,
+            "raw_text": "{\"query\":\"(RescueDrone.battery < LOW_BATTERY) --> RescueDrone.ReturningToBase\",\"explanation\":\"Constraint expresses: when RescueDrone's battery falls below LOW_BATTERY, it must eventually enter the ReturningToBase location, i.e., it returns to base (which is constrained to complete within 20 seconds by the ReturningToBase invariant). This matches the conditional_response pattern.\",\"confidence\":0.85,\"pattern_used\":\"conditional_response\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "(RescueDrone.battery < LOW_BATTERY) --> RescueDrone.ReturningToBase",
+              "explanation": "Constraint expresses: when RescueDrone's battery falls below LOW_BATTERY, it must eventually enter the ReturningToBase location, i.e., it returns to base (which is constrained to complete within 20 seconds by the ReturningToBase invariant). This matches the conditional_response pattern.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(RescueDrone.battery < LOW_BATTERY) --> RescueDrone.ReturningToBase"
+          },
+          "total_time": 18.910193920135498,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "Always possible for both to complete missions",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.837929487228394,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"universal_reachability\",\n  \"keywords\": [\n    \"always possible\",\n    \"complete\"\n  ],\n  \"cues\": [\n    \"always\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.964964866638184,
+            "tokens": 0,
+            "prompt_chars": 7101,
+            "raw_text": "```json\n{\n  \"query\": \"A<> RescueDrone.Done and MedicBot.Done\",\n  \"explanation\": \"The constraint 'Always possible for both to complete missions' is a universal reachability property. It asserts that from any state, the system is guaranteed to eventually reach a state where both robots have finished their tasks. The 'A<>' operator ('for all paths, eventually') perfectly captures this 'always possible' requirement. The 'Done' location in the 'RescueDrone' template signifies mission completion for the drone, and the 'Done' location in the 'MedicBot' template signifies the same for the medic bot. The conjunction 'RescueDrone.Done and MedicBot.Done' defines the target state where both have completed their missions.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"universal_reachability\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> RescueDrone.Done and MedicBot.Done",
+              "explanation": "The constraint 'Always possible for both to complete missions' is a universal reachability property. It asserts that from any state, the system is guaranteed to eventually reach a state where both robots have finished their tasks. The 'A<>' operator ('for all paths, eventually') perfectly captures this 'always possible' requirement. The 'Done' location in the 'RescueDrone' template signifies mission completion for the drone, and the 'Done' location in the 'MedicBot' template signifies the same for the medic bot. The conjunction 'RescueDrone.Done and MedicBot.Done' defines the target state where both have completed their missions.",
+              "confidence": 0.95,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> RescueDrone.Done and MedicBot.Done"
+          },
+          "total_time": 22.838825464248657,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "RescueDrone returns to base within 20 seconds when battery < 10%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.438698530197144,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\n    \"returns to\",\n    \"within\",\n    \"when\"\n  ],\n  \"cues\": [\n    \"returns to\",\n    \"within\",\n    \"when\",\n    \"<\"\n  ],\n  \"trigger_text\": \"battery < 10%\",\n  \"response_text\": \"RescueDrone returns to base within 20 seconds\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 41.691651344299316,
+            "tokens": 0,
+            "prompt_chars": 8108,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (RescueDrone.battery < LOW_BATTERY imply (RescueDrone.ReturningToBase and RescueDrone.return_time <= RETURN_LIMIT) or RescueDrone.Charging)\",\n  \"explanation\": \"This query formalizes a safety property using the 'Always' operator (A[]). It states that whenever the 'RescueDrone.battery' is less than the 'LOW_BATTERY' constant (10%), it must be the case ('imply') that the drone is either in the 'ReturningToBase' state with its local clock 'return_time' not exceeding the 'RETURN_LIMIT' (20 seconds), or it has already completed the return and is in the 'Charging' state. This structure directly translates the natural language constraint: the 'when battery < 10%' trigger becomes the antecedent of the implication, and the required response 'returns to base within 20 seconds' becomes the consequent, covering both the in-progress and completed phases of the return action.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (RescueDrone.battery < LOW_BATTERY imply (RescueDrone.ReturningToBase and RescueDrone.return_time <= RETURN_LIMIT) or RescueDrone.Charging)",
+              "explanation": "This query formalizes a safety property using the 'Always' operator (A[]). It states that whenever the 'RescueDrone.battery' is less than the 'LOW_BATTERY' constant (10%), it must be the case ('imply') that the drone is either in the 'ReturningToBase' state with its local clock 'return_time' not exceeding the 'RETURN_LIMIT' (20 seconds), or it has already completed the return and is in the 'Charging' state. This structure directly translates the natural language constraint: the 'when battery < 10%' trigger becomes the antecedent of the implication, and the required response 'returns to base within 20 seconds' becomes the consequent, covering both the in-progress and completed phases of the return action.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (RescueDrone.battery < LOW_BATTERY imply (RescueDrone.ReturningToBase and RescueDrone.return_time <= RETURN_LIMIT) or RescueDrone.Charging)"
+          },
+          "total_time": 52.17128944396973,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "Always possible for both to complete missions",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 15.893362522125244,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"universal_reachability\",\n  \"keywords\": \"always possible to reach\",\n  \"cues\": [\"always\", \"possible\", \"complete\"],\n  \"trigger_text\": null,\n  \"response_text\": null\n}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 14.731906414031982,
+            "tokens": 0,
+            "prompt_chars": 7118,
+            "raw_text": "{\n  \"query\": \"A<>(RescueDrone.Done && MedicBot.Done)\",\n  \"explanation\": \"The universal_reachability pattern with keywords 'always possible to reach' and cues including 'always', 'possible', 'complete' maps directly to A<> for the target where both complete missions (RescueDrone.Done and MedicBot.Done per model locations). This follows examples like 'Always possible to reach the finished state' and uses only model identifiers without added conjuncts.\",\n  \"confidence\": 0.75,\n  \"pattern_used\": \"universal_reachability\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<>(RescueDrone.Done && MedicBot.Done)",
+              "explanation": "The universal_reachability pattern with keywords 'always possible to reach' and cues including 'always', 'possible', 'complete' maps directly to A<> for the target where both complete missions (RescueDrone.Done and MedicBot.Done per model locations). This follows examples like 'Always possible to reach the finished state' and uses only model identifiers without added conjuncts.",
+              "confidence": 0.75,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<>(RescueDrone.Done && MedicBot.Done)"
+          },
+          "total_time": 30.665864944458008,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "RescueDrone returns to base within 20 seconds when battery < 10%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 16.32314682006836,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"within\", \"when\", \"returns\"],\n  \"cues\": [\"within\", \"when\", \"<\", \"seconds\", \"returns to\"],\n  \"trigger_text\": \"battery < 10%\",\n  \"response_text\": \"returns to base\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 23.750250816345215,
+            "tokens": 0,
+            "prompt_chars": 8086,
+            "raw_text": "{\n  \"query\": \"A[] RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging)\",\n  \"explanation\": \"Matches the time_bounded_constraint pattern per the provided example for 'returns to base within T when C', using A[] with imply to enforce that when battery < LOW_BATTERY the drone is either in ReturningToBase with its clock not exceeding the model's RETURN_LIMIT or has completed return by reaching the Charging location (best matching response done state in the model). Uses only model identifiers, named constants, and avoids extra conjuncts or nested temporals.\",\n  \"confidence\": 0.75,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging)",
+              "explanation": "Matches the time_bounded_constraint pattern per the provided example for 'returns to base within T when C', using A[] with imply to enforce that when battery < LOW_BATTERY the drone is either in ReturningToBase with its clock not exceeding the model's RETURN_LIMIT or has completed return by reaching the Charging location (best matching response done state in the model). Uses only model identifiers, named constants, and avoids extra conjuncts or nested temporals.",
+              "confidence": 0.75,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging)"
+          },
+          "total_time": 40.11090660095215,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "Always possible for both to complete missions",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 23.49597430229187,
+            "tokens": 2445,
+            "raw_text": "{\n  \"pattern\": \"universal_reachability\",\n  \"keywords\": [\"always possible\", \"complete missions\", \"both\"],\n  \"cues\": [\"always possible\", \"complete\"],\n  \"trigger_text\": \"both to complete missions\",\n  \"response_text\": \"complete missions\"\n}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 40.37626647949219,
+            "tokens": 3093,
+            "prompt_chars": 7173,
+            "raw_text": "{\n  \"query\": \"A<> RescueDrone.Done && MedicBot.Done\",\n  \"explanation\": \"The constraint says it is always possible for both robots to complete their missions. In the model, mission completion is represented by the Done location in each process, so the universal reachability query checks that on all execution paths the system eventually reaches a state where both RescueDrone and MedicBot are in Done.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"universal_reachability\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> RescueDrone.Done && MedicBot.Done",
+              "explanation": "The constraint says it is always possible for both robots to complete their missions. In the model, mission completion is represented by the Done location in each process, so the universal reachability query checks that on all execution paths the system eventually reaches a state where both RescueDrone and MedicBot are in Done.",
+              "confidence": 0.95,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> RescueDrone.Done && MedicBot.Done"
+          },
+          "total_time": 63.916542768478394,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "RescueDrone returns to base within 20 seconds when battery < 10%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 31.81068706512451,
+            "tokens": 2650,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\n    \"within\",\n    \"20 seconds\",\n    \"when\",\n    \"returns to\",\n    \"battery < 10%\"\n  ],\n  \"cues\": [\n    \"within\",\n    \"20 seconds\",\n    \"when\",\n    \"returns to\",\n    \"<\"\n  ],\n  \"trigger_text\": \"battery < 10%\",\n  \"response_text\": \"returns to base\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 287.29142904281616,
+            "tokens": 9078,
+            "prompt_chars": 8123,
+            "raw_text": "{\n  \"query\": \"A[] (RescueDrone.battery < LOW_BATTERY imply (RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT))\",\n  \"explanation\": \"This checks that in every reachable state, if the RescueDrone's battery is below the model constant LOW_BATTERY, then the drone is in the ReturningToBase location and its local return_time clock has not exceeded RETURN_LIMIT. This directly encodes the required response to low battery within the 20-second limit using the model's named constants and local clock.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] (RescueDrone.battery < LOW_BATTERY imply (RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT))",
+              "explanation": "This checks that in every reachable state, if the RescueDrone's battery is below the model constant LOW_BATTERY, then the drone is in the ReturningToBase location and its local return_time clock has not exceeded RETURN_LIMIT. This directly encodes the required response to low battery within the 20-second limit using the model's named constants and local clock.",
+              "confidence": 0.9,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (RescueDrone.battery < LOW_BATTERY imply (RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT))"
+          },
+          "total_time": 319.14936089515686,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

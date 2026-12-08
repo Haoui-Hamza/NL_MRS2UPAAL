@@ -1,0 +1,1149 @@
+{
+  "evaluation": "syntax (verifyta via UPPAAL MCP) + strict equivalence (Z3) + review by the Claude Code agent (claude-opus-5-5) against the gold queries, strict equivalence",
+  "evaluation_date": "2026-12-06T11:18:45+00:00",
+  "scenario_id": "scenario_022",
+  "uppaal_model": "scenario_022.xml",
+  "constraints": [
+    "ArmA and ArmB never weld the same section simultaneously",
+    "ArmA eventually completes its tasks",
+    "ArmB eventually completes its tasks",
+    "ArmA eventually reach idle state",
+    "ArmB eventually reach idle state"
+  ],
+  "gold_queries": [
+    {
+      "index": 0,
+      "text": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)"
+    },
+    {
+      "index": 1,
+      "text": "A<> ArmA.Completed"
+    },
+    {
+      "index": 2,
+      "text": "A<> ArmB.Completed"
+    },
+    {
+      "index": 3,
+      "text": "A<> ArmA.Idle"
+    },
+    {
+      "index": 4,
+      "text": "A<> ArmB.Idle"
+    }
+  ],
+  "llm_evaluations": [
+    {
+      "llm": "openai::gpt-4o",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A<> ArmA.Completed",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A<> ArmB.Completed",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> ArmA.Idle",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A<> ArmB.Idle",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "llm": "openai::gpt-5.1",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A<> ArmA.Completed",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A<> ArmB.Completed",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> ArmA.Idle",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A<> ArmB.Idle",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "llm": "deepseek::deepseek-reasoner",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A<> ArmA.Completed",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A<> ArmB.Completed",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> ArmA.Idle",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A<> ArmB.Idle",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "llm": "anthropic::claude-haiku-4-5-20251001",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A<> ArmA.Completed",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A<> ArmB.Idle",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Strict pairing: Z3 proves this query equivalent to the reference query of a DIFFERENT constraint of the scenario, not to the reference of the constraint it was generated for, so it does not formalise its input constraint."
+          }
+        },
+        {
+          "index": 3,
+          "text": "A<> ArmA.Idle",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A<> ArmB.Idle",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "llm": "anthropic::claude-sonnet-5-5",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A<> ArmA.Completed",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A<> ArmB.Completed",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> ArmA.Idle",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A<> ArmB.Idle",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "llm": "xai::grok-3-mini",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A<> ArmA.Completed",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A<> ArmB.Completed",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> ArmA.Idle",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A<> ArmB.Idle",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "llm": "google::gemini-2.5-flash",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A<> ArmA.Completed",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A<> ArmB.Completed",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> ArmA.Idle",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A<> ArmB.Idle",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "llm": "openai::gpt-5-mini",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] not (ArmA.Welding and ArmB.Welding and ArmA.section == ArmB.section)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A<> ArmA.Completed",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A<> ArmB.Completed",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> ArmA.Idle",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A<> ArmB.Idle",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "llm": "openai::gpt-5-nano",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] not (ArmA.section == ArmB.section && ArmA.section != -1 && ArmB.section != -1)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A<> ArmA.Completed",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A<> ArmB.Completed",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> ArmA.Idle",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A<> ArmB.Idle",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "llm": "google::gemini-2.5-pro",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] not (ArmA.Welding and ArmB.Welding and ArmA.section == ArmB.section)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A<> ArmA.Completed",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A<> ArmB.Completed",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> ArmA.Idle",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A<> ArmB.Idle",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "llm": "xai::grok-4.20-0309-reasoning",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A<> ArmA.Completed",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A<> ArmB.Completed",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> ArmA.Idle",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A<> ArmB.Idle",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "llm": "aviary::qwen3.8-27b-aic",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A<> ArmA.Completed",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A<> ArmB.Completed",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> ArmA.Idle",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A<> ArmB.Idle",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ]
+}

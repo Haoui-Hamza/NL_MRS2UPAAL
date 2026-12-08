@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: seconds
+const int NUM_ZONES = 3;
+const int SURVEY_TIME = 10;
+const int SPRAY_TIME = 8;
+const int SAMPLE_TIME = 6;
+const int TRANSPORT_TIME = 10;
+
+int zones_marked_safe = 0;
+int zones_fertilized = 0;
+int samples_collected = 0;
+int rovers_done = 0;
+bool zone_claimed[NUM_ZONES];
+int claims = 0;
+// urgent broadcast with no receivers: makes an edge fire as soon as its data guard holds
+urgent broadcast chan asap;</declaration>
+	<template>
+		<name>SurveyDrone</name>
+		<declaration>clock x;</declaration>
+		<location id="id0" x="0" y="-120">
+			<name x="-10" y="-154">Surveying</name>
+			<label kind="invariant" x="-10" y="-103">x &lt;= SURVEY_TIME</label>
+		</location>
+		<location id="id1" x="0" y="120">
+			<name x="-10" y="86">Done</name>
+		</location>
+		<init ref="id0"/>
+		<transition id="id2">
+			<source ref="id0"/>
+			<target ref="id0"/>
+			<label kind="guard" x="3" y="-180">x &gt;= 5 &amp;&amp; zones_marked_safe &lt; NUM_ZONES - 1</label>
+			<label kind="assignment" x="3" y="-163">zones_marked_safe++, x = 0</label>
+			<nail x="-36" y="-168"/>
+			<nail x="3" y="-180"/>
+		</transition>
+		<transition id="id3">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="guard" x="6" y="0">x &gt;= 5 &amp;&amp; zones_marked_safe == NUM_ZONES - 1</label>
+			<label kind="assignment" x="6" y="17">zones_marked_safe++</label>
+		</transition>
+	</template>
+	<template>
+		<name>SprayerDrone</name>
+		<declaration>clock y;
+int zone = 0;</declaration>
+		<location id="id4" x="0" y="-120">
+			<name x="-10" y="-154">WaitingForSafeZone</name>
+		</location>
+		<location id="id5" x="104" y="60">
+			<name x="94" y="26">Spraying</name>
+			<label kind="invariant" x="94" y="77">y &lt;= SPRAY_TIME</label>
+		</location>
+		<location id="id6" x="-104" y="60">
+			<name x="-114" y="26">AllZonesFertilized</name>
+		</location>
+		<init ref="id4"/>
+		<transition id="id7">
+			<source ref="id4"/>
+			<target ref="id5"/>
+			<label kind="guard" x="58" y="-30">zone &lt; zones_marked_safe</label>
+			<label kind="synchronisation" x="58" y="-13">asap!</label>
+			<label kind="assignment" x="58" y="4">y = 0</label>
+		</transition>
+		<transition id="id8">
+			<source ref="id5"/>
+			<target ref="id4"/>
+			<label kind="guard" x="58" y="-30">y &gt;= 4 &amp;&amp; zone + 1 &lt; NUM_ZONES</label>
+			<label kind="assignment" x="58" y="-13">zones_fertilized++, zone++</label>
+		</transition>
+		<transition id="id9">
+			<source ref="id5"/>
+			<target ref="id6"/>
+			<label kind="guard" x="6" y="60">y &gt;= 4 &amp;&amp; zone + 1 == NUM_ZONES</label>
+			<label kind="assignment" x="6" y="77">zones_fertilized++</label>
+		</transition>
+	</template>
+	<template>
+		<name>SampleRover1</name>
+		<declaration>clock z;
+int zone = -1;</declaration>
+		<location id="id10" x="0" y="-120">
+			<name x="-10" y="-154">ChoosingZone</name>
+			<urgent/>
+		</location>
+		<location id="id11" x="104" y="60">
+			<name x="94" y="26">Sampling</name>
+			<label kind="invariant" x="94" y="77">z &lt;= SAMPLE_TIME</label>
+		</location>
+		<location id="id12" x="-104" y="60">
+			<name x="-114" y="26">Done</name>
+		</location>
+		<init ref="id10"/>
+		<transition id="id13">
+			<source ref="id10"/>
+			<target ref="id11"/>
+			<label kind="select" x="58" y="-30">s : int[0, NUM_ZONES - 1]</label>
+			<label kind="guard" x="58" y="-13">!zone_claimed[s]</label>
+			<label kind="assignment" x="58" y="4">zone_claimed[s] = true, claims++, zone = s, z = 0</label>
+		</transition>
+		<transition id="id14">
+			<source ref="id10"/>
+			<target ref="id12"/>
+			<label kind="guard" x="-46" y="-30">claims == NUM_ZONES</label>
+			<label kind="assignment" x="-46" y="-13">rovers_done++</label>
+		</transition>
+		<transition id="id15">
+			<source ref="id11"/>
+			<target ref="id10"/>
+			<label kind="guard" x="58" y="-30">z &gt;= 3</label>
+			<label kind="assignment" x="58" y="-13">samples_collected++</label>
+		</transition>
+	</template>
+	<template>
+		<name>SampleRover2</name>
+		<declaration>clock z;
+int zone = -1;</declaration>
+		<location id="id16" x="0" y="-120">
+			<name x="-10" y="-154">ChoosingZone</name>
+			<urgent/>
+		</location>
+		<location id="id17" x="104" y="60">
+			<name x="94" y="26">Sampling</name>
+			<label kind="invariant" x="94" y="77">z &lt;= SAMPLE_TIME</label>
+		</location>
+		<location id="id18" x="-104" y="60">
+			<name x="-114" y="26">Done</name>
+		</location>
+		<init ref="id16"/>
+		<transition id="id19">
+			<source ref="id16"/>
+			<target ref="id17"/>
+			<label kind="select" x="58" y="-30">s : int[0, NUM_ZONES - 1]</label>
+			<label kind="guard" x="58" y="-13">!zone_claimed[s]</label>
+			<label kind="assignment" x="58" y="4">zone_claimed[s] = true, claims++, zone = s, z = 0</label>
+		</transition>
+		<transition id="id20">
+			<source ref="id16"/>
+			<target ref="id18"/>
+			<label kind="guard" x="-46" y="-30">claims == NUM_ZONES</label>
+			<label kind="assignment" x="-46" y="-13">rovers_done++</label>
+		</transition>
+		<transition id="id21">
+			<source ref="id17"/>
+			<target ref="id16"/>
+			<label kind="guard" x="58" y="-30">z &gt;= 3</label>
+			<label kind="assignment" x="58" y="-13">samples_collected++</label>
+		</transition>
+	</template>
+	<template>
+		<name>TransportAMR</name>
+		<declaration>clock t;</declaration>
+		<location id="id22" x="0" y="-120">
+			<name x="-10" y="-154">WaitingForSamples</name>
+		</location>
+		<location id="id23" x="104" y="60">
+			<name x="94" y="26">Transporting</name>
+			<label kind="invariant" x="94" y="77">t &lt;= TRANSPORT_TIME</label>
+		</location>
+		<location id="id24" x="-104" y="60">
+			<name x="-114" y="26">Delivered</name>
+		</location>
+		<init ref="id22"/>
+		<transition id="id25">
+			<source ref="id22"/>
+			<target ref="id23"/>
+			<label kind="guard" x="58" y="-30">rovers_done == 2</label>
+			<label kind="synchronisation" x="58" y="-13">asap!</label>
+			<label kind="assignment" x="58" y="4">t = 0</label>
+		</transition>
+		<transition id="id26">
+			<source ref="id23"/>
+			<target ref="id24"/>
+			<label kind="guard" x="6" y="60">t &gt;= 5</label>
+		</transition>
+	</template>
+	<system>system SurveyDrone, SprayerDrone, SampleRover1, SampleRover2, TransportAMR;</system>
+	<queries>
+		<option key="--diagnostic" value="0"/>
+		<query>
+			<formula>A[] SprayerDrone.Spraying imply SprayerDrone.zone &lt; zones_marked_safe</formula>
+			<comment>SprayerDrone starts only after SurveyDrone marks zone safe</comment>
+		</query>
+		<query>
+			<formula>A[] not (SampleRover1.Sampling &amp;&amp; SampleRover2.Sampling &amp;&amp; SampleRover1.zone == SampleRover2.zone)</formula>
+			<comment>SampleRover1 and SampleRover2 never collect in same zone simultaneously</comment>
+		</query>
+		<query>
+			<formula>A[] TransportAMR.Transporting imply (SampleRover1.Done &amp;&amp; SampleRover2.Done)</formula>
+			<comment>TransportAMR starts only after both SampleRovers finish collecting</comment>
+		</query>
+		<query>
+			<formula>A&lt;&gt; (zones_fertilized == NUM_ZONES &amp;&amp; samples_collected == NUM_ZONES)</formula>
+			<comment>Always possible to reach a state where all zones are fertilized and samples collected</comment>
+		</query>
+	</queries>
+</nta>

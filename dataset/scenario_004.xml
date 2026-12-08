@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Global declarations
+const int PAUSE_TEMP = 90;   // pause welding above this (°C)
+const int RESUME_TEMP = 70;  // resume welding below this (°C)
+const int WELD_STEPS = 10;
+
+// Synchronization channels
+broadcast chan start_mission;
+chan welding_done, mission_complete;
+
+bool mission_success = false;
+</declaration>
+	<template>
+		<name>Controller</name>
+		<declaration></declaration>
+		<location id="id0" x="-300" y="0">
+			<name x="-310" y="-34">Start</name>
+		</location>
+		<location id="id1" x="149" y="-173">
+			<name x="139" y="-207">Running</name>
+		</location>
+		<location id="id2" x="150" y="173">
+			<name x="140" y="139">Complete</name>
+		</location>
+		<init ref="id0"/>
+		<transition id="id3">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="synchronisation" x="-76" y="-87">start_mission!</label>
+		</transition>
+		<transition id="id4">
+			<source ref="id1"/>
+			<target ref="id2"/>
+			<label kind="synchronisation" x="149" y="0">mission_complete?</label>
+			<label kind="assignment" x="149" y="17">mission_success = true</label>
+		</transition>
+	</template>
+	<template>
+		<name>WelderBot</name>
+		<declaration>clock tick;
+int temperature = 30;
+int weld_progress = 0;</declaration>
+		<location id="id5" x="-300" y="0">
+			<name x="-310" y="-34">Idle</name>
+		</location>
+		<location id="id6" x="0" y="-200">
+			<name x="-10" y="-234">Welding</name>
+			<label kind="invariant" x="-10" y="-183">tick &lt;= 1</label>
+		</location>
+		<location id="id7" x="300" y="0">
+			<name x="290" y="-34">Paused</name>
+			<label kind="invariant" x="290" y="17">tick &lt;= 1</label>
+		</location>
+		<location id="id8" x="0" y="200">
+			<name x="-10" y="166">Done</name>
+		</location>
+		<init ref="id5"/>
+		<transition id="id9">
+			<source ref="id5"/>
+			<target ref="id6"/>
+			<label kind="synchronisation" x="-150" y="-100">start_mission?</label>
+			<label kind="assignment" x="-150" y="-83">tick = 0</label>
+		</transition>
+		<transition id="id10">
+			<source ref="id6"/>
+			<target ref="id6"/>
+			<label kind="guard" x="0" y="-260">tick &gt;= 1 &amp;&amp; weld_progress &lt; WELD_STEPS &amp;&amp; temperature + 10 &lt;= PAUSE_TEMP</label>
+			<label kind="assignment" x="0" y="-243">temperature = temperature + 10, weld_progress = weld_progress + 1, tick = 0</label>
+			<nail x="-30" y="-250"/>
+			<nail x="30" y="-250"/>
+		</transition>
+		<transition id="id11">
+			<source ref="id6"/>
+			<target ref="id7"/>
+			<label kind="guard" x="150" y="-100">tick &gt;= 1 &amp;&amp; weld_progress &lt; WELD_STEPS &amp;&amp; temperature + 10 &gt; PAUSE_TEMP</label>
+			<label kind="assignment" x="150" y="-83">temperature = temperature + 10, tick = 0</label>
+		</transition>
+		<transition id="id12">
+			<source ref="id7"/>
+			<target ref="id7"/>
+			<label kind="guard" x="300" y="-60">tick &gt;= 1 &amp;&amp; temperature - 10 &gt;= RESUME_TEMP</label>
+			<label kind="assignment" x="300" y="-43">temperature = temperature - 10, tick = 0</label>
+			<nail x="270" y="-50"/>
+			<nail x="330" y="-50"/>
+		</transition>
+		<transition id="id13">
+			<source ref="id7"/>
+			<target ref="id6"/>
+			<label kind="guard" x="150" y="-100">tick &gt;= 1 &amp;&amp; temperature - 10 &lt; RESUME_TEMP</label>
+			<label kind="assignment" x="150" y="-83">temperature = temperature - 10, tick = 0</label>
+		</transition>
+		<transition id="id14">
+			<source ref="id6"/>
+			<target ref="id8"/>
+			<label kind="guard" x="0" y="0">weld_progress &gt;= WELD_STEPS</label>
+			<label kind="synchronisation" x="0" y="17">welding_done!</label>
+		</transition>
+	</template>
+	<template>
+		<name>InspectorDrone</name>
+		<declaration>clock work_time;</declaration>
+		<location id="id15" x="-300" y="0">
+			<name x="-310" y="-34">Idle</name>
+		</location>
+		<location id="id16" x="0" y="-200">
+			<name x="-10" y="-234">WaitingForWeld</name>
+		</location>
+		<location id="id17" x="300" y="0">
+			<name x="290" y="-34">Scanning</name>
+			<label kind="invariant" x="290" y="17">work_time &lt;= 10</label>
+		</location>
+		<location id="id18" x="0" y="200">
+			<name x="-10" y="166">Done</name>
+		</location>
+		<init ref="id15"/>
+		<transition id="id19">
+			<source ref="id15"/>
+			<target ref="id16"/>
+			<label kind="synchronisation" x="-150" y="-100">start_mission?</label>
+		</transition>
+		<transition id="id20">
+			<source ref="id16"/>
+			<target ref="id17"/>
+			<label kind="synchronisation" x="150" y="-100">welding_done?</label>
+			<label kind="assignment" x="150" y="-83">work_time = 0</label>
+		</transition>
+		<transition id="id21">
+			<source ref="id17"/>
+			<target ref="id18"/>
+			<label kind="guard" x="150" y="100">work_time &gt;= 3</label>
+			<label kind="synchronisation" x="150" y="117">mission_complete!</label>
+		</transition>
+	</template>
+	<system>system Controller, WelderBot, InspectorDrone;
+</system>
+	<queries>
+		<query>
+			<formula>A[] InspectorDrone.Scanning imply WelderBot.Done</formula>
+			<comment/>
+		</query>
+		<query>
+			<formula>A[] WelderBot.temperature &gt; PAUSE_TEMP imply WelderBot.Paused</formula>
+			<comment/>
+		</query>
+		<query>
+			<formula>WelderBot.Paused --&gt; (WelderBot.Welding &amp;&amp; WelderBot.temperature &lt; RESUME_TEMP)</formula>
+			<comment/>
+		</query>
+	</queries>
+</nta>

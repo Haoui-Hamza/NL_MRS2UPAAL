@@ -1,0 +1,772 @@
+{
+  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
+  "evaluation_date": "2026-11-26T09:14:39+00:00",
+  "scenario_id": "scenario_017",
+  "constraints": [
+    "Drone inspects all zones eventually",
+    "Rover samples only after drone finishes scanning zone",
+    "AgriDrone and SoilRover halt if communication lost"
+  ],
+  "gold_properties": [
+    {
+      "index": 0,
+      "text": "A<> zones_inspected == NUM_ZONES"
+    },
+    {
+      "index": 1,
+      "text": "A[] SoilRover.Sampling imply SoilRover.zone < zones_inspected"
+    },
+    {
+      "index": 2,
+      "text": "A[] comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling)"
+    }
+  ],
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> AgriDrone.Done",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 0,
+            "confidence": "high",
+            "reason": "AgriDrone is the only process that increments zones_inspected. When the count reaches NUM_ZONES it sits in the committed ZoneFinished location, whose only enabled edge leads to Done, so Done is reached on every path where the count reaches NUM_ZONES, and Done implies the count equals NUM_ZONES. Both A<> formulas therefore hold or fail on exactly the same paths."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.Sampling imply zones_inspected > SoilRover.zone)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (comm_lost imply (AgriDrone.Halted or AgriDrone.Done) and (SoilRover.Halted or SoilRover.Done))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "stronger"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is stronger than gold [2]: it requires the rover to be in Halted or Done whenever comm_lost holds. A rover in WaitingForZone when communication drops stays there, which the gold property allows but the generated one forbids."
+          }
+        }
+      ],
+      "gold_covered": [
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> AgriDrone.Done",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 0,
+            "confidence": "high",
+            "reason": "AgriDrone is the only process that increments zones_inspected. When the count reaches NUM_ZONES it sits in the committed ZoneFinished location, whose only enabled edge leads to Done, so Done is reached on every path where the count reaches NUM_ZONES, and Done implies the count equals NUM_ZONES. Both A<> formulas therefore hold or fail on exactly the same paths."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.Sampling imply AgriDrone.ZoneFinished)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property requires the drone to be in the committed ZoneFinished location whenever the rover is sampling. The gold property [1] instead requires the rover's zone index to be less than zones_inspected. These are different requirements, and the generated one is false in this model."
+          }
+        },
+        {
+          "index": 2,
+          "text": "comm_lost --> (AgriDrone.Halted imply A<> AgriDrone.Halted)",
+          "syntax_status": "syntax",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        },
+        {
+          "index": 3,
+          "text": "comm_lost --> (SoilRover.Halted imply A<> SoilRover.Halted)",
+          "syntax_status": "syntax",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> (zones_inspected == NUM_ZONES)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.Sampling imply SoilRover.zone < zones_inspected)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (comm_lost imply (AgriDrone.Halted and SoilRover.Halted))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "stronger"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property requires both processes to be in Halted whenever comm_lost holds, which is stronger than gold [2]. Gold [2] only requires the drone not to be Surveying and the rover not to be Sampling; for example, the rover may sit in WaitingForZone or Done while communication is lost."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> AgriDrone.Done",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 0,
+            "confidence": "high",
+            "reason": "AgriDrone is the only process that increments zones_inspected. When the count reaches NUM_ZONES it sits in the committed ZoneFinished location, whose only enabled edge leads to Done, so Done is reached on every path where the count reaches NUM_ZONES, and Done implies the count equals NUM_ZONES. Both A<> formulas therefore hold or fail on exactly the same paths."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.Sampling imply SoilRover.zone < zones_inspected)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "comm_lost --> (AgriDrone.Halted && SoilRover.Halted)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (-->) liveness claim requiring both processes to eventually be in Halted. Gold [2] is an A[] safety invariant saying that while comm_lost holds, the drone is not Surveying and the rover is not Sampling. The operators and the conditions both differ."
+          }
+        }
+      ],
+      "gold_covered": [
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> AgriDrone.Done",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 0,
+            "confidence": "high",
+            "reason": "AgriDrone is the only process that increments zones_inspected. When the count reaches NUM_ZONES it sits in the committed ZoneFinished location, whose only enabled edge leads to Done, so Done is reached on every path where the count reaches NUM_ZONES, and Done implies the count equals NUM_ZONES. Both A<> formulas therefore hold or fail on exactly the same paths."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.Sampling imply AgriDrone.ZoneFinished)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property requires the drone to be in the committed ZoneFinished location whenever the rover is sampling. The gold property [1] instead requires the rover's zone index to be less than zones_inspected. These are different requirements, and the generated one is false in this model."
+          }
+        },
+        {
+          "index": 2,
+          "text": "comm_lost --> (AgriDrone.Halted && SoilRover.Halted)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (-->) liveness claim requiring both processes to eventually be in Halted. Gold [2] is an A[] safety invariant saying that while comm_lost holds, the drone is not Surveying and the rover is not Sampling. The operators and the conditions both differ."
+          }
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> AgriDrone.Done",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 0,
+            "confidence": "high",
+            "reason": "AgriDrone is the only process that increments zones_inspected. When the count reaches NUM_ZONES it sits in the committed ZoneFinished location, whose only enabled edge leads to Done, so Done is reached on every path where the count reaches NUM_ZONES, and Done implies the count equals NUM_ZONES. Both A<> formulas therefore hold or fail on exactly the same paths."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.Sampling imply AgriDrone.ZoneFinished)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property requires the drone to be in the committed ZoneFinished location whenever the rover is sampling. The gold property [1] instead requires the rover's zone index to be less than zones_inspected. These are different requirements, and the generated one is false in this model."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (comm_lost imply (AgriDrone.Halted and SoilRover.Halted))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "stronger"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property requires both processes to be in Halted whenever comm_lost holds, which is stronger than gold [2]. Gold [2] only requires the drone not to be Surveying and the rover not to be Sampling; for example, the rover may sit in WaitingForZone or Done while communication is lost."
+          }
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> (zones_inspected == NUM_ZONES)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.Sampling imply (zones_inspected > SoilRover.zone))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> AgriDrone.Done",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 0,
+            "confidence": "high",
+            "reason": "AgriDrone is the only process that increments zones_inspected. When the count reaches NUM_ZONES it sits in the committed ZoneFinished location, whose only enabled edge leads to Done, so Done is reached on every path where the count reaches NUM_ZONES, and Done implies the count equals NUM_ZONES. Both A<> formulas therefore hold or fail on exactly the same paths."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.Sampling imply SoilRover.zone < zones_inspected)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "comm_lost --> (AgriDrone.Halted && SoilRover.Halted)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (-->) liveness claim requiring both processes to eventually be in Halted. Gold [2] is an A[] safety invariant saying that while comm_lost holds, the drone is not Surveying and the rover is not Sampling. The operators and the conditions both differ."
+          }
+        }
+      ],
+      "gold_covered": [
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> AgriDrone.Done",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 0,
+            "confidence": "high",
+            "reason": "AgriDrone is the only process that increments zones_inspected. When the count reaches NUM_ZONES it sits in the committed ZoneFinished location, whose only enabled edge leads to Done, so Done is reached on every path where the count reaches NUM_ZONES, and Done implies the count equals NUM_ZONES. Both A<> formulas therefore hold or fail on exactly the same paths."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.Sampling imply SoilRover.zone < zones_inspected)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (comm_lost imply (AgriDrone.Halted && SoilRover.Halted))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "stronger"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property requires both processes to be in Halted whenever comm_lost holds. Gold [2] only forbids Surveying and Sampling, so it still allows states such as AgriDrone.Done or SoilRover.WaitingForZone during an outage, which the model can reach. The generated property is therefore strictly stronger."
+          }
+        }
+      ],
+      "gold_covered": [
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> AgriDrone.Done",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 0,
+            "confidence": "high",
+            "reason": "AgriDrone is the only process that increments zones_inspected. When the count reaches NUM_ZONES it sits in the committed ZoneFinished location, whose only enabled edge leads to Done, so Done is reached on every path where the count reaches NUM_ZONES, and Done implies the count equals NUM_ZONES. Both A<> formulas therefore hold or fail on exactly the same paths."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.Sampling imply zones_inspected > 0)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [1] requires zones_inspected to exceed the specific zone being sampled (SoilRover.zone < zones_inspected). The generated property only requires zones_inspected > 0, which is weaker for zone >= 1."
+          }
+        },
+        {
+          "index": 2,
+          "text": "comm_lost --> AgriDrone.Halted && SoilRover.Halted",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (-->) liveness property requiring both processes to eventually reach Halted. Gold [2] is an invariant (A[]) saying that whenever comm_lost holds, the drone is not Surveying and the rover is not Sampling. The operators and the state conditions both differ."
+          }
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> (zones_inspected == NUM_ZONES)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.Sampling imply SoilRover.zone < zones_inspected)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "comm_lost == true --> (AgriDrone.Halted and SoilRover.Halted)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator, which is a liveness claim that both processes eventually reach Halted. Gold [2] is a safety invariant (A[]) saying neither process is Surveying or Sampling while comm_lost holds. These are different operators with different conditions; for example, Done is not Halted."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> AgriDrone.Done",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 0,
+            "confidence": "high",
+            "reason": "AgriDrone is the only process that increments zones_inspected. When the count reaches NUM_ZONES it sits in the committed ZoneFinished location, whose only enabled edge leads to Done, so Done is reached on every path where the count reaches NUM_ZONES, and Done implies the count equals NUM_ZONES. Both A<> formulas therefore hold or fail on exactly the same paths."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.Sampling imply SoilRover.zone < zones_inspected)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (comm_lost imply (not AgriDrone.Surveying and not SoilRover.Sampling))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        1,
+        2
+      ]
+    }
+  ]
+}

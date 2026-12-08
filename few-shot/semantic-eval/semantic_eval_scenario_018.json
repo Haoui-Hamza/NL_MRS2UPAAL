@@ -1,0 +1,757 @@
+{
+  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
+  "evaluation_date": "2026-11-26T09:14:39+00:00",
+  "scenario_id": "scenario_018",
+  "constraints": [
+    "LiftBot stacks only after DeliveryDrone arrives",
+    "DeliveryDrone lands when battery < 15%",
+    "Delivery eventually completes"
+  ],
+  "gold_properties": [
+    {
+      "index": 0,
+      "text": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered"
+    },
+    {
+      "index": 1,
+      "text": "A[] DeliveryDrone.battery < LOW_BATTERY imply (DeliveryDrone.Landing || DeliveryDrone.Charging)"
+    },
+    {
+      "index": 2,
+      "text": "A<> DeliveryDrone.Delivered"
+    }
+  ],
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (DeliveryDrone.battery < LOW_BATTERY imply (DeliveryDrone.Landing || DeliveryDrone.Charging || DeliveryDrone.Delivered))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "weaker",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property adds DeliveryDrone.Delivered as a third allowed location, which makes it weaker than gold [1]. Gold [1] only allows Landing or Charging when the battery is below LOW_BATTERY."
+          }
+        },
+        {
+          "index": 2,
+          "text": "E<> LiftBot.Done",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property E<> LiftBot.Done is only a reachability check that LiftBot can finish stacking. It matches none of the gold properties, which are two A[] invariants and one A<> liveness property about DeliveryDrone.Delivered."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (DeliveryDrone.battery < LOW_BATTERY imply DeliveryDrone.Landing)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is stronger than gold [1] because it drops the Charging disjunct. In the model the battery stays below LOW_BATTERY while the drone is in Charging, since it is only reset to 100 on leaving, so the two properties differ."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A<> LiftBot.Done",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property asserts that LiftBot eventually reaches Done, whereas gold [2] asserts that DeliveryDrone eventually reaches Delivered. These are different locations of different processes. LiftBot.Done additionally requires stacking to finish, so the requirement is different and stronger."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (DeliveryDrone.battery < LOW_BATTERY imply DeliveryDrone.Landing)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is stronger than gold [1] because it drops the Charging disjunct. In the model the battery stays below LOW_BATTERY while the drone is in Charging, since it is only reset to 100 on leaving, so the two properties differ."
+          }
+        },
+        {
+          "index": 2,
+          "text": "E<> LiftBot.Done",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property E<> LiftBot.Done is only a reachability check that LiftBot can finish stacking. It matches none of the gold properties, which are two A[] invariants and one A<> liveness property about DeliveryDrone.Delivered."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "DeliveryDrone.battery < LOW_BATTERY --> DeliveryDrone.Landing",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (-->), which says low battery is eventually followed by Landing. Gold [1] is an invariant (A[]) requiring that whenever battery is low the drone is already in Landing or Charging, so the two differ in both operator and condition."
+          }
+        },
+        {
+          "index": 2,
+          "text": "E<> DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses E<>, which only requires that some path reaches Delivered. Gold [2] uses A<>, which requires that every path eventually reaches Delivered, so the generated property is strictly weaker."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "DeliveryDrone.battery < LOW_BATTERY --> DeliveryDrone.Landing",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (-->), which says low battery is eventually followed by Landing. Gold [1] is an invariant (A[]) requiring that whenever battery is low the drone is already in Landing or Charging, so the two differ in both operator and condition."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A<> DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (DeliveryDrone.Landing imply DeliveryDrone.battery < LOW_BATTERY)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is the converse of gold [1]. Gold [1] says low battery implies Landing or Charging, while the generated one says Landing implies low battery, which is a different requirement."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A<> DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (DeliveryDrone.Landing imply DeliveryDrone.battery < LOW_BATTERY)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is the converse of gold [1]. Gold [1] says low battery implies Landing or Charging, while the generated one says Landing implies low battery, which is a different requirement."
+          }
+        },
+        {
+          "index": 2,
+          "text": "E<> DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses E<>, which only requires that some path reaches Delivered. Gold [2] uses A<>, which requires that every path eventually reaches Delivered, so the generated property is strictly weaker."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "DeliveryDrone.battery < LOW_BATTERY --> DeliveryDrone.Landing",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (-->), which says low battery is eventually followed by Landing. Gold [1] is an invariant (A[]) requiring that whenever battery is low the drone is already in Landing or Charging, so the two differ in both operator and condition."
+          }
+        },
+        {
+          "index": 2,
+          "text": "E<> DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses E<>, which only requires that some path reaches Delivered. Gold [2] uses A<>, which requires that every path eventually reaches Delivered, so the generated property is strictly weaker."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (DeliveryDrone.battery < LOW_BATTERY imply DeliveryDrone.Landing)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is stronger than gold [1] because it drops the Charging disjunct. In the model the battery stays below LOW_BATTERY while the drone is in Charging, since it is only reset to 100 on leaving, so the two properties differ."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A<> DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "DeliveryDrone.battery < LOW_BATTERY --> DeliveryDrone.Landing",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (-->), which says low battery is eventually followed by Landing. Gold [1] is an invariant (A[]) requiring that whenever battery is low the drone is already in Landing or Charging, so the two differ in both operator and condition."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A<> DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (DeliveryDrone.Landing imply DeliveryDrone.battery < LOW_BATTERY)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is the converse of gold [1]. Gold [1] says low battery implies Landing or Charging, while the generated one says Landing implies low battery, which is a different requirement."
+          }
+        },
+        {
+          "index": 2,
+          "text": "E<> DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses E<>, which only requires that some path reaches Delivered. Gold [2] uses A<>, which requires that every path eventually reaches Delivered, so the generated property is strictly weaker."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (DeliveryDrone.battery < LOW_BATTERY imply DeliveryDrone.Landing or DeliveryDrone.Charging)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "E<> LiftBot.Done",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property E<> LiftBot.Done is only a reachability check that LiftBot can finish stacking. It matches none of the gold properties, which are two A[] invariants and one A<> liveness property about DeliveryDrone.Delivered."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    }
+  ]
+}

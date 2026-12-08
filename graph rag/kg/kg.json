@@ -1,0 +1,869 @@
+{
+ "patterns": [
+  {
+   "template": "condition --> response",
+   "name": "conditional_response",
+   "decision_rules": [
+    "Keywords: resumes, returns to, recovers, lands, climbs, ascends, moves to, notifies, has to, eventually, leads to",
+    "When the response only makes sense from a waiting state, put that state in the condition: (X.Paused && pressure < RESUME_PRESSURE) --> X.Working",
+    "The response may be a value condition: storm_detected --> X.altitude > STORM_ALTITUDE",
+    "--> is a top-level operator: never inside A[] or E<>"
+   ],
+   "when_to_use": "For 'when/if <condition>, X <response>' where the response is a movement or a recovery that cannot be instantaneous: resumes, returns to, recovers, lands, climbs / ascends to a value, moves to, notifies, 'has to', 'eventually'. Not for stop / pause / halt / abort reactions or mode switches (safety_immediate_response).",
+   "description": "If a condition holds, a response that TAKES TIME must eventually follow"
+  },
+  {
+   "template": "A<> final_state",
+   "name": "eventual_completion",
+   "decision_rules": [
+    "Keywords: eventually, will, must complete, finish",
+    "'eventually', 'at some point has to', 'must eventually', 'always possible to reach' -> A<> target"
+   ],
+   "when_to_use": "For liveness properties where something must eventually happen.",
+   "description": "Task must eventually complete"
+  },
+  {
+   "template": "E<> target_state",
+   "name": "existential_reachability",
+   "when_to_use": "Only for 'can / possible / might / able to' WITHOUT 'always', 'must', 'has to' or 'eventually'.",
+   "decision_rules": [
+    "Keywords: can, possible, might, able to, feasible, exists a way",
+    "'always possible to reach', 'eventually', 'must', 'has to', 'at some point has to' -> A<> (eventual_completion / universal_reachability), never E<>"
+   ],
+   "description": "Check if state is possible to reach (there exists a path)"
+  },
+  {
+   "template": "A[] not (bad_state)",
+   "name": "forbidden_state",
+   "decision_rules": [
+    "Keywords: never, cannot, must not, prohibited",
+    "'X must not do A while C' / 'never A and B together': A[] not (C && X.A)",
+    "'X maintains / keeps <condition>' and 'X stops <activity> when C' are safety_immediate_response",
+    "Only the conditions the constraint states: do not add extra conjuncts (e.g. zone >= 0)"
+   ],
+   "description": "State must never occur",
+   "when_to_use": "To prevent dangerous or invalid states from ever happening."
+  },
+  {
+   "template": "A[] (condition imply required_state)",
+   "name": "safety_immediate_response",
+   "description": "Same-state invariant: whenever a condition holds, a required state must hold AT THE SAME TIME. Covers: (a) precedence / start preconditions ('B starts only after A finishes', 'B starts after A finishes', 'B only when A is idle', 'A does Y before B does X'); (b) immediate reactions that stop or forbid an activity ('X stops / pauses / halts / suspends / aborts <activity> when <condition>'); (c) immediate mode switches ('X enters standby / switches to mapping / activates protection / retreats / heads to charging when <condition>'); (d) 'X maintains / keeps <condition> while operating'.",
+   "when_to_use": "When the constraint restricts WHEN an activity may be active, or what must hold at the same moment a condition is true. Not for responses that take time to happen (resumes, returns, lands, climbs, notifies, uploads): those are conditional_response / sequential_workflow with -->.",
+   "decision_rules": [
+    "Keywords: only after, only when, only if, before, starts after, waits until, stops, pauses, halts, suspends, aborts, enters, switches to, activates, retreats, heads to, maintains, keeps",
+    "Precedence 'B starts/does X (only) after A finishes Y' or 'A does Y before B does X': the LEFT side of imply is the location where B performs X; the RIGHT side is A's completed state. Query: A[] B.DoingX imply A.Done",
+    "Choosing locations for precedence: B's side is the location where B actually performs the restricted activity (moving / working / loading), never its Idle or Waiting... location; A's side is A's completed location (Done / Scanned / Loaded / Arrived) or completion flag, i.e. the state A is in after emitting the completion signal that B waits for, not A's in-progress location",
+    "Never reverse a precedence (A.Done imply B.Active) and never use --> for it: it restricts B, it does not oblige B",
+    "Immediate stop reaction 'X stops / pauses / halts <activity> when C': say that X is NOT doing the activity: A[] C imply !X.ActivityLocation (equivalently A[] not (C && X.ActivityLocation)). Do not require one particular Stopped / Paused location",
+    "Immediate mode switch 'X does R when C': the required state is every location where R is in progress or completed, e.g. A[] C imply (X.Retreating || X.InShield)",
+    "'X maintains / keeps <condition>' (distance, altitude, range): the condition is required while X is operating: A[] (X.Working1 || X.Working2) imply condition, listing X's operating locations; use the plain invariant A[] condition only when the text says it holds at all times"
+   ]
+  },
+  {
+   "template": "A_done --> B",
+   "name": "sequential_workflow",
+   "when_to_use": "For 'B happens after A' when B is an obligation that must follow A: uploads / verifies / inspects / resumes / returns to normal / can operate after A. NOT for start preconditions 'B starts (only) after A finishes' (safety_immediate_response).",
+   "decision_rules": [
+    "Keywords: after each, once, then, eventually, is followed by, resumes after, uploads after, verifies after, can operate after",
+    "'B starts (only) after A finishes' restricts when B may start -> safety_immediate_response",
+    "--> is a top-level operator: never inside A[] or E<>"
+   ],
+   "description": "Once step A happens, step B must eventually follow (progress obligation)"
+  },
+  {
+   "template": "A[] (State imply Proc.clock <= LIMIT)",
+   "name": "time_bounded_constraint",
+   "description": "Action must occur within specific time duration",
+   "when_to_use": "When there's a maximum time allowed in a state or for a response. Enforces that time cannot exceed limit.",
+   "decision_rules": [
+    "Keywords: within X time, no more than, at most, at least, for X seconds, every X, timeout",
+    "State is the location (or all locations) where the time is being spent; clock is the model's clock for it (Proc.clock if it is local to the template); LIMIT is the model's named constant",
+    "'X does R within T when C': A[] C imply ((X.Responding && X.clock <= LIMIT) || X.ResponseDone)",
+    "'at least T before Y' / 'warms up for T before Y': A[] X.Y imply X.clock >= LIMIT",
+    "Use the model's named constants instead of literal numbers; do not add extra conjuncts",
+    "Never --> or nested A[] inside the formula"
+   ]
+  },
+  {
+   "template": "A<> target_state",
+   "name": "universal_reachability",
+   "when_to_use": "To verify that from ANY state, it's always POSSIBLE to eventually reach target. Stronger than existential.",
+   "decision_rules": [
+    "Keywords: all paths, guaranteed reachable, always possible, every path allows, must be able to reach",
+    "'eventually', 'at some point has to', 'must eventually', 'always possible to reach' -> A<> target"
+   ],
+   "description": "Check if state is guaranteed reachable from any state (all paths can reach)"
+  }
+ ],
+ "operators": [
+  {
+   "examples": [
+    "scanning_done --> collecting",
+    "(battery < 10) --> charging"
+   ],
+   "name": "-->",
+   "description": "Leads-to - if left becomes true, right will eventually become true",
+   "when_to_use": "For responses that take time and must eventually happen: resumes, returns, lands, climbs, notifies, uploads, 'B after A' obligations. Top-level only: p --> q.",
+   "semantics": "progress",
+   "when_not_to_use": "Not for start preconditions ('B starts (only) after A'), not for stop / pause / halt / abort reactions, not for 'maintains', and never inside A[] or E<>."
+  },
+  {
+   "examples": [
+    "A<> mission_complete",
+    "A<> Robot.at_base"
+   ],
+   "name": "A<>",
+   "description": "Eventually - property eventually holds on ALL execution paths",
+   "when_to_use": "For liveness properties. Things that MUST eventually happen.",
+   "semantics": "universal_reachability",
+   "when_not_to_use": "Don't use for conditional responses (use --> instead)."
+  },
+  {
+   "examples": [
+    "A[] not deadlock",
+    "A[] (battery < 10 imply charging)"
+   ],
+   "name": "A[]",
+   "description": "Always - property holds in ALL reachable states at ALL times",
+   "when_to_use": "For safety properties. Things that must ALWAYS be true or NEVER happen. Use with 'imply' for immediate responses.",
+   "semantics": "universal_invariant",
+   "when_not_to_use": "Don't use for eventual actions or when delay is acceptable."
+  },
+  {
+   "examples": [
+    "E<> Robot.at_goal",
+    "E<> (DroneA.done && DroneB.done)"
+   ],
+   "name": "E<>",
+   "description": "Possibly - there exists at least one path where property eventually holds",
+   "when_to_use": "To check if something CAN happen or is POSSIBLE.",
+   "semantics": "existential_reachability",
+   "when_not_to_use": "Not when something MUST happen: 'eventually', 'always possible to reach', 'has to' -> A<>."
+  },
+  {
+   "examples": [
+    "A[] (emergency imply stopped)",
+    "A[] (overload imply not operating)"
+   ],
+   "name": "imply",
+   "description": "Logical implication in the SAME state (synchronous)",
+   "when_to_use": "Inside A[] for same-state requirements: immediate reactions, mode switches, precedence ('B only after A' -> A[] B.Active imply A.Done) and 'maintains while operating'.",
+   "semantics": "immediate_implication",
+   "when_not_to_use": "Don't use for eventual responses (use --> instead)."
+  }
+ ],
+ "uses_operator": [
+  [
+   "conditional_response",
+   "-->"
+  ],
+  [
+   "eventual_completion",
+   "A<>"
+  ],
+  [
+   "existential_reachability",
+   "E<>"
+  ],
+  [
+   "forbidden_state",
+   "A[]"
+  ],
+  [
+   "safety_immediate_response",
+   "A[]"
+  ],
+  [
+   "safety_immediate_response",
+   "imply"
+  ],
+  [
+   "sequential_workflow",
+   "-->"
+  ],
+  [
+   "time_bounded_constraint",
+   "A[]"
+  ],
+  [
+   "time_bounded_constraint",
+   "imply"
+  ],
+  [
+   "universal_reachability",
+   "A<>"
+  ]
+ ],
+ "examples": [
+  {
+   "uppaal": "A[] (Drone.charge < CHARGE_MIN imply (Drone.ReturningToBase || Drone.AtBase))",
+   "keywords": [
+    "drone",
+    "heads",
+    "back",
+    "to",
+    "base",
+    "when",
+    "battery",
+    "is",
+    "below",
+    "10"
+   ],
+   "pattern": "safety_immediate_response",
+   "id": "c001",
+   "explanation": "Use A[] with imply for immediate safety response. No delay allowed.",
+   "nl": "Drone heads back to base when battery is below 10%"
+  },
+  {
+   "uppaal": "A[] (Robot.obstacle_detected imply !Robot.Moving)",
+   "keywords": [
+    "robot",
+    "must",
+    "stop",
+    "immediately",
+    "when",
+    "an",
+    "obstacle",
+    "is",
+    "detected"
+   ],
+   "pattern": "safety_immediate_response",
+   "id": "c002",
+   "explanation": "Immediate safety response requires A[] with imply.",
+   "nl": "Robot must stop immediately when an obstacle is detected"
+  },
+  {
+   "uppaal": "Drone.scanning_done --> UGV.collecting",
+   "keywords": [
+    "scanning",
+    "done",
+    "ugv",
+    "collect",
+    "container",
+    "eventually",
+    "once"
+   ],
+   "pattern": "sequential_workflow",
+   "id": "c003",
+   "explanation": "Use --> for sequential workflow where one action eventually follows another.",
+   "nl": "Once scanning is done, UGV will eventually collect the container"
+  },
+  {
+   "uppaal": "A<> (DroneA.mission_complete && DroneB.mission_complete)",
+   "keywords": [
+    "both",
+    "drones",
+    "eventually",
+    "complete",
+    "missions",
+    "will"
+   ],
+   "pattern": "eventual_completion",
+   "id": "c004",
+   "explanation": "Use A<> for liveness - missions MUST eventually complete.",
+   "nl": "Both drones will eventually complete their missions"
+  },
+  {
+   "uppaal": "E<> (RobotA.at_charging_station && RobotB.at_charging_station)",
+   "keywords": [
+    "possible",
+    "both",
+    "robots",
+    "reach",
+    "charging",
+    "station"
+   ],
+   "pattern": "existential_reachability",
+   "id": "c005",
+   "explanation": "Existential reachability - checks if at least one path exists where both robots reach charging station.",
+   "nl": "It's possible for both robots to reach the charging station"
+  },
+  {
+   "uppaal": "A[] not (vibration > 5.0 && System.operating)",
+   "keywords": [
+    "never",
+    "allows",
+    "operation",
+    "high",
+    "vibration",
+    "system"
+   ],
+   "pattern": "forbidden_state",
+   "id": "c006",
+   "explanation": "Use A[] not to forbid dangerous state combinations.",
+   "nl": "System never allows operation with high vibration"
+  },
+  {
+   "uppaal": "(visibility < 30) --> (DroneA.at_surface && DroneB.at_surface)",
+   "keywords": [
+    "visibility",
+    "below",
+    "causes",
+    "drones",
+    "surface",
+    "both"
+   ],
+   "pattern": "conditional_response",
+   "id": "c007",
+   "explanation": "Use --> for conditional eventual response.",
+   "nl": "Visibility below 30% causes both drones to surface"
+  },
+  {
+   "uppaal": "A[] (PickerBot.load > limit imply not PickerBot.picking)",
+   "keywords": [
+    "pickerbot",
+    "abort",
+    "load",
+    "exceeds",
+    "limit",
+    "when"
+   ],
+   "pattern": "safety_immediate_response",
+   "id": "c008",
+   "explanation": "Immediate abort requires A[] imply. Use 'not picking' to express abortion.",
+   "nl": "PickerBot aborts picking when load exceeds limit"
+  },
+  {
+   "uppaal": "Inspector.InspectionDone --> Inspector.ReportUploaded",
+   "keywords": [
+    "after",
+    "each",
+    "inspection",
+    "the",
+    "inspector",
+    "uploads",
+    "its",
+    "report"
+   ],
+   "pattern": "sequential_workflow",
+   "id": "c009",
+   "explanation": "Sequential workflow - one task eventually follows another.",
+   "nl": "After each inspection, the inspector uploads its report"
+  },
+  {
+   "uppaal": "A[] not (Robot.charging && Robot.moving)",
+   "keywords": [
+    "robot",
+    "cannot",
+    "move",
+    "while",
+    "charging"
+   ],
+   "pattern": "forbidden_state",
+   "id": "c010",
+   "explanation": "Forbidden state - charging and moving cannot happen simultaneously.",
+   "nl": "Robot cannot move while charging"
+  },
+  {
+   "uppaal": "A<> System.stable",
+   "keywords": [
+    "system",
+    "eventually",
+    "reaches",
+    "stable",
+    "state"
+   ],
+   "pattern": "eventual_completion",
+   "id": "c011",
+   "explanation": "Liveness property - system must eventually stabilize.",
+   "nl": "System eventually reaches stable state"
+  },
+  {
+   "uppaal": "(Robot.battery < 20) --> Robot.at_charging_station",
+   "keywords": [
+    "when",
+    "battery",
+    "low",
+    "robot",
+    "charging",
+    "station",
+    "goes"
+   ],
+   "pattern": "conditional_response",
+   "id": "c012",
+   "explanation": "Conditional eventual response - triggered by low battery.",
+   "nl": "When battery is low, robot goes to charging station"
+  },
+  {
+   "uppaal": "A[] (Welder.heat > WELD_HEAT_LIMIT imply !Welder.Welding)",
+   "keywords": [
+    "welder",
+    "pauses",
+    "welding",
+    "when",
+    "temperature",
+    "exceeds",
+    "the",
+    "limit"
+   ],
+   "pattern": "safety_immediate_response",
+   "id": "c013",
+   "explanation": "Immediate safety response to prevent overheating.",
+   "nl": "Welder pauses welding when temperature exceeds the limit"
+  },
+  {
+   "uppaal": "E<> Drone.at_target",
+   "keywords": [
+    "can",
+    "drone",
+    "reach",
+    "target",
+    "location"
+   ],
+   "pattern": "existential_reachability",
+   "id": "c014",
+   "explanation": "Existential reachability - is it possible to reach target? Checks if at least one path exists.",
+   "nl": "Can the drone reach the target location"
+  },
+  {
+   "uppaal": "A[] not deadlock",
+   "keywords": [
+    "system",
+    "never",
+    "deadlock"
+   ],
+   "pattern": "forbidden_state",
+   "id": "c015",
+   "explanation": "Standard deadlock freedom property.",
+   "nl": "System never deadlocks"
+  },
+  {
+   "uppaal": "A<> InspectionBot.all_tasks_done",
+   "keywords": [
+    "all",
+    "inspection",
+    "tasks",
+    "eventually",
+    "completed",
+    "will"
+   ],
+   "pattern": "eventual_completion",
+   "id": "c016",
+   "explanation": "Liveness - all tasks must eventually finish.",
+   "nl": "All inspection tasks will eventually be completed"
+  },
+  {
+   "uppaal": "A<> Robot.at_base",
+   "keywords": [
+    "robot",
+    "eventually",
+    "return",
+    "base",
+    "will"
+   ],
+   "pattern": "eventual_completion",
+   "id": "c017",
+   "explanation": "Liveness property - robot must eventually return.",
+   "nl": "Robot will eventually return to base"
+  },
+  {
+   "uppaal": "A[] not (RobotA.position == RobotB.position)",
+   "keywords": [
+    "two",
+    "robots",
+    "cannot",
+    "occupy",
+    "same",
+    "position",
+    "simultaneously"
+   ],
+   "pattern": "forbidden_state",
+   "id": "c018",
+   "explanation": "Collision avoidance - forbid same position.",
+   "nl": "Two robots cannot occupy same position simultaneously"
+  },
+  {
+   "uppaal": "System.ErrorDetected --> System.Operating",
+   "keywords": [
+    "if",
+    "an",
+    "error",
+    "is",
+    "detected",
+    "the",
+    "system",
+    "recovers",
+    "to",
+    "normal",
+    "operation"
+   ],
+   "pattern": "conditional_response",
+   "id": "c019",
+   "explanation": "Conditional response - error triggers recovery.",
+   "nl": "If an error is detected, the system recovers to normal operation"
+  },
+  {
+   "uppaal": "Robot.charging_complete --> Robot.operating",
+   "keywords": [
+    "charging",
+    "completes",
+    "robot",
+    "resumes",
+    "operation",
+    "then"
+   ],
+   "pattern": "sequential_workflow",
+   "id": "c020",
+   "explanation": "Sequential workflow - operation follows charging.",
+   "nl": "Charging completes then robot resumes operation"
+  },
+  {
+   "uppaal": "A[] (Drone.Flying imply Drone.flight_time <= MAX_FLIGHT_TIME)",
+   "keywords": [
+    "drone",
+    "must",
+    "stop",
+    "after",
+    "10",
+    "minutes",
+    "of",
+    "flying"
+   ],
+   "pattern": "time_bounded_constraint",
+   "id": "c021",
+   "explanation": "Drone cannot remain in flying state for more than 10 minutes. Clock resets when flying state is entered.",
+   "nl": "Drone must stop after 10 minutes of flying"
+  },
+  {
+   "uppaal": "A[] (Robot.battery < 10 && not Robot.at_base imply clock <= 20)",
+   "keywords": [
+    "robot",
+    "reach",
+    "base",
+    "within",
+    "seconds",
+    "battery",
+    "low",
+    "20"
+   ],
+   "pattern": "time_bounded_constraint",
+   "id": "c022",
+   "explanation": "When battery is low and robot is not at base, clock cannot exceed 20 seconds. Clock resets when battery drops below 10%.",
+   "nl": "Robot must reach base within 20 seconds when battery is low"
+  },
+  {
+   "uppaal": "A[] (System.alarm_active && not System.responded imply clock <= 5)",
+   "keywords": [
+    "system",
+    "respond",
+    "alarm",
+    "within",
+    "seconds",
+    "5"
+   ],
+   "pattern": "time_bounded_constraint",
+   "id": "c023",
+   "explanation": "While alarm is active and not yet responded, clock cannot exceed 5 seconds. Clock resets when alarm triggers.",
+   "nl": "System must respond to alarm within 5 seconds"
+  },
+  {
+   "uppaal": "A[] (Robot.Charging imply Robot.charge_time <= MAX_CHARGE_TIME)",
+   "keywords": [
+    "charging",
+    "must",
+    "complete",
+    "within",
+    "30",
+    "minutes"
+   ],
+   "pattern": "time_bounded_constraint",
+   "id": "c024",
+   "explanation": "Robot cannot remain in charging state for more than 30 minutes. Clock resets when charging starts.",
+   "nl": "Charging must complete within 30 minutes"
+  },
+  {
+   "uppaal": "A[] (collision_detected && not emergency_stopped imply clock <= 2)",
+   "keywords": [
+    "emergency",
+    "stop",
+    "within",
+    "seconds",
+    "collision",
+    "detection",
+    "2"
+   ],
+   "pattern": "time_bounded_constraint",
+   "id": "c025",
+   "explanation": "After collision detected, if not yet stopped, clock cannot exceed 2 seconds. Clock resets at collision detection.",
+   "nl": "Emergency stop must occur within 2 seconds of collision detection"
+  },
+  {
+   "uppaal": "A<> Robot.at_safe_zone",
+   "keywords": [
+    "all",
+    "paths",
+    "guarantee",
+    "robot",
+    "reach",
+    "safe",
+    "zone"
+   ],
+   "pattern": "universal_reachability",
+   "id": "c026",
+   "explanation": "Universal reachability - on every execution path, reaching safe zone is always possible.",
+   "nl": "All paths guarantee the robot can reach the safe zone"
+  },
+  {
+   "uppaal": "A<> Drone.at_home",
+   "keywords": [
+    "every",
+    "execution",
+    "path",
+    "allows",
+    "drone",
+    "return",
+    "home"
+   ],
+   "pattern": "universal_reachability",
+   "id": "c027",
+   "explanation": "Universal reachability - all paths must be able to reach home state.",
+   "nl": "Every execution path allows the drone to return home"
+  },
+  {
+   "uppaal": "A<> System.idle",
+   "keywords": [
+    "system",
+    "guaranteed",
+    "able",
+    "reach",
+    "idle",
+    "state"
+   ],
+   "pattern": "universal_reachability",
+   "id": "c028",
+   "explanation": "Universal reachability - from any state, it's always possible to eventually reach idle.",
+   "nl": "System is guaranteed to be able to reach idle state"
+  },
+  {
+   "id": "v2_s1",
+   "nl": "Painter starts painting only after Sander finishes sanding",
+   "uppaal": "A[] Painter.Painting imply Sander.Done",
+   "keywords": [
+    "painter",
+    "starts",
+    "painting",
+    "only",
+    "after",
+    "sander",
+    "finishes",
+    "sanding"
+   ],
+   "pattern": "safety_immediate_response"
+  },
+  {
+   "id": "v2_s2",
+   "nl": "Packer starts after both Feeders finish feeding",
+   "uppaal": "A[] Packer.Packing imply (FeederA.Done && FeederB.Done)",
+   "keywords": [
+    "packer",
+    "starts",
+    "after",
+    "both",
+    "feeders",
+    "finish",
+    "feeding"
+   ],
+   "pattern": "safety_immediate_response"
+  },
+  {
+   "id": "v2_s3",
+   "nl": "Picker verifies the barcode before lifting the box",
+   "uppaal": "A[] Picker.Lifting imply Picker.barcode_ok",
+   "keywords": [
+    "picker",
+    "verifies",
+    "the",
+    "barcode",
+    "before",
+    "lifting",
+    "the",
+    "box"
+   ],
+   "pattern": "safety_immediate_response"
+  },
+  {
+   "id": "v2_s4",
+   "nl": "Loader lifts pallets only when Truck is parked",
+   "uppaal": "A[] Loader.Lifting imply Truck.Parked",
+   "keywords": [
+    "loader",
+    "lifts",
+    "pallets",
+    "only",
+    "when",
+    "truck",
+    "is",
+    "parked"
+   ],
+   "pattern": "safety_immediate_response"
+  },
+  {
+   "id": "v2_s5",
+   "nl": "Arm halts welding when a person is in the cell",
+   "uppaal": "A[] person_in_cell imply !Arm.Welding",
+   "keywords": [
+    "arm",
+    "halts",
+    "welding",
+    "when",
+    "person",
+    "is",
+    "in",
+    "the",
+    "cell"
+   ],
+   "pattern": "safety_immediate_response"
+  },
+  {
+   "id": "v2_s6",
+   "nl": "Rover keeps speed below the limit while carrying samples",
+   "uppaal": "A[] Rover.Carrying imply speed <= MAX_SPEED",
+   "keywords": [
+    "rover",
+    "keeps",
+    "speed",
+    "below",
+    "the",
+    "limit",
+    "while",
+    "carrying",
+    "samples"
+   ],
+   "pattern": "safety_immediate_response"
+  },
+  {
+   "id": "v2_s7",
+   "nl": "Boat heads to dock when fuel is low",
+   "uppaal": "A[] Boat.fuel < LOW_FUEL imply (Boat.ReturningToDock || Boat.Docked)",
+   "keywords": [
+    "boat",
+    "heads",
+    "to",
+    "dock",
+    "when",
+    "fuel",
+    "is",
+    "low"
+   ],
+   "pattern": "safety_immediate_response"
+  },
+  {
+   "id": "v2_c1",
+   "nl": "Sprayer resumes spraying when wind drops below the limit",
+   "uppaal": "(Sprayer.Paused && wind < RESUME_WIND) --> Sprayer.Spraying",
+   "keywords": [
+    "sprayer",
+    "resumes",
+    "spraying",
+    "when",
+    "wind",
+    "drops",
+    "below",
+    "the",
+    "limit"
+   ],
+   "pattern": "conditional_response"
+  },
+  {
+   "id": "v2_c2",
+   "nl": "Balloon ascends above 100 m when a storm is detected",
+   "uppaal": "storm_detected --> Balloon.altitude > STORM_ALTITUDE",
+   "keywords": [
+    "balloon",
+    "ascends",
+    "above",
+    "100",
+    "when",
+    "storm",
+    "is",
+    "detected"
+   ],
+   "pattern": "conditional_response"
+  },
+  {
+   "id": "v2_q1",
+   "nl": "Printer can print again after it has been refilled",
+   "uppaal": "Printer.Refilling --> Printer.Printing",
+   "keywords": [
+    "printer",
+    "can",
+    "print",
+    "again",
+    "after",
+    "it",
+    "has",
+    "been",
+    "refilled"
+   ],
+   "pattern": "sequential_workflow"
+  },
+  {
+   "id": "v2_e1",
+   "nl": "At some point the robot has to reach the charger",
+   "uppaal": "A<> Robot.AtCharger",
+   "keywords": [
+    "at",
+    "some",
+    "point",
+    "the",
+    "robot",
+    "has",
+    "to",
+    "reach",
+    "the",
+    "charger"
+   ],
+   "pattern": "eventual_completion"
+  },
+  {
+   "id": "v2_u1",
+   "nl": "Always possible to reach the finished state",
+   "uppaal": "A<> Line.Finished",
+   "keywords": [
+    "always",
+    "possible",
+    "to",
+    "reach",
+    "the",
+    "finished",
+    "state"
+   ],
+   "pattern": "universal_reachability"
+  },
+  {
+   "id": "v2_t1",
+   "nl": "Boat returns to dock within 60 seconds when fuel is low",
+   "uppaal": "A[] Boat.fuel < LOW_FUEL imply ((Boat.ReturningToDock && Boat.dock_time <= DOCK_TIME_LIMIT) || Boat.Docked)",
+   "keywords": [
+    "boat",
+    "returns",
+    "to",
+    "dock",
+    "within",
+    "60",
+    "seconds",
+    "when",
+    "fuel",
+    "is",
+    "low"
+   ],
+   "pattern": "time_bounded_constraint"
+  },
+  {
+   "id": "v2_t2",
+   "nl": "Oven preheats for at least 5 minutes before baking",
+   "uppaal": "A[] Oven.Baking imply Oven.preheat_time >= PREHEAT_TIME",
+   "keywords": [
+    "oven",
+    "preheats",
+    "for",
+    "at",
+    "least",
+    "minutes",
+    "before",
+    "baking"
+   ],
+   "pattern": "time_bounded_constraint"
+  }
+ ]
+}

@@ -1,0 +1,565 @@
+{
+  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
+  "evaluation_date": "2026-11-26T09:14:40+00:00",
+  "scenario_id": "scenario_023",
+  "constraints": [
+    "Always possible for both to complete missions",
+    "RescueDrone returns to base within 20 seconds when battery < 10%"
+  ],
+  "gold_properties": [
+    {
+      "index": 0,
+      "text": "A<> (RescueDrone.Done && MedicBot.Done)"
+    },
+    {
+      "index": 1,
+      "text": "A[] RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging)"
+    }
+  ],
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "E<> (RescueDrone.Done && MedicBot.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses E<> (some path eventually reaches the state), whereas gold [0] uses A<> (all paths eventually reach it). These are different temporal operators, and E<> is the weaker claim."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (RescueDrone.battery < LOW_BATTERY imply RescueDrone.return_time <= RETURN_LIMIT)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property drops the location conditions (ReturningToBase or Charging) that gold [1] requires. In Charging the battery is still below 10 while return_time keeps growing past 20, so the generated property is violated in states where the gold property holds."
+          }
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> (RescueDrone.Done && MedicBot.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "(RescueDrone.battery < LOW_BATTERY) --> (RescueDrone.ReturningToBase)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated leads-to property only asks that low battery is eventually followed by ReturningToBase. Gold [1] is an A[] invariant requiring that whenever battery is low the drone is in ReturningToBase with return_time <= RETURN_LIMIT, or in Charging; the operator and the conditions both differ."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> (RescueDrone.Done and MedicBot.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] ((RescueDrone.battery < LOW_BATTERY) imply (RescueDrone.ReturningToBase or RescueDrone.Charging or RescueDrone.Done))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "weaker"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property omits the return_time <= RETURN_LIMIT bound and also allows RescueDrone.Done as an acceptable state. It is therefore a weaker, different requirement from gold [1]."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "E<> (RescueDrone.Done && MedicBot.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses E<> (some path eventually reaches the state), whereas gold [0] uses A<> (all paths eventually reach it). These are different temporal operators, and E<> is the weaker claim."
+          }
+        },
+        {
+          "index": 1,
+          "text": "RescueDrone.battery < LOW_BATTERY --> (RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (-->), which is a liveness requirement, whereas gold [1] is an A[] safety invariant. It also drops the Charging disjunct, so it expresses a different requirement."
+          }
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "E<> (RescueDrone.Done && MedicBot.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses E<> (some path eventually reaches the state), whereas gold [0] uses A<> (all paths eventually reach it). These are different temporal operators, and E<> is the weaker claim."
+          }
+        },
+        {
+          "index": 1,
+          "text": "RescueDrone.battery < LOW_BATTERY --> RescueDrone.ReturningToBase",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (-->) liveness property and drops both the return_time <= RETURN_LIMIT bound and the Charging alternative. Gold [1] is an A[] invariant requiring that, whenever battery is low, the drone is either returning within the time limit or charging, so the two state different requirements."
+          }
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "E<> RescueDrone.Done and MedicBot.Done",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses E<> (some path reaches both Done), while gold [0] uses A<>, which requires every path to eventually reach both Done. These are different temporal operators, so the requirements differ."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (RescueDrone.battery < LOW_BATTERY imply RescueDrone.ReturningToBase)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property omits the Charging disjunct. Battery is only reset to 100 when the drone leaves Charging, so it stays below LOW_BATTERY while in Charging. The generated property is therefore strictly stronger than gold [1], and false where gold [1] holds."
+          }
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "E<> (RescueDrone.Done && MedicBot.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses E<> (some path eventually reaches the state), whereas gold [0] uses A<> (all paths eventually reach it). These are different temporal operators, and E<> is the weaker claim."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (RescueDrone.ReturningToBase imply RescueDrone.return_time <= RETURN_LIMIT)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property only says the return-time bound holds whenever the drone is in ReturningToBase, which the location invariant already guarantees. It drops the gold [1] requirement that a battery level below LOW_BATTERY forces the drone to be ReturningToBase or Charging, so it is a much weaker property."
+          }
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "E<> (RescueDrone.Done && MedicBot.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses E<> (some path eventually reaches the state), whereas gold [0] uses A<> (all paths eventually reach it). These are different temporal operators, and E<> is the weaker claim."
+          }
+        },
+        {
+          "index": 1,
+          "text": "(RescueDrone.battery < LOW_BATTERY && RescueDrone.ReturningToBase) --> (RescueDrone.Charging && RescueDrone.return_time <= RETURN_LIMIT)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (-->) property requiring eventual arrival at Charging. Gold [1] is an A[] invariant stating that low battery implies being in ReturningToBase within the time limit or in Charging. The two have different temporal operators and express different requirements."
+          }
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "E<> (RescueDrone.Done && MedicBot.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses E<> (some path eventually reaches the state), whereas gold [0] uses A<> (all paths eventually reach it). These are different temporal operators, and E<> is the weaker claim."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (RescueDrone.ReturningToBase imply RescueDrone.return_time <= RETURN_LIMIT)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property only says the return-time bound holds whenever the drone is in ReturningToBase, which the location invariant already guarantees. It drops the gold [1] requirement that a battery level below LOW_BATTERY forces the drone to be ReturningToBase or Charging, so it is a much weaker property."
+          }
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "E<> (RescueDrone.Done && MedicBot.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses E<> (some path eventually reaches the state), whereas gold [0] uses A<> (all paths eventually reach it). These are different temporal operators, and E<> is the weaker claim."
+          }
+        },
+        {
+          "index": 1,
+          "text": "RescueDrone.battery < LOW_BATTERY --> RescueDrone.ReturningToBase",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (-->) liveness property and drops both the return_time <= RETURN_LIMIT bound and the Charging alternative. Gold [1] is an A[] invariant requiring that, whenever battery is low, the drone is either returning within the time limit or charging, so the two state different requirements."
+          }
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "E<> (RescueDrone.Done and MedicBot.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses E<> (some path reaches both Done), whereas gold [0] uses A<> (all paths eventually reach both Done). These are different operators, and E<> is the weaker requirement."
+          }
+        },
+        {
+          "index": 1,
+          "text": "RescueDrone.battery < LOW_BATTERY --> RescueDrone.ReturningToBase",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (-->) liveness property and drops both the return_time <= RETURN_LIMIT bound and the Charging alternative. Gold [1] is an A[] invariant requiring that, whenever battery is low, the drone is either returning within the time limit or charging, so the two state different requirements."
+          }
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "E<> (RescueDrone.Done and MedicBot.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses E<> (some path reaches both Done), whereas gold [0] uses A<> (all paths eventually reach both Done). These are different operators, and E<> is the weaker requirement."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (RescueDrone.ReturningToBase imply RescueDrone.return_time <= RETURN_LIMIT)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property only says the return-time bound holds whenever the drone is in ReturningToBase, which the location invariant already guarantees. It drops the gold [1] requirement that a battery level below LOW_BATTERY forces the drone to be ReturningToBase or Charging, so it is a much weaker property."
+          }
+        }
+      ],
+      "gold_covered": []
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: meters, seconds
+const int NUM_BEAMS = 2;
+const int LIFT_TIME = 10;
+const int WELD_TIME = 8;
+const int DELIVER_TIME = 6;
+const int NUM_DELIVERIES = 2;
+const int MAX_RADIUS = 50;
+const int CRANE_SPACING = 60;    // distance between CraneA and CraneB
+
+int cranes_done = 0;
+int beams_welded = 0;
+int delivery_turn = 1;           // which DeliveryAMR may deliver
+int deliveries1 = 0, deliveries2 = 0;
+
+broadcast chan all_beams_welded;
+// urgent broadcast with no receivers: makes an edge fire as soon as its data guard holds
+urgent broadcast chan asap;</declaration>
+	<template>
+		<name>CraneA</name>
+		<declaration>clock x;</declaration>
+		<location id="id0" x="0" y="-120">
+			<name x="-10" y="-154">Lifting</name>
+			<label kind="invariant" x="-10" y="-103">x &lt;= LIFT_TIME</label>
+		</location>
+		<location id="id1" x="0" y="120">
+			<name x="-10" y="86">Done</name>
+		</location>
+		<init ref="id0"/>
+		<transition id="id2">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="guard" x="6" y="0">x &gt;= 5</label>
+			<label kind="assignment" x="6" y="17">cranes_done++</label>
+		</transition>
+	</template>
+	<template>
+		<name>CraneB</name>
+		<declaration>clock x;</declaration>
+		<location id="id3" x="0" y="-120">
+			<name x="-10" y="-154">Lifting</name>
+			<label kind="invariant" x="-10" y="-103">x &lt;= LIFT_TIME</label>
+		</location>
+		<location id="id4" x="0" y="120">
+			<name x="-10" y="86">Done</name>
+		</location>
+		<init ref="id3"/>
+		<transition id="id5">
+			<source ref="id3"/>
+			<target ref="id4"/>
+			<label kind="guard" x="6" y="0">x &gt;= 5</label>
+			<label kind="assignment" x="6" y="17">cranes_done++</label>
+		</transition>
+	</template>
+	<template>
+		<name>WelderBot</name>
+		<declaration>clock y;</declaration>
+		<location id="id6" x="0" y="-120">
+			<name x="-10" y="-154">WaitingForCranes</name>
+		</location>
+		<location id="id7" x="104" y="60">
+			<name x="94" y="26">Welding</name>
+			<label kind="invariant" x="94" y="77">y &lt;= WELD_TIME</label>
+		</location>
+		<location id="id8" x="-104" y="60">
+			<name x="-114" y="26">AllBeamsWelded</name>
+		</location>
+		<init ref="id6"/>
+		<transition id="id9">
+			<source ref="id6"/>
+			<target ref="id7"/>
+			<label kind="guard" x="58" y="-30">cranes_done == 2</label>
+			<label kind="synchronisation" x="58" y="-13">asap!</label>
+			<label kind="assignment" x="58" y="4">y = 0</label>
+		</transition>
+		<transition id="id10">
+			<source ref="id7"/>
+			<target ref="id7"/>
+			<label kind="guard" x="154" y="93">y &gt;= 4 &amp;&amp; beams_welded + 1 &lt; NUM_BEAMS</label>
+			<label kind="assignment" x="154" y="110">beams_welded++, y = 0</label>
+			<nail x="164" y="52"/>
+			<nail x="154" y="93"/>
+		</transition>
+		<transition id="id11">
+			<source ref="id7"/>
+			<target ref="id8"/>
+			<label kind="guard" x="6" y="60">y &gt;= 4 &amp;&amp; beams_welded + 1 == NUM_BEAMS</label>
+			<label kind="synchronisation" x="6" y="77">all_beams_welded!</label>
+			<label kind="assignment" x="6" y="94">beams_welded++</label>
+		</transition>
+	</template>
+	<template>
+		<name>MonitorDrone</name>
+		<declaration>clock w;
+int dist_to_crane_a = 30, dist_to_crane_b = 30;</declaration>
+		<location id="id12" x="0" y="-120">
+			<name x="-10" y="-154">Monitoring</name>
+			<label kind="invariant" x="-10" y="-103">w &lt;= 5</label>
+		</location>
+		<location id="id13" x="0" y="120">
+			<name x="-10" y="86">ReportSent</name>
+		</location>
+		<init ref="id12"/>
+		<transition id="id14">
+			<source ref="id12"/>
+			<target ref="id12"/>
+			<label kind="select" x="3" y="-180">p : int[0, 6]</label>
+			<label kind="guard" x="3" y="-163">w &gt;= 2 &amp;&amp; p * 10 &lt;= MAX_RADIUS &amp;&amp; CRANE_SPACING - p * 10 &lt;= MAX_RADIUS</label>
+			<label kind="assignment" x="3" y="-146">dist_to_crane_a = p * 10, dist_to_crane_b = CRANE_SPACING - p * 10, w = 0</label>
+			<nail x="-36" y="-168"/>
+			<nail x="3" y="-180"/>
+		</transition>
+		<transition id="id15">
+			<source ref="id12"/>
+			<target ref="id13"/>
+			<label kind="synchronisation" x="6" y="0">all_beams_welded?</label>
+		</transition>
+	</template>
+	<template>
+		<name>DeliveryAMR1</name>
+		<declaration>clock d;</declaration>
+		<location id="id16" x="0" y="-120">
+			<name x="-10" y="-154">WaitingTurn</name>
+		</location>
+		<location id="id17" x="104" y="60">
+			<name x="94" y="26">Delivering</name>
+			<label kind="invariant" x="94" y="77">d &lt;= DELIVER_TIME</label>
+		</location>
+		<location id="id18" x="-104" y="60">
+			<name x="-114" y="26">Finished</name>
+		</location>
+		<init ref="id16"/>
+		<transition id="id19">
+			<source ref="id16"/>
+			<target ref="id17"/>
+			<label kind="guard" x="58" y="-30">delivery_turn == 1</label>
+			<label kind="synchronisation" x="58" y="-13">asap!</label>
+			<label kind="assignment" x="58" y="4">d = 0</label>
+		</transition>
+		<transition id="id20">
+			<source ref="id17"/>
+			<target ref="id16"/>
+			<label kind="guard" x="58" y="-30">d &gt;= 3 &amp;&amp; deliveries1 + 1 &lt; NUM_DELIVERIES</label>
+			<label kind="assignment" x="58" y="-13">deliveries1++, delivery_turn = (deliveries2 == NUM_DELIVERIES ? 1 : 2)</label>
+		</transition>
+		<transition id="id21">
+			<source ref="id17"/>
+			<target ref="id18"/>
+			<label kind="guard" x="6" y="60">d &gt;= 3 &amp;&amp; deliveries1 + 1 == NUM_DELIVERIES</label>
+			<label kind="assignment" x="6" y="77">deliveries1++, delivery_turn = 2</label>
+		</transition>
+	</template>
+	<template>
+		<name>DeliveryAMR2</name>
+		<declaration>clock d;</declaration>
+		<location id="id22" x="0" y="-120">
+			<name x="-10" y="-154">WaitingTurn</name>
+		</location>
+		<location id="id23" x="104" y="60">
+			<name x="94" y="26">Delivering</name>
+			<label kind="invariant" x="94" y="77">d &lt;= DELIVER_TIME</label>
+		</location>
+		<location id="id24" x="-104" y="60">
+			<name x="-114" y="26">Finished</name>
+		</location>
+		<init ref="id22"/>
+		<transition id="id25">
+			<source ref="id22"/>
+			<target ref="id23"/>
+			<label kind="guard" x="58" y="-30">delivery_turn == 2</label>
+			<label kind="synchronisation" x="58" y="-13">asap!</label>
+			<label kind="assignment" x="58" y="4">d = 0</label>
+		</transition>
+		<transition id="id26">
+			<source ref="id23"/>
+			<target ref="id22"/>
+			<label kind="guard" x="58" y="-30">d &gt;= 3 &amp;&amp; deliveries2 + 1 &lt; NUM_DELIVERIES</label>
+			<label kind="assignment" x="58" y="-13">deliveries2++, delivery_turn = (deliveries1 == NUM_DELIVERIES ? 2 : 1)</label>
+		</transition>
+		<transition id="id27">
+			<source ref="id23"/>
+			<target ref="id24"/>
+			<label kind="guard" x="6" y="60">d &gt;= 3 &amp;&amp; deliveries2 + 1 == NUM_DELIVERIES</label>
+			<label kind="assignment" x="6" y="77">deliveries2++, delivery_turn = 1</label>
+		</transition>
+	</template>
+	<system>system CraneA, CraneB, WelderBot, MonitorDrone, DeliveryAMR1, DeliveryAMR2;</system>
+	<queries>
+		<option key="--diagnostic" value="0"/>
+		<query>
+			<formula>A[] WelderBot.Welding imply (CraneA.Done &amp;&amp; CraneB.Done)</formula>
+			<comment>WelderBot starts only after CraneA and CraneB finish lifting</comment>
+		</query>
+		<query>
+			<formula>A[] (MonitorDrone.dist_to_crane_a &lt;= MAX_RADIUS &amp;&amp; MonitorDrone.dist_to_crane_b &lt;= MAX_RADIUS)</formula>
+			<comment>MonitorDrone must remain within 50 m radius of both cranes</comment>
+		</query>
+		<query>
+			<formula>A[] not (DeliveryAMR1.Delivering &amp;&amp; DeliveryAMR2.Delivering)</formula>
+			<comment>DeliveryAMR1 and DeliveryAMR2 alternate deliveries (mutual exclusion)</comment>
+		</query>
+		<query>
+			<formula>A&lt;&gt; (beams_welded == NUM_BEAMS &amp;&amp; MonitorDrone.ReportSent)</formula>
+			<comment>Eventually all beams welded and MonitorDrone reports completion</comment>
+		</query>
+	</queries>
+</nta>

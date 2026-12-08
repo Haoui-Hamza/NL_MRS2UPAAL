@@ -1,0 +1,178 @@
+{
+  "id": "scenario_040",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A[] (pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE imply CleanBot.Paused)",
+        "A[] (debris_full imply (CleanBot.ReturningToDepot or CleanBot.AtDepot or CleanBot.ResumingRoute or CleanBot.Cleaning or CleanBot.AllRoutesCleaned or CleanBot.Sheltering))",
+        "A[] (CleanBot.ResumingRoute imply load == 0)",
+        "A[] (rain_intensity > MAX_RAIN imply (CleanBot.MovingToShelter or CleanBot.Sheltering or CleanBot.AtDepot))",
+        "A[] (rain_intensity > MAX_RAIN imply (CleanBot.Sheltering or CleanBot.MovingToShelter or CleanBot.AtDepot))",
+        "A<> CleanBot.AllRoutesCleaned"
+      ],
+      "timing": 4.114899635314941,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "A[] (pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE imply CleanBot.Paused)",
+        "A[] (CleanBot.debris_full imply CleanBot.ReturningToDepot)",
+        "CleanBot.AtDepot --> CleanBot.ResumingRoute",
+        "A[] (rain_intensity > MAX_RAIN imply CleanBot.Sheltering)",
+        "A[] (rain_intensity > MAX_RAIN imply CleanBot.Sheltering)",
+        "A<> CleanBot.AllRoutesCleaned"
+      ],
+      "timing": 1.8567943572998047,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A[] (pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE imply CleanBot.Paused)",
+        "A[] (CleanBot.debris_full imply (CleanBot.ReturningToDepot or CleanBot.AtDepot))",
+        "(CleanBot.AtDepot and !CleanBot.debris_full) --> CleanBot.ResumingRoute",
+        "A[] (rain_intensity > MAX_RAIN imply (CleanBot.MovingToShelter or CleanBot.Sheltering))",
+        "A[] (CleanBot.Sheltering imply rain_intensity > MAX_RAIN)",
+        "A<> CleanBot.AllRoutesCleaned"
+      ],
+      "timing": 3.414297342300415,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE --> CleanBot.Paused",
+        "debris_full --> CleanBot.ReturningToDepot",
+        "CleanBot.AtDepot && debris_full == false --> CleanBot.ResumingRoute",
+        "rain_intensity > MAX_RAIN --> CleanBot.Sheltering",
+        "A[] (rain_intensity > MAX_RAIN imply CleanBot.Sheltering)",
+        "A<> CleanBot.AllRoutesCleaned"
+      ],
+      "timing": 20.383822679519653,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE --> CleanBot.Paused",
+        "debris_full --> CleanBot.ReturningToDepot",
+        "AtDepot --> CleanBot.ResumingRoute",
+        "rain_intensity > MAX_RAIN --> CleanBot.Sheltering",
+        "A[] (CleanBot.Sheltering imply rain_intensity > MAX_RAIN)",
+        "A<> AllRoutesCleaned"
+      ],
+      "timing": 67.96801686286926,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "A[] (CleanBot.Paused imply pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE)",
+        "A[] (CleanBot.ReturningToDepot imply debris_full)",
+        "CleanBot.AtDepot --> CleanBot.ResumingRoute",
+        "A[] (CleanBot.MovingToShelter imply rain_intensity > MAX_RAIN)",
+        "A[] (CleanBot.Sheltering imply rain_intensity > MAX_RAIN)",
+        "A<> CleanBot.AllRoutesCleaned"
+      ],
+      "timing": 1.8226165771484375,
+      "tokens": 3881
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "A[] (pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE imply CleanBot.Paused)",
+        "CleanBot.debris_full --> CleanBot.AtDepot",
+        "CleanBot.AtDepot --> CleanBot.ResumingRoute",
+        "A[] (rain_intensity > MAX_RAIN imply !CleanBot.Cleaning)",
+        "A[] (rain_intensity > MAX_RAIN imply CleanBot.Sheltering)",
+        "A<> CleanBot.AllRoutesCleaned"
+      ],
+      "timing": 133.00666332244873,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE --> CleanBot.Paused",
+        "CleanBot.debris_full --> CleanBot.AtDepot",
+        "CleanBot.AtDepot --> CleanBot.ResumingRoute",
+        "rain_intensity > MAX_RAIN --> (CleanBot.MovingToShelter || CleanBot.Sheltering)",
+        "rain_intensity > MAX_RAIN --> CleanBot.Sheltering",
+        "A<> CleanBot.AllRoutesCleaned"
+      ],
+      "timing": 37.32585787773132,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE imply CleanBot.Paused)",
+        "CleanBot.debris_full --> CleanBot.AtDepot",
+        "CleanBot.AtDepot --> CleanBot.Cleaning",
+        "A[] (rain_intensity > MAX_RAIN imply !CleanBot.Cleaning)",
+        "A[] (rain_intensity > MAX_RAIN imply CleanBot.Sheltering)",
+        "A<> CleanBot.AllRoutesCleaned"
+      ],
+      "timing": 11.029767751693726,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "A[] (pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE imply CleanBot.Paused)",
+        "CleanBot.debris_full --> CleanBot.AtDepot",
+        "CleanBot.AtDepot --> CleanBot.Cleaning",
+        "rain_intensity > MAX_RAIN --> CleanBot.SHELTERING",
+        "rain_intensity > MAX_RAIN --> CleanBot.SHELTERING",
+        "A<> CleanBot.AllRoutesCleaned"
+      ],
+      "timing": 4.468680381774902,
+      "tokens": 4313
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "Pedestrians.Near --> CleanBot.Paused",
+        "A[] (CleanBot.debris_full imply (CleanBot.ReturningToDepot or CleanBot.AtDepot or CleanBot.Sheltering))",
+        "CleanBot.AtDepot --> CleanBot.ResumingRoute",
+        "A[] (rain_intensity > MAX_RAIN imply !(CleanBot.Cleaning or CleanBot.ReturningToDepot or CleanBot.ResumingRoute))",
+        "rain_intensity > MAX_RAIN --> CleanBot.Sheltering",
+        "A<> CleanBot.AllRoutesCleaned"
+      ],
+      "timing": 29.487404823303223,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE --> CleanBot.Paused",
+        "CleanBot.debris_full --> CleanBot.ReturningToDepot",
+        "CleanBot.AtDepot --> CleanBot.ResumingRoute",
+        "A[] (rain_intensity > MAX_RAIN imply not CleanBot.Cleaning)",
+        "rain_intensity > MAX_RAIN --> CleanBot.Sheltering",
+        "A<> CleanBot.AllRoutesCleaned"
+      ],
+      "timing": 41.03754281997681,
+      "tokens": 0
+    }
+  ]
+}

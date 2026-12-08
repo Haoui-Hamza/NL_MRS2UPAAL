@@ -1,0 +1,2201 @@
+{
+  "id": "scenario_030",
+  "domain": "disaster_response",
+  "prompt": "A drone maps the disaster area, two search robots locate survivors, a medical robot delivers aid, and a transport AMR carries victims to safety. SearchRobots must not enter overlapping zones. MedicalBot waits for confirmation from at least one SearchRobot before starting aid delivery. TransportAMR operates only after MedicalBot finishes. It must always be possible to reach a state where all survivors are rescued.",
+  "robots": [
+    "SurveyDrone",
+    "SearchBot1",
+    "SearchBot2",
+    "MedicalBot",
+    "TransportAMR"
+  ],
+  "constraints": [
+    "SearchBot1 and SearchBot2 must not enter overlapping zones",
+    "MedicalBot delivers aid only after confirmation from at least one SearchBot",
+    "TransportAMR starts only after MedicalBot finishes aid delivery",
+    "Always possible to reach a state where all survivors are rescued"
+  ],
+  "reference_properties": [
+    "A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)",
+    "A[] MedicalBot.DeliveringAid imply survivors_found > 0",
+    "A[] TransportAMR.Transporting imply MedicalBot.Done",
+    "A<> survivors_rescued == TOTAL_SURVIVORS"
+  ],
+  "uppaal_model": "scenario_030.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "SearchBot1 and SearchBot2 must not enter overlapping zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.9351458549499512,
+            "tokens": 1910,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\", \"cannot\", \"must not\", \"prohibited\"],\n  \"cues\": [\"must not\", \"overlapping zones\"],\n  \"trigger_text/response_text\": \"SearchBot1 and SearchBot2 must not enter overlapping zones\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.3171045780181885,
+            "tokens": 3060,
+            "prompt_chars": 10354,
+            "raw_text": "{\n  \"query\": \"A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)\",\n  \"explanation\": \"This query ensures that SearchBot1 and SearchBot2 are never in the Searching state in overlapping zones simultaneously. The condition checks that both bots are in the Searching location and have claimed the same zone, which is prohibited by the constraint.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[] not(...)\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)",
+              "explanation": "This query ensures that SearchBot1 and SearchBot2 are never in the Searching state in overlapping zones simultaneously. The condition checks that both bots are in the Searching location and have claimed the same zone, which is prohibited by the constraint.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[] not(...)"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)"
+          },
+          "total_time": 2.2885992527008057,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "MedicalBot delivers aid only after confirmation from at least one SearchBot",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1269721984863281,
+            "tokens": 1901,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\"],\n  \"cues\": [\"only after\"],\n  \"trigger_text\": \"confirmation from at least one SearchBot\",\n  \"response_text\": \"MedicalBot delivers aid\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.9040277004241943,
+            "tokens": 3699,
+            "prompt_chars": 12834,
+            "raw_text": "{\n  \"query\": \"A[] MedicalBot.DeliveringAid imply (SearchBot1.Done || SearchBot2.Done)\",\n  \"explanation\": \"The constraint specifies that the MedicalBot can deliver aid only after confirmation from at least one SearchBot. In the UPPAAL model, this is represented by the MedicalBot being in the 'DeliveringAid' location, which should only occur if at least one SearchBot has completed its task, represented by the 'Done' location of either SearchBot1 or SearchBot2. The query uses the 'imply' operator to enforce that whenever MedicalBot is delivering aid, at least one SearchBot must be in the 'Done' state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] MedicalBot.DeliveringAid imply (SearchBot1.Done || SearchBot2.Done)",
+              "explanation": "The constraint specifies that the MedicalBot can deliver aid only after confirmation from at least one SearchBot. In the UPPAAL model, this is represented by the MedicalBot being in the 'DeliveringAid' location, which should only occur if at least one SearchBot has completed its task, represented by the 'Done' location of either SearchBot1 or SearchBot2. The query uses the 'imply' operator to enforce that whenever MedicalBot is delivering aid, at least one SearchBot must be in the 'Done' state.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] MedicalBot.DeliveringAid imply (SearchBot1.Done || SearchBot2.Done)"
+          },
+          "total_time": 3.066927909851074,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "TransportAMR starts only after MedicalBot finishes aid delivery",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.4252140522003174,
+            "tokens": 1915,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts after\", \"finishes\"],\n  \"cues\": [\"only after\", \"starts\", \"after\", \"finishes\"],\n  \"trigger_text\": \"MedicalBot finishes aid delivery\",\n  \"response_text\": \"TransportAMR starts\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.3053226470947266,
+            "tokens": 3707,
+            "prompt_chars": 12882,
+            "raw_text": "{\n  \"query\": \"A[] TransportAMR.Transporting imply MedicalBot.Done\",\n  \"explanation\": \"The constraint specifies that TransportAMR starts only after MedicalBot finishes aid delivery. In the UPPAAL model, 'TransportAMR starts' corresponds to the 'Transporting' location of the TransportAMR process, and 'MedicalBot finishes aid delivery' corresponds to the 'Done' location of the MedicalBot process. According to the safety_immediate_response pattern, we use the A[] (condition imply required_state) template to express that whenever TransportAMR is in the 'Transporting' state, MedicalBot must be in the 'Done' state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] TransportAMR.Transporting imply MedicalBot.Done",
+              "explanation": "The constraint specifies that TransportAMR starts only after MedicalBot finishes aid delivery. In the UPPAAL model, 'TransportAMR starts' corresponds to the 'Transporting' location of the TransportAMR process, and 'MedicalBot finishes aid delivery' corresponds to the 'Done' location of the MedicalBot process. According to the safety_immediate_response pattern, we use the A[] (condition imply required_state) template to express that whenever TransportAMR is in the 'Transporting' state, MedicalBot must be in the 'Done' state.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TransportAMR.Transporting imply MedicalBot.Done"
+          },
+          "total_time": 3.7720894813537598,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always possible to reach a state where all survivors are rescued",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.9805598258972168,
+            "tokens": 1923,
+            "raw_text": "{\n  \"pattern\": \"universal_reachability\",\n  \"keywords\": [\"always possible\", \"eventually\", \"must eventually\", \"all paths\", \"guaranteed reachable\"],\n  \"cues\": [\"always possible\", \"eventually\", \"must\", \"reach\"],\n  \"trigger_text/response_text\": \"always possible to reach a state where all survivors are rescued\"\n}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.455045461654663,
+            "tokens": 3053,
+            "prompt_chars": 10361,
+            "raw_text": "{\n  \"query\": \"A<> TransportAMR.Waiting\",\n  \"explanation\": \"The constraint specifies that it must always be possible to reach a state where all survivors are rescued. In the UPPAAL model, the TransportAMR process transitions to the Waiting location after all survivors have been rescued. Therefore, the query checks if it is always possible to eventually reach the TransportAMR.Waiting location, which implies that all survivors have been rescued.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"universal_reachability\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> TransportAMR.Waiting",
+              "explanation": "The constraint specifies that it must always be possible to reach a state where all survivors are rescued. In the UPPAAL model, the TransportAMR process transitions to the Waiting location after all survivors have been rescued. Therefore, the query checks if it is always possible to eventually reach the TransportAMR.Waiting location, which implies that all survivors have been rescued.",
+              "confidence": 0.85,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> TransportAMR.Waiting"
+          },
+          "total_time": 2.4701483249664307,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "SearchBot1 and SearchBot2 must not enter overlapping zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.927046298980713,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"must not\",\"overlapping zones\",\"enter\"],\"cues\":[\"must not\"],\"trigger_text\":\"SearchBot1 and SearchBot2 enter overlapping zones\",\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.7066972255706787,
+            "tokens": 0,
+            "prompt_chars": 10375,
+            "raw_text": "{\"query\":\"A[] not (SearchBot1.Searching && SearchBot2.Searching)\",\"explanation\":\"\\\"Enter overlapping zones\\\" is best approximated in this model by both search bots being in their respective Searching locations at the same time. The forbidden_state pattern says such a state must never occur, so we use a global safety property that rules out any reachable state where SearchBot1 is Searching while SearchBot2 is also Searching.\",\"confidence\":0.77,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A[] not (SearchBot1.Searching && SearchBot2.Searching)",
+              "explanation": "\"Enter overlapping zones\" is best approximated in this model by both search bots being in their respective Searching locations at the same time. The forbidden_state pattern says such a state must never occur, so we use a global safety property that rules out any reachable state where SearchBot1 is Searching while SearchBot2 is also Searching.",
+              "confidence": 0.77,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (SearchBot1.Searching && SearchBot2.Searching)"
+          },
+          "total_time": 4.675846815109253,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "MedicalBot delivers aid only after confirmation from at least one SearchBot",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.9165241718292236,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"delivers\",\"confirmation\",\"at least one\"],\"cues\":[\"only after\"],\"trigger_text\":\"MedicalBot delivers aid\",\"response_text\":\"confirmation from at least one SearchBot\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.5113348960876465,
+            "tokens": 0,
+            "prompt_chars": 12878,
+            "raw_text": "{\"query\":\"A[] MedicalBot.DeliveringAid imply survivors_found > 0\",\"explanation\":\"\\\"Delivers aid\\\" corresponds to MedicalBot being in location DeliveringAid. The model has no explicit per-SearchBot confirmation flag, but aid delivery is already guarded by survivors_aided < survivors_found, so any aid implies at least one survivor has been found by some SearchBot. We therefore require that whenever MedicalBot is delivering aid, the global counter survivors_found is strictly positive, representing confirmation from at least one SearchBot.\",\"confidence\":0.8,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] MedicalBot.DeliveringAid imply survivors_found > 0",
+              "explanation": "\"Delivers aid\" corresponds to MedicalBot being in location DeliveringAid. The model has no explicit per-SearchBot confirmation flag, but aid delivery is already guarded by survivors_aided < survivors_found, so any aid implies at least one survivor has been found by some SearchBot. We therefore require that whenever MedicalBot is delivering aid, the global counter survivors_found is strictly positive, representing confirmation from at least one SearchBot.",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] MedicalBot.DeliveringAid imply survivors_found > 0"
+          },
+          "total_time": 6.467479467391968,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "TransportAMR starts only after MedicalBot finishes aid delivery",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.724675178527832,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"starts only after\",\"only after\",\"finishes\"],\"cues\":[\"starts\",\"only after\",\"after\",\"finishes\"],\"trigger_text\":\"TransportAMR starts\",\"response_text\":\"MedicalBot finishes aid delivery\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.4730751514434814,
+            "tokens": 0,
+            "prompt_chars": 12887,
+            "raw_text": "{\"query\":\"A[] TransportAMR.Transporting imply MedicalBot.Done\",\"explanation\":\"The constraint says that TransportAMR may start operating only after MedicalBot has finished delivering aid. In the model, the active transport phase is location `TransportAMR.Transporting`, and MedicalBot\u2019s completed-aid state is `MedicalBot.Done`. Using the safety_immediate_response pattern for precedence, we require that whenever TransportAMR is in its working state, MedicalBot must already be in its done state: `A[] B_working imply A_done` becomes `A[] TransportAMR.Transporting imply MedicalBot.Done`. This forbids any state where TransportAMR is transporting while MedicalBot has not yet finished aid delivery.\",\"confidence\":0.93,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] TransportAMR.Transporting imply MedicalBot.Done",
+              "explanation": "The constraint says that TransportAMR may start operating only after MedicalBot has finished delivering aid. In the model, the active transport phase is location `TransportAMR.Transporting`, and MedicalBot\u2019s completed-aid state is `MedicalBot.Done`. Using the safety_immediate_response pattern for precedence, we require that whenever TransportAMR is in its working state, MedicalBot must already be in its done state: `A[] B_working imply A_done` becomes `A[] TransportAMR.Transporting imply MedicalBot.Done`. This forbids any state where TransportAMR is transporting while MedicalBot has not yet finished aid delivery.",
+              "confidence": 0.93,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TransportAMR.Transporting imply MedicalBot.Done"
+          },
+          "total_time": 5.239892482757568,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always possible to reach a state where all survivors are rescued",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8739335536956787,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"universal_reachability\",\"keywords\":[\"always possible\",\"reachable\",\"reach\",\"state\",\"survivors are rescued\"],\"cues\":[\"always possible\",\"reach\"],\"trigger_text\":null,\"response_text\":\"a state where all survivors are rescued\"}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.538466691970825,
+            "tokens": 0,
+            "prompt_chars": 10366,
+            "raw_text": "{\"query\":\"A<> survivors_rescued == TOTAL_SURVIVORS\",\"explanation\":\"The constraint says it must always be possible to reach a state where all survivors are rescued. In the model, survivors_rescued counts how many survivors have been transported, and TOTAL_SURVIVORS is the total to be rescued. The condition survivors_rescued == TOTAL_SURVIVORS therefore represents \\\"all survivors are rescued\\\". Using the universal reachability pattern A<> expresses that from every reachable state, it is guaranteed that the system can eventually reach such a state.\",\"confidence\":0.9,\"pattern_used\":\"universal_reachability\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> survivors_rescued == TOTAL_SURVIVORS",
+              "explanation": "The constraint says it must always be possible to reach a state where all survivors are rescued. In the model, survivors_rescued counts how many survivors have been transported, and TOTAL_SURVIVORS is the total to be rescued. The condition survivors_rescued == TOTAL_SURVIVORS therefore represents \"all survivors are rescued\". Using the universal reachability pattern A<> expresses that from every reachable state, it is guaranteed that the system can eventually reach such a state.",
+              "confidence": 0.9,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> survivors_rescued == TOTAL_SURVIVORS"
+          },
+          "total_time": 4.451013803482056,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "SearchBot1 and SearchBot2 must not enter overlapping zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.123760461807251,
+            "tokens": 2133,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"must not\", \"overlapping zones\", \"enter\"],\n  \"cues\": [\"must not\"],\n  \"trigger_text\": \"SearchBot1 and SearchBot2 enter overlapping zones\",\n  \"response_text\": null\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.1616172790527344,
+            "tokens": 3517,
+            "prompt_chars": 10375,
+            "raw_text": "```json\n{\n  \"query\": \"A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)\",\n  \"explanation\": \"The constraint states that SearchBot1 and SearchBot2 must not enter overlapping zones. This means they cannot simultaneously be in the Searching state (actively occupying a zone) while assigned to the same zone identifier. The forbidden_state pattern with A[] not (...) ensures this condition never occurs during system execution. The query checks that it is never the case that both robots are searching in the same zone.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)",
+              "explanation": "The constraint states that SearchBot1 and SearchBot2 must not enter overlapping zones. This means they cannot simultaneously be in the Searching state (actively occupying a zone) while assigned to the same zone identifier. The forbidden_state pattern with A[] not (...) ensures this condition never occurs during system execution. The query checks that it is never the case that both robots are searching in the same zone.",
+              "confidence": 0.92,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)"
+          },
+          "total_time": 3.325800657272339,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "MedicalBot delivers aid only after confirmation from at least one SearchBot",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.029005527496338,
+            "tokens": 2138,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"confirmation\", \"precedence\"],\n  \"cues\": [\"only after\", \"when\"],\n  \"trigger_text\": \"MedicalBot delivers aid\",\n  \"response_text\": \"at least one SearchBot has confirmed\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.961432933807373,
+            "tokens": 4269,
+            "prompt_chars": 12868,
+            "raw_text": "```json\n{\n  \"query\": \"A[] MedicalBot.DeliveringAid imply survivors_found >= 1\",\n  \"explanation\": \"The constraint 'MedicalBot delivers aid only after confirmation from at least one SearchBot' is a precedence requirement: MedicalBot's aid delivery activity must only occur after SearchBots have confirmed (found) survivors. This is a same-state invariant using the safety_immediate_response pattern. The left side (MedicalBot.DeliveringAid) is MedicalBot's working location where it actively delivers aid. The right side (survivors_found >= 1) represents the confirmation from at least one SearchBot\u2014when a SearchBot finds a survivor, it increments the survivors_found counter. The query ensures that whenever MedicalBot is in its DeliveringAid state, at least one survivor must have already been found by a SearchBot.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] MedicalBot.DeliveringAid imply survivors_found >= 1",
+              "explanation": "The constraint 'MedicalBot delivers aid only after confirmation from at least one SearchBot' is a precedence requirement: MedicalBot's aid delivery activity must only occur after SearchBots have confirmed (found) survivors. This is a same-state invariant using the safety_immediate_response pattern. The left side (MedicalBot.DeliveringAid) is MedicalBot's working location where it actively delivers aid. The right side (survivors_found >= 1) represents the confirmation from at least one SearchBot\u2014when a SearchBot finds a survivor, it increments the survivors_found counter. The query ensures that whenever MedicalBot is in its DeliveringAid state, at least one survivor must have already been found by a SearchBot.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] MedicalBot.DeliveringAid imply survivors_found >= 1"
+          },
+          "total_time": 4.0276689529418945,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "TransportAMR starts only after MedicalBot finishes aid delivery",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0749173164367676,
+            "tokens": 2139,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\", \"finishes\"],\n  \"cues\": [\"only after\", \"finishes\"],\n  \"trigger_text\": \"MedicalBot finishes aid delivery\",\n  \"response_text\": \"TransportAMR starts\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.7479591369628906,
+            "tokens": 4244,
+            "prompt_chars": 12854,
+            "raw_text": "```json\n{\n  \"query\": \"A[] TransportAMR.Transporting imply MedicalBot.Done\",\n  \"explanation\": \"This is a precedence constraint: 'TransportAMR starts only after MedicalBot finishes aid delivery'. The pattern safety_immediate_response with 'only after' / 'finishes' is a same-state requirement. TransportAMR must not be in its Transporting location unless MedicalBot has completed its aid delivery and reached the Done location. The left side of the implication is TransportAMR's working state (Transporting), and the right side is MedicalBot's completion state (Done). This ensures TransportAMR can only begin transporting when MedicalBot has finished delivering aid to all survivors.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] TransportAMR.Transporting imply MedicalBot.Done",
+              "explanation": "This is a precedence constraint: 'TransportAMR starts only after MedicalBot finishes aid delivery'. The pattern safety_immediate_response with 'only after' / 'finishes' is a same-state requirement. TransportAMR must not be in its Transporting location unless MedicalBot has completed its aid delivery and reached the Done location. The left side of the implication is TransportAMR's working state (Transporting), and the right side is MedicalBot's completion state (Done). This ensures TransportAMR can only begin transporting when MedicalBot has finished delivering aid to all survivors.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TransportAMR.Transporting imply MedicalBot.Done"
+          },
+          "total_time": 3.862818717956543,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always possible to reach a state where all survivors are rescued",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1507980823516846,
+            "tokens": 2131,
+            "raw_text": "```json\n{\n  \"pattern\": \"universal_reachability\",\n  \"keywords\": [\"always possible to reach\", \"all survivors rescued\"],\n  \"cues\": [\"always possible to reach\", \"must be able to reach\"],\n  \"trigger_text\": null,\n  \"response_text\": \"all survivors are rescued\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.3164119720458984,
+            "tokens": 3496,
+            "prompt_chars": 10349,
+            "raw_text": "```json\n{\n  \"query\": \"A<> (survivors_rescued == TOTAL_SURVIVORS)\",\n  \"explanation\": \"The constraint 'Always possible to reach a state where all survivors are rescued' matches the universal_reachability pattern. It expresses that from any state in the system, it must be possible to eventually reach a state where all survivors have been rescued. The target state is characterized by the global variable survivors_rescued equaling TOTAL_SURVIVORS (which is 2). The A<> operator ensures this state is reachable on all execution paths, capturing the 'always possible to reach' semantics of the constraint.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"universal_reachability\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> (survivors_rescued == TOTAL_SURVIVORS)",
+              "explanation": "The constraint 'Always possible to reach a state where all survivors are rescued' matches the universal_reachability pattern. It expresses that from any state in the system, it must be possible to eventually reach a state where all survivors have been rescued. The target state is characterized by the global variable survivors_rescued equaling TOTAL_SURVIVORS (which is 2). The A<> operator ensures this state is reachable on all execution paths, capturing the 'always possible to reach' semantics of the constraint.",
+              "confidence": 0.95,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (survivors_rescued == TOTAL_SURVIVORS)"
+          },
+          "total_time": 3.5066821575164795,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "SearchBot1 and SearchBot2 must not enter overlapping zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.5467143058776855,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"must not\",\"never\",\"enter\",\"overlapping zones\",\"SearchBot1\",\"SearchBot2\"],\"cues\":[\"must not\",\"never\"],\"trigger_text\":\"SearchBot1 and SearchBot2 enter overlapping zones\"}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.6195156574249268,
+            "tokens": 0,
+            "prompt_chars": 10443,
+            "raw_text": "{\"query\": \"A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)\", \"explanation\": \"The constraint forbids SearchBot1 and SearchBot2 from ever being in overlapping (i.e. the same) zone. In the model each SearchBot records its current zone in its template-local variable `zone` and performs the search while in the `Searching` location. The query therefore asserts that it is never the case that both robots are simultaneously searching and their zone indices are equal, matching the forbidden_state template A[] not (bad_state) with no extra conjuncts beyond the two robots being active in a shared zone.\", \"confidence\": 0.9, \"pattern_used\": \"forbidden_state\", \"operator_used\": [\"A[]\", \"not\"]}",
+            "uppaal_result": {
+              "query": "A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)",
+              "explanation": "The constraint forbids SearchBot1 and SearchBot2 from ever being in overlapping (i.e. the same) zone. In the model each SearchBot records its current zone in its template-local variable `zone` and performs the search while in the `Searching` location. The query therefore asserts that it is never the case that both robots are simultaneously searching and their zone indices are equal, matching the forbidden_state template A[] not (bad_state) with no extra conjuncts beyond the two robots being active in a shared zone.",
+              "confidence": 0.9,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)"
+          },
+          "total_time": 7.201232671737671,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "MedicalBot delivers aid only after confirmation from at least one SearchBot",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8274106979370117,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"delivers aid\",\"confirmation\",\"precondition\"],\"cues\":[\"only after\"],\"trigger_text\":\"confirmation from at least one SearchBot\",\"response_text\":\"MedicalBot delivers aid\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.078640937805176,
+            "tokens": 0,
+            "prompt_chars": 12882,
+            "raw_text": "{\"query\":\"A[] MedicalBot.DeliveringAid imply survivors_found > 0\",\"explanation\":\"The constraint is a precedence/safety requirement: MedicalBot may be in the DeliveringAid state only if at least one SearchBot has already produced a survivor confirmation. In the model, SearchBot1/SearchBot2 confirm a survivor by incrementing survivors_found, so 'at least one SearchBot has confirmed' is represented by survivors_found > 0. The query states that whenever MedicalBot is delivering aid, this confirmation condition must hold at the same time.\",\"confidence\":0.9,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] MedicalBot.DeliveringAid imply survivors_found > 0",
+              "explanation": "The constraint is a precedence/safety requirement: MedicalBot may be in the DeliveringAid state only if at least one SearchBot has already produced a survivor confirmation. In the model, SearchBot1/SearchBot2 confirm a survivor by incrementing survivors_found, so 'at least one SearchBot has confirmed' is represented by survivors_found > 0. The query states that whenever MedicalBot is delivering aid, this confirmation condition must hold at the same time.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] MedicalBot.DeliveringAid imply survivors_found > 0"
+          },
+          "total_time": 5.94105339050293,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "TransportAMR starts only after MedicalBot finishes aid delivery",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8116698265075684,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"starts only after\",\"finishes\",\"precedence\",\"start precondition\",\"only after\"],\"cues\":[\"only after\"],\"trigger_text\":\"MedicalBot finishes aid delivery\",\"response_text\":\"TransportAMR starts\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.9063832759857178,
+            "tokens": 0,
+            "prompt_chars": 12892,
+            "raw_text": "{\"query\": \"A[] TransportAMR.Transporting imply MedicalBot.Done\", \"explanation\": \"The constraint is a precedence/start precondition: TransportAMR may only begin its transport activity after MedicalBot has completed aid delivery. Following the safety_immediate_response pattern, the left side of the implication is TransportAMR's active state where it performs the restricted activity (Transporting), and the right side is MedicalBot's completed location (Done). Thus whenever TransportAMR is Transporting, MedicalBot must already be in Done, ensuring TransportAMR starts only after MedicalBot finishes aid delivery.\", \"confidence\": 0.95, \"pattern_used\": \"safety_immediate_response\", \"operator_used\": [\"A[]\", \"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] TransportAMR.Transporting imply MedicalBot.Done",
+              "explanation": "The constraint is a precedence/start precondition: TransportAMR may only begin its transport activity after MedicalBot has completed aid delivery. Following the safety_immediate_response pattern, the left side of the implication is TransportAMR's active state where it performs the restricted activity (Transporting), and the right side is MedicalBot's completed location (Done). Thus whenever TransportAMR is Transporting, MedicalBot must already be in Done, ensuring TransportAMR starts only after MedicalBot finishes aid delivery.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TransportAMR.Transporting imply MedicalBot.Done"
+          },
+          "total_time": 3.765110492706299,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always possible to reach a state where all survivors are rescued",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.5186762809753418,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"universal_reachability\", \"keywords\": [\"always possible to reach\", \"reach a state\", \"all survivors are rescued\", \"guaranteed reachable\"], \"cues\": [\"always possible\", \"reach\", \"eventually\"], \"trigger_text\": \"always possible to reach\", \"response_text\": \"all survivors are rescued\"}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.6036486625671387,
+            "tokens": 0,
+            "prompt_chars": 10403,
+            "raw_text": "{\"query\": \"A<> survivors_rescued == TOTAL_SURVIVORS\", \"explanation\": \"The constraint 'always possible to reach a state where all survivors are rescued' is a universal reachability (liveness) property, matched to the A<> template. The model tracks rescued survivors in the global counter survivors_rescued and the total in the constant TOTAL_SURVIVORS, so 'all survivors are rescued' is expressed as survivors_rescued == TOTAL_SURVIVORS. Hence A<> survivors_rescued == TOTAL_SURVIVORS asserts that along all paths the system must eventually reach the state where every survivor has been rescued.\", \"confidence\": 0.9, \"pattern_used\": \"universal_reachability\", \"operator_used\": [\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> survivors_rescued == TOTAL_SURVIVORS",
+              "explanation": "The constraint 'always possible to reach a state where all survivors are rescued' is a universal reachability (liveness) property, matched to the A<> template. The model tracks rescued survivors in the global counter survivors_rescued and the total in the constant TOTAL_SURVIVORS, so 'all survivors are rescued' is expressed as survivors_rescued == TOTAL_SURVIVORS. Hence A<> survivors_rescued == TOTAL_SURVIVORS asserts that along all paths the system must eventually reach the state where every survivor has been rescued.",
+              "confidence": 0.9,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> survivors_rescued == TOTAL_SURVIVORS"
+          },
+          "total_time": 3.1628212928771973,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "SearchBot1 and SearchBot2 must not enter overlapping zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.5335171222686768,
+            "tokens": 2880,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"must not\",\"overlapping zones\",\"SearchBot1\",\"SearchBot2\",\"never both in same zone\"],\"cues\":[\"must not\",\"never\"],\"trigger_text\":\"SearchBot1 and SearchBot2 enter overlapping zones\",\"response_text\":\"A[] not (SearchBot1 and SearchBot2 in overlapping zones)\"}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.452872037887573,
+            "tokens": 4922,
+            "prompt_chars": 10482,
+            "raw_text": "The model has no explicit \"overlapping zones\" notion. Each SearchBot has a local `zone` variable, and `zone_claimed` already prevents double-claiming. Overlap is best expressed as both bots being in the same zone while both are searching.\n\nBoth bots hold `zone = -1` initially and when Done, so equal zone values must be restricted to real zones. The decision rules say not to add extra conjuncts such as `zone >= 0`. To avoid a spurious match on -1, I use the Searching locations instead. This ties the query to the \"enter zones\" idea and is the natural state for an active zone. In Searching, zone is always at least 0, so no extra zone guard is needed.\n\nThe query is `A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)`.\n\nThis is the forbidden_state shape, `A[] not (bad_state)`, where the bad state is both bots searching the same zone.\n\n```json\n{\n  \"query\": \"A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)\",\n  \"explanation\": \"Forbidden-state pattern: the model has no explicit overlap notion, so overlapping zones is modelled as both SearchBots being in Searching with the same zone index. The query asserts this never happens. Requiring both to be in Searching avoids a false match on the idle value zone = -1.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\", \"not\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)",
+              "explanation": "Forbidden-state pattern: the model has no explicit overlap notion, so overlapping zones is modelled as both SearchBots being in Searching with the same zone index. The query asserts this never happens. Requiring both to be in Searching avoids a false match on the idle value zone = -1.",
+              "confidence": 0.8,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)"
+          },
+          "total_time": 6.0254600048065186,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "MedicalBot delivers aid only after confirmation from at least one SearchBot",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3231546878814697,
+            "tokens": 2860,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"delivers aid\",\"confirmation\",\"at least one SearchBot\",\"precedence\",\"start precondition\"],\"cues\":[\"only after\",\"after\"],\"trigger_text\":\"MedicalBot delivers aid\",\"response_text\":\"confirmation from at least one SearchBot has been received\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.668898820877075,
+            "tokens": 5544,
+            "prompt_chars": 12955,
+            "raw_text": "{\n  \"query\": \"A[] MedicalBot.DeliveringAid imply survivors_found > 0\",\n  \"explanation\": \"This is a precedence constraint, so it uses A[] with imply. The left side is MedicalBot.DeliveringAid, the location where the restricted activity happens. The model has no explicit confirmation location or flag. A SearchBot's confirmation is modelled by survivors_found being incremented when a SearchBot finishes searching a zone with a survivor, and MedicalBot only leaves WaitingForConfirmation when survivors_aided < survivors_found. So the right side is survivors_found > 0, meaning at least one SearchBot has confirmed a survivor.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] MedicalBot.DeliveringAid imply survivors_found > 0",
+              "explanation": "This is a precedence constraint, so it uses A[] with imply. The left side is MedicalBot.DeliveringAid, the location where the restricted activity happens. The model has no explicit confirmation location or flag. A SearchBot's confirmation is modelled by survivors_found being incremented when a SearchBot finishes searching a zone with a survivor, and MedicalBot only leaves WaitingForConfirmation when survivors_aided < survivors_found. So the right side is survivors_found > 0, meaning at least one SearchBot has confirmed a survivor.",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] MedicalBot.DeliveringAid imply survivors_found > 0"
+          },
+          "total_time": 4.045973300933838,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "TransportAMR starts only after MedicalBot finishes aid delivery",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.489011764526367,
+            "tokens": 2909,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\", \"finishes\", \"precedence\", \"start precondition\", \"TransportAMR\", \"MedicalBot\", \"aid delivery\"],\n  \"cues\": [\"only after\", \"starts\", \"finishes\"],\n  \"trigger_text\": \"TransportAMR starts (performs its restricted activity)\",\n  \"response_text\": \"MedicalBot has finished aid delivery (MedicalBot in its done state)\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.476074457168579,
+            "tokens": 5644,
+            "prompt_chars": 13016,
+            "raw_text": "{\n  \"query\": \"A[] TransportAMR.Transporting imply MedicalBot.Done\",\n  \"explanation\": \"This is a precedence (start precondition) constraint, so it takes the form A[] (B_active imply A_done). TransportAMR performs its restricted activity in the location Transporting, not in Waiting. MedicalBot's completed aid-delivery state is the location Done, which it enters after the last aid delivery. The query therefore says TransportAMR can be Transporting only when MedicalBot is already Done.\",\n  \"confidence\": 0.93,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] TransportAMR.Transporting imply MedicalBot.Done",
+              "explanation": "This is a precedence (start precondition) constraint, so it takes the form A[] (B_active imply A_done). TransportAMR performs its restricted activity in the location Transporting, not in Waiting. MedicalBot's completed aid-delivery state is the location Done, which it enters after the last aid delivery. The query therefore says TransportAMR can be Transporting only when MedicalBot is already Done.",
+              "confidence": 0.93,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TransportAMR.Transporting imply MedicalBot.Done"
+          },
+          "total_time": 6.008505344390869,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always possible to reach a state where all survivors are rescued",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.0048258304595947,
+            "tokens": 2849,
+            "raw_text": "{\n  \"pattern\": \"universal_reachability\",\n  \"keywords\": [\"always possible to reach\", \"all survivors rescued\", \"reach a state\", \"guaranteed reachable\"],\n  \"cues\": [\"always possible\", \"reach\"],\n  \"trigger_text\": null,\n  \"response_text\": \"all survivors are rescued\"\n}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.7002577781677246,
+            "tokens": 4507,
+            "prompt_chars": 10365,
+            "raw_text": "{\n  \"query\": \"A<> survivors_rescued == TOTAL_SURVIVORS\",\n  \"explanation\": \"The constraint 'always possible to reach a state where all survivors are rescued' maps to the universal_reachability pattern, whose template is A<> target_state. The target state is that all survivors are rescued. The model has no location for this, so it is expressed with the global counter survivors_rescued reaching the constant TOTAL_SURVIVORS. The query uses no nested temporal operators and adds no extra conjuncts.\",\n  \"confidence\": 0.88,\n  \"pattern_used\": \"universal_reachability\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> survivors_rescued == TOTAL_SURVIVORS",
+              "explanation": "The constraint 'always possible to reach a state where all survivors are rescued' maps to the universal_reachability pattern, whose template is A<> target_state. The target state is that all survivors are rescued. The model has no location for this, so it is expressed with the global counter survivors_rescued reaching the constant TOTAL_SURVIVORS. The query uses no nested temporal operators and adds no extra conjuncts.",
+              "confidence": 0.88,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> survivors_rescued == TOTAL_SURVIVORS"
+          },
+          "total_time": 3.747917413711548,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "SearchBot1 and SearchBot2 must not enter overlapping zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.138885021209717,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"must not\"],\n  \"cues\": [\"must\", \"not\"],\n  \"trigger_text\": null,\n  \"response_text\": null\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.547499179840088,
+            "tokens": 0,
+            "prompt_chars": 10303,
+            "raw_text": "{\n  \"query\": \"A[] not (SearchBot1.zone == SearchBot2.zone && SearchBot1.zone != -1)\",\n  \"explanation\": \"forbidden_state pattern directly encodes 'must not' as A[] not(bad_state) where bad_state is both bots having selected the same zone (overlapping zones), matching model variables and examples like A[] not(RobotA.position == RobotB.position)\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[] not\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (SearchBot1.zone == SearchBot2.zone && SearchBot1.zone != -1)",
+              "explanation": "forbidden_state pattern directly encodes 'must not' as A[] not(bad_state) where bad_state is both bots having selected the same zone (overlapping zones), matching model variables and examples like A[] not(RobotA.position == RobotB.position)",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[] not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (SearchBot1.zone == SearchBot2.zone && SearchBot1.zone != -1)"
+          },
+          "total_time": 9.728235006332397,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "MedicalBot delivers aid only after confirmation from at least one SearchBot",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.66797661781311,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"confirmation\"],\n  \"cues\": [\"only after\", \"after\"],\n  \"trigger_text\": \"confirmation from at least one SearchBot\",\n  \"response_text\": \"MedicalBot delivers aid\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.138400077819824,
+            "tokens": 0,
+            "prompt_chars": 12859,
+            "raw_text": "{\n  \"query\": \"A[] MedicalBot.DeliveringAid imply survivors_aided < survivors_found\",\n  \"explanation\": \"Precedence 'MedicalBot delivers aid only after confirmation' maps to A[] (MedicalBot's working location imply confirmation flag), where survivors_aided < survivors_found is the model's representation of confirmation from SearchBot(s).\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] MedicalBot.DeliveringAid imply survivors_aided < survivors_found",
+              "explanation": "Precedence 'MedicalBot delivers aid only after confirmation' maps to A[] (MedicalBot's working location imply confirmation flag), where survivors_aided < survivors_found is the model's representation of confirmation from SearchBot(s).",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] MedicalBot.DeliveringAid imply survivors_aided < survivors_found"
+          },
+          "total_time": 10.850689888000488,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "TransportAMR starts only after MedicalBot finishes aid delivery",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.154410123825073,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"after\", \"finishes\"],\n  \"cues\": [\"only after\", \"after\"],\n  \"trigger_text\": \"TransportAMR starts\",\n  \"response_text\": \"MedicalBot finishes aid delivery\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.601505756378174,
+            "tokens": 0,
+            "prompt_chars": 12856,
+            "raw_text": "{\n  \"query\": \"A[] TransportAMR.Transporting imply MedicalBot.Done\",\n  \"explanation\": \"Precedence constraint 'TransportAMR starts only after MedicalBot finishes aid delivery' maps to safety_immediate_response template A[] B_active imply A_done using TransportAMR's working location on left and MedicalBot's completed location on right.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] TransportAMR.Transporting imply MedicalBot.Done",
+              "explanation": "Precedence constraint 'TransportAMR starts only after MedicalBot finishes aid delivery' maps to safety_immediate_response template A[] B_active imply A_done using TransportAMR's working location on left and MedicalBot's completed location on right.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TransportAMR.Transporting imply MedicalBot.Done"
+          },
+          "total_time": 8.798018217086792,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always possible to reach a state where all survivors are rescued",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.696120023727417,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"universal_reachability\",\n  \"keywords\": [\"always possible to reach\"],\n  \"cues\": [\"always possible\", \"reach\"],\n  \"trigger_text\": \"Always possible to reach a state where all survivors are rescued\"\n}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.625978946685791,
+            "tokens": 0,
+            "prompt_chars": 10338,
+            "raw_text": "{\n  \"query\": \"A<> (survivors_rescued == TOTAL_SURVIVORS)\",\n  \"explanation\": \"universal_reachability pattern uses A<> target_state; constraint 'always possible to reach' a rescued state directly maps to A<> with the model predicate survivors_rescued == TOTAL_SURVIVORS\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"universal_reachability\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> (survivors_rescued == TOTAL_SURVIVORS)",
+              "explanation": "universal_reachability pattern uses A<> target_state; constraint 'always possible to reach' a rescued state directly maps to A<> with the model predicate survivors_rescued == TOTAL_SURVIVORS",
+              "confidence": 0.9,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (survivors_rescued == TOTAL_SURVIVORS)"
+          },
+          "total_time": 11.361752033233643,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "SearchBot1 and SearchBot2 must not enter overlapping zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.362046241760254,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\n    \"must not\"\n  ],\n  \"cues\": [\n    \"must not\"\n  ],\n  \"trigger_text\": null,\n  \"response_text\": null\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.493372678756714,
+            "tokens": 0,
+            "prompt_chars": 10300,
+            "raw_text": "```json\n{\n  \"query\": \"A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)\",\n  \"explanation\": \"The constraint states that 'SearchBot1 and SearchBot2 must not enter overlapping zones'. This is a safety property, meaning a specific 'bad state' must never be reached. The 'forbidden_state' pattern, with its A[] not (bad_state) template, is appropriate here. The 'bad state' is defined as both SearchBot1 and SearchBot2 simultaneously being in their 'Searching' location while holding the same value for their respective 'zone' variables. The model's design, specifically the use of the global 'zone_claimed' array and the guard '!zone_claimed[s]' on zone selection transitions, ensures that each zone can only be claimed by one SearchBot at a time, making it impossible for them to enter overlapping zones. Therefore, the query verifies this inherent safety property of the system.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)",
+              "explanation": "The constraint states that 'SearchBot1 and SearchBot2 must not enter overlapping zones'. This is a safety property, meaning a specific 'bad state' must never be reached. The 'forbidden_state' pattern, with its A[] not (bad_state) template, is appropriate here. The 'bad state' is defined as both SearchBot1 and SearchBot2 simultaneously being in their 'Searching' location while holding the same value for their respective 'zone' variables. The model's design, specifically the use of the global 'zone_claimed' array and the guard '!zone_claimed[s]' on zone selection transitions, ensures that each zone can only be claimed by one SearchBot at a time, making it impossible for them to enter overlapping zones. Therefore, the query verifies this inherent safety property of the system.",
+              "confidence": 0.95,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)"
+          },
+          "total_time": 12.896505355834961,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "MedicalBot delivers aid only after confirmation from at least one SearchBot",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.7064292430877686,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only after\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"confirmation from at least one SearchBot\",\n  \"response_text\": \"MedicalBot delivers aid\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.005116939544678,
+            "tokens": 0,
+            "prompt_chars": 12834,
+            "raw_text": "```json\n{\n  \"query\": \"A[] MedicalBot.DeliveringAid imply survivors_found > 0\",\n  \"explanation\": \"The constraint 'MedicalBot delivers aid only after confirmation from at least one SearchBot' is a precedence requirement, fitting the 'safety_immediate_response' pattern with the 'only after' keyword. The pattern dictates using `A[] (condition imply required_state)`. Here, 'B' is 'MedicalBot delivers aid' and 'A' is 'confirmation from at least one SearchBot'. Following the decision rule for precedence, the left side of `imply` is B's working location, which is `MedicalBot.DeliveringAid`. The right side is A's completed state or flag. 'Confirmation from at least one SearchBot' is represented by the global variable `survivors_found` being greater than 0, which is incremented by SearchBots when they find survivors. Therefore, if the MedicalBot is in the act of `DeliveringAid`, it must be true that at least one survivor has been found (`survivors_found > 0`).\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] MedicalBot.DeliveringAid imply survivors_found > 0",
+              "explanation": "The constraint 'MedicalBot delivers aid only after confirmation from at least one SearchBot' is a precedence requirement, fitting the 'safety_immediate_response' pattern with the 'only after' keyword. The pattern dictates using `A[] (condition imply required_state)`. Here, 'B' is 'MedicalBot delivers aid' and 'A' is 'confirmation from at least one SearchBot'. Following the decision rule for precedence, the left side of `imply` is B's working location, which is `MedicalBot.DeliveringAid`. The right side is A's completed state or flag. 'Confirmation from at least one SearchBot' is represented by the global variable `survivors_found` being greater than 0, which is incremented by SearchBots when they find survivors. Therefore, if the MedicalBot is in the act of `DeliveringAid`, it must be true that at least one survivor has been found (`survivors_found > 0`).",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] MedicalBot.DeliveringAid imply survivors_found > 0"
+          },
+          "total_time": 10.752338171005249,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "TransportAMR starts only after MedicalBot finishes aid delivery",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.7975897789001465,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only after\",\n    \"finishes\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"TransportAMR starts\",\n  \"response_text\": \"MedicalBot finishes aid delivery\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.131951332092285,
+            "tokens": 0,
+            "prompt_chars": 12835,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (TransportAMR.Transporting imply (survivors_aided == TOTAL_SURVIVORS))\",\n  \"explanation\": \"The constraint \\\"TransportAMR starts only after MedicalBot finishes aid delivery\\\" is a precedence constraint of the form 'B starts only after A finishes Y'. According to the `safety_immediate_response` pattern and its decision rules, such constraints are translated as `A[] B.DoingX imply A.Done`.\\n\\n1.  **Identify B.DoingX:** \\\"TransportAMR starts\\\" refers to `TransportAMR` being in its active `Transporting` state. Thus, `B.DoingX` is `TransportAMR.Transporting`.\\n2.  **Identify A.Done:** \\\"MedicalBot finishes aid delivery\\\" means that the MedicalBot has completed aid for all survivors. In the UPPAAL model, this condition is represented by the global variable `survivors_aided` reaching `TOTAL_SURVIVORS`. This acts as a 'completion flag' for MedicalBot's overall aid delivery task, as specified in the rules that 'A's side is A's completed location... or completion flag'.\\n\\nCombining these, the query states that it must *always* be true that if `TransportAMR` is in the `Transporting` state, then `survivors_aided` must equal `TOTAL_SURVIVORS`.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (TransportAMR.Transporting imply (survivors_aided == TOTAL_SURVIVORS))",
+              "explanation": "The constraint \"TransportAMR starts only after MedicalBot finishes aid delivery\" is a precedence constraint of the form 'B starts only after A finishes Y'. According to the `safety_immediate_response` pattern and its decision rules, such constraints are translated as `A[] B.DoingX imply A.Done`.\n\n1.  **Identify B.DoingX:** \"TransportAMR starts\" refers to `TransportAMR` being in its active `Transporting` state. Thus, `B.DoingX` is `TransportAMR.Transporting`.\n2.  **Identify A.Done:** \"MedicalBot finishes aid delivery\" means that the MedicalBot has completed aid for all survivors. In the UPPAAL model, this condition is represented by the global variable `survivors_aided` reaching `TOTAL_SURVIVORS`. This acts as a 'completion flag' for MedicalBot's overall aid delivery task, as specified in the rules that 'A's side is A's completed location... or completion flag'.\n\nCombining these, the query states that it must *always* be true that if `TransportAMR` is in the `Transporting` state, then `survivors_aided` must equal `TOTAL_SURVIVORS`.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (TransportAMR.Transporting imply (survivors_aided == TOTAL_SURVIVORS))"
+          },
+          "total_time": 15.969387769699097,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always possible to reach a state where all survivors are rescued",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.745581865310669,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"universal_reachability\",\n  \"keywords\": [\n    \"Always possible to reach\"\n  ],\n  \"cues\": [\n    \"Always\",\n    \"possible\",\n    \"reach\"\n  ],\n  \"trigger_text\": null,\n  \"response_text\": \"a state where all survivors are rescued\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.8936092853546143,
+            "tokens": 0,
+            "prompt_chars": 10316,
+            "raw_text": "```json\n{\n  \"query\": \"A<> (survivors_rescued == TOTAL_SURVIVORS)\",\n  \"explanation\": \"The constraint 'Always possible to reach a state where all survivors are rescued' directly maps to the 'universal_reachability' pattern, which uses the 'A<>' operator. 'A<>' checks if, from any reachable state, it is always possible to eventually reach the specified condition. The condition 'all survivors are rescued' is represented in the model by checking if the global variable 'survivors_rescued' equals the constant 'TOTAL_SURVIVORS'.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"universal_reachability\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> (survivors_rescued == TOTAL_SURVIVORS)",
+              "explanation": "The constraint 'Always possible to reach a state where all survivors are rescued' directly maps to the 'universal_reachability' pattern, which uses the 'A<>' operator. 'A<>' checks if, from any reachable state, it is always possible to eventually reach the specified condition. The condition 'all survivors are rescued' is represented in the model by checking if the global variable 'survivors_rescued' equals the constant 'TOTAL_SURVIVORS'.",
+              "confidence": 0.95,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (survivors_rescued == TOTAL_SURVIVORS)"
+          },
+          "total_time": 7.679727077484131,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "SearchBot1 and SearchBot2 must not enter overlapping zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.495108366012573,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"must not\",\"never\",\"prohibited\",\"cannot\",\"overlap\",\"overlapping zones\"],\"cues\":[\"must not\",\"never\",\"overlap\",\"enter\",\"zones\",\"and\"],\"trigger_text\":\"SearchBot1 and SearchBot2 in overlapping zones\",\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.697002410888672,
+            "tokens": 0,
+            "prompt_chars": 10452,
+            "raw_text": "{\"query\":\"A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)\",\"explanation\":\"Forbids the state where both SearchBot1 and SearchBot2 are simultaneously in their Searching locations and have the same zone value. This matches the natural-language constraint that the two search robots must not enter overlapping (i.e. identical) zones by checking their location and zone variables in the given model.\",\"confidence\":0.85,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\",\"&&\",\"==\"]}",
+            "uppaal_result": {
+              "query": "A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)",
+              "explanation": "Forbids the state where both SearchBot1 and SearchBot2 are simultaneously in their Searching locations and have the same zone value. This matches the natural-language constraint that the two search robots must not enter overlapping (i.e. identical) zones by checking their location and zone variables in the given model.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "&&",
+                "=="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)"
+          },
+          "total_time": 15.231832504272461,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "MedicalBot delivers aid only after confirmation from at least one SearchBot",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.890827417373657,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"only\",\"after\",\"confirmation\",\"at least one\",\"SearchBot\"],\"cues\":[\"only after\",\"only\",\"after\",\"at least one\",\"confirmation\"],\"trigger_text\":\"confirmation from at least one SearchBot\",\"response_text\":\"MedicalBot delivers aid\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.7545411586761475,
+            "tokens": 0,
+            "prompt_chars": 12941,
+            "raw_text": "{\"query\":\"A[] (MedicalBot.DeliveringAid imply survivors_found >= 1)\",\"explanation\":\"The property enforces that whenever MedicalBot is in its DeliveringAid location it must be because at least one SearchBot has confirmed a survivor. In the model survivors_found is incremented by SearchBot1 or SearchBot2 when they detect a survivor, so requiring survivors_found >= 1 captures \u201cconfirmation from at least one SearchBot.\u201d This is a safety (same-state) restriction: MedicalBot may deliver aid only when that confirmation already exists.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (MedicalBot.DeliveringAid imply survivors_found >= 1)",
+              "explanation": "The property enforces that whenever MedicalBot is in its DeliveringAid location it must be because at least one SearchBot has confirmed a survivor. In the model survivors_found is incremented by SearchBot1 or SearchBot2 when they detect a survivor, so requiring survivors_found >= 1 captures \u201cconfirmation from at least one SearchBot.\u201d This is a safety (same-state) restriction: MedicalBot may deliver aid only when that confirmation already exists.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (MedicalBot.DeliveringAid imply survivors_found >= 1)"
+          },
+          "total_time": 13.68217658996582,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "TransportAMR starts only after MedicalBot finishes aid delivery",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.640977621078491,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts\",\"finishes\",\"after\"],\"cues\":[\"only after\",\"starts\",\"after\",\"finishes\"],\"trigger_text\":\"TransportAMR starts\",\"response_text\":\"MedicalBot finishes aid delivery\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.224272012710571,
+            "tokens": 0,
+            "prompt_chars": 12888,
+            "raw_text": "{\"query\":\"A[] (TransportAMR.Transporting imply MedicalBot.Done)\",\"explanation\":\"Precedence constraint: whenever TransportAMR is in its Transporting location (i.e. TransportAMR has started transporting) MedicalBot must already have finished aid delivery and be in its Done location. This uses a global safety invariant (A[]) enforcing the immediate-response/precedence requirement (TransportAMR starts only after MedicalBot finishes).\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (TransportAMR.Transporting imply MedicalBot.Done)",
+              "explanation": "Precedence constraint: whenever TransportAMR is in its Transporting location (i.e. TransportAMR has started transporting) MedicalBot must already have finished aid delivery and be in its Done location. This uses a global safety invariant (A[]) enforcing the immediate-response/precedence requirement (TransportAMR starts only after MedicalBot finishes).",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (TransportAMR.Transporting imply MedicalBot.Done)"
+          },
+          "total_time": 19.89962148666382,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always possible to reach a state where all survivors are rescued",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.380095958709717,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"universal_reachability\",\"keywords\":[\"always possible\",\"reach\",\"guaranteed\",\"all\",\"survivors\",\"rescued\"],\"cues\":[\"always possible to reach\",\"always possible\",\"reach\",\"all survivors\",\"rescued\",\"possible\",\"guaranteed reachable\"],\"trigger_text\":null,\"response_text\":\"state where all survivors are rescued\"}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.844059467315674,
+            "tokens": 0,
+            "prompt_chars": 10454,
+            "raw_text": "{\"query\":\"A<> (survivors_rescued == TOTAL_SURVIVORS)\",\"explanation\":\"The requirement asks that it is always possible to eventually reach a state where all survivors are rescued. In the model the number of rescued survivors is tracked by the global variable survivors_rescued and the target count is TOTAL_SURVIVORS. The universal reachability operator A<> asserts that on all paths the system will eventually reach a state satisfying survivors_rescued == TOTAL_SURVIVORS, matching the natural-language constraint.\", \"confidence\":0.85, \"pattern_used\":\"universal_reachability\", \"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> (survivors_rescued == TOTAL_SURVIVORS)",
+              "explanation": "The requirement asks that it is always possible to eventually reach a state where all survivors are rescued. In the model the number of rescued survivors is tracked by the global variable survivors_rescued and the target count is TOTAL_SURVIVORS. The universal reachability operator A<> asserts that on all paths the system will eventually reach a state satisfying survivors_rescued == TOTAL_SURVIVORS, matching the natural-language constraint.",
+              "confidence": 0.85,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (survivors_rescued == TOTAL_SURVIVORS)"
+          },
+          "total_time": 14.262216567993164,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "SearchBot1 and SearchBot2 must not enter overlapping zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.9313371181488037,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"never\",\"cannot\",\"must not\"],\"cues\":[\"never\",\"cannot\",\"must not\",\"overlapping\",\"zones\",\"enter\"],\"trigger_text\":null,\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 27.64408278465271,
+            "tokens": 0,
+            "prompt_chars": 10371,
+            "raw_text": "{\"query\":\"A[] not (SearchBot1.zone == SearchBot2.zone && SearchBot1.zone != -1)\", \"explanation\":\"The bad_state is when both SearchBot1 and SearchBot2 have been assigned the same non-negative zone (i.e., they are in the same zone at the same time). The query asserts that this forbidden state never occurs: for all times (A[]), it is not the case that both bots share a zone.\", \"confidence\":0.85, \"pattern_used\":\"forbidden_state\", \"operator_used\":[\"A[]\",\"not\",\"==\",\"!=\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A[] not (SearchBot1.zone == SearchBot2.zone && SearchBot1.zone != -1)",
+              "explanation": "The bad_state is when both SearchBot1 and SearchBot2 have been assigned the same non-negative zone (i.e., they are in the same zone at the same time). The query asserts that this forbidden state never occurs: for all times (A[]), it is not the case that both bots share a zone.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "==",
+                "!=",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (SearchBot1.zone == SearchBot2.zone && SearchBot1.zone != -1)"
+          },
+          "total_time": 31.613648176193237,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "MedicalBot delivers aid only after confirmation from at least one SearchBot",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.51189923286438,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"after\",\"confirmation\",\"one or more SearchBot\",\"delivers aid\",\"only after\"],\"cues\":[\"only after\",\"after\",\"from\",\"at least\",\"one\"],\"trigger_text\":\"confirmation from at least one SearchBot\",\"response_text\":\"MedicalBot delivers aid\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 21.79159712791443,
+            "tokens": 0,
+            "prompt_chars": 11159,
+            "raw_text": "{\"query\":\"survivors_found > survivors_aided --> MedicalBot.DeliveringAid\",\"explanation\":\"The constraint says MedicalBot delivers aid only after confirmation from at least one SearchBot. In the model, a confirmation is effectively indicated by there being at least one survivor found that hasn't yet been aided, i.e., survivors_found > survivors_aided. This condition enables the transition from MedicalBot's WaitingForConfirmation to DeliveringAid (via the asap! broadcast), so the response (MedicalBot.DeliveringAid) occurs after the condition holds. The right-hand side is a time-taking state the system reaches as the aid is delivered.\",\"confidence\":0.85,\"pattern_used\":\"conditional_response\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "survivors_found > survivors_aided --> MedicalBot.DeliveringAid",
+              "explanation": "The constraint says MedicalBot delivers aid only after confirmation from at least one SearchBot. In the model, a confirmation is effectively indicated by there being at least one survivor found that hasn't yet been aided, i.e., survivors_found > survivors_aided. This condition enables the transition from MedicalBot's WaitingForConfirmation to DeliveringAid (via the asap! broadcast), so the response (MedicalBot.DeliveringAid) occurs after the condition holds. The right-hand side is a time-taking state the system reaches as the aid is delivered.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "survivors_found > survivors_aided --> MedicalBot.DeliveringAid"
+          },
+          "total_time": 28.34630274772644,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "TransportAMR starts only after MedicalBot finishes aid delivery",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.116138458251953,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts after\",\"finishes\",\"aid delivery\"],\"cues\":[\"only after\",\"finishes\",\"starts after\",\"aid delivery\"],\"trigger_text\":\"TransportAMR starts only after MedicalBot finishes aid delivery\",\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 19.756480932235718,
+            "tokens": 0,
+            "prompt_chars": 12927,
+            "raw_text": "{\"query\":\"A[] TransportAMR.Transporting imply MedicalBot.Done\",\"explanation\":\"Maps the constraint 'TransportAMR starts only after MedicalBot finishes aid delivery' to a safety property: whenever TransportAMR is in its Transporting state, MedicalBot must already be in the Done state. This follows the 'A[] B.doing imply A.Done' precedence pattern, with B = TransportAMR and A = MedicalBot.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] TransportAMR.Transporting imply MedicalBot.Done",
+              "explanation": "Maps the constraint 'TransportAMR starts only after MedicalBot finishes aid delivery' to a safety property: whenever TransportAMR is in its Transporting state, MedicalBot must already be in the Done state. This follows the 'A[] B.doing imply A.Done' precedence pattern, with B = TransportAMR and A = MedicalBot.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TransportAMR.Transporting imply MedicalBot.Done"
+          },
+          "total_time": 25.911933660507202,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always possible to reach a state where all survivors are rescued",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.025118112564087,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"universal_reachability\",\"keywords\":[\"all paths\",\"guaranteed reachable\",\"always possible\",\"every path allows\",\"must be able to reach\"],\"cues\":[\"all paths\",\"always possible\",\"every path allows\",\"reach\",\"to reach\"],\"trigger_text\":\"Always possible to reach\",\"response_text\":\"a state where all survivors are rescued\"}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.260037422180176,
+            "tokens": 0,
+            "prompt_chars": 10453,
+            "raw_text": "{\"query\":\"A<> (survivors_rescued == TOTAL_SURVIVORS)\",\"explanation\":\"The constraint 'Always possible to reach a state where all survivors are rescued' requires that from every possible execution path, eventually a state with survivors_rescued equal to TOTAL_SURVIVORS is reached. This is expressed in UPPAAL as a universal reachability property: A<> (survivors_rescued == TOTAL_SURVIVORS).\",\"confidence\":0.85,\"pattern_used\":\"universal_reachability\",\"operator_used\":[\"A<>\",\"survivors_rescued == TOTAL_SURVIVORS\"]}",
+            "uppaal_result": {
+              "query": "A<> (survivors_rescued == TOTAL_SURVIVORS)",
+              "explanation": "The constraint 'Always possible to reach a state where all survivors are rescued' requires that from every possible execution path, eventually a state with survivors_rescued equal to TOTAL_SURVIVORS is reached. This is expressed in UPPAAL as a universal reachability property: A<> (survivors_rescued == TOTAL_SURVIVORS).",
+              "confidence": 0.85,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>",
+                "survivors_rescued == TOTAL_SURVIVORS"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (survivors_rescued == TOTAL_SURVIVORS)"
+          },
+          "total_time": 18.323424577713013,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "SearchBot1 and SearchBot2 must not enter overlapping zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.853431224822998,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\n    \"must not\"\n  ],\n  \"cues\": [\n    \"must\",\n    \"not\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 15.562998294830322,
+            "tokens": 0,
+            "prompt_chars": 10303,
+            "raw_text": "```json\n{\n  \"query\": \"A[] not (SearchBot1.zone == SearchBot2.zone and SearchBot1.zone != -1)\",\n  \"explanation\": \"The constraint is a safety property stating that SearchBot1 and SearchBot2 must never be in the same zone. In the UPPAAL model, the `zone` variable within each SearchBot template represents its assigned search area, with `-1` meaning no zone is assigned. The forbidden state is when both bots' `zone` variables are equal and are not `-1`. The query `A[] not (...)` verifies that this state is never reachable throughout any execution.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\n    \"A[]\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not (SearchBot1.zone == SearchBot2.zone and SearchBot1.zone != -1)",
+              "explanation": "The constraint is a safety property stating that SearchBot1 and SearchBot2 must never be in the same zone. In the UPPAAL model, the `zone` variable within each SearchBot template represents its assigned search area, with `-1` meaning no zone is assigned. The forbidden state is when both bots' `zone` variables are equal and are not `-1`. The query `A[] not (...)` verifies that this state is never reachable throughout any execution.",
+              "confidence": 0.95,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (SearchBot1.zone == SearchBot2.zone and SearchBot1.zone != -1)"
+          },
+          "total_time": 24.45893406867981,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "MedicalBot delivers aid only after confirmation from at least one SearchBot",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.907878875732422,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"delivers aid\",\n    \"only after\",\n    \"confirmation\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"MedicalBot delivers aid\",\n  \"response_text\": \"confirmation from at least one SearchBot\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.949372291564941,
+            "tokens": 0,
+            "prompt_chars": 12866,
+            "raw_text": "```json\n{\n  \"query\": \"A[] MedicalBot.DeliveringAid imply survivors_found > 0\",\n  \"explanation\": \"This query enforces a safety property using the A[] (globally) operator. It states that whenever the 'MedicalBot' process is in its 'DeliveringAid' location, it must be the case that the global variable 'survivors_found' is greater than 0. This directly translates the constraint that aid delivery can only happen after a confirmation from a SearchBot (a survivor being found), as finding a survivor is the event that increments the 'survivors_found' counter.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] MedicalBot.DeliveringAid imply survivors_found > 0",
+              "explanation": "This query enforces a safety property using the A[] (globally) operator. It states that whenever the 'MedicalBot' process is in its 'DeliveringAid' location, it must be the case that the global variable 'survivors_found' is greater than 0. This directly translates the constraint that aid delivery can only happen after a confirmation from a SearchBot (a survivor being found), as finding a survivor is the event that increments the 'survivors_found' counter.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] MedicalBot.DeliveringAid imply survivors_found > 0"
+          },
+          "total_time": 21.89901041984558,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "TransportAMR starts only after MedicalBot finishes aid delivery",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.892897605895996,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"starts after\",\n    \"only after\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"TransportAMR starts\",\n  \"response_text\": \"MedicalBot finishes aid delivery\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.052736043930054,
+            "tokens": 0,
+            "prompt_chars": 12826,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (TransportAMR.Transporting imply MedicalBot.Done)\",\n  \"explanation\": \"The constraint \\\"TransportAMR starts only after MedicalBot finishes aid delivery\\\" is a safety property defining a precondition. It states that at any moment in time, if the TransportAMR is in its active state (`Transporting`), it must be the case that the MedicalBot has already reached its finished state (`Done`). This is captured by the `A[] (condition imply required_state)` template, which is the standard way to model precedence. The condition `TransportAMR.Transporting` represents \\\"TransportAMR starts\\\", and the required state `MedicalBot.Done` represents \\\"MedicalBot finishes aid delivery\\\".\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (TransportAMR.Transporting imply MedicalBot.Done)",
+              "explanation": "The constraint \"TransportAMR starts only after MedicalBot finishes aid delivery\" is a safety property defining a precondition. It states that at any moment in time, if the TransportAMR is in its active state (`Transporting`), it must be the case that the MedicalBot has already reached its finished state (`Done`). This is captured by the `A[] (condition imply required_state)` template, which is the standard way to model precedence. The condition `TransportAMR.Transporting` represents \"TransportAMR starts\", and the required state `MedicalBot.Done` represents \"MedicalBot finishes aid delivery\".",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (TransportAMR.Transporting imply MedicalBot.Done)"
+          },
+          "total_time": 20.98677659034729,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always possible to reach a state where all survivors are rescued",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 14.91032361984253,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"universal_reachability\",\n  \"keywords\": \"Always possible to reach\",\n  \"cues\": [\n    \"always possible\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.568478584289551,
+            "tokens": 0,
+            "prompt_chars": 10265,
+            "raw_text": "```json\n{\n  \"query\": \"A<> survivors_rescued == TOTAL_SURVIVORS\",\n  \"explanation\": \"The constraint \\\"Always possible to reach\\\" corresponds to the UPPAAL temporal logic operator A<>, which means 'for all paths, it is eventually possible to reach'. The state 'all survivors are rescued' is represented in the model when the global variable 'survivors_rescued' becomes equal to the constant 'TOTAL_SURVIVORS'. Therefore, the query checks if, from any state, the system will always eventually reach a state where this condition is true.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"universal_reachability\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> survivors_rescued == TOTAL_SURVIVORS",
+              "explanation": "The constraint \"Always possible to reach\" corresponds to the UPPAAL temporal logic operator A<>, which means 'for all paths, it is eventually possible to reach'. The state 'all survivors are rescued' is represented in the model when the global variable 'survivors_rescued' becomes equal to the constant 'TOTAL_SURVIVORS'. Therefore, the query checks if, from any state, the system will always eventually reach a state where this condition is true.",
+              "confidence": 0.95,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> survivors_rescued == TOTAL_SURVIVORS"
+          },
+          "total_time": 22.51627206802368,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "SearchBot1 and SearchBot2 must not enter overlapping zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.732088327407837,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": \"must not\",\n  \"cues\": [\"must not\"],\n  \"trigger_text\": null,\n  \"response_text\": null\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 50.68124842643738,
+            "tokens": 0,
+            "prompt_chars": 10296,
+            "raw_text": "{\n  \"query\": \"A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)\",\n  \"explanation\": \"The constraint uses 'must not' to forbid SearchBot1 and SearchBot2 from entering overlapping zones (same zone value). This matches the forbidden_state pattern using template A[] not (bad_state), where bad_state combines the Searching locations (best representing 'enter' per model) with equal zones, consistent with examples like A[] not (RobotA.position == RobotB.position) and A[] not (Robot.charging && Robot.moving). No extra conditions beyond the constraint were added.\",\n  \"confidence\": 0.7,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\", \"not\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)",
+              "explanation": "The constraint uses 'must not' to forbid SearchBot1 and SearchBot2 from entering overlapping zones (same zone value). This matches the forbidden_state pattern using template A[] not (bad_state), where bad_state combines the Searching locations (best representing 'enter' per model) with equal zones, consistent with examples like A[] not (RobotA.position == RobotB.position) and A[] not (Robot.charging && Robot.moving). No extra conditions beyond the constraint were added.",
+              "confidence": 0.7,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)"
+          },
+          "total_time": 62.45462131500244,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "MedicalBot delivers aid only after confirmation from at least one SearchBot",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 13.27197003364563,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"before\"],\n  \"cues\": [\"only after\", \"after\"],\n  \"confidence\": 80\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.55960726737976,
+            "tokens": 0,
+            "prompt_chars": 12807,
+            "raw_text": "{\n  \"query\": \"A[] (MedicalBot.DeliveringAid imply survivors_found > 0)\",\n  \"explanation\": \"This is a precedence constraint (MedicalBot delivers aid only after SearchBot confirmation via finding a survivor). Per the safety_immediate_response pattern and decision rules, it uses A[] B.Doing imply A.Done where B.Doing is the MedicalBot activity location DeliveringAid and A.Done is the confirmation state represented by the survivors_found variable incremented by SearchBots.\",\n  \"confidence\": 0.75,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (MedicalBot.DeliveringAid imply survivors_found > 0)",
+              "explanation": "This is a precedence constraint (MedicalBot delivers aid only after SearchBot confirmation via finding a survivor). Per the safety_immediate_response pattern and decision rules, it uses A[] B.Doing imply A.Done where B.Doing is the MedicalBot activity location DeliveringAid and A.Done is the confirmation state represented by the survivors_found variable incremented by SearchBots.",
+              "confidence": 0.75,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (MedicalBot.DeliveringAid imply survivors_found > 0)"
+          },
+          "total_time": 24.871976852416992,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "TransportAMR starts only after MedicalBot finishes aid delivery",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.231632709503174,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\", \"finishes\"],\n  \"cues\": [\"only after\", \"after\", \"starts\", \"finishes\"],\n  \"trigger_text\": \"TransportAMR starts\",\n  \"response_text\": \"MedicalBot finishes aid delivery\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.491307973861694,
+            "tokens": 0,
+            "prompt_chars": 12873,
+            "raw_text": "{\n  \"query\": \"A[] (TransportAMR.Transporting imply MedicalBot.Done)\",\n  \"explanation\": \"This matches the safety_immediate_response pattern for precedence (B starts only after A finishes). TransportAMR.Transporting is the working location where the restricted activity occurs (never its Waiting location); MedicalBot.Done is the completed state after aid delivery. The A[] (p imply q) form ensures the condition holds at the same time, as specified in the decision rules and similar example A[] Painter.Painting imply Sander.Done.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (TransportAMR.Transporting imply MedicalBot.Done)",
+              "explanation": "This matches the safety_immediate_response pattern for precedence (B starts only after A finishes). TransportAMR.Transporting is the working location where the restricted activity occurs (never its Waiting location); MedicalBot.Done is the completed state after aid delivery. The A[] (p imply q) form ensures the condition holds at the same time, as specified in the decision rules and similar example A[] Painter.Painting imply Sander.Done.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (TransportAMR.Transporting imply MedicalBot.Done)"
+          },
+          "total_time": 15.765175342559814,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always possible to reach a state where all survivors are rescued",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 13.126804828643799,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"universal_reachability\",\n  \"keywords\": \"always possible to reach\",\n  \"cues\": [\"always possible\", \"reach\"],\n  \"trigger_text\": \"a state where all survivors are rescued\"\n}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 15.192357778549194,
+            "tokens": 0,
+            "prompt_chars": 10309,
+            "raw_text": "{\n  \"query\": \"A<>(survivors_rescued == TOTAL_SURVIVORS)\",\n  \"explanation\": \"The NL constraint matches the universal_reachability pattern per the keywords 'always possible to reach' and trigger 'a state where all survivors are rescued'. This is expressed using the A<> operator on the target condition survivors_rescued == TOTAL_SURVIVORS, which directly represents the rescued state using model globals without adding extraneous conjuncts.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"universal_reachability\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<>(survivors_rescued == TOTAL_SURVIVORS)",
+              "explanation": "The NL constraint matches the universal_reachability pattern per the keywords 'always possible to reach' and trigger 'a state where all survivors are rescued'. This is expressed using the A<> operator on the target condition survivors_rescued == TOTAL_SURVIVORS, which directly represents the rescued state using model globals without adding extraneous conjuncts.",
+              "confidence": 0.8,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<>(survivors_rescued == TOTAL_SURVIVORS)"
+          },
+          "total_time": 28.359137535095215,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "SearchBot1 and SearchBot2 must not enter overlapping zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 22.786983251571655,
+            "tokens": 2437,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"must not\", \"enter\", \"overlapping zones\"],\n  \"cues\": [\"must not\", \"overlapping\", \"zones\"],\n  \"trigger_text\": \"SearchBot1 and SearchBot2 enter overlapping zones\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 61.18933463096619,
+            "tokens": 4707,
+            "prompt_chars": 10399,
+            "raw_text": "{\n  \"query\": \"A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)\",\n  \"explanation\": \"The forbidden state is both search bots being in the Searching location, which represents having entered a zone, while their local zone variables are equal. In this model, equal zone values are the only representation of overlapping zones.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\n    \"A[]\",\n    \"not\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)",
+              "explanation": "The forbidden state is both search bots being in the Searching location, which represents having entered a zone, while their local zone variables are equal. In this model, equal zone values are the only representation of overlapping zones.",
+              "confidence": 0.92,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)"
+          },
+          "total_time": 84.02333784103394,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "MedicalBot delivers aid only after confirmation from at least one SearchBot",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 28.092102527618408,
+            "tokens": 2289,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"after\", \"confirmation\", \"delivers aid\"],\n  \"cues\": [\"only after\", \"after\", \"confirmation\", \"delivers aid\"],\n  \"trigger_text\": \"confirmation from at least one SearchBot\",\n  \"response_text\": \"MedicalBot delivers aid\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 52.89447283744812,
+            "tokens": 4981,
+            "prompt_chars": 12932,
+            "raw_text": "{\n  \"query\": \"A[] MedicalBot.DeliveringAid imply survivors_found >= 1\",\n  \"explanation\": \"MedicalBot.DeliveringAid is the state where MedicalBot is delivering aid. In the model, confirmation from at least one SearchBot is represented by the global counter survivors_found being at least 1. The safety invariant requires that whenever MedicalBot is in DeliveringAid, that confirmation condition already holds.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] MedicalBot.DeliveringAid imply survivors_found >= 1",
+              "explanation": "MedicalBot.DeliveringAid is the state where MedicalBot is delivering aid. In the model, confirmation from at least one SearchBot is represented by the global counter survivors_found being at least 1. The safety invariant requires that whenever MedicalBot is in DeliveringAid, that confirmation condition already holds.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] MedicalBot.DeliveringAid imply survivors_found >= 1"
+          },
+          "total_time": 81.03169870376587,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "TransportAMR starts only after MedicalBot finishes aid delivery",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 26.37731122970581,
+            "tokens": 2494,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts\", \"finishes\", \"aid delivery\"],\n  \"cues\": [\"only after\", \"starts\", \"finishes\", \"after\"],\n  \"trigger_text\": \"TransportAMR starts\",\n  \"response_text\": \"MedicalBot finishes aid delivery\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 32.0435049533844,
+            "tokens": 4565,
+            "prompt_chars": 12895,
+            "raw_text": "{\n  \"query\": \"A[] TransportAMR.Transporting imply MedicalBot.Done\",\n  \"explanation\": \"The constraint is a precedence/safety requirement: TransportAMR may be active in its transport activity only if MedicalBot has already finished aid delivery. In the model, TransportAMR's active state is Transporting, and MedicalBot's completed aid-delivery state is Done. Therefore, whenever TransportAMR is in Transporting, MedicalBot must be in Done.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] TransportAMR.Transporting imply MedicalBot.Done",
+              "explanation": "The constraint is a precedence/safety requirement: TransportAMR may be active in its transport activity only if MedicalBot has already finished aid delivery. In the model, TransportAMR's active state is Transporting, and MedicalBot's completed aid-delivery state is Done. Therefore, whenever TransportAMR is in Transporting, MedicalBot must be in Done.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TransportAMR.Transporting imply MedicalBot.Done"
+          },
+          "total_time": 58.4640736579895,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always possible to reach a state where all survivors are rescued",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 24.205018281936646,
+            "tokens": 2453,
+            "raw_text": "{\n  \"pattern\": \"universal_reachability\",\n  \"keywords\": [\n    \"always possible\",\n    \"possible to reach\",\n    \"all survivors are rescued\"\n  ],\n  \"cues\": [\n    \"always\",\n    \"possible\",\n    \"reach\",\n    \"state\",\n    \"all survivors\",\n    \"rescued\"\n  ]\n}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 50.00690150260925,
+            "tokens": 4322,
+            "prompt_chars": 10359,
+            "raw_text": "{\n  \"query\": \"A<> survivors_rescued == TOTAL_SURVIVORS\",\n  \"explanation\": \"The constraint asks for universal reachability of the state in which every survivor has been rescued. In the model, this state is represented by the global condition survivors_rescued == TOTAL_SURVIVORS, so A<> checks that on all execution paths this state is eventually reachable.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"universal_reachability\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> survivors_rescued == TOTAL_SURVIVORS",
+              "explanation": "The constraint asks for universal reachability of the state in which every survivor has been rescued. In the model, this state is represented by the global condition survivors_rescued == TOTAL_SURVIVORS, so A<> checks that on all execution paths this state is eventually reachable.",
+              "confidence": 0.95,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> survivors_rescued == TOTAL_SURVIVORS"
+          },
+          "total_time": 74.25682735443115,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

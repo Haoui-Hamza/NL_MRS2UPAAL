@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: meters, seconds
+const int MIN_OBSTACLE_DISTANCE = 3;
+const int SENSE_RANGE = 10;
+const int INSPECT_TIME = 60;
+const int RETURN_TIME = 20;</declaration>
+	<template>
+		<name>UAV</name>
+		<declaration>clock x, y;
+int distance_to_obstacle = SENSE_RANGE;</declaration>
+		<location id="id0" x="0" y="-120">
+			<name x="-10" y="-154">Ready</name>
+			<label kind="invariant" x="-10" y="-103">x &lt;= 5</label>
+		</location>
+		<location id="id1" x="114" y="-37">
+			<name x="104" y="-71">Inspecting</name>
+			<label kind="invariant" x="104" y="-20">x &lt;= INSPECT_TIME</label>
+		</location>
+		<location id="id2" x="71" y="97">
+			<name x="61" y="63">Avoiding</name>
+			<label kind="invariant" x="61" y="114">y &lt;= 3</label>
+		</location>
+		<location id="id3" x="-71" y="97">
+			<name x="-81" y="63">Returning</name>
+			<label kind="invariant" x="-81" y="114">x &lt;= RETURN_TIME</label>
+		</location>
+		<location id="id4" x="-114" y="-37">
+			<name x="-124" y="-71">AtBase</name>
+		</location>
+		<init ref="id0"/>
+		<transition id="id5">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="guard" x="63" y="-79">x &gt;= 1</label>
+			<label kind="assignment" x="63" y="-62">x = 0, y = 0</label>
+		</transition>
+		<transition id="id6">
+			<source ref="id1"/>
+			<target ref="id1"/>
+			<label kind="guard" x="172" y="-53">y &gt;= 1 &amp;&amp; distance_to_obstacle - 1 &gt;= MIN_OBSTACLE_DISTANCE</label>
+			<label kind="assignment" x="172" y="-36">distance_to_obstacle = distance_to_obstacle - 1, y = 0</label>
+			<nail x="148" y="-86"/>
+			<nail x="172" y="-53"/>
+		</transition>
+		<transition id="id7">
+			<source ref="id1"/>
+			<target ref="id1"/>
+			<label kind="guard" x="194" y="-9">y &gt;= 1 &amp;&amp; distance_to_obstacle &lt; SENSE_RANGE</label>
+			<label kind="assignment" x="194" y="8">distance_to_obstacle = distance_to_obstacle + 1, y = 0</label>
+			<nail x="193" y="-67"/>
+			<nail x="194" y="-9"/>
+		</transition>
+		<transition id="id8">
+			<source ref="id1"/>
+			<target ref="id2"/>
+			<label kind="guard" x="98" y="30">distance_to_obstacle == MIN_OBSTACLE_DISTANCE</label>
+			<label kind="assignment" x="98" y="47">y = 0</label>
+		</transition>
+		<transition id="id9">
+			<source ref="id2"/>
+			<target ref="id1"/>
+			<label kind="guard" x="98" y="30">y &gt;= 1 &amp;&amp; x &lt; INSPECT_TIME</label>
+			<label kind="assignment" x="98" y="47">distance_to_obstacle = SENSE_RANGE, y = 0</label>
+		</transition>
+		<transition id="id10">
+			<source ref="id2"/>
+			<target ref="id3"/>
+			<label kind="guard" x="6" y="97">y &gt;= 1 &amp;&amp; x &gt;= INSPECT_TIME</label>
+			<label kind="assignment" x="6" y="114">distance_to_obstacle = SENSE_RANGE, x = 0</label>
+		</transition>
+		<transition id="id11">
+			<source ref="id1"/>
+			<target ref="id3"/>
+			<label kind="guard" x="27" y="30">x &gt;= INSPECT_TIME</label>
+			<label kind="assignment" x="27" y="47">x = 0</label>
+		</transition>
+		<transition id="id12">
+			<source ref="id3"/>
+			<target ref="id4"/>
+			<label kind="guard" x="-87" y="30">x &gt;= 5</label>
+		</transition>
+	</template>
+	<system>system UAV;</system>
+	<queries>
+		<option key="--diagnostic" value="0"/>
+		<query>
+			<formula>A[] UAV.distance_to_obstacle &gt;= MIN_OBSTACLE_DISTANCE</formula>
+			<comment>UAV must maintain a safe distance of 3 meters from obstacles</comment>
+		</query>
+		<query>
+			<formula>A&lt;&gt; UAV.AtBase</formula>
+			<comment>UAV must eventually return to base</comment>
+		</query>
+	</queries>
+</nta>

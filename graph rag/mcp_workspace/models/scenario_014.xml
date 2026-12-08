@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: vibration in 0.1 g (50 = 5.0 g), time in seconds
+const int MAX_VIBRATION = 50;
+const int INSPECT_TIME = 30;
+const int REPAIR_TIME = 20;
+
+int vibration = 10;
+
+broadcast chan vibration_high, vibration_normal;
+chan inspection_done;</declaration>
+	<template>
+		<name>InspectionDrone</name>
+		<declaration>clock x;</declaration>
+		<location id="id0" x="0" y="-120">
+			<name x="-10" y="-154">Inspecting</name>
+			<label kind="invariant" x="-10" y="-103">x &lt;= INSPECT_TIME</label>
+		</location>
+		<location id="id1" x="104" y="60">
+			<name x="94" y="26">Stopped</name>
+		</location>
+		<location id="id2" x="-104" y="60">
+			<name x="-114" y="26">Done</name>
+		</location>
+		<init ref="id0" />
+		<transition id="id3">
+			<source ref="id0" />
+			<target ref="id2" />
+			<label kind="guard" x="-46" y="-30">x &gt;= 10</label>
+			<label kind="synchronisation" x="-46" y="-13">inspection_done!</label>
+		</transition>
+		<transition id="id4">
+			<source ref="id0" />
+			<target ref="id1" />
+			<label kind="synchronisation" x="58" y="-30">vibration_high?</label>
+		</transition>
+		<transition id="id5">
+			<source ref="id1" />
+			<target ref="id0" />
+			<label kind="guard" x="58" y="-30">vibration &lt;= MAX_VIBRATION</label>
+			<label kind="assignment" x="58" y="-13">x = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>RepairBot</name>
+		<declaration>clock y;</declaration>
+		<location id="id6" x="0" y="-120">
+			<name x="-10" y="-154">WaitingForInspection</name>
+		</location>
+		<location id="id7" x="120" y="0">
+			<name x="110" y="-34">Repairing</name>
+			<label kind="invariant" x="110" y="17">y &lt;= REPAIR_TIME</label>
+		</location>
+		<location id="id8" x="0" y="120">
+			<name x="-10" y="86">Stopped</name>
+		</location>
+		<location id="id9" x="-120" y="0">
+			<name x="-130" y="-34">Done</name>
+		</location>
+		<init ref="id6" />
+		<transition id="id10">
+			<source ref="id6" />
+			<target ref="id7" />
+			<label kind="synchronisation" x="66" y="-60">inspection_done?</label>
+			<label kind="assignment" x="66" y="-43">y = 0</label>
+		</transition>
+		<transition id="id11">
+			<source ref="id7" />
+			<target ref="id8" />
+			<label kind="synchronisation" x="66" y="60">vibration_high?</label>
+		</transition>
+		<transition id="id12">
+			<source ref="id8" />
+			<target ref="id7" />
+			<label kind="guard" x="66" y="60">vibration &lt;= MAX_VIBRATION</label>
+			<label kind="assignment" x="66" y="77">y = 0</label>
+		</transition>
+		<transition id="id13">
+			<source ref="id7" />
+			<target ref="id9" />
+			<label kind="guard" x="6" y="0">y &gt;= 5</label>
+		</transition>
+	</template>
+	<template>
+		<name>Environment</name>
+		<declaration>clock t;</declaration>
+		<location id="id14" x="0" y="-120">
+			<name x="-10" y="-154">Calm</name>
+		</location>
+		<location id="id15" x="0" y="120">
+			<name x="-10" y="86">Shaking</name>
+		</location>
+		<init ref="id14" />
+		<transition id="id16">
+			<source ref="id14" />
+			<target ref="id15" />
+			<label kind="select" x="6" y="0">v : int[6, 8]</label>
+			<label kind="guard" x="6" y="17">t &gt;= 1</label>
+			<label kind="synchronisation" x="6" y="34">vibration_high!</label>
+			<label kind="assignment" x="6" y="51">vibration = v * 10, t = 0</label>
+		</transition>
+		<transition id="id17">
+			<source ref="id15" />
+			<target ref="id14" />
+			<label kind="select" x="6" y="0">v : int[1, 5]</label>
+			<label kind="guard" x="6" y="17">t &gt;= 1</label>
+			<label kind="synchronisation" x="6" y="34">vibration_normal!</label>
+			<label kind="assignment" x="6" y="51">vibration = v * 10, t = 0</label>
+		</transition>
+	</template>
+	<system>system InspectionDrone, RepairBot, Environment;</system>
+	</nta>

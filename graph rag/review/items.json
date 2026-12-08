@@ -1,0 +1,1277 @@
+[
+ {
+  "id": 0,
+  "scenario_id": "scenario_001",
+  "property": "A<> (Drone.Done && Ugv.Done && Forklift.Done)"
+ },
+ {
+  "id": 1,
+  "scenario_id": "scenario_001",
+  "property": "A[] ((Ugv.Moving || Ugv.Collecting) imply Drone.Done)"
+ },
+ {
+  "id": 2,
+  "scenario_id": "scenario_001",
+  "property": "A[] (Ugv.Moving or Ugv.Collecting) imply Drone.Done"
+ },
+ {
+  "id": 3,
+  "scenario_id": "scenario_001",
+  "property": "A[] Forklift.Loading imply (Ugv.Collecting || Ugv.Done)"
+ },
+ {
+  "id": 4,
+  "scenario_id": "scenario_001",
+  "property": "A[] Forklift.Loading imply Ugv.Collecting"
+ },
+ {
+  "id": 5,
+  "scenario_id": "scenario_001",
+  "property": "A[] Ugv.WaitingFroScan imply Drone.Done"
+ },
+ {
+  "id": 6,
+  "scenario_id": "scenario_002",
+  "property": "A<> mission_complete == true"
+ },
+ {
+  "id": 7,
+  "scenario_id": "scenario_002",
+  "property": "A[] (Agv.Moving || Agv.PickingUp || Agv.Loaded) imply Camera.Scanned"
+ },
+ {
+  "id": 8,
+  "scenario_id": "scenario_002",
+  "property": "A[] Agv.Idle imply Camera.Scanned"
+ },
+ {
+  "id": 9,
+  "scenario_id": "scenario_002",
+  "property": "A[] RobotArm.Placing imply Conveyor.Arrived"
+ },
+ {
+  "id": 10,
+  "scenario_id": "scenario_003",
+  "property": "A[] ((InspectorBot.Scanning || InspectorBot.Rerouting || InspectorBot.Returning) imply distance_to_robot >= SAFE_DISTANCE)"
+ },
+ {
+  "id": 11,
+  "scenario_id": "scenario_003",
+  "property": "A[] (CollectorAMR.Collecting imply distance_to_human >= SAFE_DISTANCE)"
+ },
+ {
+  "id": 12,
+  "scenario_id": "scenario_003",
+  "property": "A[] (CollectorAMR.Collecting imply distance_to_robot >= SAFE_DISTANCE)"
+ },
+ {
+  "id": 13,
+  "scenario_id": "scenario_003",
+  "property": "A[] (InspectorBot.Scanning or InspectorBot.Rerouting or InspectorBot.Returning) imply distance_to_robot >= SAFE_DISTANCE"
+ },
+ {
+  "id": 14,
+  "scenario_id": "scenario_003",
+  "property": "A[] (InspectorBot.Scanning || InspectorBot.Rerouting || InspectorBot.Returning || InspectorBot.Charging) imply distance_to_robot >= SAFE_DISTANCE"
+ },
+ {
+  "id": 15,
+  "scenario_id": "scenario_003",
+  "property": "A[] (InspectorBot.Scanning || InspectorBot.Rerouting || InspectorBot.Returning) imply (distance_to_human >= SAFE_DISTANCE)"
+ },
+ {
+  "id": 16,
+  "scenario_id": "scenario_003",
+  "property": "A[] (InspectorBot.Scanning || InspectorBot.Rerouting || InspectorBot.Returning) imply distance_to_human >= SAFE_DISTANCE"
+ },
+ {
+  "id": 17,
+  "scenario_id": "scenario_003",
+  "property": "A[] (InspectorBot.Scanning || InspectorBot.Rerouting || InspectorBot.Returning) imply distance_to_robot >= SAFE_DISTANCE"
+ },
+ {
+  "id": 18,
+  "scenario_id": "scenario_003",
+  "property": "A[] (InspectorBot.Scanning || InspectorBot.Returning || InspectorBot.Rerouting) imply distance_to_human >= SAFE_DISTANCE"
+ },
+ {
+  "id": 19,
+  "scenario_id": "scenario_003",
+  "property": "A[] (InspectorBot.battery_level < LOW_BATTERY imply (InspectorBot.Returning || InspectorBot.Charging))"
+ },
+ {
+  "id": 20,
+  "scenario_id": "scenario_003",
+  "property": "A[] CollectorAMR.Collecting imply distance_to_human >= SAFE_DISTANCE"
+ },
+ {
+  "id": 21,
+  "scenario_id": "scenario_003",
+  "property": "A[] CollectorAMR.Collecting imply distance_to_robot >= SAFE_DISTANCE"
+ },
+ {
+  "id": 22,
+  "scenario_id": "scenario_003",
+  "property": "A[] InspectorBot.Scanning imply (distance_to_human >= SAFE_DISTANCE && distance_to_robot >= SAFE_DISTANCE)"
+ },
+ {
+  "id": 23,
+  "scenario_id": "scenario_004",
+  "property": "(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding"
+ },
+ {
+  "id": 24,
+  "scenario_id": "scenario_004",
+  "property": "(WelderBot.Paused and WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding"
+ },
+ {
+  "id": 25,
+  "scenario_id": "scenario_004",
+  "property": "A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)"
+ },
+ {
+  "id": 26,
+  "scenario_id": "scenario_004",
+  "property": "A[] WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding"
+ },
+ {
+  "id": 27,
+  "scenario_id": "scenario_005",
+  "property": "A[] (PickerBot.Picking || PickerBot.Paused) imply human_distance > SAFE_DISTANCE"
+ },
+ {
+  "id": 28,
+  "scenario_id": "scenario_006",
+  "property": "A[] (humidity < MIN_HUMIDITY) imply SprayDrone.Paused"
+ },
+ {
+  "id": 29,
+  "scenario_id": "scenario_006",
+  "property": "A[] SoilRover.t >= REPORT_PERIOD imply SoilRover.Monitoring"
+ },
+ {
+  "id": 30,
+  "scenario_id": "scenario_007",
+  "property": "A[] ((UAV.Inspecting || UAV.Avoiding || UAV.Returning) imply (UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE))"
+ },
+ {
+  "id": 31,
+  "scenario_id": "scenario_007",
+  "property": "A[] ((UAV.Inspecting || UAV.Avoiding || UAV.Returning) imply UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE)"
+ },
+ {
+  "id": 32,
+  "scenario_id": "scenario_007",
+  "property": "A[] (UAV.Inspecting || UAV.Avoiding || UAV.Returning) imply UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE"
+ },
+ {
+  "id": 33,
+  "scenario_id": "scenario_007",
+  "property": "A[] (UAV.Inspecting || UAV.Avoiding) imply UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE"
+ },
+ {
+  "id": 34,
+  "scenario_id": "scenario_009",
+  "property": "A[] (Environment.HumanInZone imply (GroundBot.Halting && human_timer <= HALT_TIME))"
+ },
+ {
+  "id": 35,
+  "scenario_id": "scenario_009",
+  "property": "A[] (human_in_zone && !CraneBot.Halting) imply (CraneBot.Halting && human_timer <= HALT_TIME)"
+ },
+ {
+  "id": 36,
+  "scenario_id": "scenario_009",
+  "property": "A[] (human_in_zone && !CraneBot.Stopped imply human_timer <= HALT_TIME)"
+ },
+ {
+  "id": 37,
+  "scenario_id": "scenario_009",
+  "property": "A[] (human_in_zone && !GroundBot.Halting imply human_timer <= HALT_TIME)"
+ },
+ {
+  "id": 38,
+  "scenario_id": "scenario_009",
+  "property": "A[] (human_in_zone && not GroundBot.Stopped imply human_timer <= HALT_TIME)"
+ },
+ {
+  "id": 39,
+  "scenario_id": "scenario_009",
+  "property": "A[] (human_in_zone and CraneBot.Lifting imply human_timer <= HALT_TIME)"
+ },
+ {
+  "id": 40,
+  "scenario_id": "scenario_009",
+  "property": "A[] (human_in_zone and not GroundBot.Stopped) imply human_timer <= HALT_TIME"
+ },
+ {
+  "id": 41,
+  "scenario_id": "scenario_009",
+  "property": "A[] (human_in_zone imply ((CraneBot.Halting && human_timer <= HALT_TIME) || CraneBot.Stopped))"
+ },
+ {
+  "id": 42,
+  "scenario_id": "scenario_009",
+  "property": "A[] (human_in_zone imply ((GroundBot.Halting && GroundBot.y <= HALT_TIME) || GroundBot.Stopped))"
+ },
+ {
+  "id": 43,
+  "scenario_id": "scenario_009",
+  "property": "A[] (human_in_zone imply ((GroundBot.Halting && human_timer <= HALT_TIME) || GroundBot.Stopped))"
+ },
+ {
+  "id": 44,
+  "scenario_id": "scenario_009",
+  "property": "A[] (human_in_zone imply (CraneBot.Halting && human_timer <= HALT_TIME))"
+ },
+ {
+  "id": 45,
+  "scenario_id": "scenario_009",
+  "property": "A[] (human_in_zone imply GroundBot.y <= HALT_TIME)"
+ },
+ {
+  "id": 46,
+  "scenario_id": "scenario_009",
+  "property": "A[] GroundBot.Halting imply human_timer <= HALT_TIME"
+ },
+ {
+  "id": 47,
+  "scenario_id": "scenario_009",
+  "property": "A[] human_in_zone imply ((CraneBot.Halting && human_timer <= HALT_TIME) || CraneBot.Stopped)"
+ },
+ {
+  "id": 48,
+  "scenario_id": "scenario_009",
+  "property": "A[] human_in_zone imply ((GroundBot.Halting && human_timer <= HALT_TIME) || GroundBot.Stopped)"
+ },
+ {
+  "id": 49,
+  "scenario_id": "scenario_010",
+  "property": "A[] obstacle_distance <= OBSTACLE_THRESHOLD imply Amr.Stopped && Drone.Stopped"
+ },
+ {
+  "id": 50,
+  "scenario_id": "scenario_011",
+  "property": "A[] ((Harvester.Stopped && TrailerBot.Stopped) imply (resync_clock <= RESYNC_LIMIT))"
+ },
+ {
+  "id": 51,
+  "scenario_id": "scenario_011",
+  "property": "A[] (Harvester.Stopped && TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT"
+ },
+ {
+  "id": 52,
+  "scenario_id": "scenario_011",
+  "property": "A[] (TrailerBot.Following || TrailerBot.Stopped) imply distance <= FOLLOW_DISTANCE"
+ },
+ {
+  "id": 53,
+  "scenario_id": "scenario_011",
+  "property": "A[] distance <= FOLLOW_DISTANCE"
+ },
+ {
+  "id": 54,
+  "scenario_id": "scenario_012",
+  "property": "A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)"
+ },
+ {
+  "id": 55,
+  "scenario_id": "scenario_012",
+  "property": "A[] (misalignment > MAX_MISALIGNMENT) imply !ArmBot.Assembling"
+ },
+ {
+  "id": 56,
+  "scenario_id": "scenario_012",
+  "property": "A[] misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling"
+ },
+ {
+  "id": 57,
+  "scenario_id": "scenario_013",
+  "property": "(visibility < MIN_VISIBILITY) --> (SurveillanceDrone.LandingRequested || SurveillanceDrone.Landing || SurveillanceDrone.Landed)"
+ },
+ {
+  "id": 58,
+  "scenario_id": "scenario_013",
+  "property": "A[] (visibility < MIN_VISIBILITY imply SurveillanceDrone.Landed)"
+ },
+ {
+  "id": 59,
+  "scenario_id": "scenario_013",
+  "property": "A[] (visibility < MIN_VISIBILITY) imply (SurveillanceDrone.Landing || SurveillanceDrone.Landed)"
+ },
+ {
+  "id": 60,
+  "scenario_id": "scenario_015",
+  "property": "LoaderBot.stacked % BATCH_SIZE == 0 --> MonitorDrone.Inspecting"
+ },
+ {
+  "id": 61,
+  "scenario_id": "scenario_016",
+  "property": "!package_misaligned --> SorterA.Sorting"
+ },
+ {
+  "id": 62,
+  "scenario_id": "scenario_016",
+  "property": "!package_misaligned --> SorterB.Sorting"
+ },
+ {
+  "id": 63,
+  "scenario_id": "scenario_016",
+  "property": "A[] (Conveyor.Running imply not package_misaligned)"
+ },
+ {
+  "id": 64,
+  "scenario_id": "scenario_016",
+  "property": "A[] (package_misaligned == true imply !Conveyor.Running)"
+ },
+ {
+  "id": 65,
+  "scenario_id": "scenario_016",
+  "property": "A[] (package_misaligned imply !Conveyor.Running)"
+ },
+ {
+  "id": 66,
+  "scenario_id": "scenario_016",
+  "property": "A[] Conveyor.Running imply package_misaligned == false"
+ },
+ {
+  "id": 67,
+  "scenario_id": "scenario_016",
+  "property": "A[] package_misaligned imply !Conveyor.Running"
+ },
+ {
+  "id": 68,
+  "scenario_id": "scenario_016",
+  "property": "A[] package_misaligned imply Conveyor.Stopped"
+ },
+ {
+  "id": 69,
+  "scenario_id": "scenario_016",
+  "property": "SorterB.Repositioning && SorterB.y >= 2 --> SorterA.Sorting"
+ },
+ {
+  "id": 70,
+  "scenario_id": "scenario_016",
+  "property": "package_misaligned == false --> SorterB.Sorting"
+ },
+ {
+  "id": 71,
+  "scenario_id": "scenario_017",
+  "property": "A<> (AgriDrone.Done && SoilRover.Done)"
+ },
+ {
+  "id": 72,
+  "scenario_id": "scenario_017",
+  "property": "A[] (SoilRover.Sampling imply AgriDrone.ZoneFinished)"
+ },
+ {
+  "id": 73,
+  "scenario_id": "scenario_017",
+  "property": "A[] SoilRover.Sampling imply AgriDrone.Done"
+ },
+ {
+  "id": 74,
+  "scenario_id": "scenario_017",
+  "property": "A[] SoilRover.Sampling imply AgriDrone.ZoneFinished"
+ },
+ {
+  "id": 75,
+  "scenario_id": "scenario_017",
+  "property": "A[] comm_lost imply (not AgriDrone.Surveying && not SoilRover.Sampling)"
+ },
+ {
+  "id": 76,
+  "scenario_id": "scenario_018",
+  "property": "DeliveryDrone.battery < LOW_BATTERY --> DeliveryDrone.Landing"
+ },
+ {
+  "id": 77,
+  "scenario_id": "scenario_019",
+  "property": "A[] (elevator_busy imply MediBot.WaitingForElevator)"
+ },
+ {
+  "id": 78,
+  "scenario_id": "scenario_019",
+  "property": "A[] Elevator.BusyOther imply MediBot.WaitingForElevator"
+ },
+ {
+  "id": 79,
+  "scenario_id": "scenario_019",
+  "property": "A[] MediBot.WaitingForElevator imply elevator_busy"
+ },
+ {
+  "id": 80,
+  "scenario_id": "scenario_019",
+  "property": "A[] elevator_busy imply MediBot.WaitingForElevator"
+ },
+ {
+  "id": 81,
+  "scenario_id": "scenario_019",
+  "property": "MediBot.TravelingToElevator --> MediBot.RequestFulfilled"
+ },
+ {
+  "id": 82,
+  "scenario_id": "scenario_020",
+  "property": "A[] ((InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT) imply InspectBot.EmergencyStop)"
+ },
+ {
+  "id": 83,
+  "scenario_id": "scenario_020",
+  "property": "A[] (InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT imply InspectBot.EmergencyStop)"
+ },
+ {
+  "id": 84,
+  "scenario_id": "scenario_020",
+  "property": "A[] (InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT) imply InspectBot.EmergencyStop"
+ },
+ {
+  "id": 85,
+  "scenario_id": "scenario_020",
+  "property": "A[] (InspectBot.misalign_time >= MISALIGN_LIMIT imply InspectBot.EmergencyStop)"
+ },
+ {
+  "id": 86,
+  "scenario_id": "scenario_021",
+  "property": "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning and SubDroneB.Returning)"
+ },
+ {
+  "id": 87,
+  "scenario_id": "scenario_021",
+  "property": "A<> (SubDroneA.AllSectionsDone || SubDroneB.AllSectionsDone)"
+ },
+ {
+  "id": 88,
+  "scenario_id": "scenario_021",
+  "property": "A[] ((SubDroneA.Inspecting || SubDroneA.WaitingForPartner || SubDroneA.AllSectionsDone) || (SubDroneB.Inspecting || SubDroneB.WaitingForPartner || SubDroneB.AllSectionsDone)) imply (abs(posA - posB) <= MAX_RANGE)"
+ },
+ {
+  "id": 89,
+  "scenario_id": "scenario_021",
+  "property": "A[] (SubDroneA.Inspecting || SubDroneA.SectionDone || SubDroneA.WaitingForPartner || SubDroneA.Returning || SubDroneB.Inspecting || SubDroneB.SectionDone || SubDroneB.WaitingForPartner || SubDroneB.Returning) imply (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)"
+ },
+ {
+  "id": 90,
+  "scenario_id": "scenario_021",
+  "property": "A[] (abs(posA - posB) <= MAX_RANGE)"
+ },
+ {
+  "id": 91,
+  "scenario_id": "scenario_021",
+  "property": "A[] not (SubDroneA.WaitingForPartner && SubDroneB.WaitingForPartner)"
+ },
+ {
+  "id": 92,
+  "scenario_id": "scenario_021",
+  "property": "visibility < MIN_VISIBILITY --> (SubDroneA.Returning && SubDroneB.Returning)"
+ },
+ {
+  "id": 93,
+  "scenario_id": "scenario_021",
+  "property": "visibility < MIN_VISIBILITY --> SubDroneA.Returning && SubDroneB.Returning"
+ },
+ {
+  "id": 94,
+  "scenario_id": "scenario_022",
+  "property": "A[] not (ArmA.section == ArmB.section && ArmA.section != -1 && ArmB.section != -1)"
+ },
+ {
+  "id": 95,
+  "scenario_id": "scenario_023",
+  "property": "(RescueDrone.battery < LOW_BATTERY) --> RescueDrone.ReturningToBase"
+ },
+ {
+  "id": 96,
+  "scenario_id": "scenario_023",
+  "property": "A[] (RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging || RescueDrone.Done))"
+ },
+ {
+  "id": 97,
+  "scenario_id": "scenario_023",
+  "property": "A[] (RescueDrone.battery < LOW_BATTERY imply (RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT))"
+ },
+ {
+  "id": 98,
+  "scenario_id": "scenario_023",
+  "property": "A[] RescueDrone.battery < LOW_BATTERY imply (RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT)"
+ },
+ {
+  "id": 99,
+  "scenario_id": "scenario_025",
+  "property": "(DockAMR3.level == FULL_CHARGE) --> DockAMR3.Operating"
+ },
+ {
+  "id": 100,
+  "scenario_id": "scenario_025",
+  "property": "A[] (DockAMR1.Operating imply DockAMR1.level == FULL_CHARGE)"
+ },
+ {
+  "id": 101,
+  "scenario_id": "scenario_025",
+  "property": "A[] (DockAMR2.Operating imply DockAMR2.level == FULL_CHARGE)"
+ },
+ {
+  "id": 102,
+  "scenario_id": "scenario_025",
+  "property": "A[] (DockAMR3.Operating imply DockAMR3.level == FULL_CHARGE)"
+ },
+ {
+  "id": 103,
+  "scenario_id": "scenario_025",
+  "property": "A[] DockAMR1.Operating imply DockAMR1.level == FULL_CHARGE"
+ },
+ {
+  "id": 104,
+  "scenario_id": "scenario_025",
+  "property": "A[] DockAMR2.Operating imply DockAMR2.level == FULL_CHARGE"
+ },
+ {
+  "id": 105,
+  "scenario_id": "scenario_025",
+  "property": "A[] DockAMR3.Operating imply DockAMR3.level == FULL_CHARGE"
+ },
+ {
+  "id": 106,
+  "scenario_id": "scenario_025",
+  "property": "A[] charging_count > 0"
+ },
+ {
+  "id": 107,
+  "scenario_id": "scenario_025",
+  "property": "E<> (DockAMR1.Operating && DockAMR1.level == FULL_CHARGE)"
+ },
+ {
+  "id": 108,
+  "scenario_id": "scenario_025",
+  "property": "E<> (DockAMR2.Operating && DockAMR2.level == FULL_CHARGE)"
+ },
+ {
+  "id": 109,
+  "scenario_id": "scenario_025",
+  "property": "E<> (DockAMR3.Operating && DockAMR3.level == FULL_CHARGE)"
+ },
+ {
+  "id": 110,
+  "scenario_id": "scenario_026",
+  "property": "A[] (InspectorBot.Inspecting imply PainterBot.Idle)"
+ },
+ {
+  "id": 111,
+  "scenario_id": "scenario_026",
+  "property": "A[] (PainterBot.Painting imply WelderBot.Idle)"
+ },
+ {
+  "id": 112,
+  "scenario_id": "scenario_026",
+  "property": "A[] InspectorBot.Inspecting imply PainterBot.Idle"
+ },
+ {
+  "id": 113,
+  "scenario_id": "scenario_026",
+  "property": "A[] PainterBot.Painting imply WelderBot.Idle"
+ },
+ {
+  "id": 114,
+  "scenario_id": "scenario_027",
+  "property": "A[] (AGV1.Transporting || AGV1.AtTransferZone || AGV2.Transporting || AGV2.AtTransferZone) imply unloading_complete"
+ },
+ {
+  "id": 115,
+  "scenario_id": "scenario_027",
+  "property": "A[] (AGV1.Transporting || AGV1.AtTransferZone) imply unloading_complete"
+ },
+ {
+  "id": 116,
+  "scenario_id": "scenario_027",
+  "property": "A[] (AGV1.Transporting || AGV2.Transporting) imply CraneBot.Done"
+ },
+ {
+  "id": 117,
+  "scenario_id": "scenario_027",
+  "property": "A[] Forklift.Transporting imply (AGV1.AtTransferZone || AGV2.AtTransferZone)"
+ },
+ {
+  "id": 118,
+  "scenario_id": "scenario_028",
+  "property": "A<> (SprayerDrone.AllZonesFertilized && samples_collected == NUM_ZONES)"
+ },
+ {
+  "id": 119,
+  "scenario_id": "scenario_028",
+  "property": "A<> zones_fertilized == NUM_ZONES and samples_collected >= NUM_ZONES"
+ },
+ {
+  "id": 120,
+  "scenario_id": "scenario_028",
+  "property": "A[] (SprayerDrone.Spraying imply SurveyDrone.Done)"
+ },
+ {
+  "id": 121,
+  "scenario_id": "scenario_028",
+  "property": "A[] (TransportAMR.Transporting imply (rovers_done == 2))"
+ },
+ {
+  "id": 122,
+  "scenario_id": "scenario_028",
+  "property": "A[] SprayerDrone.Spraying imply SurveyDrone.Done"
+ },
+ {
+  "id": 123,
+  "scenario_id": "scenario_028",
+  "property": "A[] SprayerDrone.Spraying imply zones_marked_safe > 0"
+ },
+ {
+  "id": 124,
+  "scenario_id": "scenario_028",
+  "property": "A[] TransportAMR.Transporting imply rovers_done == 2"
+ },
+ {
+  "id": 125,
+  "scenario_id": "scenario_029",
+  "property": "A[] (MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS))"
+ },
+ {
+  "id": 126,
+  "scenario_id": "scenario_029",
+  "property": "A[] (MonitorDrone.Monitoring imply MonitorDrone.dist_to_crane_a <= MAX_RADIUS and MonitorDrone.dist_to_crane_b <= MAX_RADIUS)"
+ },
+ {
+  "id": 127,
+  "scenario_id": "scenario_029",
+  "property": "A[] (WelderBot.Welding imply cranes_done == 2)"
+ },
+ {
+  "id": 128,
+  "scenario_id": "scenario_029",
+  "property": "A[] MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)"
+ },
+ {
+  "id": 129,
+  "scenario_id": "scenario_029",
+  "property": "A[] MonitorDrone.Monitoring imply MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS"
+ },
+ {
+  "id": 130,
+  "scenario_id": "scenario_029",
+  "property": "A[] WelderBot.Welding imply cranes_done == 2"
+ },
+ {
+  "id": 131,
+  "scenario_id": "scenario_030",
+  "property": "A<> TransportAMR.Waiting"
+ },
+ {
+  "id": 132,
+  "scenario_id": "scenario_030",
+  "property": "A[] (TransportAMR.Transporting imply (survivors_aided == TOTAL_SURVIVORS))"
+ },
+ {
+  "id": 133,
+  "scenario_id": "scenario_030",
+  "property": "A[] MedicalBot.DeliveringAid imply (SearchBot1.Done || SearchBot2.Done)"
+ },
+ {
+  "id": 134,
+  "scenario_id": "scenario_030",
+  "property": "A[] MedicalBot.DeliveringAid imply survivors_aided < survivors_found"
+ },
+ {
+  "id": 135,
+  "scenario_id": "scenario_030",
+  "property": "A[] not (SearchBot1.Searching && SearchBot2.Searching)"
+ },
+ {
+  "id": 136,
+  "scenario_id": "scenario_030",
+  "property": "A[] not (SearchBot1.zone == SearchBot2.zone and SearchBot1.zone != -1)"
+ },
+ {
+  "id": 137,
+  "scenario_id": "scenario_030",
+  "property": "survivors_found > survivors_aided --> MedicalBot.DeliveringAid"
+ },
+ {
+  "id": 138,
+  "scenario_id": "scenario_031",
+  "property": "(MaintenanceRover.VentilationMode && gas_level < GAS_CLEAR) --> MaintenanceRover.Inspecting"
+ },
+ {
+  "id": 139,
+  "scenario_id": "scenario_031",
+  "property": "(gas_level < GAS_CLEAR && MaintenanceRover.VentilationMode) --> (MaintenanceRover.Inspecting || MaintenanceRover.RecordingAnomaly || MaintenanceRover.MovingToNextZone || MaintenanceRover.ReturningToDock || MaintenanceRover.Charging || MaintenanceRover.ReturningToZone || MaintenanceRover.UploadingReports)"
+ },
+ {
+  "id": 140,
+  "scenario_id": "scenario_031",
+  "property": "(gas_level < GAS_CLEAR && MaintenanceRover.VentilationMode) --> MaintenanceRover.Inspecting"
+ },
+ {
+  "id": 141,
+  "scenario_id": "scenario_031",
+  "property": "A[] (MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending)"
+ },
+ {
+  "id": 142,
+  "scenario_id": "scenario_031",
+  "property": "A[] (MaintenanceRover.battery < LOW_BATTERY imply MaintenanceRover.ReturningToDock || MaintenanceRover.Charging)"
+ },
+ {
+  "id": 143,
+  "scenario_id": "scenario_031",
+  "property": "A[] MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending"
+ },
+ {
+  "id": 144,
+  "scenario_id": "scenario_031",
+  "property": "A[] MaintenanceRover.battery < LOW_BATTERY imply (MaintenanceRover.ReturningToDock || MaintenanceRover.Charging)"
+ },
+ {
+  "id": 145,
+  "scenario_id": "scenario_031",
+  "property": "MaintenanceRover.MovingToNextZone --> MaintenanceRover.Inspecting"
+ },
+ {
+  "id": 146,
+  "scenario_id": "scenario_031",
+  "property": "MaintenanceRover.VentilationMode && gas_level < GAS_CLEAR --> MaintenanceRover.Inspecting"
+ },
+ {
+  "id": 147,
+  "scenario_id": "scenario_031",
+  "property": "gas_level < GAS_CLEAR --> (MaintenanceRover.Inspecting || MaintenanceRover.RecordingAnomaly || MaintenanceRover.MovingToNextZone || MaintenanceRover.ReturningToDock || MaintenanceRover.Charging || MaintenanceRover.ReturningToZone || MaintenanceRover.UploadingReports)"
+ },
+ {
+  "id": 148,
+  "scenario_id": "scenario_032",
+  "property": "(AgroDrone.battery < LOW_BATTERY) --> (AgroDrone.ReturningToBase && AgroDrone.return_time <= RETURN_LIMIT)"
+ },
+ {
+  "id": 149,
+  "scenario_id": "scenario_032",
+  "property": "(wind_speed > MAX_WIND) --> AgroDrone.altitude == SAFE_ALTITUDE"
+ },
+ {
+  "id": 150,
+  "scenario_id": "scenario_032",
+  "property": "A[] !AgroDrone.Calibrating imply AgroDrone.altitude >= MIN_ALTITUDE"
+ },
+ {
+  "id": 151,
+  "scenario_id": "scenario_032",
+  "property": "A[] (!AgroDrone.Calibrating imply AgroDrone.altitude >= MIN_ALTITUDE)"
+ },
+ {
+  "id": 152,
+  "scenario_id": "scenario_032",
+  "property": "A[] (AgroDrone.Surveying || AgroDrone.ClimbingToSafeAltitude || AgroDrone.Hovering || AgroDrone.ReturningToBase || AgroDrone.AtBase || AgroDrone.Transmitting || AgroDrone.DataTransmitted) imply AgroDrone.altitude >= MIN_ALTITUDE"
+ },
+ {
+  "id": 153,
+  "scenario_id": "scenario_032",
+  "property": "A[] (AgroDrone.Surveying || AgroDrone.ClimbingToSafeAltitude || AgroDrone.Hovering || AgroDrone.ReturningToBase || AgroDrone.Transmitting) imply AgroDrone.altitude >= MIN_ALTITUDE"
+ },
+ {
+  "id": 154,
+  "scenario_id": "scenario_032",
+  "property": "A[] (wind_speed > MAX_WIND && AgroDrone.altitude == SAFE_ALTITUDE imply AgroDrone.Hovering)"
+ },
+ {
+  "id": 155,
+  "scenario_id": "scenario_032",
+  "property": "A[] (wind_speed > MAX_WIND && AgroDrone.altitude == SAFE_ALTITUDE) imply AgroDrone.Hovering"
+ },
+ {
+  "id": 156,
+  "scenario_id": "scenario_032",
+  "property": "AgroDrone.battery < LOW_BATTERY --> AgroDrone.AtBase"
+ },
+ {
+  "id": 157,
+  "scenario_id": "scenario_032",
+  "property": "wind_speed > MAX_WIND --> AgroDrone.ClimbingToSafeAltitude"
+ },
+ {
+  "id": 158,
+  "scenario_id": "scenario_032",
+  "property": "wind_speed > MAX_WIND --> AgroDrone.altitude == SAFE_ALTITUDE"
+ },
+ {
+  "id": 159,
+  "scenario_id": "scenario_032",
+  "property": "wind_speed > MAX_WIND --> AgroDrone.altitude > SAFE_ALTITUDE"
+ },
+ {
+  "id": 160,
+  "scenario_id": "scenario_033",
+  "property": "(InspectDrone.sections_done == NUM_SECTIONS && InspectDrone.Landing) --> InspectDrone.LandedAtDock"
+ },
+ {
+  "id": 161,
+  "scenario_id": "scenario_033",
+  "property": "A<> InspectDrone.LogsUploaded"
+ },
+ {
+  "id": 162,
+  "scenario_id": "scenario_033",
+  "property": "A[] InspectDrone.Inspecting imply InspectDrone.section_time <= MAX_SECTION_TIME"
+ },
+ {
+  "id": 163,
+  "scenario_id": "scenario_034",
+  "property": "(PickerBot.Blocked && PickerBot.blocked_time > 10) --> PickerBot.RequestingAssistance"
+ },
+ {
+  "id": 164,
+  "scenario_id": "scenario_034",
+  "property": "(PickerBot.Blocked and PickerBot.blocked_time >= HELP_TIMEOUT) --> PickerBot.RequestingAssistance"
+ },
+ {
+  "id": 165,
+  "scenario_id": "scenario_034",
+  "property": "(PickerBot.obstacle_seen && PickerBot.blocked_time >= HELP_TIMEOUT) --> PickerBot.RequestingAssistance"
+ },
+ {
+  "id": 166,
+  "scenario_id": "scenario_034",
+  "property": "(human_distance < SAFE_HUMAN_DISTANCE) --> speed == REDUCED_SPEED"
+ },
+ {
+  "id": 167,
+  "scenario_id": "scenario_034",
+  "property": "A[] (PickerBot.item_weight > MAX_PAYLOAD imply !PickerBot.Grasping)"
+ },
+ {
+  "id": 168,
+  "scenario_id": "scenario_034",
+  "property": "A[] (PickerBot.item_weight > MAX_PAYLOAD imply (PickerBot.Aborting || PickerBot.NotifyingSupervisor))"
+ },
+ {
+  "id": 169,
+  "scenario_id": "scenario_034",
+  "property": "A[] (PickerBot.item_weight > MAX_PAYLOAD) imply !PickerBot.Grasping"
+ },
+ {
+  "id": 170,
+  "scenario_id": "scenario_034",
+  "property": "A[] human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED"
+ },
+ {
+  "id": 171,
+  "scenario_id": "scenario_034",
+  "property": "PickerBot.Blocked && PickerBot.blocked_time >= HELP_TIMEOUT --> PickerBot.RequestingAssistance"
+ },
+ {
+  "id": 172,
+  "scenario_id": "scenario_035",
+  "property": "(ExploroRover.Driving && ExploroRover.distance_since_sample == SAMPLE_INTERVAL - DRIVE_STEP) --> ExploroRover.CollectingData"
+ },
+ {
+  "id": 173,
+  "scenario_id": "scenario_035",
+  "property": "(ExploroRover.LoggingFailure && ExploroRover.checkpoints_reached < NUM_CHECKPOINTS) --> ExploroRover.PlanningStep"
+ },
+ {
+  "id": 174,
+  "scenario_id": "scenario_035",
+  "property": "(ExploroRover.LoggingFailure && ExploroRover.tx_failures == MAX_TX_FAILURES) --> ExploroRover.PlanningStep"
+ },
+ {
+  "id": 175,
+  "scenario_id": "scenario_035",
+  "property": "A<> (ExploroRover.packets_sent * 100 >= MIN_SUCCESS_RATE * NUM_CHECKPOINTS)"
+ },
+ {
+  "id": 176,
+  "scenario_id": "scenario_035",
+  "property": "A<> (ExploroRover.packets_sent * 100 >= NUM_CHECKPOINTS * MIN_SUCCESS_RATE)"
+ },
+ {
+  "id": 177,
+  "scenario_id": "scenario_035",
+  "property": "A<> ExploroRover.packets_sent >= (MIN_SUCCESS_RATE * NUM_CHECKPOINTS) / 100"
+ },
+ {
+  "id": 178,
+  "scenario_id": "scenario_035",
+  "property": "A[] ((ExploroRover.slope > MAX_SLOPE) imply (ExploroRover.ActivatingStabilizers || ExploroRover.stabilizers_on))"
+ },
+ {
+  "id": 179,
+  "scenario_id": "scenario_035",
+  "property": "A[] (ExploroRover.CollectingData imply ExploroRover.x <= COLLECT_TIME)"
+ },
+ {
+  "id": 180,
+  "scenario_id": "scenario_035",
+  "property": "A[] (ExploroRover.Driving imply (ExploroRover.distance_since_sample < SAMPLE_INTERVAL))"
+ },
+ {
+  "id": 181,
+  "scenario_id": "scenario_035",
+  "property": "A[] (ExploroRover.Driving || ExploroRover.Detouring || ExploroRover.ActivatingStabilizers || ExploroRover.CollectingData || ExploroRover.Transmitting || ExploroRover.LoggingFailure) imply ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE"
+ },
+ {
+  "id": 182,
+  "scenario_id": "scenario_035",
+  "property": "A[] (ExploroRover.Driving || ExploroRover.Detouring || ExploroRover.ActivatingStabilizers || ExploroRover.CollectingData) imply ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE"
+ },
+ {
+  "id": 183,
+  "scenario_id": "scenario_035",
+  "property": "A[] (ExploroRover.Transmitting && ExploroRover.tx_failures == MAX_TX_FAILURES imply ExploroRover.LoggingFailure)"
+ },
+ {
+  "id": 184,
+  "scenario_id": "scenario_035",
+  "property": "A[] (ExploroRover.Transmitting and ExploroRover.tx_failures == MAX_TX_FAILURES) imply ExploroRover.LoggingFailure"
+ },
+ {
+  "id": 185,
+  "scenario_id": "scenario_035",
+  "property": "A[] (ExploroRover.distance_since_sample == SAMPLE_INTERVAL) imply (ExploroRover.CollectingData || ExploroRover.Transmitting)"
+ },
+ {
+  "id": 186,
+  "scenario_id": "scenario_035",
+  "property": "A[] (ExploroRover.distance_since_sample >= SAMPLE_INTERVAL imply ExploroRover.CollectingData)"
+ },
+ {
+  "id": 187,
+  "scenario_id": "scenario_035",
+  "property": "A[] (ExploroRover.slope > MAX_SLOPE imply (ExploroRover.ActivatingStabilizers || ExploroRover.stabilizers_on))"
+ },
+ {
+  "id": 188,
+  "scenario_id": "scenario_035",
+  "property": "A[] (ExploroRover.slope > MAX_SLOPE imply ExploroRover.ActivatingStabilizers)"
+ },
+ {
+  "id": 189,
+  "scenario_id": "scenario_035",
+  "property": "A[] (ExploroRover.slope > MAX_SLOPE) imply (ExploroRover.ActivatingStabilizers || ExploroRover.Driving && ExploroRover.stabilizers_on)"
+ },
+ {
+  "id": 190,
+  "scenario_id": "scenario_035",
+  "property": "A[] ExploroRover.Driving imply ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE"
+ },
+ {
+  "id": 191,
+  "scenario_id": "scenario_035",
+  "property": "A[] ExploroRover.distance_since_sample <= SAMPLE_INTERVAL"
+ },
+ {
+  "id": 192,
+  "scenario_id": "scenario_035",
+  "property": "A[] ExploroRover.slope > MAX_SLOPE imply ExploroRover.ActivatingStabilizers"
+ },
+ {
+  "id": 193,
+  "scenario_id": "scenario_035",
+  "property": "ExploroRover.Driving && ExploroRover.distance_since_sample + DRIVE_STEP == SAMPLE_INTERVAL --> ExploroRover.CollectingData"
+ },
+ {
+  "id": 194,
+  "scenario_id": "scenario_035",
+  "property": "ExploroRover.Transmitting && ExploroRover.tx_failures == 3 --> ExploroRover.PlanningStep"
+ },
+ {
+  "id": 195,
+  "scenario_id": "scenario_035",
+  "property": "ExploroRover.distance_since_sample + DRIVE_STEP >= SAMPLE_INTERVAL --> ExploroRover.CollectingData"
+ },
+ {
+  "id": 196,
+  "scenario_id": "scenario_035",
+  "property": "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.LoggingFailure"
+ },
+ {
+  "id": 197,
+  "scenario_id": "scenario_035",
+  "property": "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.PlanningStep"
+ },
+ {
+  "id": 198,
+  "scenario_id": "scenario_035",
+  "property": "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.PlanningStep or ExploroRover.MissionComplete"
+ },
+ {
+  "id": 199,
+  "scenario_id": "scenario_036",
+  "property": "(FrostBot.Standby && temperature > RESUME_TEMP) --> FrostBot.WarmingUp"
+ },
+ {
+  "id": 200,
+  "scenario_id": "scenario_036",
+  "property": "(FrostBot.Standby and temperature > RESUME_TEMP) --> not FrostBot.Standby"
+ },
+ {
+  "id": 201,
+  "scenario_id": "scenario_036",
+  "property": "A<> (FrostBot.MovingToNextMotor && FrostBot.motors_analysed == NUM_MOTORS)"
+ },
+ {
+  "id": 202,
+  "scenario_id": "scenario_036",
+  "property": "A[] (FrostBot.VibrationAnalysis imply FrostBot.motors_analysed >= 1)"
+ },
+ {
+  "id": 203,
+  "scenario_id": "scenario_036",
+  "property": "A[] (FrostBot.anomaly_pending imply FrostBot.LoggingAnomaly)"
+ },
+ {
+  "id": 204,
+  "scenario_id": "scenario_036",
+  "property": "A[] FrostBot.Measuring imply !FrostBot.MovingToNextMotor"
+ },
+ {
+  "id": 205,
+  "scenario_id": "scenario_036",
+  "property": "A[] FrostBot.anomaly_pending imply FrostBot.LoggingAnomaly"
+ },
+ {
+  "id": 206,
+  "scenario_id": "scenario_036",
+  "property": "E<> FrostBot.LoggingAnomaly"
+ },
+ {
+  "id": 207,
+  "scenario_id": "scenario_036",
+  "property": "FrostBot.MovingToNextMotor --> FrostBot.VibrationAnalysis"
+ },
+ {
+  "id": 208,
+  "scenario_id": "scenario_036",
+  "property": "FrostBot.Standby && temperature > RESUME_TEMP --> !FrostBot.Standby"
+ },
+ {
+  "id": 209,
+  "scenario_id": "scenario_036",
+  "property": "FrostBot.Standby && temperature > RESUME_TEMP --> FrostBot.WarmingUp"
+ },
+ {
+  "id": 210,
+  "scenario_id": "scenario_036",
+  "property": "FrostBot.Standby --> !FrostBot.Standby"
+ },
+ {
+  "id": 211,
+  "scenario_id": "scenario_036",
+  "property": "FrostBot.Standby --> FrostBot.Measuring"
+ },
+ {
+  "id": 212,
+  "scenario_id": "scenario_036",
+  "property": "FrostBot.VibrationAnalysis --> FrostBot.MovingToNextMotor"
+ },
+ {
+  "id": 213,
+  "scenario_id": "scenario_036",
+  "property": "FrostBot.anomaly_pending --> !FrostBot.anomaly_pending"
+ },
+ {
+  "id": 214,
+  "scenario_id": "scenario_036",
+  "property": "FrostBot.anomaly_pending --> FrostBot.LoggingAnomaly"
+ },
+ {
+  "id": 215,
+  "scenario_id": "scenario_037",
+  "property": "!on_patrol --> HarborDrone.AtBase"
+ },
+ {
+  "id": 216,
+  "scenario_id": "scenario_037",
+  "property": "(HarborDrone.Uploading and HarborDrone.section == NUM_SECTIONS - 1) --> HarborDrone.AtBase"
+ },
+ {
+  "id": 217,
+  "scenario_id": "scenario_037",
+  "property": "(HarborDrone.section == NUM_SECTIONS - 1 && HarborDrone.footage_uploaded && !on_patrol) --> HarborDrone.AtBase"
+ },
+ {
+  "id": 218,
+  "scenario_id": "scenario_037",
+  "property": "A[] (on_patrol imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE))"
+ },
+ {
+  "id": 219,
+  "scenario_id": "scenario_037",
+  "property": "HarborDrone.ReturningToBase --> HarborDrone.AtBase"
+ },
+ {
+  "id": 220,
+  "scenario_id": "scenario_037",
+  "property": "HarborDrone.Uploading && !on_patrol --> HarborDrone.AtBase"
+ },
+ {
+  "id": 221,
+  "scenario_id": "scenario_037",
+  "property": "HarborDrone.Uploading && HarborDrone.section == NUM_SECTIONS - 1 --> HarborDrone.ReturningToBase"
+ },
+ {
+  "id": 222,
+  "scenario_id": "scenario_037",
+  "property": "MagneticField.Interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE"
+ },
+ {
+  "id": 223,
+  "scenario_id": "scenario_037",
+  "property": "on_patrol --> HarborDrone.ReturningToBase"
+ },
+ {
+  "id": 224,
+  "scenario_id": "scenario_038",
+  "property": "(MediRover.Stopped and emergency_alarm) --> MediRover.InSafeCorridor"
+ },
+ {
+  "id": 225,
+  "scenario_id": "scenario_038",
+  "property": "A[] (!MediRover.Disinfecting imply MediRover.tray_timer <= DISINFECT_PERIOD)"
+ },
+ {
+  "id": 226,
+  "scenario_id": "scenario_038",
+  "property": "A[] (MediRover.tray_timer <= DISINFECT_PERIOD)"
+ },
+ {
+  "id": 227,
+  "scenario_id": "scenario_038",
+  "property": "A[] (emergency_alarm imply !(MediRover.Disinfecting || MediRover.Loading || MediRover.TravelingToElevator || MediRover.WaitingForElevator || MediRover.InElevator || MediRover.DeliveringToWard || MediRover.ReturningToPharmacy))"
+ },
+ {
+  "id": 228,
+  "scenario_id": "scenario_038",
+  "property": "A[] MediRover.CheckingElevator imply !Elevator.BusyOther"
+ },
+ {
+  "id": 229,
+  "scenario_id": "scenario_038",
+  "property": "A[] MediRover.Disinfecting imply MediRover.tray_timer <= DISINFECT_PERIOD"
+ },
+ {
+  "id": 230,
+  "scenario_id": "scenario_038",
+  "property": "A[] MediRover.Disinfecting imply MediRover.tray_timer <= DISINFECT_PERIOD - 1"
+ },
+ {
+  "id": 231,
+  "scenario_id": "scenario_038",
+  "property": "A[] MediRover.Disinfecting imply MediRover.x <= DISINFECT_PERIOD"
+ },
+ {
+  "id": 232,
+  "scenario_id": "scenario_038",
+  "property": "A[] MediRover.tray_timer <= DISINFECT_PERIOD"
+ },
+ {
+  "id": 233,
+  "scenario_id": "scenario_038",
+  "property": "A[] emergency_alarm imply !(MediRover.Disinfecting || MediRover.Loading || MediRover.TravelingToElevator || MediRover.CheckingElevator || MediRover.WaitingForElevator || MediRover.InElevator || MediRover.DeliveringToWard || MediRover.ReturningToPharmacy)"
+ },
+ {
+  "id": 234,
+  "scenario_id": "scenario_038",
+  "property": "A[] emergency_alarm imply !(MediRover.Disinfecting || MediRover.Loading || MediRover.TravelingToElevator || MediRover.WaitingForElevator || MediRover.InElevator || MediRover.DeliveringToWard || MediRover.ReturningToPharmacy)"
+ },
+ {
+  "id": 235,
+  "scenario_id": "scenario_038",
+  "property": "A[] emergency_alarm imply !(MediRover.TravelingToElevator || MediRover.DeliveringToWard || MediRover.ReturningToPharmacy)"
+ },
+ {
+  "id": 236,
+  "scenario_id": "scenario_038",
+  "property": "A[] emergency_alarm imply !MediRover.Disinfecting && !MediRover.Loading && !MediRover.TravelingToElevator && !MediRover.CheckingElevator && !MediRover.WaitingForElevator && !MediRover.InElevator && !MediRover.DeliveringToWard && !MediRover.ReturningToPharmacy"
+ },
+ {
+  "id": 237,
+  "scenario_id": "scenario_038",
+  "property": "A[] emergency_alarm imply MediRover.Stopped"
+ },
+ {
+  "id": 238,
+  "scenario_id": "scenario_038",
+  "property": "A[] emergency_alarm imply not (MediRover.Disinfecting or MediRover.Loading or MediRover.TravelingToElevator or MediRover.CheckingElevator or MediRover.WaitingForElevator or MediRover.InElevator or MediRover.DeliveringToWard or MediRover.ReturningToPharmacy)"
+ },
+ {
+  "id": 239,
+  "scenario_id": "scenario_038",
+  "property": "A[] not MediRover.Disinfecting imply MediRover.tray_timer <= DISINFECT_PERIOD"
+ },
+ {
+  "id": 240,
+  "scenario_id": "scenario_038",
+  "property": "MediRover.Stopped && emergency_alarm --> MediRover.InSafeCorridor"
+ },
+ {
+  "id": 241,
+  "scenario_id": "scenario_039",
+  "property": "A[] (OrbitalServicer.Diagnostics imply OrbitalServicer.diag_time >= 120)"
+ },
+ {
+  "id": 242,
+  "scenario_id": "scenario_039",
+  "property": "A[] (OrbitalServicer.Diagnostics imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)"
+ },
+ {
+  "id": 243,
+  "scenario_id": "scenario_039",
+  "property": "A[] (radiation > RADIATION_THRESHOLD) imply (OrbitalServicer.Retreating)"
+ },
+ {
+  "id": 244,
+  "scenario_id": "scenario_039",
+  "property": "A[] OrbitalServicer.Diagnostics imply OrbitalServicer.x >= MIN_DIAG_TIME"
+ },
+ {
+  "id": 245,
+  "scenario_id": "scenario_039",
+  "property": "A[] OrbitalServicer.Docking imply OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR"
+ },
+ {
+  "id": 246,
+  "scenario_id": "scenario_039",
+  "property": "OrbitalServicer.Maintenance --> OrbitalServicer.Diagnostics"
+ },
+ {
+  "id": 247,
+  "scenario_id": "scenario_040",
+  "property": "A[] (pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE) imply not (CleanBot.Cleaning or CleanBot.ReturningToDepot or CleanBot.ResumingRoute or CleanBot.MovingToShelter)"
+ },
+ {
+  "id": 248,
+  "scenario_id": "scenario_040",
+  "property": "A[] (rain_intensity > MAX_RAIN imply !(CleanBot.Cleaning || CleanBot.Paused || CleanBot.ResumingRoute))"
+ },
+ {
+  "id": 249,
+  "scenario_id": "scenario_040",
+  "property": "A[] (rain_intensity > MAX_RAIN imply !CleanBot.Cleaning && !CleanBot.ResumingRoute && !CleanBot.ReturningToDepot && !CleanBot.MovingToShelter)"
+ },
+ {
+  "id": 250,
+  "scenario_id": "scenario_040",
+  "property": "A[] (rain_intensity > MAX_RAIN imply (CleanBot.MovingToShelter || CleanBot.Sheltering))"
+ },
+ {
+  "id": 251,
+  "scenario_id": "scenario_040",
+  "property": "A[] (rain_intensity > MAX_RAIN) imply (CleanBot.MovingToShelter || CleanBot.Sheltering)"
+ },
+ {
+  "id": 252,
+  "scenario_id": "scenario_040",
+  "property": "A[] rain_intensity > MAX_RAIN imply CleanBot.Paused"
+ },
+ {
+  "id": 253,
+  "scenario_id": "scenario_040",
+  "property": "A[] rain_intensity > MAX_RAIN imply CleanBot.Sheltering"
+ },
+ {
+  "id": 254,
+  "scenario_id": "scenario_040",
+  "property": "A[] rain_intensity > MAX_RAIN imply not (CleanBot.Cleaning or CleanBot.ResumingRoute)"
+ }
+]

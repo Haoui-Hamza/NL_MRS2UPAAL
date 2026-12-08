@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: meters, seconds
+const int FOLLOW_DISTANCE = 5;
+const int MAX_SEPARATION = 10;
+const int RESYNC_LIMIT = 15;
+
+int distance = 3;        // TrailerBot &lt;-&gt; Harvester
+clock resync_clock;      // time since the robots stopped
+
+broadcast chan separated, resynced;</declaration>
+	<template>
+		<name>Harvester</name>
+		<location id="id0" x="0" y="-120">
+			<name x="-10" y="-154">Harvesting</name>
+		</location>
+		<location id="id1" x="0" y="120">
+			<name x="-10" y="86">Stopped</name>
+		</location>
+		<init ref="id0"/>
+		<transition id="id2">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="synchronisation" x="6" y="0">separated?</label>
+		</transition>
+		<transition id="id3">
+			<source ref="id1"/>
+			<target ref="id0"/>
+			<label kind="synchronisation" x="6" y="0">resynced?</label>
+		</transition>
+	</template>
+	<template>
+		<name>TrailerBot</name>
+		<declaration>clock x;</declaration>
+		<location id="id4" x="0" y="-120">
+			<name x="-10" y="-154">Following</name>
+			<label kind="invariant" x="-10" y="-103">x &lt;= 2</label>
+		</location>
+		<location id="id5" x="0" y="120">
+			<name x="-10" y="86">Stopped</name>
+			<label kind="invariant" x="-10" y="137">resync_clock &lt;= RESYNC_LIMIT</label>
+		</location>
+		<init ref="id4"/>
+		<transition id="id6">
+			<source ref="id4"/>
+			<target ref="id4"/>
+			<label kind="select" x="3" y="-180">d : int[0, FOLLOW_DISTANCE]</label>
+			<label kind="guard" x="3" y="-163">x &gt;= 1</label>
+			<label kind="assignment" x="3" y="-146">distance = d, x = 0</label>
+			<nail x="-36" y="-168"/>
+			<nail x="3" y="-180"/>
+		</transition>
+		<transition id="id7">
+			<source ref="id4"/>
+			<target ref="id5"/>
+			<label kind="synchronisation" x="6" y="0">separated?</label>
+		</transition>
+		<transition id="id8">
+			<source ref="id5"/>
+			<target ref="id4"/>
+			<label kind="select" x="6" y="0">d : int[1, FOLLOW_DISTANCE]</label>
+			<label kind="guard" x="6" y="17">resync_clock &gt;= 3</label>
+			<label kind="synchronisation" x="6" y="34">resynced!</label>
+			<label kind="assignment" x="6" y="51">distance = d, x = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>Terrain</name>
+		<declaration>clock t;</declaration>
+		<location id="id9" x="0" y="-120">
+			<name x="-10" y="-154">Normal</name>
+		</location>
+		<init ref="id9"/>
+		<transition id="id10">
+			<source ref="id9"/>
+			<target ref="id9"/>
+			<label kind="select" x="3" y="-180">d : int[11, 15]</label>
+			<label kind="guard" x="3" y="-163">t &gt;= 5 &amp;&amp; distance &lt;= FOLLOW_DISTANCE</label>
+			<label kind="synchronisation" x="3" y="-146">separated!</label>
+			<label kind="assignment" x="3" y="-129">distance = d, resync_clock = 0, t = 0</label>
+			<nail x="-36" y="-168"/>
+			<nail x="3" y="-180"/>
+		</transition>
+	</template>
+	<system>system Harvester, TrailerBot, Terrain;</system>
+	<queries>
+		<option key="--diagnostic" value="0"/>
+		<query>
+			<formula>A[] TrailerBot.Following imply distance &lt;= FOLLOW_DISTANCE</formula>
+			<comment>TrailerBot maintains distance ≤ 5 meters from Harvester</comment>
+		</query>
+		<query>
+			<formula>A[] distance &gt; MAX_SEPARATION imply Harvester.Stopped</formula>
+			<comment>If distance &gt; 10 meters, Harvester stop</comment>
+		</query>
+		<query>
+			<formula>A[] distance &gt; MAX_SEPARATION imply TrailerBot.Stopped</formula>
+			<comment>If distance &gt; 10 meters, TrailerBot stop</comment>
+		</query>
+		<query>
+			<formula>A[] (Harvester.Stopped || TrailerBot.Stopped) imply resync_clock &lt;= RESYNC_LIMIT</formula>
+			<comment>Harvester and TrailerBot must resynchronize within 15 seconds of stopping</comment>
+		</query>
+	</queries>
+</nta>

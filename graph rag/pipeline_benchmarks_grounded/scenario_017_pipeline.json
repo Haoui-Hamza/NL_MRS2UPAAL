@@ -1,0 +1,1675 @@
+{
+  "id": "scenario_017",
+  "domain": "agriculture",
+  "prompt": "A drone surveys crop zones while a rover collects soil samples. Every zone must be inspected at least once. The rover begins sampling only after the drone finishes the zone. If communication is lost, both must halt.",
+  "robots": [
+    "AgriDrone",
+    "SoilRover"
+  ],
+  "constraints": [
+    "Drone inspects all zones eventually",
+    "Rover samples only after drone finishes scanning zone",
+    "AgriDrone and SoilRover halt if communication lost"
+  ],
+  "reference_properties": [
+    "A<> zones_inspected == NUM_ZONES",
+    "A[] SoilRover.Sampling imply SoilRover.zone < zones_inspected",
+    "A[] comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling)"
+  ],
+  "uppaal_model": "scenario_017.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "Drone inspects all zones eventually",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.8757288455963135,
+            "tokens": 1892,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"will\", \"must complete\", \"finish\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text/response_text\": \"Drone inspects all zones\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.921069622039795,
+            "tokens": 2301,
+            "prompt_chars": 7898,
+            "raw_text": "{\n  \"query\": \"A<> (AgriDrone.Done && SoilRover.Done)\",\n  \"explanation\": \"The constraint specifies that the drone must eventually inspect all zones. In the UPPAAL model, this is represented by the AgriDrone reaching the 'Done' location, which indicates that all zones have been inspected. Similarly, the SoilRover must also reach its 'Done' location, indicating that it has completed its sampling tasks in all zones. The query uses the A<> operator to express that both AgriDrone and SoilRover must eventually reach their respective 'Done' states, fulfilling the eventual completion requirement.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> (AgriDrone.Done && SoilRover.Done)",
+              "explanation": "The constraint specifies that the drone must eventually inspect all zones. In the UPPAAL model, this is represented by the AgriDrone reaching the 'Done' location, which indicates that all zones have been inspected. Similarly, the SoilRover must also reach its 'Done' location, indicating that it has completed its sampling tasks in all zones. The query uses the A<> operator to express that both AgriDrone and SoilRover must eventually reach their respective 'Done' states, fulfilling the eventual completion requirement.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (AgriDrone.Done && SoilRover.Done)"
+          },
+          "total_time": 3.8366918563842773,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Rover samples only after drone finishes scanning zone",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0305309295654297,
+            "tokens": 1913,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"finishes\"],\n  \"cues\": [\"only after\", \"finishes\"],\n  \"trigger_text/response_text\": {\n    \"trigger_text\": \"drone finishes scanning zone\",\n    \"response_text\": \"Rover samples\"\n  }\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.7096526622772217,
+            "tokens": 2972,
+            "prompt_chars": 10541,
+            "raw_text": "{\n  \"query\": \"A[] SoilRover.Sampling imply AgriDrone.Done\",\n  \"explanation\": \"The constraint 'Rover samples only after drone finishes scanning zone' indicates a precedence relationship where the SoilRover can only start sampling after the AgriDrone has finished its task. According to the UPPAAL model, 'Sampling' is the location where the SoilRover performs its sampling activity, and 'Done' is the location indicating that the AgriDrone has completed its task. The query uses the 'safety_immediate_response' pattern to ensure that whenever the SoilRover is in the 'Sampling' state, the AgriDrone must be in the 'Done' state, fulfilling the 'only after' condition.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] SoilRover.Sampling imply AgriDrone.Done",
+              "explanation": "The constraint 'Rover samples only after drone finishes scanning zone' indicates a precedence relationship where the SoilRover can only start sampling after the AgriDrone has finished its task. According to the UPPAAL model, 'Sampling' is the location where the SoilRover performs its sampling activity, and 'Done' is the location indicating that the AgriDrone has completed its task. The query uses the 'safety_immediate_response' pattern to ensure that whenever the SoilRover is in the 'Sampling' state, the AgriDrone must be in the 'Done' state, fulfilling the 'only after' condition.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SoilRover.Sampling imply AgriDrone.Done"
+          },
+          "total_time": 2.774463415145874,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "AgriDrone and SoilRover halt if communication lost",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0081686973571777,
+            "tokens": 1919,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"halts\", \"if\", \"when\"],\n  \"cues\": [\"halts\", \"if\", \"when\"],\n  \"trigger_text/response_text\": {\n    \"trigger_text\": \"communication lost\",\n    \"response_text\": \"AgriDrone and SoilRover halt\"\n  }\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.6164963245391846,
+            "tokens": 2907,
+            "prompt_chars": 10503,
+            "raw_text": "{\n  \"query\": \"A[] comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling)\",\n  \"explanation\": \"The query ensures that whenever communication is lost (comm_lost is true), both AgriDrone and SoilRover are not in their active states (Surveying and Sampling, respectively). This matches the constraint that both robots halt if communication is lost.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling)",
+              "explanation": "The query ensures that whenever communication is lost (comm_lost is true), both AgriDrone and SoilRover are not in their active states (Surveying and Sampling, respectively). This matches the constraint that both robots halt if communication is lost.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling)"
+          },
+          "total_time": 2.6612348556518555,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "Drone inspects all zones eventually",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.5211594104766846,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"inspects\",\"all zones\",\"must complete\",\"finish\"],\"cues\":[\"eventually\"],\"trigger_text\":null,\"response_text\":\"Drone inspects all zones\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.648953437805176,
+            "tokens": 0,
+            "prompt_chars": 7883,
+            "raw_text": "{\"query\":\"A<> AgriDrone.Done\",\"explanation\":\"The constraint says the drone must eventually inspect all zones. In the model, inspecting all zones is completed when `zones_inspected == NUM_ZONES`, which is exactly the guard for AgriDrone\u2019s transition to location `Done`. Thus, requiring that the system always eventually reaches `AgriDrone.Done` captures that the drone eventually inspects all zones.\",\"confidence\":0.9,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> AgriDrone.Done",
+              "explanation": "The constraint says the drone must eventually inspect all zones. In the model, inspecting all zones is completed when `zones_inspected == NUM_ZONES`, which is exactly the guard for AgriDrone\u2019s transition to location `Done`. Thus, requiring that the system always eventually reaches `AgriDrone.Done` captures that the drone eventually inspects all zones.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> AgriDrone.Done"
+          },
+          "total_time": 5.210740804672241,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Rover samples only after drone finishes scanning zone",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8374269008636475,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"finishes\",\"scanning\",\"samples\"],\"cues\":[\"only after\"],\"trigger_text\":\"Rover.samples\",\"response_text\":\"Drone.scanning_done\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.1002068519592285,
+            "tokens": 0,
+            "prompt_chars": 10576,
+            "raw_text": "{\"query\":\"A[] SoilRover.Sampling imply AgriDrone.ZoneFinished\",\"explanation\":\"The constraint says the Rover (SoilRover) may sample only after the drone (AgriDrone) has finished scanning a zone. In the model, SoilRover.Sampling is the Rover\u2019s active sampling state, and AgriDrone.ZoneFinished is the committed state reached immediately after a zone\u2019s survey is completed. Using the safety_immediate_response template, we restrict the Rover\u2019s working state so that whenever it is Sampling, the Drone must already be in its post-scan completion state for some zone.\",\"confidence\":0.79,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] SoilRover.Sampling imply AgriDrone.ZoneFinished",
+              "explanation": "The constraint says the Rover (SoilRover) may sample only after the drone (AgriDrone) has finished scanning a zone. In the model, SoilRover.Sampling is the Rover\u2019s active sampling state, and AgriDrone.ZoneFinished is the committed state reached immediately after a zone\u2019s survey is completed. Using the safety_immediate_response template, we restrict the Rover\u2019s working state so that whenever it is Sampling, the Drone must already be in its post-scan completion state for some zone.",
+              "confidence": 0.79,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SoilRover.Sampling imply AgriDrone.ZoneFinished"
+          },
+          "total_time": 4.9656524658203125,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "AgriDrone and SoilRover halt if communication lost",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.630875825881958,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"halt\",\"if\",\"communication lost\",\"stops\",\"pauses\",\"halts\"],\"cues\":[\"if\"],\"trigger_text\":\"communication lost\",\"response_text\":\"AgriDrone and SoilRover halt\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.2189016342163086,
+            "tokens": 0,
+            "prompt_chars": 10594,
+            "raw_text": "{\"query\":\"A[] (comm_lost imply (AgriDrone.Halted && SoilRover.Halted))\",\"explanation\":\"The constraint says both robots must be halted whenever communication is lost. In the model, communication loss is represented by the global boolean variable comm_lost, and each robot has a location named Halted. Using the safety_immediate_response pattern, we encode this as an invariant: at all times, if comm_lost is true, then AgriDrone must be in its Halted location and SoilRover must be in its Halted location. This directly captures \u201cAgriDrone and SoilRover halt if communication lost.\u201d\",\"confidence\":0.86,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A[] (comm_lost imply (AgriDrone.Halted && SoilRover.Halted))",
+              "explanation": "The constraint says both robots must be halted whenever communication is lost. In the model, communication loss is represented by the global boolean variable comm_lost, and each robot has a location named Halted. Using the safety_immediate_response pattern, we encode this as an invariant: at all times, if comm_lost is true, then AgriDrone must be in its Halted location and SoilRover must be in its Halted location. This directly captures \u201cAgriDrone and SoilRover halt if communication lost.\u201d",
+              "confidence": 0.86,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (comm_lost imply (AgriDrone.Halted && SoilRover.Halted))"
+          },
+          "total_time": 4.883379220962524,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "Drone inspects all zones eventually",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.5138816833496094,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"inspects\",\"all zones\",\"complete\"],\"cues\":[\"eventually\",\"all\"],\"trigger_text\":\"Drone inspects all zones\",\"response_text\":\"eventually\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.0512139797210693,
+            "tokens": 0,
+            "prompt_chars": 7933,
+            "raw_text": "{\"query\":\"A<> AgriDrone.Done\",\"explanation\":\"The constraint says the drone must eventually inspect all zones, which corresponds to AgriDrone reaching its Done location after zones_inspected == NUM_ZONES. The eventual_completion pattern uses A<> to require that this state is eventually reached on all runs.\",\"confidence\":0.95,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> AgriDrone.Done",
+              "explanation": "The constraint says the drone must eventually inspect all zones, which corresponds to AgriDrone reaching its Done location after zones_inspected == NUM_ZONES. The eventual_completion pattern uses A<> to require that this state is eventually reached on all runs.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> AgriDrone.Done"
+          },
+          "total_time": 4.594371795654297,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Rover samples only after drone finishes scanning zone",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.0003037452697754,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"samples only after\",\"precedence\",\"finishes before\",\"after\"],\"cues\":[\"only after\",\"after\"],\"trigger_text\":\"drone finishes scanning zone\",\"response_text\":\"Rover samples\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.552215337753296,
+            "tokens": 0,
+            "prompt_chars": 10626,
+            "raw_text": "{\n  \"query\": \"A[] SoilRover.Sampling imply AgriDrone.ZoneFinished\",\n  \"explanation\": \"The constraint is a precedence requirement: the rover may be sampling only once the drone has finished scanning a zone. Following the safety_immediate_response pattern, the left side of the implication is the location where the restricted activity is actually performed (SoilRover.Sampling, not its WaitingForZone/Done locations), and the right side is the drone's zone-completion location (AgriDrone.ZoneFinished, the state reached after the survey finishes and zones_inspected is incremented, i.e. the completion signal the rover waits for). This is a same-state safety invariant, so A[] with imply is used rather than -->.\",\n  \"confidence\": 0.82,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] SoilRover.Sampling imply AgriDrone.ZoneFinished",
+              "explanation": "The constraint is a precedence requirement: the rover may be sampling only once the drone has finished scanning a zone. Following the safety_immediate_response pattern, the left side of the implication is the location where the restricted activity is actually performed (SoilRover.Sampling, not its WaitingForZone/Done locations), and the right side is the drone's zone-completion location (AgriDrone.ZoneFinished, the state reached after the survey finishes and zones_inspected is incremented, i.e. the completion signal the rover waits for). This is a same-state safety invariant, so A[] with imply is used rather than -->.",
+              "confidence": 0.82,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SoilRover.Sampling imply AgriDrone.ZoneFinished"
+          },
+          "total_time": 9.586832284927368,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "AgriDrone and SoilRover halt if communication lost",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.0161750316619873,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"halt\",\"if\",\"communication lost\",\"stops\",\"immediate reaction\"],\"cues\":[\"if\",\"halt\"],\"trigger_text\":\"communication lost\",\"response_text\":\"AgriDrone and SoilRover halt\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.66890811920166,
+            "tokens": 0,
+            "prompt_chars": 10592,
+            "raw_text": "{\"query\":\"A[] comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling)\",\"explanation\":\"The constraint says both robots halt when communication is lost. In the model, communication loss is represented by the global flag comm_lost. The active work locations to be stopped are AgriDrone.Surveying and SoilRover.Sampling. Following the immediate-stop pattern, whenever comm_lost holds, neither robot may remain in its active activity location.\",\"confidence\":0.92,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling)",
+              "explanation": "The constraint says both robots halt when communication is lost. In the model, communication loss is represented by the global flag comm_lost. The active work locations to be stopped are AgriDrone.Surveying and SoilRover.Sampling. Following the immediate-stop pattern, whenever comm_lost holds, neither robot may remain in its active activity location.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling)"
+          },
+          "total_time": 12.722594499588013,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "Drone inspects all zones eventually",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.104384422302246,
+            "tokens": 2124,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"must complete\", \"all zones\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"Drone inspects all zones\",\n  \"response_text\": \"eventually completes inspection of all zones\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.3393611907958984,
+            "tokens": 2619,
+            "prompt_chars": 7901,
+            "raw_text": "```json\n{\n  \"query\": \"A<> AgriDrone.Done\",\n  \"explanation\": \"The constraint 'Drone inspects all zones eventually' expresses a liveness property: the AgriDrone must eventually complete its inspection of all zones and reach the Done state. The pattern is eventual_completion, which uses A<> (all paths eventually reach). The AgriDrone reaches its Done location (id3) after zones_inspected == NUM_ZONES, which represents successful completion of all zone inspections. This query verifies that all execution paths inevitably lead to the Done state.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> AgriDrone.Done",
+              "explanation": "The constraint 'Drone inspects all zones eventually' expresses a liveness property: the AgriDrone must eventually complete its inspection of all zones and reach the Done state. The pattern is eventual_completion, which uses A<> (all paths eventually reach). The AgriDrone reaches its Done location (id3) after zones_inspected == NUM_ZONES, which represents successful completion of all zone inspections. This query verifies that all execution paths inevitably lead to the Done state.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> AgriDrone.Done"
+          },
+          "total_time": 3.481600761413574,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Rover samples only after drone finishes scanning zone",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.086575984954834,
+            "tokens": 2136,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"finishes\", \"precedence\", \"start precondition\"],\n  \"cues\": [\"only after\", \"finishes\"],\n  \"trigger_text\": \"drone finishes scanning zone\",\n  \"response_text\": \"Rover samples\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.908628463745117,
+            "tokens": 3421,
+            "prompt_chars": 10610,
+            "raw_text": "```json\n{\n  \"query\": \"A[] SoilRover.Sampling imply AgriDrone.ZoneFinished\",\n  \"explanation\": \"This is a precedence constraint: 'Rover samples only after drone finishes scanning zone'. The pattern safety_immediate_response with imply captures that whenever SoilRover is in its Sampling state (the working location where it performs the restricted activity), AgriDrone must be in ZoneFinished (the completed state it reaches after scanning a zone finishes). The left side of imply is SoilRover's active sampling location; the right side is AgriDrone's completion location. This ensures the Rover never samples unless the Drone has just finished a zone\u2014a same-state requirement.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] SoilRover.Sampling imply AgriDrone.ZoneFinished",
+              "explanation": "This is a precedence constraint: 'Rover samples only after drone finishes scanning zone'. The pattern safety_immediate_response with imply captures that whenever SoilRover is in its Sampling state (the working location where it performs the restricted activity), AgriDrone must be in ZoneFinished (the completed state it reaches after scanning a zone finishes). The left side of imply is SoilRover's active sampling location; the right side is AgriDrone's completion location. This ensures the Rover never samples unless the Drone has just finished a zone\u2014a same-state requirement.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SoilRover.Sampling imply AgriDrone.ZoneFinished"
+          },
+          "total_time": 4.0367655754089355,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "AgriDrone and SoilRover halt if communication lost",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1918456554412842,
+            "tokens": 2139,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"halt\", \"communication lost\", \"immediate stop\"],\n  \"cues\": [\"halt\", \"if\", \"when\"],\n  \"trigger_text\": \"communication lost\",\n  \"response_text\": \"AgriDrone and SoilRover halt\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.7619788646698,
+            "tokens": 3434,
+            "prompt_chars": 10581,
+            "raw_text": "```json\n{\n  \"query\": \"A[] comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling)\",\n  \"explanation\": \"The constraint 'AgriDrone and SoilRover halt if communication lost' is an immediate stop reaction. When communication is lost (comm_lost becomes true), both robots must halt their active operations immediately. AgriDrone's active working location is Surveying, and SoilRover's active working location is Sampling. The query enforces that whenever comm_lost is true, neither robot is in its working location\u2014meaning both have halted. This matches the safety_immediate_response pattern for 'X stops/halts activity when C': A[] C imply !X.ActivityLocation.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"negation\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling)",
+              "explanation": "The constraint 'AgriDrone and SoilRover halt if communication lost' is an immediate stop reaction. When communication is lost (comm_lost becomes true), both robots must halt their active operations immediately. AgriDrone's active working location is Surveying, and SoilRover's active working location is Sampling. The query enforces that whenever comm_lost is true, neither robot is in its working location\u2014meaning both have halted. This matches the safety_immediate_response pattern for 'X stops/halts activity when C': A[] C imply !X.ActivityLocation.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "negation"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling)"
+          },
+          "total_time": 3.9878273010253906,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "Drone inspects all zones eventually",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8845782279968262,
+            "tokens": 2839,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"inspects\", \"all zones\", \"drone\", \"liveness\", \"must eventually happen\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"\",\n  \"response_text\": \"Drone inspects all zones\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.0598673820495605,
+            "tokens": 3317,
+            "prompt_chars": 7899,
+            "raw_text": "{\n  \"query\": \"A<> AgriDrone.Done\",\n  \"explanation\": \"The constraint is a liveness property: the drone must eventually inspect all zones. In the model, AgriDrone moves to Done only when zones_inspected == NUM_ZONES, so reaching Done means all zones have been inspected. The eventual_completion template A<> final_state applies, with AgriDrone.Done as the final state.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> AgriDrone.Done",
+              "explanation": "The constraint is a liveness property: the drone must eventually inspect all zones. In the model, AgriDrone moves to Done only when zones_inspected == NUM_ZONES, so reaching Done means all zones have been inspected. The eventual_completion template A<> final_state applies, with AgriDrone.Done as the final state.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> AgriDrone.Done"
+          },
+          "total_time": 3.9810991287231445,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Rover samples only after drone finishes scanning zone",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3051044940948486,
+            "tokens": 2851,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"samples\", \"only after\", \"finishes scanning\", \"precedence\", \"start precondition\"],\n  \"cues\": [\"only after\", \"finishes\"],\n  \"trigger_text\": \"Rover samples\",\n  \"response_text\": \"drone finishes scanning zone\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.446260213851929,
+            "tokens": 4859,
+            "prompt_chars": 10617,
+            "raw_text": "{\n  \"query\": \"A[] SoilRover.Sampling imply SoilRover.zone < zones_inspected\",\n  \"explanation\": \"This is a precedence constraint, so it takes the form A[] (B performs activity imply A has completed). The rover's activity location is SoilRover.Sampling. The drone has no per-zone 'finished' location, because AgriDrone.ZoneFinished is committed and AgriDrone.Done means all zones are scanned. Using Done would wrongly forbid sampling zone 1 while the drone is still surveying later zones. The completion flag zones_inspected is incremented when the drone finishes a zone, and SoilRover.zone is the zone the rover is currently sampling. So SoilRover.zone < zones_inspected says the zone being sampled has already been scanned.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] SoilRover.Sampling imply SoilRover.zone < zones_inspected",
+              "explanation": "This is a precedence constraint, so it takes the form A[] (B performs activity imply A has completed). The rover's activity location is SoilRover.Sampling. The drone has no per-zone 'finished' location, because AgriDrone.ZoneFinished is committed and AgriDrone.Done means all zones are scanned. Using Done would wrongly forbid sampling zone 1 while the drone is still surveying later zones. The completion flag zones_inspected is incremented when the drone finishes a zone, and SoilRover.zone is the zone the rover is currently sampling. So SoilRover.zone < zones_inspected says the zone being sampled has already been scanned.",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SoilRover.Sampling imply SoilRover.zone < zones_inspected"
+          },
+          "total_time": 7.788272142410278,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "AgriDrone and SoilRover halt if communication lost",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3670077323913574,
+            "tokens": 2842,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"halt\",\"communication lost\",\"AgriDrone\",\"SoilRover\",\"immediate stop reaction\"],\"cues\":[\"halt\",\"if\"],\"trigger_text\":\"communication lost\",\"response_text\":\"AgriDrone and SoilRover halt\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.752877473831177,
+            "tokens": 4691,
+            "prompt_chars": 10608,
+            "raw_text": "{\n  \"query\": \"A[] comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling)\",\n  \"explanation\": \"This is an immediate stop reaction, so it uses the form A[] (condition imply not doing the activity). The trigger is the global flag comm_lost. AgriDrone's active work location is Surveying and SoilRover's is Sampling, so whenever communication is lost neither robot may be in its working location. The rule says not to require a specific Halted location, so the query only forbids the working locations.\",\n  \"confidence\": 0.88,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"!\", \"&&\"]\n}",
+            "uppaal_result": {
+              "query": "A[] comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling)",
+              "explanation": "This is an immediate stop reaction, so it uses the form A[] (condition imply not doing the activity). The trigger is the global flag comm_lost. AgriDrone's active work location is Surveying and SoilRover's is Sampling, so whenever communication is lost neither robot may be in its working location. The rule says not to require a specific Halted location, so the query only forbids the working locations.",
+              "confidence": 0.88,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling)"
+          },
+          "total_time": 6.163158893585205,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "Drone inspects all zones eventually",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.986551761627197,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\"\n  ],\n  \"cues\": [\n    \"eventually\"\n  ],\n  \"response_text\": \"Drone inspects all zones\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.584904193878174,
+            "tokens": 0,
+            "prompt_chars": 7831,
+            "raw_text": "```json\n{\n  \"query\": \"A<> AgriDrone.Done\",\n  \"explanation\": \"The constraint states that the drone \\\"eventually inspects all zones\\\". This is a liveness property indicating that a task must eventually complete. The `eventual_completion` pattern with the `A<>` operator is suitable for such properties. In the model, the `AgriDrone` process (referred to as 'Drone' in the scenario) completes its inspection task and reaches the state where all zones are inspected when it enters its `Done` location. Therefore, `A<> AgriDrone.Done` correctly expresses that the AgriDrone will eventually reach its `Done` state, signifying the completion of inspecting all zones.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> AgriDrone.Done",
+              "explanation": "The constraint states that the drone \"eventually inspects all zones\". This is a liveness property indicating that a task must eventually complete. The `eventual_completion` pattern with the `A<>` operator is suitable for such properties. In the model, the `AgriDrone` process (referred to as 'Drone' in the scenario) completes its inspection task and reaches the state where all zones are inspected when it enters its `Done` location. Therefore, `A<> AgriDrone.Done` correctly expresses that the AgriDrone will eventually reach its `Done` state, signifying the completion of inspecting all zones.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> AgriDrone.Done"
+          },
+          "total_time": 12.608545064926147,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Rover samples only after drone finishes scanning zone",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.862785577774048,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only after\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"drone finishes scanning zone\",\n  \"response_text\": \"Rover samples\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 15.692055702209473,
+            "tokens": 0,
+            "prompt_chars": 10537,
+            "raw_text": "```json\n{\n  \"query\": \"A[] SoilRover.Sampling imply (SoilRover.zone < zones_inspected)\",\n  \"explanation\": \"The constraint 'Rover samples only after drone finishes scanning zone' is a precedence requirement, fitting the 'safety_immediate_response' pattern 'A[] (condition imply required_state)'.\\n- 'Rover samples' is directly mapped to the `SoilRover` process being in its `Sampling` location (`SoilRover.Sampling`).\\n- 'drone finishes scanning zone' is represented by the global `zones_inspected` variable. The `AgriDrone` increments `zones_inspected` upon completing a zone. The `SoilRover`'s local `zone` variable tracks which zone it is currently working on (or about to work on).\\n- The query `A[] SoilRover.Sampling imply (SoilRover.zone < zones_inspected)` asserts that it must always be true that if the `SoilRover` is in its `Sampling` state, then the `AgriDrone` must have inspected at least one more zone than the `SoilRover` has currently completed (i.e., `SoilRover.zone` is less than `zones_inspected`). This condition ensures that the Rover only samples a zone that the drone has already finished scanning, consistent with the 'only after' precedence.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] SoilRover.Sampling imply (SoilRover.zone < zones_inspected)",
+              "explanation": "The constraint 'Rover samples only after drone finishes scanning zone' is a precedence requirement, fitting the 'safety_immediate_response' pattern 'A[] (condition imply required_state)'.\n- 'Rover samples' is directly mapped to the `SoilRover` process being in its `Sampling` location (`SoilRover.Sampling`).\n- 'drone finishes scanning zone' is represented by the global `zones_inspected` variable. The `AgriDrone` increments `zones_inspected` upon completing a zone. The `SoilRover`'s local `zone` variable tracks which zone it is currently working on (or about to work on).\n- The query `A[] SoilRover.Sampling imply (SoilRover.zone < zones_inspected)` asserts that it must always be true that if the `SoilRover` is in its `Sampling` state, then the `AgriDrone` must have inspected at least one more zone than the `SoilRover` has currently completed (i.e., `SoilRover.zone` is less than `zones_inspected`). This condition ensures that the Rover only samples a zone that the drone has already finished scanning, consistent with the 'only after' precedence.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SoilRover.Sampling imply (SoilRover.zone < zones_inspected)"
+          },
+          "total_time": 20.593023538589478,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "AgriDrone and SoilRover halt if communication lost",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.680310010910034,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"halt\",\n    \"if\"\n  ],\n  \"cues\": [\n    \"if\",\n    \"halt\"\n  ],\n  \"trigger_text\": \"communication lost\",\n  \"response_text\": \"AgriDrone and SoilRover halt\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.151383638381958,
+            "tokens": 0,
+            "prompt_chars": 10539,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling))\",\n  \"explanation\": \"The constraint \\\"AgriDrone and SoilRover halt if communication lost\\\" is an immediate stop reaction, which falls under the `safety_immediate_response` pattern. The rule for such constraints is `A[] C imply !X.ActivityLocation`. Here, the condition (C) is `comm_lost`, which is directly represented by the global boolean variable `comm_lost`. The required state is that AgriDrone and SoilRover halt, meaning they must not be in their primary activity locations. For AgriDrone, its primary activity is `Surveying`, so it must not be in `AgriDrone.Surveying`. For SoilRover, its primary activity is `Sampling`, so it must not be in `SoilRover.Sampling`. Combining these, the query states that it is always true that if `comm_lost` is true, then AgriDrone is not `Surveying` AND SoilRover is not `Sampling`.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\",\n    \"&&\",\n    \"!\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling))",
+              "explanation": "The constraint \"AgriDrone and SoilRover halt if communication lost\" is an immediate stop reaction, which falls under the `safety_immediate_response` pattern. The rule for such constraints is `A[] C imply !X.ActivityLocation`. Here, the condition (C) is `comm_lost`, which is directly represented by the global boolean variable `comm_lost`. The required state is that AgriDrone and SoilRover halt, meaning they must not be in their primary activity locations. For AgriDrone, its primary activity is `Surveying`, so it must not be in `AgriDrone.Surveying`. For SoilRover, its primary activity is `Sampling`, so it must not be in `SoilRover.Sampling`. Combining these, the query states that it is always true that if `comm_lost` is true, then AgriDrone is not `Surveying` AND SoilRover is not `Sampling`.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "&&",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling))"
+          },
+          "total_time": 8.862140655517578,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "Drone inspects all zones eventually",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.446101665496826,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"inspects\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"Drone inspects all zones eventually\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.134051561355591,
+            "tokens": 0,
+            "prompt_chars": 7854,
+            "raw_text": "{\n  \"query\": \"A<> AgriDrone.Done\",\n  \"explanation\": \"Matches eventual_completion pattern using A<> for 'eventually' on the AgriDrone.Done location that is reached exactly when zones_inspected == NUM_ZONES.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> AgriDrone.Done",
+              "explanation": "Matches eventual_completion pattern using A<> for 'eventually' on the AgriDrone.Done location that is reached exactly when zones_inspected == NUM_ZONES.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> AgriDrone.Done"
+          },
+          "total_time": 15.617400646209717,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Rover samples only after drone finishes scanning zone",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.888030767440796,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"finishes\"],\n  \"cues\": [\"only after\", \"after\"],\n  \"trigger_text\": \"drone finishes scanning zone\",\n  \"response_text\": \"Rover samples\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.693600177764893,
+            "tokens": 0,
+            "prompt_chars": 10571,
+            "raw_text": "{\n  \"query\": \"A[] SoilRover.Sampling imply AgriDrone.ZoneFinished\",\n  \"explanation\": \"Precedence constraint 'Rover samples only after drone finishes scanning zone' maps directly to A[] B_active imply A_completed per safety_immediate_response rules; SoilRover.Sampling is the working location and AgriDrone.ZoneFinished is the completion location (where zones_inspected was just incremented).\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] SoilRover.Sampling imply AgriDrone.ZoneFinished",
+              "explanation": "Precedence constraint 'Rover samples only after drone finishes scanning zone' maps directly to A[] B_active imply A_completed per safety_immediate_response rules; SoilRover.Sampling is the working location and AgriDrone.ZoneFinished is the completion location (where zones_inspected was just incremented).",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SoilRover.Sampling imply AgriDrone.ZoneFinished"
+          },
+          "total_time": 20.62016272544861,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "AgriDrone and SoilRover halt if communication lost",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.2166659832000732,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"halt\", \"if\", \"communication lost\"],\n  \"cues\": [\"if\", \"when\", \"halt\"],\n  \"trigger_text\": \"communication lost\",\n  \"response_text\": \"halt\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.27850604057312,
+            "tokens": 0,
+            "prompt_chars": 10545,
+            "raw_text": "{\n  \"query\": \"A[] comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling)\",\n  \"explanation\": \"safety_immediate_response pattern for halt-when-C: A[] C imply !X.ActivityLocation (both robots), using model's comm_lost flag and active locations\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling)",
+              "explanation": "safety_immediate_response pattern for halt-when-C: A[] C imply !X.ActivityLocation (both robots), using model's comm_lost flag and active locations",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling)"
+          },
+          "total_time": 14.528659582138062,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "Drone inspects all zones eventually",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.247403144836426,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"inspects\",\"all zones\",\"Drone\",\"must\"],\"cues\":[\"eventually\",\"all\",\"inspects\",\"zones\",\"must\"],\"trigger_text\":null,\"response_text\":\"Drone.InspectedAllZones\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.641462802886963,
+            "tokens": 0,
+            "prompt_chars": 7908,
+            "raw_text": "{\"query\":\"A<> AgriDrone.Done\",\"explanation\":\"The requirement 'Drone inspects all zones eventually' is a liveness property: AgriDrone reaches its Done location exactly when zones_inspected == NUM_ZONES (transition to Done guarded by zones_inspected == NUM_ZONES). The query A<> AgriDrone.Done asserts that on all paths the AgriDrone will eventually reach the Done location (i.e., inspect all zones).\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> AgriDrone.Done",
+              "explanation": "The requirement 'Drone inspects all zones eventually' is a liveness property: AgriDrone reaches its Done location exactly when zones_inspected == NUM_ZONES (transition to Done guarded by zones_inspected == NUM_ZONES). The query A<> AgriDrone.Done asserts that on all paths the AgriDrone will eventually reach the Done location (i.e., inspect all zones).",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> AgriDrone.Done"
+          },
+          "total_time": 13.927306175231934,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Rover samples only after drone finishes scanning zone",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.159723997116089,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"finishes\",\"after\",\"only\"],\"cues\":[\"only after\",\"after\",\"finishes\",\"only\",\"when\"],\"trigger_text\":\"drone finishes scanning zone\",\"response_text\":\"Rover samples\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.47743034362793,
+            "tokens": 0,
+            "prompt_chars": 10599,
+            "raw_text": "{\"query\":\"A[] (SoilRover.Sampling imply AgriDrone.ZoneFinished)\",\"explanation\":\"This encodes the precedence \u2018Rover samples only after drone finishes scanning a zone\u2019 using the safety immediate-response pattern: whenever the SoilRover is in its Sampling location, the AgriDrone must be in its ZoneFinished location (the AgriDrone location reached when it finishes scanning a zone). Using A[] with imply enforces this as a same-state invariant (no sampling unless the drone has finished).\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (SoilRover.Sampling imply AgriDrone.ZoneFinished)",
+              "explanation": "This encodes the precedence \u2018Rover samples only after drone finishes scanning a zone\u2019 using the safety immediate-response pattern: whenever the SoilRover is in its Sampling location, the AgriDrone must be in its ZoneFinished location (the AgriDrone location reached when it finishes scanning a zone). Using A[] with imply enforces this as a same-state invariant (no sampling unless the drone has finished).",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (SoilRover.Sampling imply AgriDrone.ZoneFinished)"
+          },
+          "total_time": 14.678685903549194,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "AgriDrone and SoilRover halt if communication lost",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.116797208786011,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"halt\",\"stops\",\"if\",\"communication lost\",\"lost\",\"communication\"],\"cues\":[\"if\",\"when\",\"halt\",\"stops\",\"lost\",\"communication\"],\"trigger_text\":\"communication lost\",\"response_text\":\"AgriDrone.Halted && SoilRover.Halted\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.229443788528442,
+            "tokens": 0,
+            "prompt_chars": 10645,
+            "raw_text": "{\"query\":\"A[] (comm_lost imply (AgriDrone.Halted && SoilRover.Halted))\",\"explanation\":\"The global boolean comm_lost represents 'communication lost' (set by Environment on comm_down). The requirement says that whenever comm_lost is true both vehicles must be halted at the same time; this is a safety (same-state) immediate-response property. The query uses A[] with an implication: whenever comm_lost holds, AgriDrone must be in its Halted location and SoilRover must be in its Halted location.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A[] (comm_lost imply (AgriDrone.Halted && SoilRover.Halted))",
+              "explanation": "The global boolean comm_lost represents 'communication lost' (set by Environment on comm_down). The requirement says that whenever comm_lost is true both vehicles must be halted at the same time; this is a safety (same-state) immediate-response property. The query uses A[] with an implication: whenever comm_lost holds, AgriDrone must be in its Halted location and SoilRover must be in its Halted location.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (comm_lost imply (AgriDrone.Halted && SoilRover.Halted))"
+          },
+          "total_time": 15.386940240859985,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "Drone inspects all zones eventually",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.084938764572144,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"will\",\"must complete\",\"finish\"],\"cues\":[\"eventually\",\"drone\",\"inspects\",\"zones\",\"all\",\"complete\"],\"trigger_text\":null,\"response_text\":\"AllZonesInspected\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.835695028305054,
+            "tokens": 0,
+            "prompt_chars": 7960,
+            "raw_text": "{\"query\":\"A<> (AgriDrone.zones_inspected == NUM_ZONES)\",\"explanation\":\"The constraint requires that all zones be inspected eventually. In the model, zones_inspected tracks how many zones have been completed and NUM_ZONES is the total. Reaching zones_inspected == NUM_ZONES corresponds to having inspected all zones (the AllZonesInspected condition) at some point.\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\",\"==\"]}",
+            "uppaal_result": {
+              "query": "A<> (AgriDrone.zones_inspected == NUM_ZONES)",
+              "explanation": "The constraint requires that all zones be inspected eventually. In the model, zones_inspected tracks how many zones have been completed and NUM_ZONES is the total. Reaching zones_inspected == NUM_ZONES corresponds to having inspected all zones (the AllZonesInspected condition) at some point.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>",
+                "=="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": false,
+            "error": "has no member named zones_inspected.; Type error.",
+            "query": "A<> (AgriDrone.zones_inspected == NUM_ZONES)"
+          },
+          "total_time": 18.956334114074707,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Rover samples only after drone finishes scanning zone",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.638504266738892,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"after\"],\"cues\":[\"after\",\"only after\"],\"trigger_text\":\"drone finishes scanning zone\",\"response_text\":\"Rover samples\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.05314326286316,
+            "tokens": 0,
+            "prompt_chars": 8505,
+            "raw_text": "{\"query\":\"AgriDrone.ZoneFinished --> SoilRover.Sampling\",\"explanation\":\"This expresses that after the drone finishes scanning a zone (ZoneFinished), the rover will eventually start sampling (Sampling). It uses the sequential_workflow pattern where A_done is the drone's ZoneFinished state and B is the rover's Sampling state.\",\"confidence\":0.85,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "AgriDrone.ZoneFinished --> SoilRover.Sampling",
+              "explanation": "This expresses that after the drone finishes scanning a zone (ZoneFinished), the rover will eventually start sampling (Sampling). It uses the sequential_workflow pattern where A_done is the drone's ZoneFinished state and B is the rover's Sampling state.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "AgriDrone.ZoneFinished --> SoilRover.Sampling"
+          },
+          "total_time": 17.73278307914734,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "AgriDrone and SoilRover halt if communication lost",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.6164186000823975,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"safety_immediate_response\",\"halt\",\"communication lost\",\"stop\"],\"cues\":[\"when\",\"halt\",\"communication lost\"],\"trigger_text\":\"communication lost\",\"response_text\":\"halt\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 15.971825361251831,
+            "tokens": 0,
+            "prompt_chars": 10613,
+            "raw_text": "{\"query\":\"A[] (comm_lost -> (AgriDrone.Halted && SoilRover.Halted))\",\"explanation\":\"Presents an immediate safety reaction: whenever communication is lost (comm_lost becomes true), both AgriDrone and SoilRover must be in their Halted locations at the same time.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"->\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A[] (comm_lost -> (AgriDrone.Halted && SoilRover.Halted))",
+              "explanation": "Presents an immediate safety reaction: whenever communication is lost (comm_lost becomes true), both AgriDrone and SoilRover must be in their Halted locations at the same time.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "->",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": false,
+            "error": "syntax error: unexpected T_ARROW.",
+            "query": "A[] (comm_lost -> (AgriDrone.Halted && SoilRover.Halted))"
+          },
+          "total_time": 22.628742218017578,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "Drone inspects all zones eventually",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.425620317459106,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": \"eventually\",\n  \"cues\": [\n    \"eventually\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.544790983200073,
+            "tokens": 0,
+            "prompt_chars": 7820,
+            "raw_text": "```json\n{\n  \"query\": \"A<> AgriDrone.Done\",\n  \"explanation\": \"The constraint \\\"Drone inspects all zones eventually\\\" is a liveness property. The keyword 'eventually' directly corresponds to the UPPAAL temporal logic operator A<> (Always Eventually), which checks if a state is inevitably reached. In the model, the 'AgriDrone' process represents the drone. Its task of inspecting all zones is considered complete when it enters the 'Done' location. This transition is guarded by the condition 'zones_inspected == NUM_ZONES'. Therefore, the query A<> AgriDrone.Done correctly verifies that the AgriDrone will always, eventually, reach its completed state.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> AgriDrone.Done",
+              "explanation": "The constraint \"Drone inspects all zones eventually\" is a liveness property. The keyword 'eventually' directly corresponds to the UPPAAL temporal logic operator A<> (Always Eventually), which checks if a state is inevitably reached. In the model, the 'AgriDrone' process represents the drone. Its task of inspecting all zones is considered complete when it enters the 'Done' location. This transition is guarded by the condition 'zones_inspected == NUM_ZONES'. Therefore, the query A<> AgriDrone.Done correctly verifies that the AgriDrone will always, eventually, reach its completed state.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> AgriDrone.Done"
+          },
+          "total_time": 22.007509231567383,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Rover samples only after drone finishes scanning zone",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 13.683881759643555,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only after\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"Rover samples\",\n  \"response_text\": \"drone finishes scanning zone\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 19.961965799331665,
+            "tokens": 0,
+            "prompt_chars": 10537,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (SoilRover.Sampling imply zones_inspected > SoilRover.zone)\",\n  \"explanation\": \"The constraint 'Rover samples only after drone finishes scanning zone' is a precedence requirement. The pattern for this is 'A[] (B.Active imply A.Done)'. In the model, 'Rover samples' corresponds to the location 'SoilRover.Sampling'. The condition 'drone finishes scanning a zone' is represented by the drone's progress counter 'zones_inspected' being ahead of the rover's current zone 'SoilRover.zone'. Therefore, the query verifies that it is always true ('A[]') that if the rover is in its 'Sampling' state, the number of zones inspected by the drone is strictly greater than the index of the zone the rover is currently sampling.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (SoilRover.Sampling imply zones_inspected > SoilRover.zone)",
+              "explanation": "The constraint 'Rover samples only after drone finishes scanning zone' is a precedence requirement. The pattern for this is 'A[] (B.Active imply A.Done)'. In the model, 'Rover samples' corresponds to the location 'SoilRover.Sampling'. The condition 'drone finishes scanning a zone' is represented by the drone's progress counter 'zones_inspected' being ahead of the rover's current zone 'SoilRover.zone'. Therefore, the query verifies that it is always true ('A[]') that if the rover is in its 'Sampling' state, the number of zones inspected by the drone is strictly greater than the index of the zone the rover is currently sampling.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (SoilRover.Sampling imply zones_inspected > SoilRover.zone)"
+          },
+          "total_time": 33.688143253326416,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "AgriDrone and SoilRover halt if communication lost",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.14990758895874,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"halt\",\n    \"if\"\n  ],\n  \"cues\": [\n    \"if\"\n  ],\n  \"trigger_text\": \"communication lost\",\n  \"response_text\": \"AgriDrone and SoilRover halt\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 25.237671613693237,
+            "tokens": 0,
+            "prompt_chars": 10531,
+            "raw_text": "```json\n{\n  \"query\": \"A[] comm_lost imply (!AgriDrone.Surveying and !SoilRover.Sampling)\",\n  \"explanation\": \"This query formally expresses the safety property that it must always be the case (A[]) that if the 'comm_lost' variable is true, then (imply) the AgriDrone must not be in its 'Surveying' location AND the SoilRover must not be in its 'Sampling' location. This directly models the 'halt' instruction by prohibiting the robots from being in their primary active states when communication is lost, as specified by the 'safety_immediate_response' pattern for halt conditions.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] comm_lost imply (!AgriDrone.Surveying and !SoilRover.Sampling)",
+              "explanation": "This query formally expresses the safety property that it must always be the case (A[]) that if the 'comm_lost' variable is true, then (imply) the AgriDrone must not be in its 'Surveying' location AND the SoilRover must not be in its 'Sampling' location. This directly models the 'halt' instruction by prohibiting the robots from being in their primary active states when communication is lost, as specified by the 'safety_immediate_response' pattern for halt conditions.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] comm_lost imply (!AgriDrone.Surveying and !SoilRover.Sampling)"
+          },
+          "total_time": 33.430609703063965,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "Drone inspects all zones eventually",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 12.145777463912964,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\"],\n  \"cues\": [\"eventually\"]\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.650467872619629,
+            "tokens": 0,
+            "prompt_chars": 7811,
+            "raw_text": "{\n  \"query\": \"A<> AgriDrone.Done\",\n  \"explanation\": \"Constraint specifies eventual completion of all zone inspections by the drone (AgriDrone). Model reaches Done precisely when zones_inspected == NUM_ZONES after surveying; matches eventual_completion pattern using A<> for liveness.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> AgriDrone.Done",
+              "explanation": "Constraint specifies eventual completion of all zone inspections by the drone (AgriDrone). Model reaches Done precisely when zones_inspected == NUM_ZONES after surveying; matches eventual_completion pattern using A<> for liveness.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> AgriDrone.Done"
+          },
+          "total_time": 18.835182905197144,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Rover samples only after drone finishes scanning zone",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.57068133354187,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"before\", \"starts after\"],\n  \"cues\": [\"only after\", \"after\", \"finishes\"],\n  \"trigger_text\": \"Rover samples\",\n  \"response_text\": \"drone finishes scanning zone\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 15.221421957015991,
+            "tokens": 0,
+            "prompt_chars": 10593,
+            "raw_text": "{\n  \"query\": \"A[] SoilRover.Sampling imply zones_inspected > SoilRover.zone\",\n  \"explanation\": \"This precedence constraint (rover samples only after drone finishes scanning a zone) matches the safety_immediate_response pattern. The query uses A[] (B.DoingX imply A.completed) where SoilRover.Sampling is the B working location (restricted activity) and zones_inspected > SoilRover.zone represents the drone's completion state for the current zone (variable incremented on AgriDrone zone completion, as used in the rover guard).\",\n  \"confidence\": 0.75,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] SoilRover.Sampling imply zones_inspected > SoilRover.zone",
+              "explanation": "This precedence constraint (rover samples only after drone finishes scanning a zone) matches the safety_immediate_response pattern. The query uses A[] (B.DoingX imply A.completed) where SoilRover.Sampling is the B working location (restricted activity) and zones_inspected > SoilRover.zone represents the drone's completion state for the current zone (variable incremented on AgriDrone zone completion, as used in the rover guard).",
+              "confidence": 0.75,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SoilRover.Sampling imply zones_inspected > SoilRover.zone"
+          },
+          "total_time": 22.828364610671997,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "AgriDrone and SoilRover halt if communication lost",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.008446216583252,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"halts\", \"if\"],\n  \"cues\": [\"halt\", \"if\"],\n  \"trigger_text\": \"communication lost\",\n  \"response_text\": \"halt\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 17.21287178993225,
+            "tokens": 0,
+            "prompt_chars": 10516,
+            "raw_text": "{\n  \"query\": \"A[] comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling)\",\n  \"explanation\": \"The safety_immediate_response pattern requires a same-state invariant for the immediate halt reaction. 'Communication lost' maps to the model variable comm_lost; halting means the robots must not be in their activity locations (Surveying for AgriDrone, Sampling for SoilRover). This yields A[] (condition imply !activity1 && !activity2) per the decision rules for stop reactions, without referencing specific Halted locations.\",\n  \"confidence\": 0.75,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling)",
+              "explanation": "The safety_immediate_response pattern requires a same-state invariant for the immediate halt reaction. 'Communication lost' maps to the model variable comm_lost; halting means the robots must not be in their activity locations (Surveying for AgriDrone, Sampling for SoilRover). This yields A[] (condition imply !activity1 && !activity2) per the decision rules for stop reactions, without referencing specific Halted locations.",
+              "confidence": 0.75,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling)"
+          },
+          "total_time": 23.266758680343628,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "Drone inspects all zones eventually",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 18.18397855758667,
+            "tokens": 2282,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"inspects\", \"all zones\"],\n  \"cues\": [\"eventually\"],\n  \"response_text\": \"Drone inspects all zones\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 23.590855836868286,
+            "tokens": 2885,
+            "prompt_chars": 7856,
+            "raw_text": "{\n  \"query\": \"A<> AgriDrone.Done\",\n  \"explanation\": \"The constraint is a liveness requirement that the drone eventually inspects all zones. In the model, AgriDrone.Done is reached exactly when zones_inspected == NUM_ZONES, so A<> AgriDrone.Done expresses that this final state must eventually be reached.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A<> AgriDrone.Done",
+              "explanation": "The constraint is a liveness requirement that the drone eventually inspects all zones. In the model, AgriDrone.Done is reached exactly when zones_inspected == NUM_ZONES, so A<> AgriDrone.Done expresses that this final state must eventually be reached.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> AgriDrone.Done"
+          },
+          "total_time": 41.8183491230011,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Rover samples only after drone finishes scanning zone",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 32.168622970581055,
+            "tokens": 2581,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"finishes\", \"samples\", \"scanning zone\"],\n  \"cues\": [\"only after\", \"after\", \"finishes\", \"samples\", \"scanning zone\"],\n  \"trigger_text\": \"Rover samples\",\n  \"response_text\": \"drone finishes scanning zone\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 213.10947275161743,
+            "tokens": 7799,
+            "prompt_chars": 10639,
+            "raw_text": "{\n  \"query\": \"A[] SoilRover.Sampling imply zones_inspected > SoilRover.zone\",\n  \"explanation\": \"This is a precedence safety invariant: whenever the rover is actively sampling, the drone must already have finished the zone being sampled. In the model, finished zones are counted by the global variable zones_inspected, and the rover's current zone is SoilRover.zone, so zones_inspected > SoilRover.zone is the completion flag for 'drone finishes scanning zone'.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] SoilRover.Sampling imply zones_inspected > SoilRover.zone",
+              "explanation": "This is a precedence safety invariant: whenever the rover is actively sampling, the drone must already have finished the zone being sampled. In the model, finished zones are counted by the global variable zones_inspected, and the rover's current zone is SoilRover.zone, so zones_inspected > SoilRover.zone is the completion flag for 'drone finishes scanning zone'.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SoilRover.Sampling imply zones_inspected > SoilRover.zone"
+          },
+          "total_time": 245.3199725151062,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "AgriDrone and SoilRover halt if communication lost",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 13.458556175231934,
+            "tokens": 2210,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"halt\", \"if\", \"communication lost\"],\n  \"cues\": [\"halt\", \"if\"],\n  \"trigger_text\": \"communication lost\",\n  \"response_text\": \"AgriDrone and SoilRover halt\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 475.07505989074707,
+            "tokens": 13866,
+            "prompt_chars": 10561,
+            "raw_text": "{\n  \"query\": \"A[] comm_lost imply (not AgriDrone.Surveying && not SoilRover.Sampling)\",\n  \"explanation\": \"The condition is the global flag comm_lost. For an immediate halt, the safety pattern requires that at the same time the condition holds, the robots are not in their active working locations: AgriDrone.Surveying and SoilRover.Sampling. A[] enforces this as an invariant.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\",\n    \"not\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] comm_lost imply (not AgriDrone.Surveying && not SoilRover.Sampling)",
+              "explanation": "The condition is the global flag comm_lost. For an immediate halt, the safety pattern requires that at the same time the condition holds, the robots are not in their active working locations: AgriDrone.Surveying and SoilRover.Sampling. A[] enforces this as an invariant.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] comm_lost imply (not AgriDrone.Surveying && not SoilRover.Sampling)"
+          },
+          "total_time": 488.5771448612213,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

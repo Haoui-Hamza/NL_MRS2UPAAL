@@ -1,0 +1,1226 @@
+{
+  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
+  "evaluation_date": "2026-11-26T09:14:39+00:00",
+  "scenario_id": "scenario_016",
+  "constraints": [
+    "SorterA stops conveyor when misalignment detected",
+    "SorterB corrects package alignment before resuming",
+    "SorterA returns to normal operation once the package is corrected",
+    "SorterB returns to normal operation once the package is corrected",
+    "Conveyor must not stop for more than 10 seconds"
+  ],
+  "gold_properties": [
+    {
+      "index": 0,
+      "text": "A[] SorterA.MisalignmentDetected imply !Conveyor.Running"
+    },
+    {
+      "index": 1,
+      "text": "A[] SorterB.Sorting imply !package_misaligned"
+    },
+    {
+      "index": 2,
+      "text": "SorterA.MisalignmentDetected --> SorterA.Sorting"
+    },
+    {
+      "index": 3,
+      "text": "SorterB.Repositioning --> SorterB.Sorting"
+    },
+    {
+      "index": 4,
+      "text": "A[] Conveyor.Stopped imply Conveyor.stop_time <= MAX_STOP_TIME"
+    }
+  ],
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (Conveyor.Stopped imply package_misaligned)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property claims a stopped conveyor implies the package is misaligned. No gold property expresses this: gold [1] relates SorterB.Sorting to !package_misaligned, and gold [0] relates SorterA.MisalignmentDetected to !Conveyor.Running, so the requirement is different."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (SorterB.Sorting imply not package_misaligned)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "SorterA.MisalignmentDetected --> SorterA.Sorting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "SorterB.Repositioning --> SorterB.Sorting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A[] (Conveyor.Stopped imply Conveyor.stop_time <= MAX_STOP_TIME)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "SorterA.MisalignmentDetected --> Conveyor.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to from MisalignmentDetected to Conveyor.Stopped. Gold [0] is a safety invariant (A[]) saying the conveyor is never running while SorterA is in MisalignmentDetected, and gold [2] leads to SorterA.Sorting. Neither uses the same operator with the same target condition."
+          }
+        },
+        {
+          "index": 1,
+          "text": "SorterB.Repositioning --> package_misaligned imply !package_misaligned",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 3,
+            "confidence": "low",
+            "reason": "The consequent '(package_misaligned imply !package_misaligned)' simplifies to !package_misaligned, so the property reads SorterB.Repositioning --> !package_misaligned. In this model the flag is set exactly when SorterB enters Repositioning (via the stop_belt broadcast) and cleared exactly when it returns to Sorting, so !package_misaligned holds iff SorterB.Sorting, matching gold [3]; the verdict rests on that model invariant and on reading 'imply' as part of the right-hand side of '-->'."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (SorterA.Sorting imply !package_misaligned)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 1,
+            "confidence": "low",
+            "reason": "SorterA and SorterB always switch between Sorting and their other location together, via the broadcast channels stop_belt and corrected. So in every reachable state SorterA.Sorting holds exactly when SorterB.Sorting does, and the generated property matches gold [1] for this model. Confidence is low because this rests on that reachable-state correspondence rather than on the two names denoting the same location."
+          }
+        },
+        {
+          "index": 3,
+          "text": "A[] (SorterB.Sorting imply !package_misaligned)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 4,
+          "text": "A[] (Conveyor.Stopped imply stop_time <= MAX_STOP_TIME)",
+          "syntax_status": "grounding",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        }
+      ],
+      "gold_covered": [
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SorterA.MisalignmentDetected imply package_misaligned)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property links SorterA.MisalignmentDetected to the package_misaligned flag. No gold property states this. Gold [0] relates MisalignmentDetected to the conveyor not running, and gold [1] relates SorterB.Sorting to !package_misaligned, so each expresses a different requirement."
+          }
+        },
+        {
+          "index": 1,
+          "text": "SorterB.Repositioning --> !package_misaligned",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 3,
+            "confidence": "high",
+            "reason": "SorterA and SorterB change location together, via the stop_belt and corrected broadcasts. package_misaligned is set false exactly when SorterB goes from Repositioning to Sorting, so in every reachable state !package_misaligned holds iff SorterB.Sorting. The generated leads-to property therefore matches gold [3]."
+          }
+        },
+        {
+          "index": 2,
+          "text": "SorterB.Repositioning --> SorterA.Sorting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 3,
+            "confidence": "low",
+            "reason": "Because of the broadcast synchronisations, SorterB.Repositioning holds exactly when SorterA.MisalignmentDetected holds, and SorterA.Sorting holds exactly when SorterB.Sorting holds. So in this model the property has the same meaning as gold [3] (and [2]). Confidence is low because the match rests on that reachable-state correspondence rather than identical locations."
+          }
+        },
+        {
+          "index": 3,
+          "text": "SorterB.Repositioning --> SorterB.Sorting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A[] (Conveyor.Stopped imply Conveyor.stop_time <= MAX_STOP_TIME)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        3,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "SorterA.MisalignmentDetected --> Conveyor.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to from MisalignmentDetected to Conveyor.Stopped. Gold [0] is a safety invariant (A[]) saying the conveyor is never running while SorterA is in MisalignmentDetected, and gold [2] leads to SorterA.Sorting. Neither uses the same operator with the same target condition."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (SorterB.Sorting imply package_misaligned == false)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "SorterA.MisalignmentDetected --> SorterA.Sorting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "SorterB.Repositioning --> SorterB.Sorting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A[] (Conveyor.Stopped imply Conveyor.stop_time <= MAX_STOP_TIME)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "SorterA.MisalignmentDetected --> Conveyor.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to from MisalignmentDetected to Conveyor.Stopped. Gold [0] is a safety invariant (A[]) saying the conveyor is never running while SorterA is in MisalignmentDetected, and gold [2] leads to SorterA.Sorting. Neither uses the same operator with the same target condition."
+          }
+        },
+        {
+          "index": 1,
+          "text": "SorterB.Repositioning --> SorterB.Sorting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 2,
+          "text": "SorterA.MisalignmentDetected --> SorterA.Sorting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "SorterB.Repositioning --> SorterB.Sorting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A[] (Conveyor.Stopped imply stop_time <= MAX_STOP_TIME)",
+          "syntax_status": "grounding",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        }
+      ],
+      "gold_covered": [
+        2,
+        3
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SorterA.MisalignmentDetected imply Conveyor.Stopped)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (SorterB.Sorting imply SorterA.MisalignmentDetected)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property claims SorterA is always in MisalignmentDetected whenever SorterB is Sorting, which is false in the initial state. It matches no gold property; gold [1] instead relates SorterB.Sorting to !package_misaligned."
+          }
+        },
+        {
+          "index": 2,
+          "text": "SorterA.MisalignmentDetected --> SorterA.Sorting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "SorterB.Repositioning --> SorterB.Sorting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A[] (Conveyor.Stopped imply stop_time <= MAX_STOP_TIME)",
+          "syntax_status": "grounding",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        }
+      ],
+      "gold_covered": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SorterA.MisalignmentDetected imply Conveyor.Stopped)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (SorterB.Sorting imply !package_misaligned)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "!package_misaligned --> SorterA.Sorting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the premise !package_misaligned instead of SorterA.MisalignmentDetected, so it states a different requirement. It does not match gold [2], which says MisalignmentDetected leads to Sorting, nor any other gold property."
+          }
+        },
+        {
+          "index": 3,
+          "text": "!package_misaligned --> SorterB.Sorting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to from !package_misaligned to SorterB.Sorting, which states a different requirement. No gold property matches: gold [1] is an A[] invariant that SorterB.Sorting implies !package_misaligned, and gold [3] is a leads-to from SorterB.Repositioning."
+          }
+        },
+        {
+          "index": 4,
+          "text": "A[] (Conveyor.Stopped imply Conveyor.stop_time <= MAX_STOP_TIME)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "SorterA.MisalignmentDetected --> Conveyor.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to from MisalignmentDetected to Conveyor.Stopped. Gold [0] is a safety invariant (A[]) saying the conveyor is never running while SorterA is in MisalignmentDetected, and gold [2] leads to SorterA.Sorting. Neither uses the same operator with the same target condition."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (Conveyor.Running imply !package_misaligned)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property ties Conveyor.Running to the package being aligned. No gold property states this. Gold [1] concerns SorterB.Sorting, which is a different location from Conveyor.Running, and gold [0] relates SorterA.MisalignmentDetected to the conveyor not running."
+          }
+        },
+        {
+          "index": 2,
+          "text": "!package_misaligned --> SorterA.Sorting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the premise !package_misaligned instead of SorterA.MisalignmentDetected, so it states a different requirement. It does not match gold [2], which says MisalignmentDetected leads to Sorting, nor any other gold property."
+          }
+        },
+        {
+          "index": 3,
+          "text": "!package_misaligned --> SorterB.Sorting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to from !package_misaligned to SorterB.Sorting, which states a different requirement. No gold property matches: gold [1] is an A[] invariant that SorterB.Sorting implies !package_misaligned, and gold [3] is a leads-to from SorterB.Repositioning."
+          }
+        },
+        {
+          "index": 4,
+          "text": "A[] (Conveyor.Stopped imply Conveyor.stop_time <= MAX_STOP_TIME)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SorterA.MisalignmentDetected imply Conveyor.Stopped)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (SorterB.Sorting imply !package_misaligned)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "SorterA.MisalignmentDetected --> SorterA.Sorting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "SorterB.Repositioning --> SorterB.Sorting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A[] (Conveyor.Stopped imply Conveyor.stop_time <= MAX_STOP_TIME)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "SorterA.MisalignmentDetected --> Conveyor.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to from MisalignmentDetected to Conveyor.Stopped. Gold [0] is a safety invariant (A[]) saying the conveyor is never running while SorterA is in MisalignmentDetected, and gold [2] leads to SorterA.Sorting. Neither uses the same operator with the same target condition."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (Conveyor.Running imply SorterB.Sorting)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property states that whenever the conveyor is running, SorterB is in Sorting. None of the gold properties expresses this. Gold [1] relates SorterB.Sorting to package_misaligned, and gold [0] relates SorterA.MisalignmentDetected to the conveyor not running, so neither matches."
+          }
+        },
+        {
+          "index": 2,
+          "text": "SorterB.Repositioning --> SorterA.Sorting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 3,
+            "confidence": "low",
+            "reason": "Because of the broadcast synchronisations, SorterB.Repositioning holds exactly when SorterA.MisalignmentDetected holds, and SorterA.Sorting holds exactly when SorterB.Sorting holds. So in this model the property has the same meaning as gold [3] (and [2]). Confidence is low because the match rests on that reachable-state correspondence rather than identical locations."
+          }
+        },
+        {
+          "index": 3,
+          "text": "SorterB.Repositioning --> SorterB.Sorting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A[] (Conveyor.stop_time <= MAX_STOP_TIME)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "stronger"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property drops the Conveyor.Stopped condition and bounds stop_time in every state. That is stronger than gold [4], and it fails while the conveyor is Running, where the clock keeps growing unboundedly."
+          }
+        }
+      ],
+      "gold_covered": [
+        3
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "package_misaligned --> Conveyor.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated leads-to property says that whenever the package is misaligned, the conveyor eventually stops. No gold property states this: gold [0] is an A[] safety invariant about SorterA.MisalignmentDetected, and the leads-to golds concern sorters returning to Sorting."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (SorterB.Sorting imply package_misaligned == false)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "package_misaligned == false --> SorterA.Sorting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the premise package_misaligned == false, which is a different trigger from gold [2]'s SorterA.MisalignmentDetected. Being aligned leading to Sorting is a different requirement from recovery after a misalignment is detected, and it matches no other gold property."
+          }
+        },
+        {
+          "index": 3,
+          "text": "package_misaligned == false --> SorterB.Sorting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to whose premise is the package being aligned, which is a different requirement from gold [1] (an A[] invariant that SorterB.Sorting implies the package is not misaligned) and from gold [3] (Repositioning leads to Sorting). Its operator and its condition direction both differ."
+          }
+        },
+        {
+          "index": 4,
+          "text": "A[] (Conveyor.Stopped imply Conveyor.stop_time <= MAX_STOP_TIME)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        1,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "SorterA.MisalignmentDetected --> Conveyor.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to from MisalignmentDetected to Conveyor.Stopped. Gold [0] is a safety invariant (A[]) saying the conveyor is never running while SorterA is in MisalignmentDetected, and gold [2] leads to SorterA.Sorting. Neither uses the same operator with the same target condition."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (SorterB.Sorting imply package_misaligned == false)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "SorterA.MisalignmentDetected --> SorterA.Sorting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "SorterB.Repositioning --> SorterB.Sorting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A[] (Conveyor.Stopped imply Conveyor.stop_time <= MAX_STOP_TIME)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ]
+}

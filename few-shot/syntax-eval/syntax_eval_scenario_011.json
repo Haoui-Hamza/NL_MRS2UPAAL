@@ -1,0 +1,476 @@
+{
+  "evaluation": "syntax (verifyta type-check against the scenario model)",
+  "evaluation_date": "2026-11-26T09:09:08+00:00",
+  "scenario_id": "scenario_011",
+  "uppaal_model": "scenario_011.xml",
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (distance <= MAX_SEPARATION imply distance <= FOLLOW_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (distance > MAX_SEPARATION imply Harvester.Stopped)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (Harvester.Stopped imply resync_clock <= RESYNC_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 4,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (distance <= FOLLOW_DISTANCE imply distance <= 5)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "distance > MAX_SEPARATION --> Harvester.Stopped",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "distance > MAX_SEPARATION --> TrailerBot.Stopped",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "(Harvester.Stopped && TrailerBot.Stopped) --> (resync_clock <= RESYNC_LIMIT imply A<> (Harvester.Harvesting && TrailerBot.Following))",
+          "syntax_status": "syntax",
+          "syntax_error": "syntax error: unexpected T_AF."
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 1,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (distance <= FOLLOW_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (distance > MAX_SEPARATION imply Harvester.Stopped)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (Harvester.Stopped and TrailerBot.Stopped imply resync_clock <= RESYNC_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 4,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (distance <= FOLLOW_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (distance > MAX_SEPARATION imply Harvester.Stopped)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "(Harvester.Stopped && TrailerBot.Stopped) --> (Harvester.Harvesting && TrailerBot.Following && resync_clock <= RESYNC_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 4,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (distance <= FOLLOW_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "distance > MAX_SEPARATION --> Harvester.Stopped",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "distance > MAX_SEPARATION --> TrailerBot.Stopped",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "distance > MAX_SEPARATION --> E<> (Harvester.Harvesting && TrailerBot.Following && resync_clock <= RESYNC_LIMIT)",
+          "syntax_status": "syntax",
+          "syntax_error": "syntax error: unexpected T_EF."
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 1,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (distance <= FOLLOW_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (distance > MAX_SEPARATION imply Harvester.Stopped)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (Harvester.Stopped && TrailerBot.Stopped imply resync_clock <= RESYNC_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 4,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (distance > MAX_SEPARATION imply Harvester.Stopped)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "Harvester.Stopped --> (Harvester.Harvesting && TrailerBot.Following && resync_clock <= RESYNC_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 4,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (distance > MAX_SEPARATION imply Harvester.Stopped)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "(Harvester.Stopped && TrailerBot.Stopped) --> (Harvester.Harvesting && TrailerBot.Following && resync_clock <= RESYNC_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 4,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (distance <= FOLLOW_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (distance > MAX_SEPARATION imply Harvester.Stopped)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "Harvester.Stopped --> Harvester.Harvesting",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 4,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "distance > MAX_SEPARATION --> Harvester.Stopped",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "distance > MAX_SEPARATION --> TrailerBot.Stopped",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "distance > MAX_SEPARATION --> resynced",
+          "syntax_status": "type",
+          "syntax_error": "Type error."
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 1
+      }
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "(distance > MAX_SEPARATION) --> Harvester.Stopped",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "(distance > MAX_SEPARATION) --> TrailerBot.Stopped",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] not ((Harvester.Stopped and TrailerBot.Stopped) and resync_clock > RESYNC_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 4,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (distance <= FOLLOW_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "(distance > MAX_SEPARATION) --> Harvester.Stopped",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "(distance > MAX_SEPARATION) --> TrailerBot.Stopped",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] ((Harvester.Stopped and TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 4,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,998 @@
+{
+  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
+  "evaluation_date": "2026-11-26T09:14:43+00:00",
+  "scenario_id": "scenario_029",
+  "constraints": [
+    "WelderBot starts only after CraneA and CraneB finish lifting",
+    "MonitorDrone must remain within 50 m radius of both cranes",
+    "DeliveryAMR1 and DeliveryAMR2 alternate deliveries (mutual exclusion)",
+    "Eventually all beams welded and MonitorDrone reports completion"
+  ],
+  "gold_properties": [
+    {
+      "index": 0,
+      "text": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)"
+    },
+    {
+      "index": 1,
+      "text": "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)"
+    },
+    {
+      "index": 2,
+      "text": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)"
+    },
+    {
+      "index": 3,
+      "text": "A<> (beams_welded == NUM_BEAMS && MonitorDrone.ReportSent)"
+    }
+  ],
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (WelderBot.Welding imply (CraneA.Done and CraneB.Done))",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS and MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (not (DeliveryAMR1.Delivering and DeliveryAMR2.Delivering))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> (WelderBot.AllBeamsWelded and MonitorDrone.ReportSent)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 3,
+            "confidence": "high",
+            "reason": "In the model, beams_welded reaches NUM_BEAMS only on the final edge into WelderBot.AllBeamsWelded, and it never changes afterwards. So beams_welded == NUM_BEAMS holds exactly when WelderBot is in AllBeamsWelded, and the generated A<> property matches gold [3]."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (WelderBot.Welding imply (CraneA.Done && CraneB.Done))",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "weaker",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property only requires the distance bounds while the drone is in Monitoring, so it says nothing about the ReportSent location. That makes it weaker than gold [1], which requires the bounds in all states."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] ((DeliveryAMR1.Delivering && DeliveryAMR2.Delivering) imply false)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "(beams_welded == NUM_BEAMS && MonitorDrone.ReportSent) --> false",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property 'P --> false' says P is never reached (or deadlocks), a safety-style claim. It does not express gold [3], A<> (beams_welded == NUM_BEAMS && MonitorDrone.ReportSent), which requires the condition eventually to hold on all paths."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (WelderBot.Welding imply (CraneA.Done && CraneB.Done))",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] ! (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 3,
+            "confidence": "high",
+            "reason": "In the model, beams_welded reaches NUM_BEAMS (2) exactly on the edge into WelderBot.AllBeamsWelded and never changes afterwards. So WelderBot.AllBeamsWelded holds exactly when beams_welded == NUM_BEAMS, and the A<> conjunction with MonitorDrone.ReportSent is the same."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (WelderBot.Welding imply CraneA.Done && CraneB.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (MonitorDrone.Monitoring imply MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "weaker",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "low",
+            "reason": "The generated property only requires the distance bound while MonitorDrone is in Monitoring, which is weaker than gold [1], which requires it in every state. In this model the distances never change after ReportSent, so both properties happen to hold, but the formulas still express different requirements."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (!(DeliveryAMR1.Delivering && DeliveryAMR2.Delivering))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 3,
+            "confidence": "high",
+            "reason": "In the model, beams_welded reaches NUM_BEAMS (2) exactly on the edge into WelderBot.AllBeamsWelded and never changes afterwards. So WelderBot.AllBeamsWelded holds exactly when beams_welded == NUM_BEAMS, and the A<> conjunction with MonitorDrone.ReportSent is the same."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (WelderBot.Welding imply cranes_done == 2)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 0,
+            "confidence": "high",
+            "reason": "cranes_done is incremented exactly once by each crane, on its transition into Done, and is never otherwise modified. So cranes_done == 2 holds exactly when CraneA.Done && CraneB.Done, which makes the generated property match gold [0]."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] !(DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> MonitorDrone.ReportSent",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "weaker"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 3,
+            "confidence": "high",
+            "reason": "MonitorDrone can reach ReportSent only by receiving the all_beams_welded broadcast. That same transition sets beams_welded to NUM_BEAMS, and the value never changes afterwards, so ReportSent implies beams_welded == NUM_BEAMS in every reachable state. The generated property is therefore equivalent to gold [3] for this model."
+          }
+        }
+      ],
+      "gold_covered": [
+        1,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (WelderBot.Welding imply CraneA.Done && CraneB.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (DeliveryAMR1.Delivering imply DeliveryAMR2.WaitingTurn)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "stronger",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property requires DeliveryAMR2 to be in WaitingTurn whenever AMR1 is delivering, which also rules out AMR2.Finished, so it is strictly stronger than gold [2]'s mutual exclusion. It also only states one direction, so it expresses a different requirement than not (both Delivering)."
+          }
+        },
+        {
+          "index": 3,
+          "text": "A[] (DeliveryAMR2.Delivering imply DeliveryAMR1.WaitingTurn)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "stronger",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property requires DeliveryAMR1 to be in WaitingTurn whenever DeliveryAMR2 is Delivering, which is stronger than the gold mutual-exclusion property [2]. It fails in reachable states where AMR1 is Finished and AMR2 makes its final delivery."
+          }
+        },
+        {
+          "index": 4,
+          "text": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 3,
+            "confidence": "high",
+            "reason": "In the model, beams_welded reaches NUM_BEAMS (2) exactly on the edge into WelderBot.AllBeamsWelded and never changes afterwards. So WelderBot.AllBeamsWelded holds exactly when beams_welded == NUM_BEAMS, and the A<> conjunction with MonitorDrone.ReportSent is the same."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (WelderBot.Welding imply (CraneA.Done && CraneB.Done))",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] ((MonitorDrone.dist_to_crane_a <= MAX_RADIUS) && (MonitorDrone.dist_to_crane_b <= MAX_RADIUS))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] !(DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> (beams_welded == NUM_BEAMS && MonitorDrone.ReportSent)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (WelderBot.Welding imply CraneA.Done && CraneB.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] !(DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 3,
+            "confidence": "high",
+            "reason": "In the model, beams_welded reaches NUM_BEAMS (2) exactly on the edge into WelderBot.AllBeamsWelded and never changes afterwards. So WelderBot.AllBeamsWelded holds exactly when beams_welded == NUM_BEAMS, and the A<> conjunction with MonitorDrone.ReportSent is the same."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (WelderBot.Welding imply cranes_done == 2)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 0,
+            "confidence": "high",
+            "reason": "cranes_done is incremented exactly once by each crane, on its transition into Done, and is never otherwise modified. So cranes_done == 2 holds exactly when CraneA.Done && CraneB.Done, which makes the generated property match gold [0]."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] !(DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 3,
+            "confidence": "high",
+            "reason": "In the model, beams_welded reaches NUM_BEAMS (2) exactly on the edge into WelderBot.AllBeamsWelded and never changes afterwards. So WelderBot.AllBeamsWelded holds exactly when beams_welded == NUM_BEAMS, and the A<> conjunction with MonitorDrone.ReportSent is the same."
+          }
+        }
+      ],
+      "gold_covered": [
+        1,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (WelderBot.Welding imply cranes_done == 2)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 0,
+            "confidence": "high",
+            "reason": "cranes_done is incremented exactly once by each crane, on its transition into Done, and is never otherwise modified. So cranes_done == 2 holds exactly when CraneA.Done && CraneB.Done, which makes the generated property match gold [0]."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering == false)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "stronger",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property asserts that AMR1 is always Delivering and AMR2 never is, which is a different and much stronger claim. Gold [2] only says the two are never Delivering at the same time."
+          }
+        },
+        {
+          "index": 3,
+          "text": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 3,
+            "confidence": "high",
+            "reason": "In the model, beams_welded reaches NUM_BEAMS (2) exactly on the edge into WelderBot.AllBeamsWelded and never changes afterwards. So WelderBot.AllBeamsWelded holds exactly when beams_welded == NUM_BEAMS, and the A<> conjunction with MonitorDrone.ReportSent is the same."
+          }
+        }
+      ],
+      "gold_covered": [
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (WelderBot.Welding imply CraneA.Done and CraneB.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS and MonitorDrone.dist_to_crane_b <= MAX_RADIUS))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "weaker",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "low",
+            "reason": "Gold [1] requires both distances to stay within MAX_RADIUS in every state. The generated property only requires this while MonitorDrone is in Monitoring, which is a weaker formula. In this model the distances are not changed after ReportSent, so both properties happen to hold, but the formulas still express different requirements."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] not (DeliveryAMR1.Delivering and DeliveryAMR2.Delivering)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> (WelderBot.AllBeamsWelded and MonitorDrone.ReportSent)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 3,
+            "confidence": "high",
+            "reason": "In the model, beams_welded reaches NUM_BEAMS only on the final edge into WelderBot.AllBeamsWelded, and it never changes afterwards. So beams_welded == NUM_BEAMS holds exactly when WelderBot is in AllBeamsWelded, and the generated A<> property matches gold [3]."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (WelderBot.Welding imply (CraneA.Done and CraneB.Done))",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS and MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] not (DeliveryAMR1.Delivering and DeliveryAMR2.Delivering)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> (WelderBot.AllBeamsWelded and MonitorDrone.ReportSent)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 3,
+            "confidence": "high",
+            "reason": "In the model, beams_welded reaches NUM_BEAMS only on the final edge into WelderBot.AllBeamsWelded, and it never changes afterwards. So beams_welded == NUM_BEAMS holds exactly when WelderBot is in AllBeamsWelded, and the generated A<> property matches gold [3]."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2
+      ]
+    }
+  ]
+}

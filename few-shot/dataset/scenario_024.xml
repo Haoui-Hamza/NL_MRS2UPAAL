@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: seconds
+const int NUM_MOVES = 3;     // moves needed to bring a part to its target zone
+const int MOVE_TIME = 10;
+
+int turn = 0;                // 0: CraneA may move, 1: CraneB may move
+int movesA = 0, movesB = 0;
+// urgent broadcast with no receivers: makes an edge fire as soon as its data guard holds
+urgent broadcast chan asap;</declaration>
+	<template>
+		<name>CraneA</name>
+		<declaration>clock x;</declaration>
+		<location id="id0" x="0" y="-120">
+			<name x="-10" y="-154">Waiting</name>
+		</location>
+		<location id="id1" x="104" y="60">
+			<name x="94" y="26">Moving</name>
+			<label kind="invariant" x="94" y="77">x &lt;= MOVE_TIME</label>
+		</location>
+		<location id="id2" x="-104" y="60">
+			<name x="-114" y="26">AtTarget</name>
+		</location>
+		<init ref="id0"/>
+		<transition id="id3">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="guard" x="58" y="-30">turn == 0</label>
+			<label kind="synchronisation" x="58" y="-13">asap!</label>
+			<label kind="assignment" x="58" y="4">x = 0</label>
+		</transition>
+		<transition id="id4">
+			<source ref="id1"/>
+			<target ref="id0"/>
+			<label kind="guard" x="58" y="-30">x &gt;= 5 &amp;&amp; movesA + 1 &lt; NUM_MOVES</label>
+			<label kind="assignment" x="58" y="-13">movesA++, turn = (movesB == NUM_MOVES ? 0 : 1)</label>
+		</transition>
+		<transition id="id5">
+			<source ref="id1"/>
+			<target ref="id2"/>
+			<label kind="guard" x="6" y="60">x &gt;= 5 &amp;&amp; movesA + 1 == NUM_MOVES</label>
+			<label kind="assignment" x="6" y="77">movesA++, turn = 1</label>
+		</transition>
+	</template>
+	<template>
+		<name>CraneB</name>
+		<declaration>clock x;</declaration>
+		<location id="id6" x="0" y="-120">
+			<name x="-10" y="-154">Waiting</name>
+		</location>
+		<location id="id7" x="104" y="60">
+			<name x="94" y="26">Moving</name>
+			<label kind="invariant" x="94" y="77">x &lt;= MOVE_TIME</label>
+		</location>
+		<location id="id8" x="-104" y="60">
+			<name x="-114" y="26">AtTarget</name>
+		</location>
+		<init ref="id6"/>
+		<transition id="id9">
+			<source ref="id6"/>
+			<target ref="id7"/>
+			<label kind="guard" x="58" y="-30">turn == 1</label>
+			<label kind="synchronisation" x="58" y="-13">asap!</label>
+			<label kind="assignment" x="58" y="4">x = 0</label>
+		</transition>
+		<transition id="id10">
+			<source ref="id7"/>
+			<target ref="id6"/>
+			<label kind="guard" x="58" y="-30">x &gt;= 5 &amp;&amp; movesB + 1 &lt; NUM_MOVES</label>
+			<label kind="assignment" x="58" y="-13">movesB++, turn = (movesA == NUM_MOVES ? 1 : 0)</label>
+		</transition>
+		<transition id="id11">
+			<source ref="id7"/>
+			<target ref="id8"/>
+			<label kind="guard" x="6" y="60">x &gt;= 5 &amp;&amp; movesB + 1 == NUM_MOVES</label>
+			<label kind="assignment" x="6" y="77">movesB++, turn = 0</label>
+		</transition>
+	</template>
+	<system>system CraneA, CraneB;</system>
+	<queries>
+		<option key="--diagnostic" value="0"/>
+		<query>
+			<formula>A[] not (CraneA.Moving &amp;&amp; CraneB.Moving)</formula>
+			<comment>Only one crane moves at a time</comment>
+		</query>
+		<query>
+			<formula>A&lt;&gt; CraneA.AtTarget</formula>
+			<comment>Eventually CraneA reach target zones</comment>
+		</query>
+		<query>
+			<formula>A&lt;&gt; CraneB.AtTarget</formula>
+			<comment>Eventually CraneB reach target zones</comment>
+		</query>
+	</queries>
+</nta>

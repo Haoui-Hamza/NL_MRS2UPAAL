@@ -1,0 +1,2201 @@
+{
+  "id": "scenario_026",
+  "domain": "manufacturing",
+  "prompt": "An assembler robot mounts parts on the frame, a welder seals joints, a painter applies coating, and an inspector checks quality. Welding robot starts welding only after assembly completes. Painting robot begins painting after welding finishes, and inspection follows painting. Eventually, all robots must reach idle state.",
+  "robots": [
+    "AssemblerBot",
+    "WelderBot",
+    "PainterBot",
+    "InspectorBot"
+  ],
+  "constraints": [
+    "WelderBot starts only after AssemblerBot completes assembly",
+    "PainterBot starts only after WelderBot finishes welding",
+    "InspectorBot starts only after PainterBot finishes painting",
+    "Eventually all robots reach idle state"
+  ],
+  "reference_properties": [
+    "A[] WelderBot.Welding imply assembly_complete",
+    "A[] PainterBot.Painting imply welding_complete",
+    "A[] InspectorBot.Inspecting imply painting_complete",
+    "A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)"
+  ],
+  "uppaal_model": "scenario_026.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "WelderBot starts only after AssemblerBot completes assembly",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.9683287143707275,
+            "tokens": 1906,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"completes\"],\n  \"cues\": [\"only after\", \"completes\"],\n  \"trigger_text\": \"AssemblerBot completes assembly\",\n  \"response_text\": \"WelderBot starts\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.6634836196899414,
+            "tokens": 2755,
+            "prompt_chars": 9999,
+            "raw_text": "{\n  \"query\": \"A[] WelderBot.Welding imply assembly_complete\",\n  \"explanation\": \"The constraint 'WelderBot starts only after AssemblerBot completes assembly' is a precedence requirement. According to the pattern, we use the 'safety_immediate_response' template where the left side of the implication is the location where WelderBot is performing the restricted activity (Welding), and the right side is the completion flag of AssemblerBot (assembly_complete). This ensures that WelderBot can only start welding if the assembly is complete.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] WelderBot.Welding imply assembly_complete",
+              "explanation": "The constraint 'WelderBot starts only after AssemblerBot completes assembly' is a precedence requirement. According to the pattern, we use the 'safety_immediate_response' template where the left side of the implication is the location where WelderBot is performing the restricted activity (Welding), and the right side is the completion flag of AssemblerBot (assembly_complete). This ensures that WelderBot can only start welding if the assembly is complete.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] WelderBot.Welding imply assembly_complete"
+          },
+          "total_time": 2.662008047103882,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "PainterBot starts only after WelderBot finishes welding",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0560777187347412,
+            "tokens": 1924,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts after\", \"finishes\"],\n  \"cues\": [\"only after\", \"starts\", \"after\", \"finishes\"],\n  \"trigger_text/response_text\": {\n    \"trigger_text\": \"WelderBot finishes welding\",\n    \"response_text\": \"PainterBot starts\"\n  }\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.56199312210083,
+            "tokens": 2757,
+            "prompt_chars": 10002,
+            "raw_text": "{\n  \"query\": \"A[] PainterBot.Painting imply welding_complete\",\n  \"explanation\": \"The constraint specifies that PainterBot can start painting only after WelderBot finishes welding. In the UPPAAL model, the location 'Painting' in PainterBot represents the state where it is actively painting. The completion of welding by WelderBot is indicated by the boolean variable 'welding_complete' being true. Therefore, the query ensures that whenever PainterBot is in the 'Painting' state, the condition 'welding_complete' must hold true, aligning with the constraint's requirement.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] PainterBot.Painting imply welding_complete",
+              "explanation": "The constraint specifies that PainterBot can start painting only after WelderBot finishes welding. In the UPPAAL model, the location 'Painting' in PainterBot represents the state where it is actively painting. The completion of welding by WelderBot is indicated by the boolean variable 'welding_complete' being true. Therefore, the query ensures that whenever PainterBot is in the 'Painting' state, the condition 'welding_complete' must hold true, aligning with the constraint's requirement.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] PainterBot.Painting imply welding_complete"
+          },
+          "total_time": 2.6619832515716553,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "InspectorBot starts only after PainterBot finishes painting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.9140684604644775,
+            "tokens": 1911,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts after\", \"finishes\"],\n  \"cues\": [\"only after\", \"starts\", \"after\", \"finishes\"],\n  \"trigger_text\": \"PainterBot finishes painting\",\n  \"response_text\": \"InspectorBot starts\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.5759243965148926,
+            "tokens": 2755,
+            "prompt_chars": 10045,
+            "raw_text": "{\n  \"query\": \"A[] InspectorBot.Inspecting imply PainterBot.Idle\",\n  \"explanation\": \"The constraint 'InspectorBot starts only after PainterBot finishes painting' is a precedence requirement. According to the pattern, we use the 'safety_immediate_response' template where the left side of the implication is the location where InspectorBot performs the restricted activity (Inspecting), and the right side is the location representing PainterBot's completed state (Idle). This ensures that InspectorBot can only start inspecting after PainterBot has finished painting.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] InspectorBot.Inspecting imply PainterBot.Idle",
+              "explanation": "The constraint 'InspectorBot starts only after PainterBot finishes painting' is a precedence requirement. According to the pattern, we use the 'safety_immediate_response' template where the left side of the implication is the location where InspectorBot performs the restricted activity (Inspecting), and the right side is the location representing PainterBot's completed state (Idle). This ensures that InspectorBot can only start inspecting after PainterBot has finished painting.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] InspectorBot.Inspecting imply PainterBot.Idle"
+          },
+          "total_time": 2.5190441608428955,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all robots reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.945993185043335,
+            "tokens": 1894,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"must\", \"reach\"],\n  \"cues\": [\"eventually\", \"must\", \"reach\"],\n  \"trigger_text/response_text\": \"all robots reach idle state\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.540848970413208,
+            "tokens": 2087,
+            "prompt_chars": 7285,
+            "raw_text": "{\n  \"query\": \"A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)\",\n  \"explanation\": \"The query checks that all robots (AssemblerBot, WelderBot, PainterBot, InspectorBot) eventually reach their 'Idle' state, which aligns with the constraint that all robots must eventually reach an idle state. This uses the 'eventual_completion' pattern with the A<> operator to ensure that the system will eventually reach a state where all specified conditions are true.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)",
+              "explanation": "The query checks that all robots (AssemblerBot, WelderBot, PainterBot, InspectorBot) eventually reach their 'Idle' state, which aligns with the constraint that all robots must eventually reach an idle state. This uses the 'eventual_completion' pattern with the A<> operator to ensure that the system will eventually reach a state where all specified conditions are true.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)"
+          },
+          "total_time": 2.5256001949310303,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "WelderBot starts only after AssemblerBot completes assembly",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.7909832000732422,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"starts only after\",\"only after\",\"completes\"],\"cues\":[\"starts\",\"only after\",\"after\"],\"trigger_text\":\"WelderBot starts\",\"response_text\":\"AssemblerBot completes assembly\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.8142645359039307,
+            "tokens": 0,
+            "prompt_chars": 10026,
+            "raw_text": "{\"query\":\"A[] WelderBot.Welding imply assembly_complete\",\"explanation\":\"The constraint says WelderBot may start only after AssemblerBot has completed assembly. In the model, WelderBot\u2019s active working state is the location `Welding`, and AssemblerBot sets the Boolean `assembly_complete` to true when assembly is done (on the `assembly_done!` transition). Using the precedence template A[] B_doing_state imply A_done_state, we get `A[] WelderBot.Welding imply assembly_complete`, which enforces that whenever WelderBot is welding, assembly must already be complete.\",\"confidence\":0.9,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] WelderBot.Welding imply assembly_complete",
+              "explanation": "The constraint says WelderBot may start only after AssemblerBot has completed assembly. In the model, WelderBot\u2019s active working state is the location `Welding`, and AssemblerBot sets the Boolean `assembly_complete` to true when assembly is done (on the `assembly_done!` transition). Using the precedence template A[] B_doing_state imply A_done_state, we get `A[] WelderBot.Welding imply assembly_complete`, which enforces that whenever WelderBot is welding, assembly must already be complete.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] WelderBot.Welding imply assembly_complete"
+          },
+          "total_time": 5.630983591079712,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "PainterBot starts only after WelderBot finishes welding",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8533647060394287,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"starts only after\",\"only after\",\"starts\",\"finishes\"],\"cues\":[\"only after\",\"after\"],\"trigger_text\":\"PainterBot starts\",\"response_text\":\"WelderBot finishes welding\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.1903021335601807,
+            "tokens": 0,
+            "prompt_chars": 10033,
+            "raw_text": "{\"query\":\"A[] PainterBot.Painting imply WelderBot.Idle\",\"explanation\":\"The constraint says: whenever PainterBot starts (i.e., is in its working state), this may only happen after WelderBot has finished welding. In the model, PainterBot\u2019s active painting state is location `Painting`, so we use `PainterBot.Painting` on the left of the implication. WelderBot\u2019s \u201cfinished welding\u201d state is the location it reaches after sending `welding_done!`, namely `Idle`, so we require `WelderBot.Idle` on the right. The safety_immediate_response pattern prescribes `A[] B_working imply A_done` for \\\"B starts only after A finishes\\\", which matches this query shape.\",\"confidence\":0.9,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] PainterBot.Painting imply WelderBot.Idle",
+              "explanation": "The constraint says: whenever PainterBot starts (i.e., is in its working state), this may only happen after WelderBot has finished welding. In the model, PainterBot\u2019s active painting state is location `Painting`, so we use `PainterBot.Painting` on the left of the implication. WelderBot\u2019s \u201cfinished welding\u201d state is the location it reaches after sending `welding_done!`, namely `Idle`, so we require `WelderBot.Idle` on the right. The safety_immediate_response pattern prescribes `A[] B_working imply A_done` for \"B starts only after A finishes\", which matches this query shape.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] PainterBot.Painting imply WelderBot.Idle"
+          },
+          "total_time": 5.07763934135437,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "InspectorBot starts only after PainterBot finishes painting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.5827827453613281,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"starts only after\",\"starts\",\"only after\",\"finishes\"],\"cues\":[\"only after\",\"after\"],\"trigger_text\":\"InspectorBot starts\",\"response_text\":\"PainterBot finishes painting\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.030322790145874,
+            "tokens": 0,
+            "prompt_chars": 10041,
+            "raw_text": "{\"query\":\"A[] InspectorBot.Inspecting imply PainterBot.Idle\",\"explanation\":\"The constraint says: \\\"InspectorBot starts only after PainterBot finishes painting.\\\" For a precedence of the form \\\"B starts only after A finishes\\\", we use the safety_immediate_response pattern: A[] B_working imply A_done. Here, InspectorBot\u2019s working/started state is its Inspecting location, and PainterBot\u2019s finished state is best represented by its Idle location (reached after completing the Painting location and sending painting_done!). Therefore, we assert that whenever InspectorBot is Inspecting, PainterBot must already be Idle, meaning its painting is finished.\",\"confidence\":0.9,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] InspectorBot.Inspecting imply PainterBot.Idle",
+              "explanation": "The constraint says: \"InspectorBot starts only after PainterBot finishes painting.\" For a precedence of the form \"B starts only after A finishes\", we use the safety_immediate_response pattern: A[] B_working imply A_done. Here, InspectorBot\u2019s working/started state is its Inspecting location, and PainterBot\u2019s finished state is best represented by its Idle location (reached after completing the Painting location and sending painting_done!). Therefore, we assert that whenever InspectorBot is Inspecting, PainterBot must already be Idle, meaning its painting is finished.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] InspectorBot.Inspecting imply PainterBot.Idle"
+          },
+          "total_time": 4.6553122997283936,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all robots reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.5761258602142334,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"reach\",\"idle state\",\"all robots\"],\"cues\":[\"eventually\",\"reach\",\"all\"],\"trigger_text\":null,\"response_text\":\"all robots in idle state\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.1628711223602295,
+            "tokens": 0,
+            "prompt_chars": 7324,
+            "raw_text": "{\"query\":\"A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)\",\"explanation\":\"The constraint says that eventually all robots reach their idle state. In the model, each robot has a location named Idle. Using the liveness operator A<> expresses that on all possible executions there will be some future point where AssemblerBot, WelderBot, PainterBot, and InspectorBot are all simultaneously in their respective Idle locations.\",\"confidence\":0.9,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)",
+              "explanation": "The constraint says that eventually all robots reach their idle state. In the model, each robot has a location named Idle. Using the liveness operator A<> expresses that on all possible executions there will be some future point where AssemblerBot, WelderBot, PainterBot, and InspectorBot are all simultaneously in their respective Idle locations.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)"
+          },
+          "total_time": 3.769442081451416,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "WelderBot starts only after AssemblerBot completes assembly",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.624847412109375,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\", \"only after\", \"before\", \"completes\", \"precedence\", \"start precondition\"],\n  \"cues\": [\"only after\", \"after\"],\n  \"trigger_text\": \"AssemblerBot completes assembly\",\n  \"response_text\": \"WelderBot starts\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.706970691680908,
+            "tokens": 0,
+            "prompt_chars": 10071,
+            "raw_text": "{\"query\":\"A[] WelderBot.Welding imply assembly_complete\",\"explanation\":\"This expresses the precedence constraint that WelderBot may start welding only after AssemblerBot has completed assembly. In the model, WelderBot's restricted working state is Welding, and AssemblerBot sets assembly_complete to true when it completes assembly, so whenever WelderBot is Welding, assembly_complete must already hold.\",\"confidence\":0.95,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] WelderBot.Welding imply assembly_complete",
+              "explanation": "This expresses the precedence constraint that WelderBot may start welding only after AssemblerBot has completed assembly. In the model, WelderBot's restricted working state is Welding, and AssemblerBot sets assembly_complete to true when it completes assembly, so whenever WelderBot is Welding, assembly_complete must already hold.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] WelderBot.Welding imply assembly_complete"
+          },
+          "total_time": 5.37152099609375,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "PainterBot starts only after WelderBot finishes welding",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.93635892868042,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts only after\",\"finishes\",\"precedence\",\"start precondition\"],\"cues\":[\"only after\"],\"trigger_text\":\"WelderBot finishes welding\",\"response_text\":\"PainterBot starts\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.4139668941497803,
+            "tokens": 0,
+            "prompt_chars": 10047,
+            "raw_text": "{\"query\": \"A[] PainterBot.Painting imply WelderBot.Idle\", \"explanation\": \"The constraint is a precedence requirement: PainterBot may only be painting after WelderBot has finished welding. Following the safety_immediate_response pattern, the left side of the implication is PainterBot's working location (Painting) and the right side is WelderBot's completed state (Idle, the location reached after emitting welding_done). This asserts that whenever PainterBot is in Painting, WelderBot must already be in its finished/Idle location, which holds only after welding has completed.\", \"confidence\": 0.93, \"pattern_used\": \"safety_immediate_response\", \"operator_used\": [\"A[]\", \"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] PainterBot.Painting imply WelderBot.Idle",
+              "explanation": "The constraint is a precedence requirement: PainterBot may only be painting after WelderBot has finished welding. Following the safety_immediate_response pattern, the left side of the implication is PainterBot's working location (Painting) and the right side is WelderBot's completed state (Idle, the location reached after emitting welding_done). This asserts that whenever PainterBot is in Painting, WelderBot must already be in its finished/Idle location, which holds only after welding has completed.",
+              "confidence": 0.93,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] PainterBot.Painting imply WelderBot.Idle"
+          },
+          "total_time": 4.388956069946289,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "InspectorBot starts only after PainterBot finishes painting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.567061185836792,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts\",\"finishes\",\"precedence\",\"start precondition\"],\"cues\":[\"only after\",\"after\",\"starts\",\"finishes\"],\"trigger_text\":\"InspectorBot starts\",\"response_text\":\"PainterBot finishes painting\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.1573925018310547,
+            "tokens": 0,
+            "prompt_chars": 10078,
+            "raw_text": "{\"query\":\"A[] InspectorBot.Inspecting imply PainterBot.Idle\",\"explanation\":\"The constraint says InspectorBot may start inspecting only after PainterBot has finished painting. In the model, InspectorBot enters Inspecting exactly when PainterBot emits painting_done and moves from Painting to Idle. Therefore, whenever InspectorBot is in the Inspecting location, PainterBot must already be in its completed Idle location.\",\"confidence\":0.95,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] InspectorBot.Inspecting imply PainterBot.Idle",
+              "explanation": "The constraint says InspectorBot may start inspecting only after PainterBot has finished painting. In the model, InspectorBot enters Inspecting exactly when PainterBot emits painting_done and moves from Painting to Idle. Therefore, whenever InspectorBot is in the Inspecting location, PainterBot must already be in its completed Idle location.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] InspectorBot.Inspecting imply PainterBot.Idle"
+          },
+          "total_time": 5.761864185333252,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all robots reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.768878698348999,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"all robots\",\"reach\",\"idle state\",\"final state\"],\"cues\":[\"eventually\",\"reach\"],\"response_text\":\"all robots reach idle state\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.7676525115966797,
+            "tokens": 0,
+            "prompt_chars": 7335,
+            "raw_text": "{\"query\":\"A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)\",\"explanation\":\"The constraint says that eventually all mentioned robots reach their idle state. The eventual_completion pattern uses A<> with a final-state condition, so the query requires that there exists a future state where every robot is simultaneously in its named Idle location.\",\"confidence\":0.92,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)",
+              "explanation": "The constraint says that eventually all mentioned robots reach their idle state. The eventual_completion pattern uses A<> with a final-state condition, so the query requires that there exists a future state where every robot is simultaneously in its named Idle location.",
+              "confidence": 0.92,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)"
+          },
+          "total_time": 4.573690176010132,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "WelderBot starts only after AssemblerBot completes assembly",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2394273281097412,
+            "tokens": 2142,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\", \"completes\", \"precedence\"],\n  \"cues\": [\"only after\", \"starts\", \"completes\"],\n  \"trigger_text\": \"AssemblerBot completes assembly\",\n  \"response_text\": \"WelderBot starts\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.7794651985168457,
+            "tokens": 3236,
+            "prompt_chars": 10030,
+            "raw_text": "```json\n{\n  \"query\": \"A[] WelderBot.Welding imply assembly_complete\",\n  \"explanation\": \"The constraint 'WelderBot starts only after AssemblerBot completes assembly' is a precedence requirement: WelderBot's welding activity (the working state) must only occur after AssemblerBot has completed assembly. This follows the safety_immediate_response pattern for precedence: the left side of imply is WelderBot's active working location (Welding), and the right side is the completion condition (assembly_complete flag set by AssemblerBot). The query ensures that whenever WelderBot is in its Welding state, assembly must already be complete, preventing WelderBot from starting before AssemblerBot finishes.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] WelderBot.Welding imply assembly_complete",
+              "explanation": "The constraint 'WelderBot starts only after AssemblerBot completes assembly' is a precedence requirement: WelderBot's welding activity (the working state) must only occur after AssemblerBot has completed assembly. This follows the safety_immediate_response pattern for precedence: the left side of imply is WelderBot's active working location (Welding), and the right side is the completion condition (assembly_complete flag set by AssemblerBot). The query ensures that whenever WelderBot is in its Welding state, assembly must already be complete, preventing WelderBot from starting before AssemblerBot finishes.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] WelderBot.Welding imply assembly_complete"
+          },
+          "total_time": 4.054500341415405,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "PainterBot starts only after WelderBot finishes welding",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.093623161315918,
+            "tokens": 2137,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\", \"finishes\"],\n  \"cues\": [\"only after\", \"finishes\"],\n  \"trigger_text\": \"WelderBot finishes welding\",\n  \"response_text\": \"PainterBot starts\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.167144536972046,
+            "tokens": 3274,
+            "prompt_chars": 10009,
+            "raw_text": "```json\n{\n  \"query\": \"A[] PainterBot.Painting imply WelderBot.Idle\",\n  \"explanation\": \"The constraint 'PainterBot starts only after WelderBot finishes welding' is a precedence requirement. It means PainterBot must not enter its Painting state until WelderBot has completed welding. In the model, WelderBot finishes welding and transitions to Idle while setting welding_complete=true and broadcasting welding_done!. PainterBot then receives welding_done? and transitions from WaitingForWelding to Painting. The query enforces that whenever PainterBot is in its Painting location, WelderBot must be in its Idle location (the state it enters after finishing welding). This is a same-state implication: the left side is PainterBot's working location (Painting), the right side is WelderBot's completed location (Idle).\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] PainterBot.Painting imply WelderBot.Idle",
+              "explanation": "The constraint 'PainterBot starts only after WelderBot finishes welding' is a precedence requirement. It means PainterBot must not enter its Painting state until WelderBot has completed welding. In the model, WelderBot finishes welding and transitions to Idle while setting welding_complete=true and broadcasting welding_done!. PainterBot then receives welding_done? and transitions from WaitingForWelding to Painting. The query enforces that whenever PainterBot is in its Painting location, WelderBot must be in its Idle location (the state it enters after finishing welding). This is a same-state implication: the left side is PainterBot's working location (Painting), the right side is WelderBot's completed location (Idle).",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] PainterBot.Painting imply WelderBot.Idle"
+          },
+          "total_time": 4.295854568481445,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "InspectorBot starts only after PainterBot finishes painting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.072014331817627,
+            "tokens": 2138,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\", \"finishes\"],\n  \"cues\": [\"only after\", \"starts\", \"finishes\"],\n  \"trigger_text\": \"PainterBot finishes painting\",\n  \"response_text\": \"InspectorBot starts\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.661024570465088,
+            "tokens": 3220,
+            "prompt_chars": 10027,
+            "raw_text": "```json\n{\n  \"query\": \"A[] InspectorBot.Inspecting imply painting_complete\",\n  \"explanation\": \"The constraint 'InspectorBot starts only after PainterBot finishes painting' is a precedence requirement. It states that InspectorBot must not begin inspecting until PainterBot has completed painting. Using the safety_immediate_response pattern with imply: the left side is InspectorBot's active working location (Inspecting), and the right side is the completion condition (painting_complete flag set by PainterBot when it finishes painting and emits painting_done). This ensures that whenever InspectorBot is in the Inspecting state, PainterBot must have already finished painting.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] InspectorBot.Inspecting imply painting_complete",
+              "explanation": "The constraint 'InspectorBot starts only after PainterBot finishes painting' is a precedence requirement. It states that InspectorBot must not begin inspecting until PainterBot has completed painting. Using the safety_immediate_response pattern with imply: the left side is InspectorBot's active working location (Inspecting), and the right side is the completion condition (painting_complete flag set by PainterBot when it finishes painting and emits painting_done). This ensures that whenever InspectorBot is in the Inspecting state, PainterBot must have already finished painting.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] InspectorBot.Inspecting imply painting_complete"
+          },
+          "total_time": 3.770190715789795,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all robots reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.035822868347168,
+            "tokens": 2121,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"all robots\", \"reach\", \"idle state\"],\n  \"cues\": [\"eventually\", \"reach\"],\n  \"trigger_text\": null,\n  \"response_text\": \"all robots reach idle state\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.4608843326568604,
+            "tokens": 2453,
+            "prompt_chars": 7320,
+            "raw_text": "```json\n{\n  \"query\": \"A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)\",\n  \"explanation\": \"The constraint 'Eventually all robots reach idle state' is a liveness property requiring that all four robots (AssemblerBot, WelderBot, PainterBot, InspectorBot) eventually reach their respective Idle locations simultaneously. The A<> operator expresses the inevitability that this state must be reached in all execution paths. Each robot has an Idle location defined in the model, and the conjunction ensures all four must be in their Idle states eventually.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)",
+              "explanation": "The constraint 'Eventually all robots reach idle state' is a liveness property requiring that all four robots (AssemblerBot, WelderBot, PainterBot, InspectorBot) eventually reach their respective Idle locations simultaneously. The A<> operator expresses the inevitability that this state must be reached in all execution paths. Each robot has an Idle location defined in the model, and the conjunction ensures all four must be in their Idle states eventually.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)"
+          },
+          "total_time": 3.538483142852783,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "WelderBot starts only after AssemblerBot completes assembly",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.1820244789123535,
+            "tokens": 2883,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\", \"completes\", \"precedence\", \"start precondition\", \"WelderBot\", \"AssemblerBot\", \"assembly\"],\n  \"cues\": [\"only after\", \"starts\", \"completes\"],\n  \"trigger_text\": \"WelderBot starts (is welding)\",\n  \"response_text\": \"AssemblerBot has completed assembly\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.545278549194336,
+            "tokens": 4137,
+            "prompt_chars": 10110,
+            "raw_text": "{\n  \"query\": \"A[] WelderBot.Welding imply assembly_complete\",\n  \"explanation\": \"This is a precedence constraint: WelderBot may be in its working location (Welding) only if AssemblerBot has already finished assembly. WelderBot.Welding is on the left of the imply. The right side is the completion flag assembly_complete, which AssemblerBot sets to true on the assembly_done! transition. AssemblerBot.Idle would also mark completion, but the flag is the more direct signal. The query does not reverse the implication, so it restricts WelderBot without obliging it to start.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] WelderBot.Welding imply assembly_complete",
+              "explanation": "This is a precedence constraint: WelderBot may be in its working location (Welding) only if AssemblerBot has already finished assembly. WelderBot.Welding is on the left of the imply. The right side is the completion flag assembly_complete, which AssemblerBot sets to true on the assembly_done! transition. AssemblerBot.Idle would also mark completion, but the flag is the more direct signal. The query does not reverse the implication, so it restricts WelderBot without obliging it to start.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] WelderBot.Welding imply assembly_complete"
+          },
+          "total_time": 4.763089895248413,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "PainterBot starts only after WelderBot finishes welding",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.4213128089904785,
+            "tokens": 2863,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"starts only after\",\"finishes\",\"precedence\",\"PainterBot\",\"WelderBot\",\"welding\",\"start precondition\"],\"cues\":[\"only after\",\"starts\",\"finishes\"],\"trigger_text\":\"PainterBot starts (painting)\",\"response_text\":\"WelderBot has finished welding (WelderBot.Done)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.585332870483398,
+            "tokens": 4441,
+            "prompt_chars": 10118,
+            "raw_text": "{\n  \"query\": \"A[] PainterBot.Painting imply WelderBot.Idle\",\n  \"explanation\": \"This is a precedence (start precondition) constraint, so it uses the same-state form A[] (B_doing imply A_done). PainterBot performs its work in PainterBot.Painting, which goes on the left. WelderBot has no location named Done. Its completed state is Idle, which it enters after emitting welding_done and setting welding_complete, so Idle goes on the right. PainterBot can only enter Painting on welding_done?, so the property holds in the model. The implication restricts PainterBot and does not oblige it to start.\",\n  \"confidence\": 0.88,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] PainterBot.Painting imply WelderBot.Idle",
+              "explanation": "This is a precedence (start precondition) constraint, so it uses the same-state form A[] (B_doing imply A_done). PainterBot performs its work in PainterBot.Painting, which goes on the left. WelderBot has no location named Done. Its completed state is Idle, which it enters after emitting welding_done and setting welding_complete, so Idle goes on the right. PainterBot can only enter Painting on welding_done?, so the property holds in the model. The implication restricts PainterBot and does not oblige it to start.",
+              "confidence": 0.88,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] PainterBot.Painting imply WelderBot.Idle"
+          },
+          "total_time": 6.044769048690796,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "InspectorBot starts only after PainterBot finishes painting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.0845999717712402,
+            "tokens": 2868,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"starts only after\",\"finishes\",\"precedence\",\"start precondition\",\"InspectorBot\",\"PainterBot\",\"painting\"],\"cues\":[\"only after\",\"starts\",\"finishes\"],\"trigger_text\":\"InspectorBot starts (inspecting)\",\"response_text\":\"PainterBot has finished painting (PainterBot.Done)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.831198215484619,
+            "tokens": 4354,
+            "prompt_chars": 10140,
+            "raw_text": "Precedence: InspectorBot's working location is Inspecting, so that goes on the left of the implication. PainterBot's completed state goes on the right.\n\nPainterBot has no location named Done. Its completed state is Idle, which it enters after emitting painting_done, and the flag painting_complete is set on that same transition. The task says to use the completed location or flag, so either would work.\n\nInspectorBot also reaches Inspecting only through painting_done?, which is sent on the transition into PainterBot.Idle. Right after that synchronisation, painting_complete is true and PainterBot is in Idle. Both therefore hold whenever InspectorBot is in Inspecting.\n\nI chose PainterBot.Idle because the classifier's response text names a state (PainterBot.Done) rather than a flag, and Idle is the closest location in the model.\n\n\n{\n  \"query\": \"A[] InspectorBot.Inspecting imply PainterBot.Idle\",\n  \"explanation\": \"Precedence is a same-state invariant: whenever InspectorBot is in its working location (Inspecting), PainterBot must already be in its completed location. PainterBot has no Done location, so Idle, which it enters after painting_done! fires, is used as the finished-painting state.\",\n  \"confidence\": 0.88,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] InspectorBot.Inspecting imply PainterBot.Idle",
+              "explanation": "Precedence is a same-state invariant: whenever InspectorBot is in its working location (Inspecting), PainterBot must already be in its completed location. PainterBot has no Done location, so Idle, which it enters after painting_done! fires, is used as the finished-painting state.",
+              "confidence": 0.88,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] InspectorBot.Inspecting imply PainterBot.Idle"
+          },
+          "total_time": 5.9555511474609375,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all robots reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1773593425750732,
+            "tokens": 2825,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"all robots\", \"reach\", \"idle state\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"\",\n  \"response_text\": \"all robots reach idle state\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.145756721496582,
+            "tokens": 3099,
+            "prompt_chars": 7307,
+            "raw_text": "{\n  \"query\": \"A<> (AssemblerBot.Idle and WelderBot.Idle and PainterBot.Idle and InspectorBot.Idle)\",\n  \"explanation\": \"The constraint says that all robots must eventually reach their idle state, which is a liveness property, so the eventual_completion pattern A<> applies. All four robots (AssemblerBot, WelderBot, PainterBot, InspectorBot) have a location named Idle, and the query requires them all to be in Idle simultaneously. Idle is a terminal location in each template, so once a robot gets there it stays there. A single A<> over the conjunction is therefore appropriate.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> (AssemblerBot.Idle and WelderBot.Idle and PainterBot.Idle and InspectorBot.Idle)",
+              "explanation": "The constraint says that all robots must eventually reach their idle state, which is a liveness property, so the eventual_completion pattern A<> applies. All four robots (AssemblerBot, WelderBot, PainterBot, InspectorBot) have a location named Idle, and the query requires them all to be in Idle simultaneously. Idle is a terminal location in each template, so once a robot gets there it stays there. A single A<> over the conjunction is therefore appropriate.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (AssemblerBot.Idle and WelderBot.Idle and PainterBot.Idle and InspectorBot.Idle)"
+          },
+          "total_time": 3.3579232692718506,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "WelderBot starts only after AssemblerBot completes assembly",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.699800968170166,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts only after\", \"completes assembly\"],\n  \"cues\": [\"only after\", \"after\"],\n  \"trigger_text\": \"AssemblerBot completes assembly\",\n  \"response_text\": \"WelderBot starts\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.214749097824097,
+            "tokens": 0,
+            "prompt_chars": 10025,
+            "raw_text": "{\n  \"query\": \"A[] WelderBot.Welding imply assembly_complete\",\n  \"explanation\": \"Precedence constraint 'WelderBot starts only after AssemblerBot completes assembly' maps to A[] B.Working imply A.DoneFlag per safety_immediate_response rules; WelderBot.Welding is the activity location and assembly_complete is the flag set on AssemblerBot completion.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] WelderBot.Welding imply assembly_complete",
+              "explanation": "Precedence constraint 'WelderBot starts only after AssemblerBot completes assembly' maps to A[] B.Working imply A.DoneFlag per safety_immediate_response rules; WelderBot.Welding is the activity location and assembly_complete is the flag set on AssemblerBot completion.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] WelderBot.Welding imply assembly_complete"
+          },
+          "total_time": 10.951292276382446,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "PainterBot starts only after WelderBot finishes welding",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.678746938705444,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts after\"],\n  \"cues\": [\"only after\", \"after\", \"finishes\"],\n  \"trigger_text\": \"WelderBot finishes welding\",\n  \"response_text\": \"PainterBot starts\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.07145881652832,
+            "tokens": 0,
+            "prompt_chars": 10002,
+            "raw_text": "{\n  \"query\": \"A[] PainterBot.Painting imply welding_complete\",\n  \"explanation\": \"Precedence constraint 'PainterBot starts only after WelderBot finishes' maps to A[] B.Painting imply A.completed_flag per safety_immediate_response rules; uses model's welding_complete flag set exactly on WelderBot's completion transition.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] PainterBot.Painting imply welding_complete",
+              "explanation": "Precedence constraint 'PainterBot starts only after WelderBot finishes' maps to A[] B.Painting imply A.completed_flag per safety_immediate_response rules; uses model's welding_complete flag set exactly on WelderBot's completion transition.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] PainterBot.Painting imply welding_complete"
+          },
+          "total_time": 13.79526400566101,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "InspectorBot starts only after PainterBot finishes painting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.603105068206787,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts after\", \"finishes\"],\n  \"cues\": [\"only after\", \"before\", \"when\", \"after\", \"then\", \"eventually\", \"never\", \"must\", \"can\", \"<\", \">\"],\n  \"trigger_text\": \"InspectorBot starts\",\n  \"response_text\": \"PainterBot finishes painting\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.750511169433594,
+            "tokens": 0,
+            "prompt_chars": 10097,
+            "raw_text": "{\n  \"query\": \"A[] InspectorBot.Inspecting imply painting_complete\",\n  \"explanation\": \"Precedence constraint 'InspectorBot starts only after PainterBot finishes painting' maps to A[] B.Active imply A.Done using safety_immediate_response; InspectorBot.Inspecting is the restricted activity location and painting_complete is the completion flag set by PainterBot on finishing.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] InspectorBot.Inspecting imply painting_complete",
+              "explanation": "Precedence constraint 'InspectorBot starts only after PainterBot finishes painting' maps to A[] B.Active imply A.Done using safety_immediate_response; InspectorBot.Inspecting is the restricted activity location and painting_complete is the completion flag set by PainterBot on finishing.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] InspectorBot.Inspecting imply painting_complete"
+          },
+          "total_time": 11.391810417175293,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all robots reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.3129847049713135,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"Eventually all robots reach idle state\",\n  \"response_text\": null\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.526362180709839,
+            "tokens": 0,
+            "prompt_chars": 7272,
+            "raw_text": "{\n  \"query\": \"A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)\",\n  \"explanation\": \"Uses A<> per eventual_completion pattern to assert all robots must eventually reach Idle (constraint uses 'eventually' keyword and lists all four processes).\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)",
+              "explanation": "Uses A<> per eventual_completion pattern to assert all robots must eventually reach Idle (constraint uses 'eventually' keyword and lists all four processes).",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)"
+          },
+          "total_time": 11.87531328201294,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "WelderBot starts only after AssemblerBot completes assembly",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.799233675003052,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"starts only after\",\n    \"completes\"\n  ],\n  \"cues\": [\n    \"starts\",\n    \"only after\",\n    \"completes\"\n  ],\n  \"trigger_text\": \"AssemblerBot completes assembly\",\n  \"response_text\": \"WelderBot starts\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.6782166957855225,
+            "tokens": 0,
+            "prompt_chars": 10016,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (WelderBot.Welding imply assembly_complete)\",\n  \"explanation\": \"The constraint 'WelderBot starts only after AssemblerBot completes assembly' is a precedence requirement, falling under the 'safety_immediate_response' pattern. According to the decision rules, for 'B starts only after A finishes Y', the query should be 'A[] B.DoingX imply A.Done'. Here, 'WelderBot starts' maps to `WelderBot.Welding` (the location where WelderBot performs its main activity). 'AssemblerBot completes assembly' maps to the global boolean flag `assembly_complete`, which is set to true when AssemblerBot finishes its task. Therefore, the query `A[] (WelderBot.Welding imply assembly_complete)` asserts that WelderBot is always in its `Welding` state only if `assembly_complete` is true, ensuring that WelderBot does not start welding before AssemblerBot has completed its assembly.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (WelderBot.Welding imply assembly_complete)",
+              "explanation": "The constraint 'WelderBot starts only after AssemblerBot completes assembly' is a precedence requirement, falling under the 'safety_immediate_response' pattern. According to the decision rules, for 'B starts only after A finishes Y', the query should be 'A[] B.DoingX imply A.Done'. Here, 'WelderBot starts' maps to `WelderBot.Welding` (the location where WelderBot performs its main activity). 'AssemblerBot completes assembly' maps to the global boolean flag `assembly_complete`, which is set to true when AssemblerBot finishes its task. Therefore, the query `A[] (WelderBot.Welding imply assembly_complete)` asserts that WelderBot is always in its `Welding` state only if `assembly_complete` is true, ensuring that WelderBot does not start welding before AssemblerBot has completed its assembly.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (WelderBot.Welding imply assembly_complete)"
+          },
+          "total_time": 12.515878915786743,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "PainterBot starts only after WelderBot finishes welding",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.411190986633301,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"starts only after\",\n    \"finishes\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"PainterBot starts\",\n  \"response_text\": \"WelderBot finishes welding\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.036065340042114,
+            "tokens": 0,
+            "prompt_chars": 9997,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (PainterBot.Painting imply welding_complete)\",\n  \"explanation\": \"The constraint 'PainterBot starts only after WelderBot finishes welding' is a precedence safety constraint, matching the 'safety_immediate_response' pattern. According to the pattern's rules, for 'B starts only after A finishes Y', the query should be `A[] B.DoingX imply A.Done`. Here, 'B' is PainterBot, and its 'DoingX' state is represented by its 'Painting' location (`PainterBot.Painting`). 'A' is WelderBot, and its 'Done' state (finishing welding) is represented by the global flag `welding_complete` being true, which is set when WelderBot completes its task. The query ensures that whenever PainterBot is in its Painting location, it must be true that WelderBot has completed welding.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (PainterBot.Painting imply welding_complete)",
+              "explanation": "The constraint 'PainterBot starts only after WelderBot finishes welding' is a precedence safety constraint, matching the 'safety_immediate_response' pattern. According to the pattern's rules, for 'B starts only after A finishes Y', the query should be `A[] B.DoingX imply A.Done`. Here, 'B' is PainterBot, and its 'DoingX' state is represented by its 'Painting' location (`PainterBot.Painting`). 'A' is WelderBot, and its 'Done' state (finishing welding) is represented by the global flag `welding_complete` being true, which is set when WelderBot completes its task. The query ensures that whenever PainterBot is in its Painting location, it must be true that WelderBot has completed welding.",
+              "confidence": 1.0,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (PainterBot.Painting imply welding_complete)"
+          },
+          "total_time": 13.484992742538452,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "InspectorBot starts only after PainterBot finishes painting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.180726051330566,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only after\",\n    \"finishes\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"InspectorBot starts\",\n  \"response_text\": \"PainterBot finishes painting\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.5239174365997314,
+            "tokens": 0,
+            "prompt_chars": 9998,
+            "raw_text": "```json\n{\n  \"query\": \"A[] InspectorBot.Inspecting imply painting_complete\",\n  \"explanation\": \"The constraint \\\"InspectorBot starts only after PainterBot finishes painting\\\" is a precedence constraint that falls under the `safety_immediate_response` pattern. Following the rule for precedence ('B starts only after A finishes Y'), the query structure is `A[] B.DoingX imply A.Done`. Here, 'B' is InspectorBot and its activity location is `InspectorBot.Inspecting`. 'A' is PainterBot, and its completion state is represented by the global boolean `painting_complete` which is set to true when PainterBot finishes (`painting_done!`). Thus, the query states that it must always be true that if InspectorBot is in its Inspecting state, then PainterBot must have completed painting.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] InspectorBot.Inspecting imply painting_complete",
+              "explanation": "The constraint \"InspectorBot starts only after PainterBot finishes painting\" is a precedence constraint that falls under the `safety_immediate_response` pattern. Following the rule for precedence ('B starts only after A finishes Y'), the query structure is `A[] B.DoingX imply A.Done`. Here, 'B' is InspectorBot and its activity location is `InspectorBot.Inspecting`. 'A' is PainterBot, and its completion state is represented by the global boolean `painting_complete` which is set to true when PainterBot finishes (`painting_done!`). Thus, the query states that it must always be true that if InspectorBot is in its Inspecting state, then PainterBot must have completed painting.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] InspectorBot.Inspecting imply painting_complete"
+          },
+          "total_time": 10.746114730834961,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all robots reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 15.076283931732178,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\"\n  ],\n  \"cues\": [\n    \"Eventually\",\n    \"all\"\n  ],\n  \"trigger_text\": null,\n  \"response_text\": \"all robots reach idle state\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.639287233352661,
+            "tokens": 0,
+            "prompt_chars": 7268,
+            "raw_text": "```json\n{\n  \"query\": \"A<> (AssemblerBot.Idle and WelderBot.Idle and PainterBot.Idle and InspectorBot.Idle)\",\n  \"explanation\": \"The constraint 'Eventually all robots reach idle state' directly maps to the `eventual_completion` pattern, which uses the `A<>` (inevitably reaches) temporal operator. The 'all robots reach idle state' part translates to a conjunction of each robot being in its respective 'Idle' location in the UPPAAL model (e.g., AssemblerBot.Idle, WelderBot.Idle, etc.). Therefore, the query asserts that it is always possible to reach a state where all specified robots are simultaneously in their idle locations.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> (AssemblerBot.Idle and WelderBot.Idle and PainterBot.Idle and InspectorBot.Idle)",
+              "explanation": "The constraint 'Eventually all robots reach idle state' directly maps to the `eventual_completion` pattern, which uses the `A<>` (inevitably reaches) temporal operator. The 'all robots reach idle state' part translates to a conjunction of each robot being in its respective 'Idle' location in the UPPAAL model (e.g., AssemblerBot.Idle, WelderBot.Idle, etc.). Therefore, the query asserts that it is always possible to reach a state where all specified robots are simultaneously in their idle locations.",
+              "confidence": 1.0,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (AssemblerBot.Idle and WelderBot.Idle and PainterBot.Idle and InspectorBot.Idle)"
+          },
+          "total_time": 19.759441137313843,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "WelderBot starts only after AssemblerBot completes assembly",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.134834289550781,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts\",\"completes\",\"after\",\"only\",\"starts only after\",\"completes assembly\"],\"cues\":[\"only after\",\"after\",\"starts\",\"completes\",\"only\",\"assembly\"],\"trigger_text\":\"WelderBot starts (begins welding)\",\"response_text\":\"AssemblerBot completes assembly (AssemblerBot.Done)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.41448187828064,
+            "tokens": 0,
+            "prompt_chars": 10141,
+            "raw_text": "{\"query\":\"A[] (WelderBot.Welding imply assembly_complete)\",\"explanation\":\"The NL constraint requires that WelderBot may be in its Welding location only after AssemblerBot has completed assembly. In the model AssemblerBot's completion is represented by the global flag assembly_complete, and WelderBot's active welding state is WelderBot.Welding. This safety-style, same-state precedence is expressed as a universal invariant: whenever WelderBot is welding, assembly_complete must hold.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (WelderBot.Welding imply assembly_complete)",
+              "explanation": "The NL constraint requires that WelderBot may be in its Welding location only after AssemblerBot has completed assembly. In the model AssemblerBot's completion is represented by the global flag assembly_complete, and WelderBot's active welding state is WelderBot.Welding. This safety-style, same-state precedence is expressed as a universal invariant: whenever WelderBot is welding, assembly_complete must hold.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (WelderBot.Welding imply assembly_complete)"
+          },
+          "total_time": 17.586880207061768,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "PainterBot starts only after WelderBot finishes welding",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 12.725562810897827,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts\",\"finishes welding\",\"only\",\"after\"],\"cues\":[\"only after\",\"starts\",\"after\",\"finishes\",\"only\"],\"trigger_text\":\"PainterBot starts\",\"response_text\":\"WelderBot finishes welding\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 18.055869102478027,
+            "tokens": 0,
+            "prompt_chars": 10047,
+            "raw_text": "{\"query\":\"A[] (PainterBot.Painting imply WelderBot.Idle)\",\"explanation\":\"The requirement 'PainterBot starts only after WelderBot finishes welding' is a precedence/safety constraint. It is encoded as a global invariant: whenever PainterBot is in its Painting location, WelderBot must be in its post-welding completed location (Idle). This ensures painting cannot occur unless welding has finished (WelderBot reaches Idle after emitting welding_done).\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (PainterBot.Painting imply WelderBot.Idle)",
+              "explanation": "The requirement 'PainterBot starts only after WelderBot finishes welding' is a precedence/safety constraint. It is encoded as a global invariant: whenever PainterBot is in its Painting location, WelderBot must be in its post-welding completed location (Idle). This ensures painting cannot occur unless welding has finished (WelderBot reaches Idle after emitting welding_done).",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (PainterBot.Painting imply WelderBot.Idle)"
+          },
+          "total_time": 30.818978309631348,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "InspectorBot starts only after PainterBot finishes painting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.283585548400879,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts only after\",\"starts\",\"after\",\"finishes\",\"only when\",\"painting\",\"finishes painting\"],\"cues\":[\"only after\",\"starts\",\"after\",\"finishes\",\"only when\",\"only\",\"painting\"],\"trigger_text\":\"PainterBot finishes painting\",\"response_text\":\"InspectorBot starts (inspecting)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.61078953742981,
+            "tokens": 0,
+            "prompt_chars": 10164,
+            "raw_text": "{\"query\":\"A[] (InspectorBot.Inspecting imply PainterBot.Idle)\",\"explanation\":\"This is a safety immediate-response precedence: whenever InspectorBot is in its Inspecting location, PainterBot must already be in its completed/Idle location (i.e. painting finished). This enforces that Inspector starts only after Painter finishes painting.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (InspectorBot.Inspecting imply PainterBot.Idle)",
+              "explanation": "This is a safety immediate-response precedence: whenever InspectorBot is in its Inspecting location, PainterBot must already be in its completed/Idle location (i.e. painting finished). This enforces that Inspector starts only after Painter finishes painting.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (InspectorBot.Inspecting imply PainterBot.Idle)"
+          },
+          "total_time": 22.94511389732361,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all robots reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 14.745042562484741,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"all robots\",\"reach\",\"idle\",\"must\",\"will\"],\"cues\":[\"eventually\",\"all\",\"reach\",\"idle\",\"robots\"],\"trigger_text\":null,\"response_text\":\"A<> (all robots are Idle)\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.289146423339844,
+            "tokens": 0,
+            "prompt_chars": 7392,
+            "raw_text": "{\n  \"query\": \"A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)\",\n  \"explanation\": \"The requirement states that eventually all robots reach their Idle states. This is a liveness property matched by the 'eventual_completion' pattern, so we use A<>. Each process' Idle location from the model is referenced: AssemblerBot.Idle, WelderBot.Idle, PainterBot.Idle and InspectorBot.Idle. The conjunction ensures all four are Idle at the same reachable time.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\",\n    \"&&\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)",
+              "explanation": "The requirement states that eventually all robots reach their Idle states. This is a liveness property matched by the 'eventual_completion' pattern, so we use A<>. Each process' Idle location from the model is referenced: AssemblerBot.Idle, WelderBot.Idle, PainterBot.Idle and InspectorBot.Idle. The conjunction ensures all four are Idle at the same reachable time.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)"
+          },
+          "total_time": 21.067936182022095,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "WelderBot starts only after AssemblerBot completes assembly",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.550398349761963,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts after\",\"before\",\"only when\",\"only if\"],\"cues\":[\"only after\",\"starts after\",\"assembly completes\",\"WelderBot starts\",\"AssemblerBot completes assembly\"],\"trigger_text\":\"WelderBot starts only after AssemblerBot completes assembly\",\"response_text\":\"WelderBot.Start\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 31.655487298965454,
+            "tokens": 0,
+            "prompt_chars": 10152,
+            "raw_text": "{\"query\":\"A[] (WelderBot.Welding -> assembly_complete)\",\"explanation\":\"The constraint says WelderBot starts welding only after AssemblerBot completes assembly. In the model, welding starts when WelderBot enters the Welding location. This property enforces that, on all execution paths, if WelderBot is in Welding, the AssemblerBot completion flag assembly_complete is true (i.e., assembly has completed).\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"->\"]}",
+            "uppaal_result": {
+              "query": "A[] (WelderBot.Welding -> assembly_complete)",
+              "explanation": "The constraint says WelderBot starts welding only after AssemblerBot completes assembly. In the model, welding starts when WelderBot enters the Welding location. This property enforces that, on all execution paths, if WelderBot is in Welding, the AssemblerBot completion flag assembly_complete is true (i.e., assembly has completed).",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": false,
+            "error": "syntax error: unexpected T_ARROW.",
+            "query": "A[] (WelderBot.Welding -> assembly_complete)"
+          },
+          "total_time": 41.241379261016846,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "PainterBot starts only after WelderBot finishes welding",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.692767381668091,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"finishes\",\"starts\",\"after\"],\"cues\":[\"only after\",\"after\",\"finishes\",\"starts\"],\"trigger_text\":\"PainterBot starts only after WelderBot finishes welding\",\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.351544857025146,
+            "tokens": 0,
+            "prompt_chars": 10059,
+            "raw_text": "{\"query\":\"A[] PainterBot.Painting imply WelderBot.Idle\",\"explanation\":\"PainterBot starts painting only after WelderBot finishes welding, so whenever PainterBot enters Painting, WelderBot must be in its finished state (Idle). In the given model, welding finishes when WelderBot reaches Idle after the welding_done! synchronization; thus the property enforces the required precedence at the moment painting begins.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] PainterBot.Painting imply WelderBot.Idle",
+              "explanation": "PainterBot starts painting only after WelderBot finishes welding, so whenever PainterBot enters Painting, WelderBot must be in its finished state (Idle). In the given model, welding finishes when WelderBot reaches Idle after the welding_done! synchronization; thus the property enforces the required precedence at the moment painting begins.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] PainterBot.Painting imply WelderBot.Idle"
+          },
+          "total_time": 18.080450773239136,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "InspectorBot starts only after PainterBot finishes painting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.118215560913086,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts after\",\"finishes\",\"precedes\"],\"cues\":[\"only after\",\"before\",\"when\",\"after\",\"then\",\"eventually\",\"never\",\"must\",\"can\",\"<\",\">\",\"starts after\",\"finishes\"],\"trigger_text\":null,\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 19.965875387191772,
+            "tokens": 0,
+            "prompt_chars": 10098,
+            "raw_text": "{\"query\":\"A[] InspectorBot.Inspecting imply PainterBot.painting_complete\",\"explanation\":\"The constraint says InspectorBot can start inspecting only after PainterBot finishes painting. In the model, InspectorBot starts its work when it enters the Inspecting location, which must only happen after PainterBot has completed painting (flag painting_complete becomes true). The query enforces that whenever InspectorBot is in Inspecting, PainterBot.painting_complete is true.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] InspectorBot.Inspecting imply PainterBot.painting_complete",
+              "explanation": "The constraint says InspectorBot can start inspecting only after PainterBot finishes painting. In the model, InspectorBot starts its work when it enters the Inspecting location, which must only happen after PainterBot has completed painting (flag painting_complete becomes true). The query enforces that whenever InspectorBot is in Inspecting, PainterBot.painting_complete is true.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": false,
+            "error": "has no member named painting_complete.; Type error.",
+            "query": "A[] InspectorBot.Inspecting imply PainterBot.painting_complete"
+          },
+          "total_time": 25.11885380744934,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all robots reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.785022974014282,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"universal_reachability\",\"keywords\":[\"all paths\",\"guaranteed reachable\",\"always possible\",\"every path allows\",\"must be able to reach\"],\"cues\":[\"eventually\"],\"trigger_text\":null,\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.558770418167114,
+            "tokens": 0,
+            "prompt_chars": 7483,
+            "raw_text": "{\"query\":\"A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)\",\"explanation\":\"Checks that, from any reachable state, eventually all four bots are simultaneously in their Idle locations, i.e., every path leads to a global state where all robots have reached Idle.\",\"confidence\":0.85,\"pattern_used\":\"universal_reachability\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)",
+              "explanation": "Checks that, from any reachable state, eventually all four bots are simultaneously in their Idle locations, i.e., every path leads to a global state where all robots have reached Idle.",
+              "confidence": 0.85,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)"
+          },
+          "total_time": 24.38441038131714,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "WelderBot starts only after AssemblerBot completes assembly",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.336063861846924,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"starts\",\n    \"only after\",\n    \"completes\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 14.203227043151855,
+            "tokens": 0,
+            "prompt_chars": 9973,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (WelderBot.Welding imply assembly_complete)\",\n  \"explanation\": \"The constraint \\\"WelderBot starts only after AssemblerBot completes assembly\\\" is a safety property establishing precedence. It means that at any moment in time, if the WelderBot is in its active state ('Welding'), it must be the case that the AssemblerBot has already finished its task. In the model, the active state for the WelderBot is the location `WelderBot.Welding`. The completion of the AssemblerBot's task is signaled by setting the global boolean `assembly_complete` to true. The `A[]` operator ensures this condition is checked for all reachable states, and `imply` correctly formulates the precedence: `WelderBot.Welding` is only allowed if `assembly_complete` is true.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (WelderBot.Welding imply assembly_complete)",
+              "explanation": "The constraint \"WelderBot starts only after AssemblerBot completes assembly\" is a safety property establishing precedence. It means that at any moment in time, if the WelderBot is in its active state ('Welding'), it must be the case that the AssemblerBot has already finished its task. In the model, the active state for the WelderBot is the location `WelderBot.Welding`. The completion of the AssemblerBot's task is signaled by setting the global boolean `assembly_complete` to true. The `A[]` operator ensures this condition is checked for all reachable states, and `imply` correctly formulates the precedence: `WelderBot.Welding` is only allowed if `assembly_complete` is true.",
+              "confidence": 1.0,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (WelderBot.Welding imply assembly_complete)"
+          },
+          "total_time": 25.571972846984863,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "PainterBot starts only after WelderBot finishes welding",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.391743898391724,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"starts\",\n    \"only after\",\n    \"finishes\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"PainterBot starts\",\n  \"response_text\": \"WelderBot finishes welding\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 18.54068613052368,
+            "tokens": 0,
+            "prompt_chars": 10003,
+            "raw_text": "```json\n{\n  \"query\": \"A[] PainterBot.Painting imply WelderBot.Idle\",\n  \"explanation\": \"The constraint \\\"PainterBot starts only after WelderBot finishes welding\\\" is a safety property that specifies a precedence requirement. It means that at any moment in time, if the PainterBot is performing its painting task, the WelderBot must have already completed its welding task. This is captured by the 'safety_immediate_response' pattern `A[] (condition imply required_state)`. The condition is that the PainterBot is in its active state, which is the location `PainterBot.Painting`. The required state is that the WelderBot has finished its work, which is represented by it being in the `WelderBot.Idle` location. The query `A[] PainterBot.Painting imply WelderBot.Idle` thus asserts that it is always true that whenever the PainterBot is painting, the WelderBot must be in its Idle state.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] PainterBot.Painting imply WelderBot.Idle",
+              "explanation": "The constraint \"PainterBot starts only after WelderBot finishes welding\" is a safety property that specifies a precedence requirement. It means that at any moment in time, if the PainterBot is performing its painting task, the WelderBot must have already completed its welding task. This is captured by the 'safety_immediate_response' pattern `A[] (condition imply required_state)`. The condition is that the PainterBot is in its active state, which is the location `PainterBot.Painting`. The required state is that the WelderBot has finished its work, which is represented by it being in the `WelderBot.Idle` location. The query `A[] PainterBot.Painting imply WelderBot.Idle` thus asserts that it is always true that whenever the PainterBot is painting, the WelderBot must be in its Idle state.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] PainterBot.Painting imply WelderBot.Idle"
+          },
+          "total_time": 27.96961808204651,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "InspectorBot starts only after PainterBot finishes painting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.000790357589722,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only after\",\n    \"starts after\",\n    \"before\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"InspectorBot starts\",\n  \"response_text\": \"PainterBot finishes painting\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.689606666564941,
+            "tokens": 0,
+            "prompt_chars": 10008,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (InspectorBot.Inspecting imply painting_complete)\",\n  \"explanation\": \"This query expresses a safety property that must always hold (`A[]`). It states that whenever the `InspectorBot` is in its `Inspecting` location, it must be the case (`imply`) that the `painting_complete` flag is true. This directly models the precedence constraint \\\"InspectorBot starts only after PainterBot finishes\\\", following the `safety_immediate_response` pattern `A[] (B.Active imply A.Finished)`.\",\n  \"confidence\": 0.98,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (InspectorBot.Inspecting imply painting_complete)",
+              "explanation": "This query expresses a safety property that must always hold (`A[]`). It states that whenever the `InspectorBot` is in its `Inspecting` location, it must be the case (`imply`) that the `painting_complete` flag is true. This directly models the precedence constraint \"InspectorBot starts only after PainterBot finishes\", following the `safety_immediate_response` pattern `A[] (B.Active imply A.Finished)`.",
+              "confidence": 0.98,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (InspectorBot.Inspecting imply painting_complete)"
+          },
+          "total_time": 22.731722593307495,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all robots reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.011534214019775,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\",\n    \"reach\"\n  ],\n  \"cues\": [\n    \"eventually\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.990205526351929,
+            "tokens": 0,
+            "prompt_chars": 7260,
+            "raw_text": "```json\n{\n  \"query\": \"A<> (AssemblerBot.Idle and WelderBot.Idle and PainterBot.Idle and InspectorBot.Idle)\",\n  \"explanation\": \"The constraint requires that the system must 'eventually' reach a state where 'all robots' are in their 'idle state'. This is a liveness property, correctly captured by the `A<>` operator, which means 'for all paths, eventually'. The target state 'all robots reach idle state' is represented as a conjunction of the `Idle` locations for each robot process defined in the system: `AssemblerBot.Idle`, `WelderBot.Idle`, `PainterBot.Idle`, and `InspectorBot.Idle`.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> (AssemblerBot.Idle and WelderBot.Idle and PainterBot.Idle and InspectorBot.Idle)",
+              "explanation": "The constraint requires that the system must 'eventually' reach a state where 'all robots' are in their 'idle state'. This is a liveness property, correctly captured by the `A<>` operator, which means 'for all paths, eventually'. The target state 'all robots reach idle state' is represented as a conjunction of the `Idle` locations for each robot process defined in the system: `AssemblerBot.Idle`, `WelderBot.Idle`, `PainterBot.Idle`, and `InspectorBot.Idle`.",
+              "confidence": 1.0,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (AssemblerBot.Idle and WelderBot.Idle and PainterBot.Idle and InspectorBot.Idle)"
+          },
+          "total_time": 19.041723251342773,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "WelderBot starts only after AssemblerBot completes assembly",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 16.191004991531372,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts only after\"],\n  \"cues\": [\"only after\", \"after\", \"starts\", \"completes\"],\n  \"trigger_text\": \"WelderBot starts\",\n  \"response_text\": \"AssemblerBot completes assembly\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 27.28635835647583,
+            "tokens": 0,
+            "prompt_chars": 10026,
+            "raw_text": "{\n  \"query\": \"A[] WelderBot.Welding imply assembly_complete\",\n  \"explanation\": \"This precedence constraint ('B starts only after A finishes') matches the safety_immediate_response pattern. The query uses A[] (WelderBot.Welding imply assembly_complete) to ensure that whenever WelderBot is performing its activity (in the Welding location), the AssemblerBot completion flag is true, per the decision rules for using B's working location on the left and A's completion flag on the right.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] WelderBot.Welding imply assembly_complete",
+              "explanation": "This precedence constraint ('B starts only after A finishes') matches the safety_immediate_response pattern. The query uses A[] (WelderBot.Welding imply assembly_complete) to ensure that whenever WelderBot is performing its activity (in the Welding location), the AssemblerBot completion flag is true, per the decision rules for using B's working location on the left and A's completion flag on the right.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] WelderBot.Welding imply assembly_complete"
+          },
+          "total_time": 43.51709222793579,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "PainterBot starts only after WelderBot finishes welding",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.198044300079346,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\", \"finishes\"],\n  \"cues\": [\"only after\", \"after\"]\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 23.95301628112793,
+            "tokens": 0,
+            "prompt_chars": 9971,
+            "raw_text": "{\n  \"query\": \"A[] PainterBot.Painting imply WelderBot.Idle\",\n  \"explanation\": \"This matches the safety_immediate_response pattern for a precedence constraint ('B starts only after A finishes'): A[] B.DoingX imply A.Done. PainterBot.Painting is the performing location (left side); WelderBot.Idle is the completed location after emitting welding_done and setting the complete flag (right side).\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] PainterBot.Painting imply WelderBot.Idle",
+              "explanation": "This matches the safety_immediate_response pattern for a precedence constraint ('B starts only after A finishes'): A[] B.DoingX imply A.Done. PainterBot.Painting is the performing location (left side); WelderBot.Idle is the completed location after emitting welding_done and setting the complete flag (right side).",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] PainterBot.Painting imply WelderBot.Idle"
+          },
+          "total_time": 34.19186353683472,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "InspectorBot starts only after PainterBot finishes painting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.919499635696411,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": \"only after, starts only after, before\",\n  \"cues\": [\"only after\", \"after\", \"starts\", \"finishes\"],\n  \"trigger_text\": \"InspectorBot starts\",\n  \"response_text\": \"PainterBot finishes painting\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 18.468442916870117,
+            "tokens": 0,
+            "prompt_chars": 10027,
+            "raw_text": "{\n  \"query\": \"A[] (InspectorBot.Inspecting imply painting_complete)\",\n  \"explanation\": \"The constraint is a precedence ('InspectorBot starts only after PainterBot finishes painting'). Per the safety_immediate_response pattern and decision rules, this is encoded as A[] (B.DoingX imply A.Done): InspectorBot.Inspecting is the performing location (never Waiting), and painting_complete is the completion flag set exactly when PainterBot finishes painting and emits the signal.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (InspectorBot.Inspecting imply painting_complete)",
+              "explanation": "The constraint is a precedence ('InspectorBot starts only after PainterBot finishes painting'). Per the safety_immediate_response pattern and decision rules, this is encoded as A[] (B.DoingX imply A.Done): InspectorBot.Inspecting is the performing location (never Waiting), and painting_complete is the completion flag set exactly when PainterBot finishes painting and emits the signal.",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (InspectorBot.Inspecting imply painting_complete)"
+          },
+          "total_time": 29.444050073623657,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all robots reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 14.847018957138062,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": null,\n  \"response_text\": \"all robots reach idle state\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.286671876907349,
+            "tokens": 0,
+            "prompt_chars": 7261,
+            "raw_text": "{\n  \"query\": \"A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)\",\n  \"explanation\": \"The eventual_completion pattern uses A<> final_state for liveness properties that must eventually happen. The constraint requires all robots to reach their idle state, directly mapped to the conjunction of each robot's Idle location (the only matching states in the model) under the A<> operator.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)",
+              "explanation": "The eventual_completion pattern uses A<> final_state for liveness properties that must eventually happen. The constraint requires all robots to reach their idle state, directly mapped to the conjunction of each robot's Idle location (the only matching states in the model) under the A<> operator.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)"
+          },
+          "total_time": 23.17274832725525,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "WelderBot starts only after AssemblerBot completes assembly",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 32.62609791755676,
+            "tokens": 2664,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts\", \"completes\", \"assembly\"],\n  \"cues\": [\"only after\", \"starts\", \"completes\", \"after\"],\n  \"trigger_text\": \"WelderBot starts\",\n  \"response_text\": \"AssemblerBot completes assembly\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 83.24762773513794,
+            "tokens": 4808,
+            "prompt_chars": 10056,
+            "raw_text": "{\n  \"query\": \"A[] WelderBot.Welding imply assembly_complete\",\n  \"explanation\": \"This is a precedence safety invariant: whenever WelderBot is actively welding, AssemblerBot's assembly must already be complete. In the model, assembly_complete is set to true when AssemblerBot finishes assembly and emits assembly_done, and WelderBot can enter Welding only after that synchronization. Therefore, the invariant A[] WelderBot.Welding imply assembly_complete captures 'WelderBot starts only after AssemblerBot completes assembly'.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] WelderBot.Welding imply assembly_complete",
+              "explanation": "This is a precedence safety invariant: whenever WelderBot is actively welding, AssemblerBot's assembly must already be complete. In the model, assembly_complete is set to true when AssemblerBot finishes assembly and emits assembly_done, and WelderBot can enter Welding only after that synchronization. Therefore, the invariant A[] WelderBot.Welding imply assembly_complete captures 'WelderBot starts only after AssemblerBot completes assembly'.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] WelderBot.Welding imply assembly_complete"
+          },
+          "total_time": 115.91351389884949,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "PainterBot starts only after WelderBot finishes welding",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 27.451027393341064,
+            "tokens": 2544,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts\", \"finishes\", \"welding\"],\n  \"cues\": [\"only after\", \"starts\", \"finishes\", \"welding\"],\n  \"trigger_text\": \"PainterBot starts\",\n  \"response_text\": \"WelderBot finishes welding\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 33.33390808105469,
+            "tokens": 3626,
+            "prompt_chars": 10027,
+            "raw_text": "{\n  \"query\": \"A[] PainterBot.Painting imply welding_complete\",\n  \"explanation\": \"The constraint is a precedence/safety condition: PainterBot may be in its active Painting state only if WelderBot has already finished welding. In the model, welding_complete is set to true exactly when WelderBot leaves Welding and emits welding_done, so requiring welding_complete whenever PainterBot.Painting holds captures 'PainterBot starts only after WelderBot finishes welding'.\",\n  \"confidence\": 0.97,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] PainterBot.Painting imply welding_complete",
+              "explanation": "The constraint is a precedence/safety condition: PainterBot may be in its active Painting state only if WelderBot has already finished welding. In the model, welding_complete is set to true exactly when WelderBot leaves Welding and emits welding_done, so requiring welding_complete whenever PainterBot.Painting holds captures 'PainterBot starts only after WelderBot finishes welding'.",
+              "confidence": 0.97,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] PainterBot.Painting imply welding_complete"
+          },
+          "total_time": 60.82575464248657,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "InspectorBot starts only after PainterBot finishes painting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 18.08478283882141,
+            "tokens": 2321,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts\", \"finishes\", \"painting\"],\n  \"cues\": [\"only after\", \"starts\", \"finishes\", \"painting\"],\n  \"trigger_text\": \"InspectorBot starts\",\n  \"response_text\": \"PainterBot finishes painting\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 31.500104188919067,
+            "tokens": 3589,
+            "prompt_chars": 10057,
+            "raw_text": "{\n  \"query\": \"A[] InspectorBot.Inspecting imply painting_complete\",\n  \"explanation\": \"The constraint is a precedence/safety condition: InspectorBot may be in its active inspecting state only if PainterBot has already finished painting. In the model, InspectorBot.Inspecting is the location where it performs inspection, and painting_complete is the global flag set when PainterBot finishes painting. Therefore, the invariant requires that whenever InspectorBot is Inspecting, painting_complete is true.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] InspectorBot.Inspecting imply painting_complete",
+              "explanation": "The constraint is a precedence/safety condition: InspectorBot may be in its active inspecting state only if PainterBot has already finished painting. In the model, InspectorBot.Inspecting is the location where it performs inspection, and painting_complete is the global flag set when PainterBot finishes painting. Therefore, the invariant requires that whenever InspectorBot is Inspecting, painting_complete is true.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] InspectorBot.Inspecting imply painting_complete"
+          },
+          "total_time": 49.62441945075989,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all robots reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 30.366495847702026,
+            "tokens": 2606,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"reach\", \"idle state\"],\n  \"cues\": [\"eventually\", \"reach\", \"idle\"],\n  \"trigger_text\": \"Eventually\",\n  \"response_text\": \"all robots reach idle state\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 27.946726083755493,
+            "tokens": 2841,
+            "prompt_chars": 7320,
+            "raw_text": "{\n  \"query\": \"A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)\",\n  \"explanation\": \"The constraint requires that, in all possible executions, the system eventually reaches a state where every robot is in its Idle location. Since each Idle location is absorbing in the model, the conjunction of all four Idle locations captures the eventual completion of all robots.\",\n  \"confidence\": 0.97,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)",
+              "explanation": "The constraint requires that, in all possible executions, the system eventually reaches a state where every robot is in its Idle location. Since each Idle location is absorbing in the model, the conjunction of all four Idle locations captures the eventual completion of all robots.",
+              "confidence": 0.97,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)"
+          },
+          "total_time": 58.3550865650177,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

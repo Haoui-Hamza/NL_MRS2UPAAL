@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: mm, seconds
+const int MAX_MISALIGNMENT = 2;
+const int NUM_STEPS = 3;
+const int ASSEMBLY_TIME = 10;
+const int VERIFY_TIME = 3;
+const int CORRECTION_TIME = 5;
+
+int misalignment = 0;
+
+chan step_done, aligned, misaligned, correction_confirmed;</declaration>
+	<template>
+		<name>ArmBot</name>
+		<declaration>clock x;
+int steps = 0;</declaration>
+		<location id="id0" x="0" y="-120">
+			<name x="-10" y="-154">Assembling</name>
+			<label kind="invariant" x="-10" y="-103">x &lt;= ASSEMBLY_TIME</label>
+		</location>
+		<location id="id1" x="114" y="-37">
+			<name x="104" y="-71">AssemblyStepDone</name>
+			<committed/>
+		</location>
+		<location id="id2" x="71" y="97">
+			<name x="61" y="63">WaitingVerification</name>
+		</location>
+		<location id="id3" x="-71" y="97">
+			<name x="-81" y="63">Halted</name>
+		</location>
+		<location id="id4" x="-114" y="-37">
+			<name x="-124" y="-71">Done</name>
+		</location>
+		<init ref="id0"/>
+		<transition id="id5">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="guard" x="63" y="-79">x &gt;= 5</label>
+			<label kind="assignment" x="63" y="-62">steps++</label>
+		</transition>
+		<transition id="id6">
+			<source ref="id1"/>
+			<target ref="id2"/>
+			<label kind="synchronisation" x="98" y="30">step_done!</label>
+		</transition>
+		<transition id="id7">
+			<source ref="id2"/>
+			<target ref="id0"/>
+			<label kind="guard" x="41" y="-12">steps &lt; NUM_STEPS</label>
+			<label kind="synchronisation" x="41" y="5">aligned?</label>
+			<label kind="assignment" x="41" y="22">x = 0</label>
+		</transition>
+		<transition id="id8">
+			<source ref="id2"/>
+			<target ref="id4"/>
+			<label kind="guard" x="-16" y="30">steps == NUM_STEPS</label>
+			<label kind="synchronisation" x="-16" y="47">aligned?</label>
+		</transition>
+		<transition id="id9">
+			<source ref="id2"/>
+			<target ref="id3"/>
+			<label kind="synchronisation" x="6" y="97">misaligned?</label>
+		</transition>
+		<transition id="id10">
+			<source ref="id3"/>
+			<target ref="id0"/>
+			<label kind="guard" x="-30" y="-12">steps &lt; NUM_STEPS</label>
+			<label kind="synchronisation" x="-30" y="5">correction_confirmed?</label>
+			<label kind="assignment" x="-30" y="22">x = 0</label>
+		</transition>
+		<transition id="id11">
+			<source ref="id3"/>
+			<target ref="id4"/>
+			<label kind="guard" x="-87" y="30">steps == NUM_STEPS</label>
+			<label kind="synchronisation" x="-87" y="47">correction_confirmed?</label>
+		</transition>
+	</template>
+	<template>
+		<name>VisionBot</name>
+		<declaration>clock y;</declaration>
+		<location id="id12" x="0" y="-120">
+			<name x="-10" y="-154">Idle</name>
+		</location>
+		<location id="id13" x="120" y="0">
+			<name x="110" y="-34">Verifying</name>
+			<label kind="invariant" x="110" y="17">y &lt;= VERIFY_TIME</label>
+		</location>
+		<location id="id14" x="0" y="120">
+			<name x="-10" y="86">Correcting</name>
+			<label kind="invariant" x="-10" y="137">y &lt;= CORRECTION_TIME</label>
+		</location>
+		<location id="id15" x="-120" y="0">
+			<name x="-130" y="-34">CorrectionConfirmed</name>
+			<committed/>
+		</location>
+		<init ref="id12"/>
+		<transition id="id16">
+			<source ref="id12"/>
+			<target ref="id13"/>
+			<label kind="synchronisation" x="66" y="-60">step_done?</label>
+			<label kind="assignment" x="66" y="-43">y = 0</label>
+		</transition>
+		<transition id="id17">
+			<source ref="id13"/>
+			<target ref="id12"/>
+			<label kind="select" x="66" y="-60">m : int[0, MAX_MISALIGNMENT]</label>
+			<label kind="guard" x="66" y="-43">y &gt;= 1</label>
+			<label kind="synchronisation" x="66" y="-26">aligned!</label>
+			<label kind="assignment" x="66" y="-9">misalignment = m</label>
+		</transition>
+		<transition id="id18">
+			<source ref="id13"/>
+			<target ref="id14"/>
+			<label kind="select" x="66" y="60">m : int[3, 5]</label>
+			<label kind="guard" x="66" y="77">y &gt;= 1</label>
+			<label kind="synchronisation" x="66" y="94">misaligned!</label>
+			<label kind="assignment" x="66" y="111">misalignment = m, y = 0</label>
+		</transition>
+		<transition id="id19">
+			<source ref="id14"/>
+			<target ref="id15"/>
+			<label kind="guard" x="-54" y="60">y &gt;= 2</label>
+			<label kind="assignment" x="-54" y="77">misalignment = 0</label>
+		</transition>
+		<transition id="id20">
+			<source ref="id15"/>
+			<target ref="id12"/>
+			<label kind="synchronisation" x="-54" y="-60">correction_confirmed!</label>
+		</transition>
+	</template>
+	<system>system ArmBot, VisionBot;</system>
+	<queries>
+		<option key="--diagnostic" value="0"/>
+		<query>
+			<formula>ArmBot.AssemblyStepDone --&gt; VisionBot.Verifying</formula>
+			<comment>VisionBot verifies alignment after each ArmBot assembly step</comment>
+		</query>
+		<query>
+			<formula>A[] misalignment &gt; MAX_MISALIGNMENT imply ArmBot.Halted</formula>
+			<comment>ArmBot stops if misalignment exceeds 2 mm</comment>
+		</query>
+		<query>
+			<formula>VisionBot.CorrectionConfirmed --&gt; (ArmBot.Assembling || ArmBot.Done)</formula>
+			<comment>Assembly resumes after correction confirmation</comment>
+		</query>
+	</queries>
+</nta>

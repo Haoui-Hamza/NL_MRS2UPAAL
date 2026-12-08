@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: minutes
+// Zones: 0 = corridor, 1 = elevator, 2 = ward, 3 = restricted (operating theatre)
+const int RESTRICTED_ZONE = 3;
+const int TRAVEL_TIME = 5;
+const int RIDE_TIME = 3;
+const int DELIVERY_TIME = 4;
+const int BUSY_TIME = 6;
+
+bool elevator_busy = false;      // used by someone else
+bool robot_in_elevator = false;
+
+broadcast chan elevator_free;
+urgent chan request;</declaration>
+	<template>
+		<name>MediBot</name>
+		<declaration>clock x;
+int zone = 0;</declaration>
+		<location id="id0" x="0" y="-156">
+			<name x="-10" y="-190">Idle</name>
+		</location>
+		<location id="id1" x="122" y="-97">
+			<name x="112" y="-131">TravelingToElevator</name>
+			<label kind="invariant" x="112" y="-80">x &lt;= TRAVEL_TIME</label>
+		</location>
+		<location id="id2" x="152" y="35">
+			<name x="142" y="1">AtElevator</name>
+			<committed />
+		</location>
+		<location id="id3" x="68" y="141">
+			<name x="58" y="107">WaitingForElevator</name>
+		</location>
+		<location id="id4" x="-68" y="141">
+			<name x="-78" y="107">RidingElevator</name>
+			<label kind="invariant" x="-78" y="158">x &lt;= RIDE_TIME</label>
+		</location>
+		<location id="id5" x="-152" y="35">
+			<name x="-162" y="1">DeliveringToWard</name>
+			<label kind="invariant" x="-162" y="52">x &lt;= DELIVERY_TIME</label>
+		</location>
+		<location id="id6" x="-122" y="-97">
+			<name x="-132" y="-131">RequestFulfilled</name>
+			<committed />
+		</location>
+		<init ref="id0" />
+		<transition id="id7">
+			<source ref="id0" />
+			<target ref="id1" />
+			<label kind="synchronisation" x="67" y="-127">request?</label>
+			<label kind="assignment" x="67" y="-110">zone = 0, x = 0</label>
+		</transition>
+		<transition id="id8">
+			<source ref="id1" />
+			<target ref="id2" />
+			<label kind="guard" x="143" y="-31">x &gt;= 2</label>
+		</transition>
+		<transition id="id9">
+			<source ref="id2" />
+			<target ref="id3" />
+			<label kind="guard" x="116" y="88">elevator_busy</label>
+		</transition>
+		<transition id="id10">
+			<source ref="id2" />
+			<target ref="id4" />
+			<label kind="guard" x="48" y="88">!elevator_busy</label>
+			<label kind="assignment" x="48" y="105">robot_in_elevator = true, zone = 1, x = 0</label>
+		</transition>
+		<transition id="id11">
+			<source ref="id3" />
+			<target ref="id4" />
+			<label kind="synchronisation" x="6" y="141">elevator_free?</label>
+			<label kind="assignment" x="6" y="158">robot_in_elevator = true, zone = 1, x = 0</label>
+		</transition>
+		<transition id="id12">
+			<source ref="id4" />
+			<target ref="id5" />
+			<label kind="guard" x="-104" y="88">x &gt;= 1</label>
+			<label kind="assignment" x="-104" y="105">robot_in_elevator = false, zone = 2, x = 0</label>
+		</transition>
+		<transition id="id13">
+			<source ref="id5" />
+			<target ref="id6" />
+			<label kind="guard" x="-131" y="-31">x &gt;= 1</label>
+		</transition>
+		<transition id="id14">
+			<source ref="id6" />
+			<target ref="id0" />
+			<label kind="assignment" x="-55" y="-127">zone = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>Elevator</name>
+		<declaration>clock t;</declaration>
+		<location id="id15" x="0" y="-120">
+			<name x="-10" y="-154">Free</name>
+		</location>
+		<location id="id16" x="0" y="120">
+			<name x="-10" y="86">BusyOther</name>
+			<label kind="invariant" x="-10" y="137">t &lt;= BUSY_TIME</label>
+		</location>
+		<init ref="id15" />
+		<transition id="id17">
+			<source ref="id15" />
+			<target ref="id16" />
+			<label kind="guard" x="6" y="0">!robot_in_elevator</label>
+			<label kind="assignment" x="6" y="17">elevator_busy = true, t = 0</label>
+		</transition>
+		<transition id="id18">
+			<source ref="id16" />
+			<target ref="id15" />
+			<label kind="guard" x="6" y="0">t &gt;= 1</label>
+			<label kind="synchronisation" x="6" y="17">elevator_free!</label>
+			<label kind="assignment" x="6" y="34">elevator_busy = false</label>
+		</transition>
+	</template>
+	<template>
+		<name>Hospital</name>
+		<declaration>clock h;</declaration>
+		<location id="id19" x="0" y="-120">
+			<name x="-10" y="-154">Ready</name>
+			<label kind="invariant" x="-10" y="-103">h &lt;= 20</label>
+		</location>
+		<location id="id20" x="0" y="120">
+			<name x="-10" y="86">RequestPending</name>
+		</location>
+		<init ref="id19" />
+		<transition id="id21">
+			<source ref="id19" />
+			<target ref="id20" />
+			<label kind="guard" x="6" y="0">h &gt;= 5</label>
+		</transition>
+		<transition id="id22">
+			<source ref="id20" />
+			<target ref="id19" />
+			<label kind="synchronisation" x="6" y="0">request!</label>
+			<label kind="assignment" x="6" y="17">h = 0</label>
+		</transition>
+	</template>
+	<system>system MediBot, Elevator, Hospital;</system>
+	</nta>

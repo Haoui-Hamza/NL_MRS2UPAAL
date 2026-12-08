@@ -1,0 +1,1688 @@
+{
+  "id": "scenario_006",
+  "domain": "agriculture",
+  "prompt": "A drone sprays pesticide across fields while a ground rover monitors soil humidity. The drone must not spray if wind speed exceeds 25 km/h. The rover reports humidity every 10 minutes, and if humidity < 20%, the drone must pause spraying.",
+  "robots": [
+    "SprayDrone",
+    "SoilRover"
+  ],
+  "constraints": [
+    "SprayDrone stops spraying when wind speed exceeds 25 km/h",
+    "SoilRover reports humidity every 10 minutes",
+    "SprayDrone pauses spraying if humidity below 20%"
+  ],
+  "reference_properties": [
+    "A[] not (wind_speed > MAX_WIND && SprayDrone.Spraying)",
+    "A[] SoilRover.t <= REPORT_PERIOD",
+    "A[] not (humidity < MIN_HUMIDITY && SprayDrone.Spraying)"
+  ],
+  "uppaal_model": "scenario_006.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "SprayDrone stops spraying when wind speed exceeds 25 km/h",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.072460651397705,
+            "tokens": 1919,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"when\"],\n  \"cues\": [\"stops\", \"when\"],\n  \"trigger_text/response_text\": {\n    \"trigger_text\": \"wind speed exceeds 25 km/h\",\n    \"response_text\": \"SprayDrone stops spraying\"\n  }\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.6260883808135986,
+            "tokens": 2741,
+            "prompt_chars": 9701,
+            "raw_text": "{\n  \"query\": \"A[] wind_speed > MAX_WIND imply !SprayDrone.Spraying\",\n  \"explanation\": \"The constraint specifies that the SprayDrone must stop spraying when the wind speed exceeds 25 km/h. In the UPPAAL model, the condition 'wind speed exceeds 25 km/h' is represented by 'wind_speed > MAX_WIND'. The SprayDrone's activity of spraying is represented by the location 'SprayDrone.Spraying'. According to the pattern 'safety_immediate_response', the query uses the form A[] (condition imply !X.ActivityLocation) to ensure that the SprayDrone is not in the 'Spraying' location when the wind speed condition is met.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] wind_speed > MAX_WIND imply !SprayDrone.Spraying",
+              "explanation": "The constraint specifies that the SprayDrone must stop spraying when the wind speed exceeds 25 km/h. In the UPPAAL model, the condition 'wind speed exceeds 25 km/h' is represented by 'wind_speed > MAX_WIND'. The SprayDrone's activity of spraying is represented by the location 'SprayDrone.Spraying'. According to the pattern 'safety_immediate_response', the query uses the form A[] (condition imply !X.ActivityLocation) to ensure that the SprayDrone is not in the 'Spraying' location when the wind speed condition is met.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] wind_speed > MAX_WIND imply !SprayDrone.Spraying"
+          },
+          "total_time": 3.7318689823150635,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SoilRover reports humidity every 10 minutes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.9795594215393066,
+            "tokens": 1907,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"every\", \"within X time\", \"no more than\", \"at most\"],\n  \"cues\": [\"every\", \"minutes\"],\n  \"trigger_text/response_text\": \"SoilRover reports humidity every 10 minutes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.0114667415618896,
+            "tokens": 2344,
+            "prompt_chars": 8137,
+            "raw_text": "{\n  \"query\": \"A[] SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD\",\n  \"explanation\": \"The constraint specifies that the SoilRover reports humidity every 10 minutes. In the UPPAAL model, the SoilRover has a location 'Monitoring' with an invariant 't <= REPORT_PERIOD', where REPORT_PERIOD is defined as 10. This matches the constraint that the SoilRover must report within every 10 minutes, ensuring that the time spent in the 'Monitoring' state does not exceed the REPORT_PERIOD.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD",
+              "explanation": "The constraint specifies that the SoilRover reports humidity every 10 minutes. In the UPPAAL model, the SoilRover has a location 'Monitoring' with an invariant 't <= REPORT_PERIOD', where REPORT_PERIOD is defined as 10. This matches the constraint that the SoilRover must report within every 10 minutes, ensuring that the time spent in the 'Monitoring' state does not exceed the REPORT_PERIOD.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD"
+          },
+          "total_time": 3.029829740524292,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "SprayDrone pauses spraying if humidity below 20%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3094537258148193,
+            "tokens": 1906,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"pauses\", \"when\", \"if\"],\n  \"cues\": [\"pauses\", \"if\", \"below\"],\n  \"trigger_text/response_text\": \"humidity below 20% / SprayDrone pauses spraying\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.1858773231506348,
+            "tokens": 2756,
+            "prompt_chars": 9736,
+            "raw_text": "{\n  \"query\": \"A[] humidity < MIN_HUMIDITY imply !SprayDrone.Spraying\",\n  \"explanation\": \"The constraint specifies that the SprayDrone must pause spraying if the humidity is below 20%. In the UPPAAL model, the location 'Spraying' represents the activity of spraying. The condition 'humidity < MIN_HUMIDITY' checks if the humidity is below the minimum threshold of 20%. Therefore, the query uses the pattern 'X stops / pauses / halts <activity> when C', which translates to 'A[] C imply !X.ActivityLocation'. This ensures that whenever the humidity is below 20%, the SprayDrone is not in the 'Spraying' location.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] humidity < MIN_HUMIDITY imply !SprayDrone.Spraying",
+              "explanation": "The constraint specifies that the SprayDrone must pause spraying if the humidity is below 20%. In the UPPAAL model, the location 'Spraying' represents the activity of spraying. The condition 'humidity < MIN_HUMIDITY' checks if the humidity is below the minimum threshold of 20%. Therefore, the query uses the pattern 'X stops / pauses / halts <activity> when C', which translates to 'A[] C imply !X.ActivityLocation'. This ensures that whenever the humidity is below 20%, the SprayDrone is not in the 'Spraying' location.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] humidity < MIN_HUMIDITY imply !SprayDrone.Spraying"
+          },
+          "total_time": 3.5317068099975586,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "SprayDrone stops spraying when wind speed exceeds 25 km/h",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.662040948867798,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stops\",\"when\",\"exceeds\"],\"cues\":[\"stops\",\"when\",\">\"],\"trigger_text\":\"wind speed exceeds 25 km/h\",\"response_text\":\"SprayDrone is not spraying\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.6314475536346436,
+            "tokens": 0,
+            "prompt_chars": 9810,
+            "raw_text": "{\"query\":\"A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying)\",\"explanation\":\"The constraint says the drone must not be spraying whenever wind speed exceeds 25 km/h. In the model, wind_speed > MAX_WIND (with MAX_WIND = 25) captures \u201cwind speed exceeds 25 km/h\u201d, and SprayDrone.Spraying is the location where it is spraying. Using the safety_immediate_response pattern, we encode this as a same-state invariant: always, if wind_speed > MAX_WIND holds, then the drone is not in the Spraying location.\",\"confidence\":0.93,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"!\"]}",
+            "uppaal_result": {
+              "query": "A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying)",
+              "explanation": "The constraint says the drone must not be spraying whenever wind speed exceeds 25 km/h. In the model, wind_speed > MAX_WIND (with MAX_WIND = 25) captures \u201cwind speed exceeds 25 km/h\u201d, and SprayDrone.Spraying is the location where it is spraying. Using the safety_immediate_response pattern, we encode this as a same-state invariant: always, if wind_speed > MAX_WIND holds, then the drone is not in the Spraying location.",
+              "confidence": 0.93,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying)"
+          },
+          "total_time": 5.338807582855225,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SoilRover reports humidity every 10 minutes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.82698392868042,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\"every 10 minutes\",\"reports\",\"within time\",\"periodic\"],\"cues\":[\"every\",\"10 minutes\"],\"trigger_text\":null,\"response_text\":\"SoilRover reports humidity\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.784212827682495,
+            "tokens": 0,
+            "prompt_chars": 8167,
+            "raw_text": "{\"query\":\"A[] SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD\",\"explanation\":\"The constraint says SoilRover must report humidity every 10 minutes, i.e., it cannot go longer than the period between reports. In the model, SoilRover has clock t with invariant t <= REPORT_PERIOD in location Monitoring, and both report transitions reset t to 0. Enforcing A[] SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD expresses the time-bounded constraint that SoilRover never exceeds the allowed reporting period while monitoring.\",\"confidence\":0.86,\"pattern_used\":\"time_bounded_constraint\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD",
+              "explanation": "The constraint says SoilRover must report humidity every 10 minutes, i.e., it cannot go longer than the period between reports. In the model, SoilRover has clock t with invariant t <= REPORT_PERIOD in location Monitoring, and both report transitions reset t to 0. Enforcing A[] SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD expresses the time-bounded constraint that SoilRover never exceeds the allowed reporting period while monitoring.",
+              "confidence": 0.86,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD"
+          },
+          "total_time": 5.646059513092041,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "SprayDrone pauses spraying if humidity below 20%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.9221031665802002,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"pauses\",\"if\",\"below\"],\"cues\":[\"if\",\"below\"],\"trigger_text\":\"humidity below 20%\",\"response_text\":\"SprayDrone pauses spraying (i.e., is not spraying)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.849916696548462,
+            "tokens": 0,
+            "prompt_chars": 9826,
+            "raw_text": "{\"query\":\"A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)\",\"explanation\":\"The constraint says that whenever humidity is below 20%, the SprayDrone must be paused (i.e., not spraying). In the model, the numeric threshold is represented by the constant MIN_HUMIDITY (20), and spraying corresponds to the location SprayDrone.Spraying. Using the safety_immediate_response pattern, we express that in all reachable states (A[]), if the condition \\\"humidity below 20%\\\" holds (humidity < MIN_HUMIDITY), then the drone must not be in its Spraying location (!SprayDrone.Spraying). This directly captures the required immediate pause behavior without adding extra conditions.\",\"confidence\":0.93,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"!\"]}",
+            "uppaal_result": {
+              "query": "A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)",
+              "explanation": "The constraint says that whenever humidity is below 20%, the SprayDrone must be paused (i.e., not spraying). In the model, the numeric threshold is represented by the constant MIN_HUMIDITY (20), and spraying corresponds to the location SprayDrone.Spraying. Using the safety_immediate_response pattern, we express that in all reachable states (A[]), if the condition \"humidity below 20%\" holds (humidity < MIN_HUMIDITY), then the drone must not be in its Spraying location (!SprayDrone.Spraying). This directly captures the required immediate pause behavior without adding extra conditions.",
+              "confidence": 0.93,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)"
+          },
+          "total_time": 5.802383661270142,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "SprayDrone stops spraying when wind speed exceeds 25 km/h",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2525835037231445,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stops spraying\",\"when\",\"exceeds\",\"wind speed\",\"immediate stop\",\"forbid activity\"],\"cues\":[\"when\",\">\"],\"trigger_text\":\"wind speed exceeds 25 km/h\",\"response_text\":\"SprayDrone stops spraying\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.901021957397461,
+            "tokens": 0,
+            "prompt_chars": 9860,
+            "raw_text": "{\"query\": \"A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying)\", \"explanation\": \"The constraint is an immediate stop reaction: whenever the wind speed exceeds the 25 km/h limit, the SprayDrone must not be in its spraying activity. Following the safety_immediate_response pattern, the condition 'wind_speed > MAX_WIND' (using the model's MAX_WIND = 25 constant) implies the negation of the activity location SprayDrone.Spraying. No particular Paused location is required, only that spraying is not active at the same moment the condition holds.\", \"confidence\": 0.95, \"pattern_used\": \"safety_immediate_response\", \"operator_used\": [\"A[]\", \"imply\", \"negation\"]}",
+            "uppaal_result": {
+              "query": "A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying)",
+              "explanation": "The constraint is an immediate stop reaction: whenever the wind speed exceeds the 25 km/h limit, the SprayDrone must not be in its spraying activity. Following the safety_immediate_response pattern, the condition 'wind_speed > MAX_WIND' (using the model's MAX_WIND = 25 constant) implies the negation of the activity location SprayDrone.Spraying. No particular Paused location is required, only that spraying is not active at the same moment the condition holds.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "negation"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying)"
+          },
+          "total_time": 3.1869254112243652,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SoilRover reports humidity every 10 minutes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.7950959205627441,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"time_bounded_constraint\", \"keywords\": [\"every 10 minutes\", \"reports\", \"periodic\", \"within\", \"clock\", \"humidity\"], \"cues\": [\"every\", \"<=\"], \"trigger_text\": \"SoilRover operating\", \"response_text\": \"reports humidity (report sent within PERIOD)\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.3476383686065674,
+            "tokens": 0,
+            "prompt_chars": 8205,
+            "raw_text": "{\n  \"query\": \"A[] SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD\",\n  \"explanation\": \"The SoilRover reports humidity from its Monitoring location, and its clock t is reset whenever a humidity report transition fires. The named constant REPORT_PERIOD is 10 minutes, so requiring t <= REPORT_PERIOD while Monitoring expresses that the rover must report humidity at least every 10 minutes.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD",
+              "explanation": "The SoilRover reports humidity from its Monitoring location, and its clock t is reset whenever a humidity report transition fires. The named constant REPORT_PERIOD is 10 minutes, so requiring t <= REPORT_PERIOD while Monitoring expresses that the rover must report humidity at least every 10 minutes.",
+              "confidence": 0.9,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD"
+          },
+          "total_time": 5.178256273269653,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "SprayDrone pauses spraying if humidity below 20%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.178241491317749,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"pauses\",\"spraying\",\"if\",\"humidity below 20%\",\"immediate stop reaction\"],\"cues\":[\"if\",\"pauses\",\"below\"],\"trigger_text\":\"humidity below 20%\",\"response_text\":\"SprayDrone pauses spraying\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.0630016326904297,
+            "tokens": 0,
+            "prompt_chars": 9841,
+            "raw_text": "{\"query\": \"A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)\", \"explanation\": \"The constraint is an immediate stop reaction: whenever humidity is below 20%, SprayDrone must not be in the act of spraying. In the model, MIN_HUMIDITY = 20 and the spraying activity is the location SprayDrone.Spraying, so the safety invariant asserts that at any moment humidity < MIN_HUMIDITY implies SprayDrone is not in Spraying. This matches the pattern rule 'X pauses <activity> when C' -> A[] C imply !X.ActivityLocation, without requiring a particular Paused location.\", \"confidence\": 0.95, \"pattern_used\": \"safety_immediate_response\", \"operator_used\": [\"A[]\", \"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)",
+              "explanation": "The constraint is an immediate stop reaction: whenever humidity is below 20%, SprayDrone must not be in the act of spraying. In the model, MIN_HUMIDITY = 20 and the spraying activity is the location SprayDrone.Spraying, so the safety invariant asserts that at any moment humidity < MIN_HUMIDITY implies SprayDrone is not in Spraying. This matches the pattern rule 'X pauses <activity> when C' -> A[] C imply !X.ActivityLocation, without requiring a particular Paused location.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)"
+          },
+          "total_time": 4.273275375366211,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "SprayDrone stops spraying when wind speed exceeds 25 km/h",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.26326584815979,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"when\"],\n  \"cues\": [\"stops\", \"when\", \"exceeds\"],\n  \"trigger_text\": \"wind speed exceeds 25 km/h\",\n  \"response_text\": \"stops spraying\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.3701331615448,
+            "tokens": 0,
+            "prompt_chars": 9744,
+            "raw_text": "{\n  \"query\": \"A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying)\",\n  \"explanation\": \"Matches safety_immediate_response pattern for 'X stops activity when C': uses A[] (C imply !X.ActivityLocation) with wind_speed > MAX_WIND as C and SprayDrone.Spraying as the activity location.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying)",
+              "explanation": "Matches safety_immediate_response pattern for 'X stops activity when C': uses A[] (C imply !X.ActivityLocation) with wind_speed > MAX_WIND as C and SprayDrone.Spraying as the activity location.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying)"
+          },
+          "total_time": 10.669089794158936,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SoilRover reports humidity every 10 minutes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.304213523864746,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"every\", \"10 minutes\", \"reports\"],\n  \"cues\": [\"every\"],\n  \"trigger_text\": \"SoilRover reports humidity\",\n  \"response_text\": \"every 10 minutes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.604732513427734,
+            "tokens": 0,
+            "prompt_chars": 8141,
+            "raw_text": "{\n  \"query\": \"A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)\",\n  \"explanation\": \"Matches time_bounded_constraint pattern using A[] (State imply Proc.clock <= LIMIT) on SoilRover's Monitoring location and t clock bounded by REPORT_PERIOD constant to enforce reports every 10 minutes.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)",
+              "explanation": "Matches time_bounded_constraint pattern using A[] (State imply Proc.clock <= LIMIT) on SoilRover's Monitoring location and t clock bounded by REPORT_PERIOD constant to enforce reports every 10 minutes.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)"
+          },
+          "total_time": 11.943805932998657,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "SprayDrone pauses spraying if humidity below 20%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.24300742149353,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"pauses\", \"if\", \"below\"],\n  \"cues\": [\"pauses\", \"if\", \"below\"],\n  \"trigger_text\": \"humidity below 20%\",\n  \"response_text\": \"pauses spraying\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.6017022132873535,
+            "tokens": 0,
+            "prompt_chars": 9801,
+            "raw_text": "{\n  \"query\": \"A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)\",\n  \"explanation\": \"Matches the immediate pause reaction for safety_immediate_response: whenever humidity < 20% holds, SprayDrone must not be in its Spraying location at the same time.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)",
+              "explanation": "Matches the immediate pause reaction for safety_immediate_response: whenever humidity < 20% holds, SprayDrone must not be in its Spraying location at the same time.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)"
+          },
+          "total_time": 9.878946781158447,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "SprayDrone stops spraying when wind speed exceeds 25 km/h",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1641545295715332,
+            "tokens": 2146,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"when\", \"condition\"],\n  \"cues\": [\"stops\", \"when\", \"exceeds\"],\n  \"trigger_text\": \"wind speed exceeds 25 km/h\",\n  \"response_text\": \"SprayDrone stops spraying\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.4621365070343018,
+            "tokens": 3159,
+            "prompt_chars": 9768,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (wind_speed > MAX_WIND) imply !SprayDrone.Spraying\",\n  \"explanation\": \"The constraint 'SprayDrone stops spraying when wind speed exceeds 25 km/h' is an immediate stop reaction. It requires that whenever the condition 'wind_speed > MAX_WIND' (i.e., wind_speed > 25) holds true, SprayDrone must NOT be in its Spraying location. This is formalized as a safety property using A[] with imply: at all times, if the condition holds, the activity location must not be active.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (wind_speed > MAX_WIND) imply !SprayDrone.Spraying",
+              "explanation": "The constraint 'SprayDrone stops spraying when wind speed exceeds 25 km/h' is an immediate stop reaction. It requires that whenever the condition 'wind_speed > MAX_WIND' (i.e., wind_speed > 25) holds true, SprayDrone must NOT be in its Spraying location. This is formalized as a safety property using A[] with imply: at all times, if the condition holds, the activity location must not be active.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (wind_speed > MAX_WIND) imply !SprayDrone.Spraying"
+          },
+          "total_time": 3.661503791809082,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SoilRover reports humidity every 10 minutes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0827524662017822,
+            "tokens": 2154,
+            "raw_text": "```json\n{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"reports\", \"every 10 minutes\", \"periodic\", \"interval\"],\n  \"cues\": [\"every\", \"10 minutes\"],\n  \"trigger_text\": \"SoilRover in operating/reporting state\",\n  \"response_text\": \"SoilRover.clock <= 10 minutes (before next report)\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.9727189540863037,
+            "tokens": 2787,
+            "prompt_chars": 8222,
+            "raw_text": "```json\n{\n  \"query\": \"A[] SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD\",\n  \"explanation\": \"The constraint states that SoilRover must report humidity every 10 minutes. This is a time-bounded periodic requirement: while SoilRover is in its Monitoring location (the only location where it operates and reports), its local clock t must never exceed the REPORT_PERIOD constant (10 minutes). The invariant on the Monitoring location already enforces t <= REPORT_PERIOD, but the query explicitly states that this bound must always hold as a safety property. The transitions reset t to 0 after reporting, ensuring periodic behavior. This uses the A[] imply pattern for maintaining a time constraint while operating.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD",
+              "explanation": "The constraint states that SoilRover must report humidity every 10 minutes. This is a time-bounded periodic requirement: while SoilRover is in its Monitoring location (the only location where it operates and reports), its local clock t must never exceed the REPORT_PERIOD constant (10 minutes). The invariant on the Monitoring location already enforces t <= REPORT_PERIOD, but the query explicitly states that this bound must always hold as a safety property. The transitions reset t to 0 after reporting, ensuring periodic behavior. This uses the A[] imply pattern for maintaining a time constraint while operating.",
+              "confidence": 0.92,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD"
+          },
+          "total_time": 4.088134288787842,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "SprayDrone pauses spraying if humidity below 20%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1378471851348877,
+            "tokens": 2139,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"pauses\", \"if\", \"condition\"],\n  \"cues\": [\"pauses\", \"when\", \"if\"],\n  \"trigger_text\": \"humidity below 20%\",\n  \"response_text\": \"SprayDrone pauses spraying\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.5555331707000732,
+            "tokens": 3167,
+            "prompt_chars": 9792,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)\",\n  \"explanation\": \"The constraint 'SprayDrone pauses spraying if humidity below 20%' is an immediate stop reaction. When humidity falls below 20% (MIN_HUMIDITY), SprayDrone must NOT be in its Spraying location. The condition (humidity < MIN_HUMIDITY) is on the left of imply, and the required state is the negation of the activity location (!SprayDrone.Spraying). This ensures that whenever humidity is low, spraying is not happening\u2014i.e., the drone has paused or stopped.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)",
+              "explanation": "The constraint 'SprayDrone pauses spraying if humidity below 20%' is an immediate stop reaction. When humidity falls below 20% (MIN_HUMIDITY), SprayDrone must NOT be in its Spraying location. The condition (humidity < MIN_HUMIDITY) is on the left of imply, and the required state is the negation of the activity location (!SprayDrone.Spraying). This ensures that whenever humidity is low, spraying is not happening\u2014i.e., the drone has paused or stopped.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)"
+          },
+          "total_time": 3.7251269817352295,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "SprayDrone stops spraying when wind speed exceeds 25 km/h",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.8473827838897705,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"stops\",\n    \"when\"\n  ],\n  \"cues\": [\n    \"stops\",\n    \"when\",\n    \">\"\n  ],\n  \"trigger_text\": \"wind speed exceeds 25 km/h\",\n  \"response_text\": \"SprayDrone stops spraying\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.220396280288696,
+            "tokens": 0,
+            "prompt_chars": 9749,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (wind_speed > MAX_WIND) imply !SprayDrone.Spraying\",\n  \"explanation\": \"The constraint specifies an immediate stop reaction: 'SprayDrone stops spraying when wind speed exceeds 25 km/h'. According to the `safety_immediate_response` pattern's decision rules for 'Immediate stop reaction', this translates to `A[] C imply !X.ActivityLocation`. Here, 'C' is the condition 'wind speed exceeds 25 km/h', which maps to `wind_speed > MAX_WIND` using the global variable `wind_speed` and constant `MAX_WIND` from the model. 'X.ActivityLocation' is `SprayDrone.Spraying`, representing the state where the SprayDrone is actively spraying. Therefore, the query asserts that it is always true that if the wind speed exceeds the maximum allowed, the SprayDrone is not in the 'Spraying' location.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (wind_speed > MAX_WIND) imply !SprayDrone.Spraying",
+              "explanation": "The constraint specifies an immediate stop reaction: 'SprayDrone stops spraying when wind speed exceeds 25 km/h'. According to the `safety_immediate_response` pattern's decision rules for 'Immediate stop reaction', this translates to `A[] C imply !X.ActivityLocation`. Here, 'C' is the condition 'wind speed exceeds 25 km/h', which maps to `wind_speed > MAX_WIND` using the global variable `wind_speed` and constant `MAX_WIND` from the model. 'X.ActivityLocation' is `SprayDrone.Spraying`, representing the state where the SprayDrone is actively spraying. Therefore, the query asserts that it is always true that if the wind speed exceeds the maximum allowed, the SprayDrone is not in the 'Spraying' location.",
+              "confidence": 1.0,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (wind_speed > MAX_WIND) imply !SprayDrone.Spraying"
+          },
+          "total_time": 9.10127878189087,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SoilRover reports humidity every 10 minutes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.401935338973999,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\n    \"every 10 minutes\"\n  ],\n  \"cues\": [\n    \"every\",\n    \"10 minutes\"\n  ],\n  \"trigger_text\": null,\n  \"response_text\": null\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.404250383377075,
+            "tokens": 0,
+            "prompt_chars": 8107,
+            "raw_text": "```json\n{\n  \"query\": \"A[] SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD\",\n  \"explanation\": \"The constraint 'SoilRover reports humidity every 10 minutes' implies that the SoilRover should not remain in its monitoring state for longer than 10 minutes without reporting. The `SoilRover` template has a `Monitoring` location with a local clock `t` and an invariant `t <= REPORT_PERIOD`. The `REPORT_PERIOD` constant is defined as 10. This UPPAAL query, following the `time_bounded_constraint` pattern `A[] (State imply Proc.clock <= LIMIT)`, verifies that the SoilRover's clock `t` never exceeds `REPORT_PERIOD` while it is in the `Monitoring` location. This ensures that the system adheres to the 'every 10 minutes' requirement by not allowing the time between reports to go over the specified limit. The transitions from `Monitoring` with guards `t >= REPORT_PERIOD` and clock resets `t = 0` ensure that reporting happens precisely at `REPORT_PERIOD`, and this query verifies the safety part of that timing.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD",
+              "explanation": "The constraint 'SoilRover reports humidity every 10 minutes' implies that the SoilRover should not remain in its monitoring state for longer than 10 minutes without reporting. The `SoilRover` template has a `Monitoring` location with a local clock `t` and an invariant `t <= REPORT_PERIOD`. The `REPORT_PERIOD` constant is defined as 10. This UPPAAL query, following the `time_bounded_constraint` pattern `A[] (State imply Proc.clock <= LIMIT)`, verifies that the SoilRover's clock `t` never exceeds `REPORT_PERIOD` while it is in the `Monitoring` location. This ensures that the system adheres to the 'every 10 minutes' requirement by not allowing the time between reports to go over the specified limit. The transitions from `Monitoring` with guards `t >= REPORT_PERIOD` and clock resets `t = 0` ensure that reporting happens precisely at `REPORT_PERIOD`, and this query verifies the safety part of that timing.",
+              "confidence": 0.95,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD"
+          },
+          "total_time": 17.843565225601196,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "SprayDrone pauses spraying if humidity below 20%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.607528924942017,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"pauses\",\n    \"if\",\n    \"below\"\n  ],\n  \"cues\": [\n    \"pauses\",\n    \"if\",\n    \"<\"\n  ],\n  \"trigger_text\": \"humidity below 20%\",\n  \"response_text\": \"SprayDrone pauses spraying\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.4989423751831055,
+            "tokens": 0,
+            "prompt_chars": 9808,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)\",\n  \"explanation\": \"The constraint 'SprayDrone pauses spraying if humidity below 20%' is an 'immediate stop reaction' type, falling under the 'safety_immediate_response' pattern. The rule for this type is 'A[] C imply !X.ActivityLocation'. Here, 'X' is SprayDrone, the condition 'C' is 'humidity below 20%' (which translates to 'humidity < MIN_HUMIDITY' using the model's constant), and the activity location is 'SprayDrone.Spraying'. Thus, the query states that it is globally always true that if the humidity is below the minimum threshold, the SprayDrone must not be in its Spraying state.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\",\n    \"!\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)",
+              "explanation": "The constraint 'SprayDrone pauses spraying if humidity below 20%' is an 'immediate stop reaction' type, falling under the 'safety_immediate_response' pattern. The rule for this type is 'A[] C imply !X.ActivityLocation'. Here, 'X' is SprayDrone, the condition 'C' is 'humidity below 20%' (which translates to 'humidity < MIN_HUMIDITY' using the model's constant), and the activity location is 'SprayDrone.Spraying'. Thus, the query states that it is globally always true that if the humidity is below the minimum threshold, the SprayDrone must not be in its Spraying state.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)"
+          },
+          "total_time": 10.13779330253601,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "SprayDrone stops spraying when wind speed exceeds 25 km/h",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.2559218406677246,
+            "tokens": 2885,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"spraying\", \"when\", \"wind speed\", \"exceeds\", \"25 km/h\", \"immediate stop reaction\"],\n  \"cues\": [\"stops\", \"when\", \">\"],\n  \"trigger_text\": \"wind speed exceeds 25 km/h\",\n  \"response_text\": \"SprayDrone stops spraying\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.7798149585723877,
+            "tokens": 4304,
+            "prompt_chars": 9873,
+            "raw_text": "{\n  \"query\": \"A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying)\",\n  \"explanation\": \"This is an immediate stop reaction, so it uses the same-state invariant form. Whenever the global variable wind_speed exceeds the constant MAX_WIND (25 km/h), SprayDrone must not be in its activity location Spraying. The constraint does not name a particular stopped location, so the query does not require Paused or any other specific one.\",\n  \"confidence\": 0.93,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"!\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying)",
+              "explanation": "This is an immediate stop reaction, so it uses the same-state invariant form. Whenever the global variable wind_speed exceeds the constant MAX_WIND (25 km/h), SprayDrone must not be in its activity location Spraying. The constraint does not name a particular stopped location, so the query does not require Paused or any other specific one.",
+              "confidence": 0.93,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying)"
+          },
+          "total_time": 6.065038442611694,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SoilRover reports humidity every 10 minutes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.4103093147277832,
+            "tokens": 2839,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\"reports\",\"humidity\",\"every 10 minutes\",\"periodic\",\"SoilRover\",\"clock\",\"time limit\"],\"cues\":[\"every\"],\"trigger_text\":\"SoilRover reports humidity\",\"response_text\":\"every 10 minutes\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.776186227798462,
+            "tokens": 3637,
+            "prompt_chars": 8198,
+            "raw_text": "{\n  \"query\": \"A[] SoilRover.t <= REPORT_PERIOD\",\n  \"explanation\": \"SoilRover has a single location, Monitoring, whose invariant is t <= REPORT_PERIOD. Its reporting transitions (humidity_low! and humidity_ok!) are guarded by t >= REPORT_PERIOD and reset t. Time therefore cannot pass beyond 10 minutes without a report, so a report occurs every 10 minutes. The time_bounded_constraint template A[] (State imply Proc.clock <= LIMIT) applies. Because Monitoring is the only location, the implication's left side is trivially true and is dropped, leaving A[] SoilRover.t <= REPORT_PERIOD. This uses the model's named constant REPORT_PERIOD.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\"]\n}",
+            "uppaal_result": {
+              "query": "A[] SoilRover.t <= REPORT_PERIOD",
+              "explanation": "SoilRover has a single location, Monitoring, whose invariant is t <= REPORT_PERIOD. Its reporting transitions (humidity_low! and humidity_ok!) are guarded by t >= REPORT_PERIOD and reset t. Time therefore cannot pass beyond 10 minutes without a report, so a report occurs every 10 minutes. The time_bounded_constraint template A[] (State imply Proc.clock <= LIMIT) applies. Because Monitoring is the only location, the implication's left side is trivially true and is dropped, leaving A[] SoilRover.t <= REPORT_PERIOD. This uses the model's named constant REPORT_PERIOD.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SoilRover.t <= REPORT_PERIOD"
+          },
+          "total_time": 4.220244407653809,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "SprayDrone pauses spraying if humidity below 20%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.5023493766784668,
+            "tokens": 2875,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"pauses\", \"spraying\", \"humidity\", \"below 20%\", \"SprayDrone\", \"if\"],\n  \"cues\": [\"pauses\", \"if\", \"<\"],\n  \"trigger_text\": \"humidity below 20%\",\n  \"response_text\": \"SprayDrone pauses spraying (is not in the spraying location)\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.1811251640319824,
+            "tokens": 4116,
+            "prompt_chars": 9861,
+            "raw_text": "{\n  \"query\": \"A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)\",\n  \"explanation\": \"This is an immediate reaction that stops an activity, so it uses the same-state invariant shape. Whenever humidity is below 20 (the model's constant MIN_HUMIDITY), SprayDrone must not be in Spraying. The rule says not to require one particular Paused location, so the right side is !SprayDrone.Spraying. 'Humidity' is the global variable humidity.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"!\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)",
+              "explanation": "This is an immediate reaction that stops an activity, so it uses the same-state invariant shape. Whenever humidity is below 20 (the model's constant MIN_HUMIDITY), SprayDrone must not be in Spraying. The rule says not to require one particular Paused location, so the right side is !SprayDrone.Spraying. 'Humidity' is the global variable humidity.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)"
+          },
+          "total_time": 3.7127466201782227,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "SprayDrone stops spraying when wind speed exceeds 25 km/h",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.397458553314209,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"stops\",\n    \"when\",\n    \"exceeds\",\n    \"wind speed\",\n    \"25 km/h\"\n  ],\n  \"cues\": [\n    \"stops\",\n    \"when\",\n    \"exceeds\",\n    \">\"\n  ],\n  \"trigger_text\": \"wind_speed > 25 km/h\",\n  \"response_text\": \"SprayDrone stops spraying (SprayDrone.Spraying == false)\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.292547225952148,
+            "tokens": 0,
+            "prompt_chars": 9870,
+            "raw_text": "{\n  \"query\": \"A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying)\",\n  \"explanation\": \"The natural-language constraint requires that whenever wind speed exceeds 25 km/h the SprayDrone must stop spraying. In the model MAX_WIND = 25 and the spraying activity corresponds to the SprayDrone.Spraying location. The safety property A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying) enforces that at all times if wind_speed > 25 then the SprayDrone is not in the Spraying location.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\",\n    \"!\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying)",
+              "explanation": "The natural-language constraint requires that whenever wind speed exceeds 25 km/h the SprayDrone must stop spraying. In the model MAX_WIND = 25 and the spraying activity corresponds to the SprayDrone.Spraying location. The safety property A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying) enforces that at all times if wind_speed > 25 then the SprayDrone is not in the Spraying location.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying)"
+          },
+          "total_time": 21.73194146156311,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SoilRover reports humidity every 10 minutes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.591527462005615,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\n    \"every\",\n    \"within\",\n    \"time\",\n    \"minutes\",\n    \"reports\",\n    \"periodic\",\n    \"timeout\"\n  ],\n  \"cues\": [\n    \"every\",\n    \"10 minutes\",\n    \"reports\",\n    \"humidity\",\n    \"minutes\",\n    \"within\"\n  ],\n  \"trigger_text\": null,\n  \"response_text\": \"SoilRover reports humidity within every 10 minutes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.257696866989136,
+            "tokens": 0,
+            "prompt_chars": 8221,
+            "raw_text": "{\"query\":\"A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)\",\"explanation\":\"The requirement 'SoilRover reports humidity every 10 minutes' is a time-bounded constraint on the SoilRover template. In the model SoilRover uses clock t and REPORT_PERIOD (10) and stays in location Monitoring while waiting to report. The property enforces that whenever SoilRover is in Monitoring its local clock t never exceeds REPORT_PERIOD, ensuring a report occurs within every 10 minutes.\",\"confidence\":0.85,\"pattern_used\":\"time_bounded_constraint\",\"operator_used\":[\"A[]\",\"imply\",\"<=\"]}",
+            "uppaal_result": {
+              "query": "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)",
+              "explanation": "The requirement 'SoilRover reports humidity every 10 minutes' is a time-bounded constraint on the SoilRover template. In the model SoilRover uses clock t and REPORT_PERIOD (10) and stays in location Monitoring while waiting to report. The property enforces that whenever SoilRover is in Monitoring its local clock t never exceeds REPORT_PERIOD, ensuring a report occurs within every 10 minutes.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "<="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)"
+          },
+          "total_time": 14.880561351776123,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "SprayDrone pauses spraying if humidity below 20%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.936255693435669,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"pauses\",\"stops\",\"when\",\"if\",\"below\",\"<\"],\"cues\":[\"pauses\",\"if\",\"when\",\"below\",\"<\",\"20%\"],\"trigger_text\":\"humidity < 20%\",\"response_text\":\"SprayDrone not spraying / spraying paused\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.491649627685547,
+            "tokens": 0,
+            "prompt_chars": 9869,
+            "raw_text": "{\"query\":\"A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)\",\"explanation\":\"Maps the natural-language constraint 'SprayDrone pauses spraying if humidity below 20%' to a safety same-state requirement: at all times (A[]), whenever the global humidity variable is below MIN_HUMIDITY (20) the SprayDrone must not be in its Spraying location (i.e. spraying is paused). This uses the immediate-stop interpretation of the safety_immediate_response pattern.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"!\"]}",
+            "uppaal_result": {
+              "query": "A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)",
+              "explanation": "Maps the natural-language constraint 'SprayDrone pauses spraying if humidity below 20%' to a safety same-state requirement: at all times (A[]), whenever the global humidity variable is below MIN_HUMIDITY (20) the SprayDrone must not be in its Spraying location (i.e. spraying is paused). This uses the immediate-stop interpretation of the safety_immediate_response pattern.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)"
+          },
+          "total_time": 13.462821245193481,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "SprayDrone stops spraying when wind speed exceeds 25 km/h",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.704632043838501,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"stops\",\n    \"when\"\n  ],\n  \"cues\": [\n    \"when\",\n    \">\"\n  ],\n  \"trigger_text\": \"wind speed exceeds 25 km/h\",\n  \"response_text\": \"SprayDrone stops spraying\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.542098760604858,
+            "tokens": 0,
+            "prompt_chars": 9740,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying)\",\n  \"explanation\": \"The constraint is a safety property requiring an immediate reaction: whenever a condition holds, a specific state must also hold. The template for this is `A[] (condition imply required_state)`. The condition \\\"wind speed exceeds 25 km/h\\\" is expressed in the model as `wind_speed > MAX_WIND`. The required state \\\"SprayDrone stops spraying\\\" means the drone must not be in its `Spraying` location, which is expressed as `!SprayDrone.Spraying`. The query therefore checks that it is always true (`A[]`) that if the wind speed is greater than the maximum allowed, the SprayDrone is not in the Spraying state.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying)",
+              "explanation": "The constraint is a safety property requiring an immediate reaction: whenever a condition holds, a specific state must also hold. The template for this is `A[] (condition imply required_state)`. The condition \"wind speed exceeds 25 km/h\" is expressed in the model as `wind_speed > MAX_WIND`. The required state \"SprayDrone stops spraying\" means the drone must not be in its `Spraying` location, which is expressed as `!SprayDrone.Spraying`. The query therefore checks that it is always true (`A[]`) that if the wind speed is greater than the maximum allowed, the SprayDrone is not in the Spraying state.",
+              "confidence": 1.0,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying)"
+          },
+          "total_time": 23.286262035369873,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SoilRover reports humidity every 10 minutes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.369940280914307,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\n    \"every\",\n    \"minutes\"\n  ],\n  \"cues\": [\n    \"every\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.829822301864624,
+            "tokens": 0,
+            "prompt_chars": 8005,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)\",\n  \"explanation\": \"The constraint requires the SoilRover to report every 10 minutes. In the model, the SoilRover is always in the 'Monitoring' location, and its local clock 't' tracks the time since the last report. The global constant 'REPORT_PERIOD' is set to 10. This query verifies the safety property that at all times (A[]), if the SoilRover is in its 'Monitoring' state, its clock 't' must not exceed the 'REPORT_PERIOD'. This directly corresponds to the model's invariant on the 'Monitoring' state, ensuring the report happens within the time limit.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)",
+              "explanation": "The constraint requires the SoilRover to report every 10 minutes. In the model, the SoilRover is always in the 'Monitoring' location, and its local clock 't' tracks the time since the last report. The global constant 'REPORT_PERIOD' is set to 10. This query verifies the safety property that at all times (A[]), if the SoilRover is in its 'Monitoring' state, its clock 't' must not exceed the 'REPORT_PERIOD'. This directly corresponds to the model's invariant on the 'Monitoring' state, ensuring the report happens within the time limit.",
+              "confidence": 0.95,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)"
+          },
+          "total_time": 20.242759943008423,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "SprayDrone pauses spraying if humidity below 20%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.510571956634521,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"pauses\",\n    \"if\"\n  ],\n  \"cues\": [\n    \"if\"\n  ],\n  \"trigger_text\": \"humidity below 20%\",\n  \"response_text\": \"SprayDrone pauses spraying\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 14.916006803512573,
+            "tokens": 0,
+            "prompt_chars": 9761,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)\",\n  \"explanation\": \"The constraint is a safety property that requires an immediate reaction: whenever the humidity is low, the spraying activity must be stopped. This is modeled with the `A[]` (always) operator. The trigger condition \\\"humidity below 20%\\\" is represented by `humidity < MIN_HUMIDITY`, using the model's global variable and constant. The required response \\\"SprayDrone pauses spraying\\\" means the drone must not be in its active `Spraying` location, which is expressed as `!SprayDrone.Spraying`. The `imply` operator connects the trigger condition to the required state, following the standard pattern `A[] (condition imply required_state)` for immediate safety responses.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)",
+              "explanation": "The constraint is a safety property that requires an immediate reaction: whenever the humidity is low, the spraying activity must be stopped. This is modeled with the `A[]` (always) operator. The trigger condition \"humidity below 20%\" is represented by `humidity < MIN_HUMIDITY`, using the model's global variable and constant. The required response \"SprayDrone pauses spraying\" means the drone must not be in its active `Spraying` location, which is expressed as `!SprayDrone.Spraying`. The `imply` operator connects the trigger condition to the required state, following the standard pattern `A[] (condition imply required_state)` for immediate safety responses.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)"
+          },
+          "total_time": 25.470552444458008,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "SprayDrone stops spraying when wind speed exceeds 25 km/h",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.7554779052734375,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"when\"],\n  \"cues\": [\"stops\", \"when\", \"exceeds\"],\n  \"trigger_text\": \"wind speed exceeds 25 km/h\",\n  \"response_text\": \"stops spraying\",\n  \"confidence\": 90\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.620307922363281,
+            "tokens": 0,
+            "prompt_chars": 9744,
+            "raw_text": "{\n  \"query\": \"A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying)\",\n  \"explanation\": \"This matches the safety_immediate_response pattern for an immediate stop: 'X stops spraying when C' translates to A[] (C imply !X.Spraying) per the decision rules, using the model's global variable, constant, and location name without adding extra conjuncts.\",\n  \"confidence\": 85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying)",
+              "explanation": "This matches the safety_immediate_response pattern for an immediate stop: 'X stops spraying when C' translates to A[] (C imply !X.Spraying) per the decision rules, using the model's global variable, constant, and location name without adding extra conjuncts.",
+              "confidence": 85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying)"
+          },
+          "total_time": 18.412548303604126,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SoilRover reports humidity every 10 minutes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.993139505386353,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"every\", \"timeout\"],\n  \"cues\": [\"every\"],\n  \"trigger_text\": null,\n  \"response_text\": null\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.992194890975952,
+            "tokens": 0,
+            "prompt_chars": 8093,
+            "raw_text": "{\n  \"query\": \"A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)\",\n  \"explanation\": \"The constraint 'reports humidity every 10 minutes' matches the time_bounded_constraint pattern as it enforces a maximum time (REPORT_PERIOD) in the Monitoring state before the report action (self-loop transition) must occur. This directly follows the template A[] (State imply Proc.clock <= LIMIT) using the model's location, local clock, and named constant without extra conjuncts.\",\n  \"confidence\": 0.7,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)",
+              "explanation": "The constraint 'reports humidity every 10 minutes' matches the time_bounded_constraint pattern as it enforces a maximum time (REPORT_PERIOD) in the Monitoring state before the report action (self-loop transition) must occur. This directly follows the template A[] (State imply Proc.clock <= LIMIT) using the model's location, local clock, and named constant without extra conjuncts.",
+              "confidence": 0.7,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)"
+          },
+          "total_time": 20.019368648529053,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "SprayDrone pauses spraying if humidity below 20%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.960336446762085,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"pauses\", \"if\"],\n  \"cues\": [\"pauses\", \"if\", \"below\"],\n  \"trigger_text\": \"humidity below 20%\",\n  \"response_text\": \"pauses spraying\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.735290288925171,
+            "tokens": 0,
+            "prompt_chars": 9769,
+            "raw_text": "{\n  \"query\": \"A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)\",\n  \"explanation\": \"This matches the safety_immediate_response pattern for an immediate stop reaction ('X pauses activity when C'). The query uses A[] (condition imply required_state) to enforce that whenever humidity < MIN_HUMIDITY the SprayDrone is never in its Spraying location, directly mirroring the NL constraint without adding extraneous elements.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)",
+              "explanation": "This matches the safety_immediate_response pattern for an immediate stop reaction ('X pauses activity when C'). The query uses A[] (condition imply required_state) to enforce that whenever humidity < MIN_HUMIDITY the SprayDrone is never in its Spraying location, directly mirroring the NL constraint without adding extraneous elements.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)"
+          },
+          "total_time": 19.734672784805298,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "SprayDrone stops spraying when wind speed exceeds 25 km/h",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.549405813217163,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stops\",\"when\",\"wind speed exceeds\"],\"cues\":[\"when\",\"exceeds\",\"wind speed\",\"25\"],\"trigger_text\":\"wind speed exceeds 25 km/h\",\"response_text\":\"stops spraying\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.605562448501587,
+            "tokens": 0,
+            "prompt_chars": 9777,
+            "raw_text": "{\"query\":\"A[] wind_speed > MAX_WIND imply !SprayDrone.Spraying\",\"explanation\":\"This asserts that for all executions, if wind_speed exceeds MAX_WIND, SprayDrone must not be in the Spraying state (i.e., it stops spraying). This is an immediate stop reaction: A[] C imply !X.ActivityLocation, where C is wind_speed > MAX_WIND and X.ActivityLocation is SprayDrone.Spraying.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\">\",\"A[]\",\"imply\",\"!\"]}",
+            "uppaal_result": {
+              "query": "A[] wind_speed > MAX_WIND imply !SprayDrone.Spraying",
+              "explanation": "This asserts that for all executions, if wind_speed exceeds MAX_WIND, SprayDrone must not be in the Spraying state (i.e., it stops spraying). This is an immediate stop reaction: A[] C imply !X.ActivityLocation, where C is wind_speed > MAX_WIND and X.ActivityLocation is SprayDrone.Spraying.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                ">",
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] wind_speed > MAX_WIND imply !SprayDrone.Spraying"
+          },
+          "total_time": 15.192341089248657,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SoilRover reports humidity every 10 minutes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.664607524871826,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\"within X time\",\"every X\",\"timeout\"],\"cues\":[\"every\",\"minutes\",\"within\",\"timeout\"],\"trigger_text\":\"SoilRover reports humidity\",\"response_text\":\"every 10 minutes\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 35.368058919906616,
+            "tokens": 0,
+            "prompt_chars": 8178,
+            "raw_text": "{\"query\":\"A[] SoilRover.t >= REPORT_PERIOD imply SoilRover.Monitoring\",\"explanation\":\"This property encodes the time-bounded constraint by using the SoilRover clock t and the REPORT_PERIOD constant (10 minutes). When t reaches or exceeds the period, the model must be in the Monitoring location again, which corresponds to performing a humidity report (through the transition that resets t to 0) within the 10-minute window. It uses the time_bounded_constraint pattern with an imply relation from a timing condition to a state predicate.\",\"confidence\":0.72,\"pattern_used\":\"time_bounded_constraint\",\"operator_used\":[\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] SoilRover.t >= REPORT_PERIOD imply SoilRover.Monitoring",
+              "explanation": "This property encodes the time-bounded constraint by using the SoilRover clock t and the REPORT_PERIOD constant (10 minutes). When t reaches or exceeds the period, the model must be in the Monitoring location again, which corresponds to performing a humidity report (through the transition that resets t to 0) within the 10-minute window. It uses the time_bounded_constraint pattern with an imply relation from a timing condition to a state predicate.",
+              "confidence": 0.72,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SoilRover.t >= REPORT_PERIOD imply SoilRover.Monitoring"
+          },
+          "total_time": 43.072285175323486,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "SprayDrone pauses spraying if humidity below 20%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.741016626358032,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"pauses\",\"when\",\"if\",\"<\",\"humidity\",\"20%\"],\"cues\":[\"when\",\"if\",\"<\",\"pauses\"],\"trigger_text\":\"humidity < 20%\",\"response_text\":\"pauses spraying\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 17.957942008972168,
+            "tokens": 0,
+            "prompt_chars": 9785,
+            "raw_text": "{\"query\":\"A[] (humidity < MIN_HUMIDITY) imply SprayDrone.Paused\",\"explanation\":\"The constraint says: pause spraying if humidity drops below 20%. This is an immediate reaction property (safety_immediate_response): whenever the humidity variable falls below the minimum threshold, the SprayDrone must be in the Paused location. The model already has a direct Spraying -> Paused transition triggered by low humidity via humidity_low, and the Paused state represents the system having paused spraying. Using MIN_HUMIDITY ties to the defined constant (20), and SprayDrone.Paused is the required state.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"<\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (humidity < MIN_HUMIDITY) imply SprayDrone.Paused",
+              "explanation": "The constraint says: pause spraying if humidity drops below 20%. This is an immediate reaction property (safety_immediate_response): whenever the humidity variable falls below the minimum threshold, the SprayDrone must be in the Paused location. The model already has a direct Spraying -> Paused transition triggered by low humidity via humidity_low, and the Paused state represents the system having paused spraying. Using MIN_HUMIDITY ties to the defined constant (20), and SprayDrone.Paused is the required state.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "<",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (humidity < MIN_HUMIDITY) imply SprayDrone.Paused"
+          },
+          "total_time": 28.74516725540161,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "SprayDrone stops spraying when wind speed exceeds 25 km/h",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.919039726257324,
+            "tokens": 2190,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"when\", \"exceeds\"],\n  \"cues\": [\"stops\", \"when\", \"exceeds\", \">\"],\n  \"trigger_text\": \"wind speed exceeds 25 km/h\",\n  \"response_text\": \"SprayDrone stops spraying\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 44.6204879283905,
+            "tokens": 3886,
+            "prompt_chars": 9820,
+            "raw_text": "{\n  \"query\": \"A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying)\",\n  \"explanation\": \"The constraint is an immediate safety response: whenever the wind speed exceeds the model constant MAX_WIND (25 km/h), SprayDrone must not be in its Spraying location. The query uses A[] with imply to enforce this same-state invariant, and it does not require a specific Paused or other stopped location.\",\n  \"confidence\": 0.98,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying)",
+              "explanation": "The constraint is an immediate safety response: whenever the wind speed exceeds the model constant MAX_WIND (25 km/h), SprayDrone must not be in its Spraying location. The query uses A[] with imply to enforce this same-state invariant, and it does not require a specific Paused or other stopped location.",
+              "confidence": 0.98,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (wind_speed > MAX_WIND imply !SprayDrone.Spraying)"
+          },
+          "total_time": 56.58847713470459,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SoilRover reports humidity every 10 minutes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 23.81580877304077,
+            "tokens": 2470,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\n    \"reports\",\n    \"humidity\",\n    \"every 10 minutes\"\n  ],\n  \"cues\": [\n    \"every\",\n    \"10 minutes\",\n    \"reports\"\n  ],\n  \"trigger_text\": \"SoilRover reports humidity\",\n  \"response_text\": \"every 10 minutes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 43.409924268722534,
+            "tokens": 3471,
+            "prompt_chars": 8175,
+            "raw_text": "{\n  \"query\": \"A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)\",\n  \"explanation\": \"The constraint requires SoilRover to report humidity every 10 minutes. In the model, SoilRover remains in Monitoring while its local clock t measures time since the last report, and REPORT_PERIOD is the 10-minute limit. The query checks that whenever SoilRover is in Monitoring, the elapsed time since the last report never exceeds REPORT_PERIOD, ensuring a report occurs within every 10-minute interval.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)",
+              "explanation": "The constraint requires SoilRover to report humidity every 10 minutes. In the model, SoilRover remains in Monitoring while its local clock t measures time since the last report, and REPORT_PERIOD is the 10-minute limit. The query checks that whenever SoilRover is in Monitoring, the elapsed time since the last report never exceeds REPORT_PERIOD, ensuring a report occurs within every 10-minute interval.",
+              "confidence": 0.95,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)"
+          },
+          "total_time": 67.27354192733765,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "SprayDrone pauses spraying if humidity below 20%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 18.903728246688843,
+            "tokens": 2353,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"pauses\", \"spraying\", \"humidity\", \"below\", \"20%\"],\n  \"cues\": [\"pauses\", \"if\", \"below\", \"<\"],\n  \"trigger_text\": \"humidity below 20%\",\n  \"response_text\": \"pauses spraying\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 60.37221932411194,
+            "tokens": 3842,
+            "prompt_chars": 9831,
+            "raw_text": "{\n  \"query\": \"A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)\",\n  \"explanation\": \"The constraint is an immediate safety response: whenever humidity is below the minimum, SprayDrone must not be actively spraying. The model's spraying activity is the location SprayDrone.Spraying, and MIN_HUMIDITY is the named constant for 20%, so the query asserts that in all reachable states humidity < MIN_HUMIDITY implies SprayDrone is not in Spraying.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)",
+              "explanation": "The constraint is an immediate safety response: whenever humidity is below the minimum, SprayDrone must not be actively spraying. The model's spraying activity is the location SprayDrone.Spraying, and MIN_HUMIDITY is the named constant for 20%, so the query asserts that in all reachable states humidity < MIN_HUMIDITY implies SprayDrone is not in Spraying.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (humidity < MIN_HUMIDITY imply !SprayDrone.Spraying)"
+          },
+          "total_time": 79.32617402076721,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

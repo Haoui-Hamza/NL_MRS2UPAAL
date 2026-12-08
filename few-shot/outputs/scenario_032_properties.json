@@ -1,0 +1,191 @@
+{
+  "id": "scenario_032",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A[] (AgroDrone.altitude >= MIN_ALTITUDE or AgroDrone.Calibrating)",
+        "AgroDrone.wind_speed > MAX_WIND --> AgroDrone.ClimbingToSafeAltitude",
+        "A[] (AgroDrone.Hovering imply (AgroDrone.wind_speed > MAX_WIND and AgroDrone.altitude == SAFE_ALTITUDE))",
+        "AgroDrone.Hovering --> AgroDrone.Surveying",
+        "A[] (AgroDrone.battery < LOW_BATTERY imply AgroDrone.return_time <= RETURN_LIMIT)",
+        "A<> AgroDrone.DataTransmitted",
+        "A<> AgroDrone.zones_scanned == NUM_ZONES"
+      ],
+      "timing": 3.9297609329223633,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "A[] (AgroDrone.Calibrating imply AgroDrone.altitude == CALIBRATION_ALTITUDE)",
+        "A[] (AgroDrone.Surveying imply AgroDrone.altitude >= MIN_ALTITUDE)",
+        "wind_speed > MAX_WIND --> AgroDrone.ClimbingToSafeAltitude",
+        "A[] (AgroDrone.Hovering imply AgroDrone.altitude == SAFE_ALTITUDE)",
+        "AgroDrone.Hovering --> (wind_speed <= MAX_WIND imply AgroDrone.Surveying)",
+        "A[] (AgroDrone.battery < LOW_BATTERY imply AgroDrone.ReturningToBase)",
+        "A<> AgroDrone.DataTransmitted",
+        "A<> (AgroDrone.zones_scanned == NUM_ZONES)"
+      ],
+      "timing": 2.6254072189331055,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A[] (AgroDrone.altitude &gt;= MIN_ALTITUDE || AgroDrone.altitude == CALIBRATION_ALTITUDE)",
+        "A[] (wind_speed &gt; MAX_WIND imply AgroDrone.ClimbingToSafeAltitude)",
+        "A[] ((wind_speed &gt; MAX_WIND &amp;&amp; AgroDrone.altitude == SAFE_ALTITUDE) imply AgroDrone.Hovering)",
+        "AgroDrone.Hovering --> (wind_speed &lt;= MAX_WIND &amp;&amp; AgroDrone.Surveying)",
+        "A[] (AgroDrone.ReturningToBase imply AgroDrone.return_time &lt;= RETURN_LIMIT)",
+        "A<> AgroDrone.DataTransmitted",
+        "A<> (AgroDrone.zones_scanned == NUM_ZONES)"
+      ],
+      "timing": 2.470999002456665,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "A[] ((not AgroDrone.Calibrating) imply AgroDrone.altitude >= MIN_ALTITUDE)",
+        "(wind_speed > MAX_WIND) --> AgroDrone.ClimbingToSafeAltitude",
+        "(wind_speed > MAX_WIND && AgroDrone.altitude == SAFE_ALTITUDE) --> AgroDrone.Hovering",
+        "(AgroDrone.Hovering && wind_speed <= MAX_WIND) --> AgroDrone.Surveying",
+        "(AgroDrone.battery < LOW_BATTERY) --> AgroDrone.ReturningToBase",
+        "A<> AgroDrone.DataTransmitted",
+        "A<> (AgroDrone.zones_scanned == NUM_ZONES)"
+      ],
+      "timing": 22.368615865707397,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "A[] (AgroDrone.altitude < MIN_ALTITUDE imply AgroDrone.Calibrating)",
+        "Weather.wind_speed > MAX_WIND --> AgroDrone.altitude = SAFE_ALTITUDE",
+        "(Weather.wind_speed > MAX_WIND && AgroDrone.altitude = SAFE_ALTITUDE) --> AgroDrone.Hovering",
+        "(AgroDrone.Hovering && Weather.wind_speed <= MAX_WIND) --> AgroDrone.Surveying",
+        "AgroDrone.battery < LOW_BATTERY --> AgroDrone.ReturningToBase",
+        "A<> AgroDrone.DataTransmitted",
+        "A<> AgroDrone.zones_scanned == NUM_ZONES"
+      ],
+      "timing": 57.4975471496582,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "A[] (AgroDrone.altitude < MIN_ALTITUDE imply AgroDrone.Calibrating)",
+        "A[] (wind_speed > MAX_WIND imply AgroDrone.ClimbingToSafeAltitude)",
+        "A[] (wind_speed > MAX_WIND && AgroDrone.altitude == SAFE_ALTITUDE imply AgroDrone.Hovering)",
+        "AgroDrone.Hovering --> wind_speed <= MAX_WIND",
+        "A[] (AgroDrone.battery < LOW_BATTERY imply AgroDrone.ReturningToBase)",
+        "A<> AgroDrone.DataTransmitted",
+        "A<> zones_scanned == NUM_ZONES"
+      ],
+      "timing": 1.8601224422454834,
+      "tokens": 3850
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "A[] ((!AgroDrone.Calibrating) imply (AgroDrone.altitude >= MIN_ALTITUDE));",
+        "wind_speed > MAX_WIND --> (AgroDrone.altitude == SAFE_ALTITUDE);",
+        "A[] ((wind_speed > MAX_WIND && AgroDrone.altitude == SAFE_ALTITUDE) imply AgroDrone.Hovering);",
+        "(AgroDrone.Hovering && wind_speed <= MAX_WIND) --> AgroDrone.Surveying;",
+        "AgroDrone.battery < LOW_BATTERY --> (AgroDrone.AtBase && AgroDrone.return_time <= RETURN_LIMIT);",
+        "A<> AgroDrone.DataTransmitted;",
+        "A<> (AgroDrone.zones_scanned == NUM_ZONES);"
+      ],
+      "timing": 69.32227373123169,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "A[] (AgroDrone.altitude >= MIN_ALTITUDE || AgroDrone.Calibrating)",
+        "wind_speed > MAX_WIND --> AgroDrone.altitude == SAFE_ALTITUDE",
+        "A[] ((wind_speed > MAX_WIND && AgroDrone.altitude == SAFE_ALTITUDE) imply AgroDrone.Hovering)",
+        "(AgroDrone.Hovering && wind_speed <= MAX_WIND) --> AgroDrone.Surveying",
+        "AgroDrone.battery < LOW_BATTERY --> AgroDrone.AtBase",
+        "A<> AgroDrone.DataTransmitted",
+        "A<> AgroDrone.zones_scanned == NUM_ZONES"
+      ],
+      "timing": 75.52220320701599,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (AgroDrone.altitude < MIN_ALTITUDE imply AgroDrone.Calibrating)",
+        "A[] (wind_speed > MAX_WIND imply AgroDrone.ClimbingToSafeAltitude || AgroDrone.Hovering)",
+        "A[] (wind_speed > MAX_WIND && AgroDrone.altitude == SAFE_ALTITUDE imply AgroDrone.Hovering)",
+        "AgroDrone.Hovering && wind_speed <= MAX_WIND --> AgroDrone.Surveying",
+        "AgroDrone.battery < LOW_BATTERY --> AgroDrone.AtBase",
+        "A<> AgroDrone.DataTransmitted",
+        "A<> (AgroDrone.zones_scanned == NUM_ZONES)"
+      ],
+      "timing": 8.676630735397339,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "A[] !(AgroDrone.Calibrating) imply AgroDrone.altitude >= MIN_ALTITUDE",
+        "A[] (AgroDrone.Surveying && wind_speed > MAX_WIND) imply AgroDrone.altitude <= SAFE_ALTITUDE",
+        "AgroDrone.Surveying && wind_speed > MAX_WIND --> AgroDrone.Hovering",
+        "AgroDrone.Hovering --> AgroDrone.Surveying",
+        "AgroDrone.Surveying && battery < LOW_BATTERY --> AgroDrone.ReturningToBase",
+        "A<> AgroDrone.DataTransmitted",
+        "A<> AgroDrone.zones_scanned == NUM_ZONES"
+      ],
+      "timing": 6.6945414543151855,
+      "tokens": 4288
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (AgroDrone.Calibrating or AgroDrone.altitude >= MIN_ALTITUDE)",
+        "wind_speed > MAX_WIND --> AgroDrone.ClimbingToSafeAltitude",
+        "A[] ((wind_speed > MAX_WIND and AgroDrone.altitude == SAFE_ALTITUDE) imply AgroDrone.Hovering)",
+        "AgroDrone.Hovering and wind_speed <= MAX_WIND --> AgroDrone.Surveying",
+        "AgroDrone.battery < LOW_BATTERY --> AgroDrone.AtBase",
+        "A<> AgroDrone.DataTransmitted",
+        "A<> (AgroDrone.zones_scanned == NUM_ZONES)"
+      ],
+      "timing": 24.05686664581299,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (not AgroDrone.Calibrating imply AgroDrone.altitude >= MIN_ALTITUDE)",
+        "(wind_speed > MAX_WIND) --> AgroDrone.ClimbingToSafeAltitude",
+        "A[] ((wind_speed > MAX_WIND and AgroDrone.altitude == SAFE_ALTITUDE) imply AgroDrone.Hovering)",
+        "(AgroDrone.Hovering and wind_speed <= MAX_WIND) --> AgroDrone.Surveying",
+        "AgroDrone.ReturningToBase --> AgroDrone.AtBase",
+        "A<> AgroDrone.DataTransmitted",
+        "A<> (AgroDrone.zones_scanned == NUM_ZONES)"
+      ],
+      "timing": 36.64339900016785,
+      "tokens": 0
+    }
+  ]
+}

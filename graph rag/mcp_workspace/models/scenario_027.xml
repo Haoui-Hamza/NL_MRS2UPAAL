@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: meters, seconds
+const int TOTAL_CONTAINERS = 2;
+const int MIN_DRONE_DISTANCE = 20;
+const int UNLOAD_TIME = 8;
+const int DRIVE_TIME = 10;
+const int FORKLIFT_TIME = 6;
+
+bool unloading_complete = false;
+bool transfer_reached = false;    // some AGV reached the transfer zone
+int at_transfer = 0;              // containers waiting at the transfer zone
+int containers_in_storage = 0;
+int drone_crane_distance = 30;
+
+chan load_agv1, load_agv2;
+broadcast chan unloading_done;
+// urgent broadcast with no receivers: makes an edge fire as soon as its data guard holds
+urgent broadcast chan asap;</declaration>
+	<template>
+		<name>CraneBot</name>
+		<declaration>clock x;</declaration>
+		<location id="id0" x="0" y="-120">
+			<name x="-10" y="-154">Unloading1</name>
+			<label kind="invariant" x="-10" y="-103">x &lt;= UNLOAD_TIME</label>
+		</location>
+		<location id="id1" x="120" y="0">
+			<name x="110" y="-34">Unloading2</name>
+			<label kind="invariant" x="110" y="17">x &lt;= UNLOAD_TIME</label>
+		</location>
+		<location id="id2" x="0" y="120">
+			<name x="-10" y="86">SignalComplete</name>
+			<committed />
+		</location>
+		<location id="id3" x="-120" y="0">
+			<name x="-130" y="-34">Done</name>
+		</location>
+		<init ref="id0" />
+		<transition id="id4">
+			<source ref="id0" />
+			<target ref="id1" />
+			<label kind="guard" x="66" y="-60">x &gt;= 4</label>
+			<label kind="synchronisation" x="66" y="-43">load_agv1!</label>
+			<label kind="assignment" x="66" y="-26">x = 0</label>
+		</transition>
+		<transition id="id5">
+			<source ref="id1" />
+			<target ref="id2" />
+			<label kind="guard" x="66" y="60">x &gt;= 4</label>
+			<label kind="synchronisation" x="66" y="77">load_agv2!</label>
+		</transition>
+		<transition id="id6">
+			<source ref="id2" />
+			<target ref="id3" />
+			<label kind="synchronisation" x="-54" y="60">unloading_done!</label>
+			<label kind="assignment" x="-54" y="77">unloading_complete = true</label>
+		</transition>
+	</template>
+	<template>
+		<name>AGV1</name>
+		<declaration>clock y;</declaration>
+		<location id="id7" x="0" y="-120">
+			<name x="-10" y="-154">WaitingForContainer</name>
+		</location>
+		<location id="id8" x="120" y="0">
+			<name x="110" y="-34">Loaded</name>
+		</location>
+		<location id="id9" x="0" y="120">
+			<name x="-10" y="86">Transporting</name>
+			<label kind="invariant" x="-10" y="137">y &lt;= DRIVE_TIME</label>
+		</location>
+		<location id="id10" x="-120" y="0">
+			<name x="-130" y="-34">AtTransferZone</name>
+		</location>
+		<init ref="id7" />
+		<transition id="id11">
+			<source ref="id7" />
+			<target ref="id8" />
+			<label kind="synchronisation" x="66" y="-60">load_agv1?</label>
+		</transition>
+		<transition id="id12">
+			<source ref="id8" />
+			<target ref="id9" />
+			<label kind="synchronisation" x="66" y="60">unloading_done?</label>
+			<label kind="assignment" x="66" y="77">y = 0</label>
+		</transition>
+		<transition id="id13">
+			<source ref="id9" />
+			<target ref="id10" />
+			<label kind="guard" x="-54" y="60">y &gt;= 5</label>
+			<label kind="assignment" x="-54" y="77">at_transfer++, transfer_reached = true</label>
+		</transition>
+	</template>
+	<template>
+		<name>AGV2</name>
+		<declaration>clock y;</declaration>
+		<location id="id14" x="0" y="-120">
+			<name x="-10" y="-154">WaitingForContainer</name>
+		</location>
+		<location id="id15" x="120" y="0">
+			<name x="110" y="-34">Loaded</name>
+		</location>
+		<location id="id16" x="0" y="120">
+			<name x="-10" y="86">Transporting</name>
+			<label kind="invariant" x="-10" y="137">y &lt;= DRIVE_TIME</label>
+		</location>
+		<location id="id17" x="-120" y="0">
+			<name x="-130" y="-34">AtTransferZone</name>
+		</location>
+		<init ref="id14" />
+		<transition id="id18">
+			<source ref="id14" />
+			<target ref="id15" />
+			<label kind="synchronisation" x="66" y="-60">load_agv2?</label>
+		</transition>
+		<transition id="id19">
+			<source ref="id15" />
+			<target ref="id16" />
+			<label kind="synchronisation" x="66" y="60">unloading_done?</label>
+			<label kind="assignment" x="66" y="77">y = 0</label>
+		</transition>
+		<transition id="id20">
+			<source ref="id16" />
+			<target ref="id17" />
+			<label kind="guard" x="-54" y="60">y &gt;= 5</label>
+			<label kind="assignment" x="-54" y="77">at_transfer++, transfer_reached = true</label>
+		</transition>
+	</template>
+	<template>
+		<name>Forklift</name>
+		<declaration>clock z;</declaration>
+		<location id="id21" x="0" y="-120">
+			<name x="-10" y="-154">Idle</name>
+		</location>
+		<location id="id22" x="0" y="120">
+			<name x="-10" y="86">Transporting</name>
+			<label kind="invariant" x="-10" y="137">z &lt;= FORKLIFT_TIME</label>
+		</location>
+		<init ref="id21" />
+		<transition id="id23">
+			<source ref="id21" />
+			<target ref="id22" />
+			<label kind="guard" x="6" y="0">at_transfer &gt; 0</label>
+			<label kind="synchronisation" x="6" y="17">asap!</label>
+			<label kind="assignment" x="6" y="34">at_transfer--, z = 0</label>
+		</transition>
+		<transition id="id24">
+			<source ref="id22" />
+			<target ref="id21" />
+			<label kind="guard" x="6" y="0">z &gt;= 3</label>
+			<label kind="assignment" x="6" y="17">containers_in_storage++</label>
+		</transition>
+	</template>
+	<template>
+		<name>DroneSupervisor</name>
+		<declaration>clock w;</declaration>
+		<location id="id25" x="0" y="-120">
+			<name x="-10" y="-154">Supervising</name>
+			<label kind="invariant" x="-10" y="-103">w &lt;= 5</label>
+		</location>
+		<init ref="id25" />
+		<transition id="id26">
+			<source ref="id25" />
+			<target ref="id25" />
+			<label kind="select" x="3" y="-180">d : int[2, 5]</label>
+			<label kind="guard" x="3" y="-163">w &gt;= 2</label>
+			<label kind="assignment" x="3" y="-146">drone_crane_distance = d * 10, w = 0</label>
+			<nail x="-36" y="-168" />
+			<nail x="3" y="-180" />
+		</transition>
+	</template>
+	<system>system CraneBot, AGV1, AGV2, Forklift, DroneSupervisor;</system>
+	</nta>

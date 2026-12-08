@@ -1,0 +1,980 @@
+{
+  "evaluation": "syntax (verifyta via UPPAAL MCP) + strict equivalence (Z3) + review by the Claude Code agent (claude-opus-5-5) against the gold queries, strict equivalence",
+  "evaluation_date": "2026-12-06T11:18:45+00:00",
+  "scenario_id": "scenario_029",
+  "uppaal_model": "scenario_029.xml",
+  "constraints": [
+    "WelderBot starts only after CraneA and CraneB finish lifting",
+    "MonitorDrone must remain within 50 m radius of both cranes",
+    "DeliveryAMR1 and DeliveryAMR2 alternate deliveries (mutual exclusion)",
+    "Eventually all beams welded and MonitorDrone reports completion"
+  ],
+  "gold_queries": [
+    {
+      "index": 0,
+      "text": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)"
+    },
+    {
+      "index": 1,
+      "text": "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)"
+    },
+    {
+      "index": 2,
+      "text": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)"
+    },
+    {
+      "index": 3,
+      "text": "A<> (beams_welded == NUM_BEAMS && MonitorDrone.ReportSent)"
+    }
+  ],
+  "llm_evaluations": [
+    {
+      "llm": "openai::gpt-4o",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "weaker",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "llm": "openai::gpt-5.1",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "llm": "anthropic::claude-haiku-4-5-20251001",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "weaker",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "llm": "deepseek::deepseek-reasoner",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "weaker",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "llm": "anthropic::claude-sonnet-5-5",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "weaker",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "llm": "xai::grok-3-mini",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] (WelderBot.Welding imply (CraneA.Done && CraneB.Done))",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS))",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "weaker",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> MonitorDrone.ReportSent",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "weaker"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (it is strictly weaker than G3); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "llm": "google::gemini-2.5-flash",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] (WelderBot.Welding imply cranes_done == 2)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "weaker",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] not (DeliveryAMR1.Delivering and DeliveryAMR2.Delivering)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          }
+        }
+      ],
+      "gold_covered": [
+        2
+      ]
+    },
+    {
+      "llm": "openai::gpt-5-mini",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] (WelderBot.Welding imply (CraneA.Done && CraneB.Done))",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS))",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "weaker",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "llm": "openai::gpt-5-nano",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] WelderBot.Welding imply cranes_done == 2",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] MonitorDrone.Monitoring imply MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "weaker",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          }
+        }
+      ],
+      "gold_covered": [
+        2
+      ]
+    },
+    {
+      "llm": "google::gemini-2.5-pro",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] (WelderBot.Welding imply (CraneA.Done and CraneB.Done))",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (MonitorDrone.Monitoring imply MonitorDrone.dist_to_crane_a <= MAX_RADIUS and MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "weaker",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] not (DeliveryAMR1.Delivering and DeliveryAMR2.Delivering)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> (WelderBot.AllBeamsWelded and MonitorDrone.ReportSent)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "llm": "xai::grok-4.20-0309-reasoning",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS))",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "weaker",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "llm": "aviary::qwen3.8-27b-aic",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2
+      ]
+    }
+  ]
+}

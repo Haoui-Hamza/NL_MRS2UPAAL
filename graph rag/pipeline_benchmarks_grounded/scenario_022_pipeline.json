@@ -1,0 +1,2696 @@
+{
+  "id": "scenario_022",
+  "domain": "manufacturing",
+  "prompt": "Two robotic arms weld a car frame simultaneously. They must never weld the same section together. Eventually, both arms should complete their tasks and reach idle state.",
+  "robots": [
+    "ArmA",
+    "ArmB"
+  ],
+  "constraints": [
+    "ArmA and ArmB never weld the same section simultaneously",
+    "ArmA eventually completes its tasks",
+    "ArmB eventually completes its tasks",
+    "ArmA eventually reach idle state",
+    "ArmB eventually reach idle state"
+  ],
+  "reference_properties": [
+    "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)",
+    "A<> ArmA.Completed",
+    "A<> ArmB.Completed",
+    "A<> ArmA.Idle",
+    "A<> ArmB.Idle"
+  ],
+  "uppaal_model": "scenario_022.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "ArmA and ArmB never weld the same section simultaneously",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.9561996459960938,
+            "tokens": 1907,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\", \"cannot\", \"must not\", \"prohibited\"],\n  \"cues\": [\"never\", \"simultaneously\"],\n  \"trigger_text/response_text\": \"ArmA and ArmB never weld the same section simultaneously\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.5692956447601318,
+            "tokens": 2122,
+            "prompt_chars": 7291,
+            "raw_text": "{\n  \"query\": \"A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)\",\n  \"explanation\": \"The query ensures that ArmA and ArmB are never in the Welding location simultaneously while welding the same section. This matches the constraint that they must never weld the same section at the same time.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[] not(...)\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)",
+              "explanation": "The query ensures that ArmA and ArmB are never in the Welding location simultaneously while welding the same section. This matches the constraint that they must never weld the same section at the same time.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[] not(...)"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)"
+          },
+          "total_time": 2.5625853538513184,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmA eventually completes its tasks",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0414774417877197,
+            "tokens": 1900,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\", \"must complete\", \"finish\"],\n  \"cues\": [\"eventually\", \"completes\"],\n  \"trigger_text/response_text\": \"ArmA eventually completes its tasks\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 0.9769461154937744,
+            "tokens": 2034,
+            "prompt_chars": 7062,
+            "raw_text": "{\n  \"query\": \"A<> ArmA.Completed\",\n  \"explanation\": \"The query uses the 'eventual_completion' pattern to ensure that ArmA eventually reaches the 'Completed' location, which represents the completion of its tasks. This matches the constraint that ArmA eventually completes its tasks.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> ArmA.Completed",
+              "explanation": "The query uses the 'eventual_completion' pattern to ensure that ArmA eventually reaches the 'Completed' location, which represents the completion of its tasks. This matches the constraint that ArmA eventually completes its tasks.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmA.Completed"
+          },
+          "total_time": 2.0551469326019287,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmB eventually completes its tasks",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.7936115264892578,
+            "tokens": 1900,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\", \"must complete\", \"finish\"],\n  \"cues\": [\"eventually\", \"completes\"],\n  \"trigger_text/response_text\": \"ArmB eventually completes its tasks\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.408630132675171,
+            "tokens": 2064,
+            "prompt_chars": 7062,
+            "raw_text": "{\n  \"query\": \"A<> ArmB.Completed\",\n  \"explanation\": \"The constraint states that ArmB must eventually complete its tasks. In the UPPAAL model, the 'Completed' location in the ArmB template represents the state where ArmB has finished its tasks. The query 'A<> ArmB.Completed' checks that it is always possible for ArmB to eventually reach this 'Completed' state, satisfying the eventual completion requirement.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> ArmB.Completed",
+              "explanation": "The constraint states that ArmB must eventually complete its tasks. In the UPPAAL model, the 'Completed' location in the ArmB template represents the state where ArmB has finished its tasks. The query 'A<> ArmB.Completed' checks that it is always possible for ArmB to eventually reach this 'Completed' state, satisfying the eventual completion requirement.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmB.Completed"
+          },
+          "total_time": 2.2401208877563477,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmA eventually reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.8687541484832764,
+            "tokens": 1896,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"will\", \"must complete\", \"finish\"],\n  \"cues\": [\"eventually\", \"reach\"],\n  \"trigger_text/response_text\": \"ArmA eventually reach idle state\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.3458309173583984,
+            "tokens": 2077,
+            "prompt_chars": 7102,
+            "raw_text": "{\n  \"query\": \"A<> ArmA.Idle\",\n  \"explanation\": \"The constraint specifies that ArmA must eventually reach the idle state. In the UPPAAL model, the 'Idle' location in the ArmA template represents this state. The 'eventual_completion' pattern is used here, which is appropriate for liveness properties where something must eventually happen. The operator A<> is used to express that it is always possible to eventually reach the specified state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> ArmA.Idle",
+              "explanation": "The constraint specifies that ArmA must eventually reach the idle state. In the UPPAAL model, the 'Idle' location in the ArmA template represents this state. The 'eventual_completion' pattern is used here, which is appropriate for liveness properties where something must eventually happen. The operator A<> is used to express that it is always possible to eventually reach the specified state.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmA.Idle"
+          },
+          "total_time": 2.246727466583252,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmB eventually reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.9460384845733643,
+            "tokens": 1893,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"will\", \"must complete\", \"finish\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text/response_text\": \"ArmB eventually reach idle state\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.3690059185028076,
+            "tokens": 2076,
+            "prompt_chars": 7093,
+            "raw_text": "{\n  \"query\": \"A<> ArmB.Idle\",\n  \"explanation\": \"The constraint specifies that ArmB must eventually reach the idle state. In the UPPAAL model, the 'Idle' location in the ArmB template represents this state. The 'eventual_completion' pattern is used here, which is appropriate for liveness properties where something must eventually happen. The operator 'A<>' is used to express that it is always possible to eventually reach the specified state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> ArmB.Idle",
+              "explanation": "The constraint specifies that ArmB must eventually reach the idle state. In the UPPAAL model, the 'Idle' location in the ArmB template represents this state. The 'eventual_completion' pattern is used here, which is appropriate for liveness properties where something must eventually happen. The operator 'A<>' is used to express that it is always possible to eventually reach the specified state.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmB.Idle"
+          },
+          "total_time": 2.3500282764434814,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "ArmA and ArmB never weld the same section simultaneously",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8724608421325684,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"never\",\"simultaneously\",\"same section\",\"weld\"],\"cues\":[\"never\"],\"trigger_text\":null,\"response_text\":\"A[] not (ArmA.Welding && ArmB.Welding && same_section)\"}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.192146062850952,
+            "tokens": 0,
+            "prompt_chars": 7351,
+            "raw_text": "{\"query\":\"A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)\",\"explanation\":\"The constraint says that ArmA and ArmB must never weld the same section at the same time. In the model, welding corresponds to the location named `Welding` in each arm, and the chosen section is stored in the local variable `section` of each arm. The forbidden state is therefore: both arms are in their `Welding` location and their `section` variables are equal. Using the forbidden_state pattern, we encode this as `A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)` so that such a state can never occur in any reachable execution.\",\"confidence\":0.96,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\",\"&&\",\"==\"]}",
+            "uppaal_result": {
+              "query": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)",
+              "explanation": "The constraint says that ArmA and ArmB must never weld the same section at the same time. In the model, welding corresponds to the location named `Welding` in each arm, and the chosen section is stored in the local variable `section` of each arm. The forbidden state is therefore: both arms are in their `Welding` location and their `section` variables are equal. Using the forbidden_state pattern, we encode this as `A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)` so that such a state can never occur in any reachable execution.",
+              "confidence": 0.96,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "&&",
+                "=="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)"
+          },
+          "total_time": 5.094706058502197,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmA eventually completes its tasks",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.5811767578125,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"completes\",\"tasks\",\"must complete\",\"will finish\"],\"cues\":[\"eventually\"],\"trigger_text\":null,\"response_text\":\"ArmA completes its tasks\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.1685101985931396,
+            "tokens": 0,
+            "prompt_chars": 7083,
+            "raw_text": "{\"query\":\"A<> ArmA.Completed\",\"explanation\":\"The constraint says that ArmA eventually completes its tasks. In the model, the location named `Completed` in template `ArmA` is the natural representation of ArmA having completed its tasks. Using the eventual_completion pattern, we express that on all paths, at some point in the future, ArmA is in this location: `A<> ArmA.Completed`.\",\"confidence\":0.9,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> ArmA.Completed",
+              "explanation": "The constraint says that ArmA eventually completes its tasks. In the model, the location named `Completed` in template `ArmA` is the natural representation of ArmA having completed its tasks. Using the eventual_completion pattern, we express that on all paths, at some point in the future, ArmA is in this location: `A<> ArmA.Completed`.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmA.Completed"
+          },
+          "total_time": 3.785862684249878,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmB eventually completes its tasks",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.7204506397247314,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"completes\",\"tasks\",\"must eventually\",\"finish\"],\"cues\":[\"eventually\"],\"trigger_text\":null,\"response_text\":\"ArmB completes its tasks\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.2356202602386475,
+            "tokens": 0,
+            "prompt_chars": 7080,
+            "raw_text": "{\"query\":\"A<> ArmB.Completed\",\"explanation\":\"The constraint says that ArmB must eventually complete its tasks. In the model, ArmB being done is represented by the location named `Completed` in the `ArmB` template. Using the eventual-completion liveness pattern, this is expressed as `A<> ArmB.Completed`, meaning on all paths, at some point in the future, ArmB is in its `Completed` location.\",\"confidence\":0.93,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> ArmB.Completed",
+              "explanation": "The constraint says that ArmB must eventually complete its tasks. In the model, ArmB being done is represented by the location named `Completed` in the `ArmB` template. Using the eventual-completion liveness pattern, this is expressed as `A<> ArmB.Completed`, meaning on all paths, at some point in the future, ArmB is in its `Completed` location.",
+              "confidence": 0.93,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmB.Completed"
+          },
+          "total_time": 3.9877092838287354,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmA eventually reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.4575157165527344,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"reach\",\"idle state\"],\"cues\":[\"eventually\"],\"trigger_text\":null,\"response_text\":\"idle state\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.3507676124572754,
+            "tokens": 0,
+            "prompt_chars": 7048,
+            "raw_text": "{\"query\":\"A<> ArmA.Idle\",\"explanation\":\"The constraint says that ArmA must eventually reach its idle state. In the model, the idle state of ArmA is the location named `Idle` in template `ArmA`. The eventual_completion pattern uses the liveness operator `A<>` to state that on all paths, at some point, this location is reached, hence `A<> ArmA.Idle`.\",\"confidence\":0.93,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> ArmA.Idle",
+              "explanation": "The constraint says that ArmA must eventually reach its idle state. In the model, the idle state of ArmA is the location named `Idle` in template `ArmA`. The eventual_completion pattern uses the liveness operator `A<>` to state that on all paths, at some point, this location is reached, hence `A<> ArmA.Idle`.",
+              "confidence": 0.93,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmA.Idle"
+          },
+          "total_time": 4.839110612869263,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmB eventually reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.481940746307373,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"reach\",\"idle state\"],\"cues\":[\"eventually\"],\"trigger_text\":null,\"response_text\":\"ArmB idle state\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.540663719177246,
+            "tokens": 0,
+            "prompt_chars": 7053,
+            "raw_text": "{\"query\":\"A<> ArmB.Idle\",\"explanation\":\"The constraint says that ArmB must eventually reach its idle state. In the model, the idle state of ArmB is the location named `Idle` in the `ArmB` template. The eventual-completion pattern uses the liveness operator `A<>` to express that in all executions, at some point ArmB will be in `Idle`. Hence the query is `A<> ArmB.Idle`.\",\"confidence\":0.93,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> ArmB.Idle",
+              "explanation": "The constraint says that ArmB must eventually reach its idle state. In the model, the idle state of ArmB is the location named `Idle` in the `ArmB` template. The eventual-completion pattern uses the liveness operator `A<>` to express that in all executions, at some point ArmB will be in `Idle`. Hence the query is `A<> ArmB.Idle`.",
+              "confidence": 0.93,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmB.Idle"
+          },
+          "total_time": 4.052262306213379,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "ArmA and ArmB never weld the same section simultaneously",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.4692354202270508,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"never\",\"ArmA\",\"ArmB\",\"weld\",\"same section\",\"simultaneously\"],\"cues\":[\"never\",\"and\",\"simultaneously\"],\"trigger_text\":\"ArmA and ArmB weld the same section simultaneously\",\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.172213554382324,
+            "tokens": 0,
+            "prompt_chars": 7388,
+            "raw_text": "{\"query\":\"A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)\",\"explanation\":\"The constraint forbids ArmA and ArmB from being in their Welding locations at the same time while working on the same section. The query checks that this bad state is never reachable.\",\"confidence\":0.97,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\"]}",
+            "uppaal_result": {
+              "query": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)",
+              "explanation": "The constraint forbids ArmA and ArmB from being in their Welding locations at the same time while working on the same section. The query checks that this bad state is never reachable.",
+              "confidence": 0.97,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)"
+          },
+          "total_time": 3.6787164211273193,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmA eventually completes its tasks",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.366678237915039,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"completes\",\"tasks\",\"ArmA\"],\"cues\":[\"eventually\",\"must\"],\"trigger_text\":\"ArmA starts its tasks\",\"response_text\":\"ArmA.Done\",\"explanation\":\"Liveness obligation that ArmA's task execution must eventually finish; template A<> ArmA.Done.\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.403944492340088,
+            "tokens": 0,
+            "prompt_chars": 7069,
+            "raw_text": "{\"query\": \"A<> ArmA.Completed\", \"explanation\": \"The constraint states that ArmA must eventually finish its welding tasks. In the model, ArmA's template reaches the 'Completed' location (id3) once all sections have been claimed and welded, i.e. the arm has finished its tasks. The liveness pattern A<> asserts that on all runs, the state ArmA.Completed is eventually reached, matching the 'eventually completes' cue.\", \"confidence\": 0.92, \"pattern_used\": \"eventual_completion\", \"operator_used\": [\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> ArmA.Completed",
+              "explanation": "The constraint states that ArmA must eventually finish its welding tasks. In the model, ArmA's template reaches the 'Completed' location (id3) once all sections have been claimed and welded, i.e. the arm has finished its tasks. The liveness pattern A<> asserts that on all runs, the state ArmA.Completed is eventually reached, matching the 'eventually completes' cue.",
+              "confidence": 0.92,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmA.Completed"
+          },
+          "total_time": 2.802570104598999,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmB eventually completes its tasks",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2592647075653076,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"eventual_completion\", \"keywords\": [\"eventually\", \"completes\", \"tasks\", \"must eventually\", \"finish\", \"ArmB\"], \"cues\": [\"eventually\", \"completes\"], \"response_text\": \"ArmB.Done\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.6957848072052002,
+            "tokens": 0,
+            "prompt_chars": 7086,
+            "raw_text": "{\"query\": \"A<> ArmB.Completed\", \"explanation\": \"The constraint requires that ArmB must eventually finish its work, which is a liveness property. In the ArmB template, the location Completed (id13) is reached after all sections are claimed and welded, i.e., it represents the state where ArmB has completed its tasks. Using the eventual_completion pattern, A<> ArmB.Completed asserts that on all paths ArmB eventually reaches Completed.\", \"confidence\": 0.92, \"pattern_used\": \"eventual_completion\", \"operator_used\": [\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> ArmB.Completed",
+              "explanation": "The constraint requires that ArmB must eventually finish its work, which is a liveness property. In the ArmB template, the location Completed (id13) is reached after all sections are claimed and welded, i.e., it represents the state where ArmB has completed its tasks. Using the eventual_completion pattern, A<> ArmB.Completed asserts that on all paths ArmB eventually reaches Completed.",
+              "confidence": 0.92,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmB.Completed"
+          },
+          "total_time": 2.98759388923645,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmA eventually reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.2222650051116943,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"eventual_completion\", \"keywords\": [\"eventually\", \"reach\", \"idle state\", \"target state\", \"liveness\"], \"cues\": [\"eventually\"], \"response_text\": \"ArmA.Idle\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.4841618537902832,
+            "tokens": 0,
+            "prompt_chars": 7075,
+            "raw_text": "{\"query\": \"A<> ArmA.Idle\", \"explanation\": \"The constraint is a liveness requirement stating that ArmA must eventually reach its idle state. The model's ArmA template has a location named Idle (id4), reached after Completed. Using the eventual_completion pattern's A<> operator expresses that on all paths, ArmA eventually satisfies ArmA.Idle.\", \"confidence\": 0.95, \"pattern_used\": \"eventual_completion\", \"operator_used\": [\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> ArmA.Idle",
+              "explanation": "The constraint is a liveness requirement stating that ArmA must eventually reach its idle state. The model's ArmA template has a location named Idle (id4), reached after Completed. Using the eventual_completion pattern's A<> operator expresses that on all paths, ArmA eventually satisfies ArmA.Idle.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmA.Idle"
+          },
+          "total_time": 3.7394535541534424,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmB eventually reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8803136348724365,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"reach\",\"idle state\",\"ArmB\"],\"cues\":[\"eventually\"],\"trigger_text\":\"ArmB operation\",\"response_text\":\"ArmB idle state\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.483365535736084,
+            "tokens": 0,
+            "prompt_chars": 7071,
+            "raw_text": "{\"query\": \"A<> ArmB.Idle\", \"explanation\": \"The constraint states that ArmB must eventually reach its idle state. Following the eventual_completion pattern, the liveness operator A<> expresses that along all runs the state is eventually reached. ArmB's template has a named location 'Idle' (id14), which is exactly the target state, so 'ArmB.Idle' grounds the query directly in the model.\", \"confidence\": 0.97, \"pattern_used\": \"eventual_completion\", \"operator_used\": [\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> ArmB.Idle",
+              "explanation": "The constraint states that ArmB must eventually reach its idle state. Following the eventual_completion pattern, the liveness operator A<> expresses that along all runs the state is eventually reached. ArmB's template has a named location 'Idle' (id14), which is exactly the target state, so 'ArmB.Idle' grounds the query directly in the model.",
+              "confidence": 0.97,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmB.Idle"
+          },
+          "total_time": 3.400571584701538,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "ArmA and ArmB never weld the same section simultaneously",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.279583215713501,
+            "tokens": 2136,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\", \"simultaneously\", \"same section\"],\n  \"cues\": [\"never\", \"and\"],\n  \"trigger_text\": \"ArmA and ArmB both welding the same section\",\n  \"response_text\": \"must not occur\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.2285962104797363,
+            "tokens": 2498,
+            "prompt_chars": 7349,
+            "raw_text": "```json\n{\n  \"query\": \"A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)\",\n  \"explanation\": \"The constraint requires that ArmA and ArmB never weld the same section simultaneously. This is a forbidden state property: we must ensure that it is never the case that both arms are in their Welding locations AND are welding the same section (i.e., ArmA.section == ArmB.section). The A[] operator ensures this condition is false at all times, preventing the dangerous concurrent welding scenario.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)",
+              "explanation": "The constraint requires that ArmA and ArmB never weld the same section simultaneously. This is a forbidden state property: we must ensure that it is never the case that both arms are in their Welding locations AND are welding the same section (i.e., ArmA.section == ArmB.section). The A[] operator ensures this condition is false at all times, preventing the dangerous concurrent welding scenario.",
+              "confidence": 0.95,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)"
+          },
+          "total_time": 3.5450522899627686,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmA eventually completes its tasks",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0879356861114502,
+            "tokens": 2122,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\", \"tasks\"],\n  \"cues\": [\"eventually\", \"completes\"],\n  \"trigger_text\": \"ArmA\",\n  \"response_text\": \"completes its tasks\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.550962448120117,
+            "tokens": 2422,
+            "prompt_chars": 7059,
+            "raw_text": "```json\n{\n  \"query\": \"A<> ArmA.Completed\",\n  \"explanation\": \"The constraint 'ArmA eventually completes its tasks' is a liveness property expressing that ArmA must eventually reach a completed state. The pattern is eventual_completion, which uses the A<> operator for things that must inevitably happen. In the model, ArmA transitions to the 'Completed' location (id3) after all sections have been claimed (claimed_count == NUM_SECTIONS). This location represents the state where ArmA has finished its tasks. The query A<> ArmA.Completed asserts that it is always possible (inevitable) for ArmA to reach this completed state.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> ArmA.Completed",
+              "explanation": "The constraint 'ArmA eventually completes its tasks' is a liveness property expressing that ArmA must eventually reach a completed state. The pattern is eventual_completion, which uses the A<> operator for things that must inevitably happen. In the model, ArmA transitions to the 'Completed' location (id3) after all sections have been claimed (claimed_count == NUM_SECTIONS). This location represents the state where ArmA has finished its tasks. The query A<> ArmA.Completed asserts that it is always possible (inevitable) for ArmA to reach this completed state.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmA.Completed"
+          },
+          "total_time": 3.676934242248535,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmB eventually completes its tasks",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.995819091796875,
+            "tokens": 2119,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\"],\n  \"cues\": [\"eventually\", \"completes\"],\n  \"trigger_text\": null,\n  \"response_text\": \"ArmB completes its tasks\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.227393627166748,
+            "tokens": 2385,
+            "prompt_chars": 7055,
+            "raw_text": "```json\n{\n  \"query\": \"A<> ArmB.Idle\",\n  \"explanation\": \"The constraint 'ArmB eventually completes its tasks' expresses a liveness property: ArmB must eventually reach a state where it has completed all work. In the model, ArmB progresses through Start \u2192 ChoosingSection \u2192 Welding \u2192 Completed \u2192 Idle. The Idle location represents the final state after task completion. The A<> operator ensures that all execution paths lead to this state, capturing the 'eventually completes' requirement.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> ArmB.Idle",
+              "explanation": "The constraint 'ArmB eventually completes its tasks' expresses a liveness property: ArmB must eventually reach a state where it has completed all work. In the model, ArmB progresses through Start \u2192 ChoosingSection \u2192 Welding \u2192 Completed \u2192 Idle. The Idle location represents the final state after task completion. The A<> operator ensures that all execution paths lead to this state, capturing the 'eventually completes' requirement.",
+              "confidence": 0.92,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmB.Idle"
+          },
+          "total_time": 3.260453939437866,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmA eventually reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0475420951843262,
+            "tokens": 2116,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"reach\", \"idle state\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"ArmA\",\n  \"response_text\": \"reach idle state\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.7342579364776611,
+            "tokens": 2381,
+            "prompt_chars": 7054,
+            "raw_text": "```json\n{\n  \"query\": \"A<> ArmA.Idle\",\n  \"explanation\": \"The constraint 'ArmA eventually reach idle state' expresses a liveness property: ArmA must eventually reach its Idle location. This matches the eventual_completion pattern with the A<> operator, which asserts that a state must be reachable from all initial states. The trigger is ArmA and the response is reaching the Idle state (location id4 in the ArmA template).\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> ArmA.Idle",
+              "explanation": "The constraint 'ArmA eventually reach idle state' expresses a liveness property: ArmA must eventually reach its Idle location. This matches the eventual_completion pattern with the A<> operator, which asserts that a state must be reachable from all initial states. The trigger is ArmA and the response is reaching the Idle state (location id4 in the ArmA template).",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmA.Idle"
+          },
+          "total_time": 2.81150484085083,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmB eventually reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0197076797485352,
+            "tokens": 2116,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"reach\", \"idle state\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": null,\n  \"response_text\": \"ArmB reach idle state\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.9015791416168213,
+            "tokens": 2370,
+            "prompt_chars": 7059,
+            "raw_text": "```json\n{\n  \"query\": \"A<> ArmB.Idle\",\n  \"explanation\": \"The constraint 'ArmB eventually reach idle state' is a liveness property requiring that ArmB must eventually reach its Idle location. The pattern is eventual_completion with the A<> operator, which asserts that all execution paths must eventually reach the specified state. ArmB.Idle is the target idle state location in the ArmB template.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> ArmB.Idle",
+              "explanation": "The constraint 'ArmB eventually reach idle state' is a liveness property requiring that ArmB must eventually reach its Idle location. The pattern is eventual_completion with the A<> operator, which asserts that all execution paths must eventually reach the specified state. ArmB.Idle is the target idle state location in the ArmB template.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmB.Idle"
+          },
+          "total_time": 2.9546945095062256,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "ArmA and ArmB never weld the same section simultaneously",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.5601155757904053,
+            "tokens": 2878,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"never\",\"weld\",\"same section\",\"simultaneously\",\"ArmA\",\"ArmB\",\"mutual exclusion\"],\"cues\":[\"never\",\"simultaneously\"],\"trigger_text\":\"ArmA welds a section\",\"response_text\":\"ArmB must not weld the same section at the same time (A[] not (ArmA.Welding && ArmB.Welding on same section))\"}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.8753280639648438,
+            "tokens": 3201,
+            "prompt_chars": 7476,
+            "raw_text": "{\n  \"query\": \"A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)\",\n  \"explanation\": \"This is a forbidden_state constraint. The bad state is both arms in their Welding locations while working on the same section. The section each arm is working on is stored in its template-local variable `section` (ArmA.section and ArmB.section), so the query uses A[] not (...) over those variables together with the Welding locations. It adds no extra conjuncts.\",\n  \"confidence\": 0.93,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\", \"not\", \"&&\", \"==\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)",
+              "explanation": "This is a forbidden_state constraint. The bad state is both arms in their Welding locations while working on the same section. The section each arm is working on is stored in its template-local variable `section` (ArmA.section and ArmB.section), so the query uses A[] not (...) over those variables together with the Welding locations. It adds no extra conjuncts.",
+              "confidence": 0.93,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "&&",
+                "=="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)"
+          },
+          "total_time": 3.473719358444214,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmA eventually completes its tasks",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1849071979522705,
+            "tokens": 2834,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\", \"tasks\", \"ArmA\", \"liveness\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": null,\n  \"response_text\": \"ArmA completes its tasks\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.8040788173675537,
+            "tokens": 2992,
+            "prompt_chars": 7071,
+            "raw_text": "{\n  \"query\": \"A<> ArmA.Completed\",\n  \"explanation\": \"The constraint says ArmA must eventually complete its tasks, which is a liveness property, so the template is A<> final_state. In the model, ArmA enters its Completed location once all sections are claimed, so ArmA.Completed is the location that represents finishing its tasks. ArmA.Idle comes after Completed, but Completed is the direct 'completes' state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> ArmA.Completed",
+              "explanation": "The constraint says ArmA must eventually complete its tasks, which is a liveness property, so the template is A<> final_state. In the model, ArmA enters its Completed location once all sections are claimed, so ArmA.Completed is the location that represents finishing its tasks. ArmA.Idle comes after Completed, but Completed is the direct 'completes' state.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmA.Completed"
+          },
+          "total_time": 3.029916524887085,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmB eventually completes its tasks",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.775944471359253,
+            "tokens": 2829,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\", \"tasks\", \"ArmB\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": null,\n  \"response_text\": \"ArmB completes its tasks\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.4111075401306152,
+            "tokens": 2986,
+            "prompt_chars": 7059,
+            "raw_text": "{\n  \"query\": \"A<> ArmB.Completed\",\n  \"explanation\": \"The constraint is a liveness property: ArmB must eventually complete its tasks. In the model, ArmB's Completed location is entered once all sections are claimed (claimed_count == NUM_SECTIONS) and no work remains. Idle is only a later resting state. The eventual_completion pattern template A<> final_state gives A<> ArmB.Completed.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> ArmB.Completed",
+              "explanation": "The constraint is a liveness property: ArmB must eventually complete its tasks. In the model, ArmB's Completed location is entered once all sections are claimed (claimed_count == NUM_SECTIONS) and no work remains. Idle is only a later resting state. The eventual_completion pattern template A<> final_state gives A<> ArmB.Completed.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmB.Completed"
+          },
+          "total_time": 4.226171970367432,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmA eventually reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.7623505592346191,
+            "tokens": 2815,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"reach\",\"idle state\",\"ArmA\",\"liveness\"],\"cues\":[\"eventually\"],\"trigger_text\":null,\"response_text\":\"ArmA reaches idle state\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.4923763275146484,
+            "tokens": 2959,
+            "prompt_chars": 7081,
+            "raw_text": "{\n  \"query\": \"A<> ArmA.Idle\",\n  \"explanation\": \"The constraint says ArmA must eventually reach its idle state, which is a liveness property. The eventual_completion pattern gives A<> target. ArmA has a location named Idle, so the query is A<> ArmA.Idle.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> ArmA.Idle",
+              "explanation": "The constraint says ArmA must eventually reach its idle state, which is a liveness property. The eventual_completion pattern gives A<> target. ArmA has a location named Idle, so the query is A<> ArmA.Idle.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmA.Idle"
+          },
+          "total_time": 3.291971445083618,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmB eventually reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1987860202789307,
+            "tokens": 2833,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"reach\", \"idle state\", \"ArmB\", \"liveness\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": null,\n  \"response_text\": \"ArmB reaches idle state\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.3860557079315186,
+            "tokens": 2950,
+            "prompt_chars": 7081,
+            "raw_text": "{\n  \"query\": \"A<> ArmB.Idle\",\n  \"explanation\": \"The constraint says ArmB must eventually reach its idle state. This is a liveness property, so the eventual_completion template A<> applies. ArmB has a location named Idle, and the query uses it directly.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> ArmB.Idle",
+              "explanation": "The constraint says ArmB must eventually reach its idle state. This is a liveness property, so the eventual_completion template A<> applies. ArmB has a location named Idle, and the query uses it directly.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmB.Idle"
+          },
+          "total_time": 2.6257545948028564,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "ArmA and ArmB never weld the same section simultaneously",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.6003916263580322,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\", \"simultaneously\"],\n  \"cues\": [\"never\"],\n  \"trigger_text\": \"ArmA and ArmB weld the same section simultaneously\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.965011358261108,
+            "tokens": 0,
+            "prompt_chars": 7323,
+            "raw_text": "{\n  \"query\": \"A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)\",\n  \"explanation\": \"forbidden_state pattern with A[] not(...) directly encodes 'never ... simultaneously' on the Welding locations and shared section value\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[] not\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)",
+              "explanation": "forbidden_state pattern with A[] not(...) directly encodes 'never ... simultaneously' on the Welding locations and shared section value",
+              "confidence": 0.9,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[] not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)"
+          },
+          "total_time": 11.60153079032898,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmA eventually completes its tasks",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.9984793663024902,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\", \"tasks\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"ArmA eventually completes its tasks\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.019258737564087,
+            "tokens": 0,
+            "prompt_chars": 7062,
+            "raw_text": "{\n  \"query\": \"A<> ArmA.Completed\",\n  \"explanation\": \"The eventual_completion pattern directly maps 'eventually completes its tasks' to A<> ArmA.Completed, the location reached when ArmA has claimed all sections.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> ArmA.Completed",
+              "explanation": "The eventual_completion pattern directly maps 'eventually completes its tasks' to A<> ArmA.Completed, the location reached when ArmA has claimed all sections.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmA.Completed"
+          },
+          "total_time": 6.055174827575684,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmB eventually completes its tasks",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 14.609671592712402,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"ArmB eventually completes its tasks\",\n  \"response_text\": null\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.5466578006744385,
+            "tokens": 0,
+            "prompt_chars": 7053,
+            "raw_text": "{\n  \"query\": \"A<> ArmB.Completed\",\n  \"explanation\": \"Matches eventual_completion pattern using A<> on the Completed location that ArmB reaches exactly when claimed_count == NUM_SECTIONS (all tasks done).\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> ArmB.Completed",
+              "explanation": "Matches eventual_completion pattern using A<> on the Completed location that ArmB reaches exactly when claimed_count == NUM_SECTIONS (all tasks done).",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmB.Completed"
+          },
+          "total_time": 18.194642305374146,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmA eventually reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.60154390335083,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"reach\", \"idle state\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"ArmA eventually reach idle state\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.14601469039917,
+            "tokens": 0,
+            "prompt_chars": 7070,
+            "raw_text": "{\n  \"query\": \"A<> ArmA.Idle\",\n  \"explanation\": \"Matches eventual_completion pattern (A<> final_state) for the constraint that ArmA eventually reaches idle state; Idle is the exact named location in the ArmA template.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> ArmA.Idle",
+              "explanation": "Matches eventual_completion pattern (A<> final_state) for the constraint that ArmA eventually reaches idle state; Idle is the exact named location in the ArmA template.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmA.Idle"
+          },
+          "total_time": 6.785675048828125,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmB eventually reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.8559787273406982,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"ArmB eventually reach idle state\",\n  \"response_text\": \"idle state\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.912464618682861,
+            "tokens": 0,
+            "prompt_chars": 7040,
+            "raw_text": "{\n  \"query\": \"A<> ArmB.Idle\",\n  \"explanation\": \"Matches eventual_completion pattern using A<> on ArmB's Idle location per the constraint and model locations\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> ArmB.Idle",
+              "explanation": "Matches eventual_completion pattern using A<> on ArmB's Idle location per the constraint and model locations",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmB.Idle"
+          },
+          "total_time": 8.80896282196045,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "ArmA and ArmB never weld the same section simultaneously",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.5484814643859863,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\n    \"never\"\n  ],\n  \"cues\": [\n    \"never\"\n  ],\n  \"trigger_text\": null,\n  \"response_text\": null\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.729092597961426,
+            "tokens": 0,
+            "prompt_chars": 7259,
+            "raw_text": "```json\n{\n  \"query\": \"A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)\",\n  \"explanation\": \"The constraint 'ArmA and ArmB never weld the same section simultaneously' directly translates to a 'forbidden_state' pattern. The operator 'A[] not (...)' is used for safety properties that must never occur. The 'bad_state' is identified by both ArmA and ArmB being in their respective 'Welding' locations (ArmA.Welding && ArmB.Welding) and simultaneously having selected the same section (ArmA.section == ArmB.section).\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)",
+              "explanation": "The constraint 'ArmA and ArmB never weld the same section simultaneously' directly translates to a 'forbidden_state' pattern. The operator 'A[] not (...)' is used for safety properties that must never occur. The 'bad_state' is identified by both ArmA and ArmB being in their respective 'Welding' locations (ArmA.Welding && ArmB.Welding) and simultaneously having selected the same section (ArmA.section == ArmB.section).",
+              "confidence": 1.0,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)"
+          },
+          "total_time": 9.31619644165039,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmA eventually completes its tasks",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.641625165939331,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\",\n    \"completes\"\n  ],\n  \"cues\": [\n    \"eventually\"\n  ],\n  \"trigger_text\": null,\n  \"response_text\": null\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.934720993041992,
+            "tokens": 0,
+            "prompt_chars": 7022,
+            "raw_text": "```json\n{\n  \"query\": \"A<> ArmA.Completed\",\n  \"explanation\": \"The constraint 'ArmA eventually completes its tasks' expresses a liveness property, requiring that a specific state is eventually reached. The keyword 'eventually' directly maps to the 'eventual_completion' pattern and the 'A<>' temporal operator. In the UPPAAL model, the 'ArmA.Completed' location is the designated state reached when all sections (NUM_SECTIONS) have been claimed (`claimed_count == NUM_SECTIONS`), indicating the completion of ArmA's primary task of working on sections.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> ArmA.Completed",
+              "explanation": "The constraint 'ArmA eventually completes its tasks' expresses a liveness property, requiring that a specific state is eventually reached. The keyword 'eventually' directly maps to the 'eventual_completion' pattern and the 'A<>' temporal operator. In the UPPAAL model, the 'ArmA.Completed' location is the designated state reached when all sections (NUM_SECTIONS) have been claimed (`claimed_count == NUM_SECTIONS`), indicating the completion of ArmA's primary task of working on sections.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmA.Completed"
+          },
+          "total_time": 9.615899324417114,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmB eventually completes its tasks",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.6091320514678955,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\",\n    \"completes\"\n  ],\n  \"cues\": [\n    \"eventually\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.483409643173218,
+            "tokens": 0,
+            "prompt_chars": 7022,
+            "raw_text": "```json\n{\n  \"query\": \"A<> ArmB.Completed\",\n  \"explanation\": \"The constraint \\\"ArmB eventually completes its tasks\\\" maps directly to the `eventual_completion` pattern due to the keyword 'eventually'. This pattern uses the `A<>` operator, meaning 'eventually, in all possible futures'. The 'final_state' for ArmB completing its tasks is represented by the `ArmB.Completed` location. This location is reached when `claimed_count == NUM_SECTIONS`, indicating that all welding sections have been claimed, which signifies the completion of the overall task.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> ArmB.Completed",
+              "explanation": "The constraint \"ArmB eventually completes its tasks\" maps directly to the `eventual_completion` pattern due to the keyword 'eventually'. This pattern uses the `A<>` operator, meaning 'eventually, in all possible futures'. The 'final_state' for ArmB completing its tasks is represented by the `ArmB.Completed` location. This location is reached when `claimed_count == NUM_SECTIONS`, indicating that all welding sections have been claimed, which signifies the completion of the overall task.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmB.Completed"
+          },
+          "total_time": 12.126620292663574,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmA eventually reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.8529720306396484,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\"\n  ],\n  \"cues\": [\n    \"eventually\"\n  ],\n  \"trigger_text\": null,\n  \"response_text\": null\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.748082160949707,
+            "tokens": 0,
+            "prompt_chars": 7006,
+            "raw_text": "```json\n{\n  \"query\": \"A<> ArmA.Idle\",\n  \"explanation\": \"The constraint 'ArmA eventually reach idle state' directly maps to the `eventual_completion` pattern, which requires that a specific state must eventually be reached. The `A<>` operator (Always Eventually) is used for liveness properties like 'eventually' or 'must eventually'. 'ArmA' is identified as a process, and 'idle state' is directly represented by the `Idle` location within the `ArmA` template, leading to the target state `ArmA.Idle`.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> ArmA.Idle",
+              "explanation": "The constraint 'ArmA eventually reach idle state' directly maps to the `eventual_completion` pattern, which requires that a specific state must eventually be reached. The `A<>` operator (Always Eventually) is used for liveness properties like 'eventually' or 'must eventually'. 'ArmA' is identified as a process, and 'idle state' is directly represented by the `Idle` location within the `ArmA` template, leading to the target state `ArmA.Idle`.",
+              "confidence": 1.0,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmA.Idle"
+          },
+          "total_time": 6.63966178894043,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmB eventually reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.208460807800293,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\"\n  ],\n  \"cues\": [\n    \"eventually\"\n  ],\n  \"trigger_text\": null,\n  \"response_text\": null\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.787759304046631,
+            "tokens": 0,
+            "prompt_chars": 7006,
+            "raw_text": "```json\n{\n  \"query\": \"A<> ArmB.Idle\",\n  \"explanation\": \"The constraint 'ArmB eventually reach idle state' is a liveness property, meaning that a specific state must eventually be reached. The 'eventual_completion' pattern, with its A<> operator, is designed for such properties. 'ArmB' refers to the ArmB process instance, and 'Idle' is the name of the location representing the idle state within the ArmB template. Thus, 'A<> ArmB.Idle' translates directly to 'for all possible execution paths, ArmB will eventually reach its Idle state'.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> ArmB.Idle",
+              "explanation": "The constraint 'ArmB eventually reach idle state' is a liveness property, meaning that a specific state must eventually be reached. The 'eventual_completion' pattern, with its A<> operator, is designed for such properties. 'ArmB' refers to the ArmB process instance, and 'Idle' is the name of the location representing the idle state within the ArmB template. Thus, 'A<> ArmB.Idle' translates directly to 'for all possible execution paths, ArmB will eventually reach its Idle state'.",
+              "confidence": 1.0,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmB.Idle"
+          },
+          "total_time": 8.026897668838501,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "ArmA and ArmB never weld the same section simultaneously",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.333409786224365,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"never\",\"simultaneously\",\"same section\",\"weld\",\"welding\",\"both\"],\"cues\":[\"never\",\"simultaneously\",\"same\",\"weld\",\"and\",\"both\"],\"trigger_text\":\"ArmA and ArmB weld the same section at the same time\",\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.882014989852905,
+            "tokens": 0,
+            "prompt_chars": 7417,
+            "raw_text": "{\"query\":\"A[] not (ArmA.Welding and ArmB.Welding and ArmA.section == ArmB.section)\",\"explanation\":\"This forbids any reachable state where both ArmA and ArmB are in their Welding locations at the same time and their selected section variables are equal, which exactly encodes \u201cArmA and ArmB never weld the same section simultaneously.\u201d\",\"confidence\":0.85,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\",\"and\",\"==\"]}",
+            "uppaal_result": {
+              "query": "A[] not (ArmA.Welding and ArmB.Welding and ArmA.section == ArmB.section)",
+              "explanation": "This forbids any reachable state where both ArmA and ArmB are in their Welding locations at the same time and their selected section variables are equal, which exactly encodes \u201cArmA and ArmB never weld the same section simultaneously.\u201d",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "and",
+                "=="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (ArmA.Welding and ArmB.Welding and ArmA.section == ArmB.section)"
+          },
+          "total_time": 16.25247550010681,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmA eventually completes its tasks",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.696195363998413,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"completes\",\"must complete\",\"finish\",\"will complete\"],\"cues\":[\"eventually\",\"completes\",\"tasks\"],\"trigger_text\":null,\"response_text\":\"ArmA completes its tasks (eventual completion)\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.34373664855957,
+            "tokens": 0,
+            "prompt_chars": 7130,
+            "raw_text": "{\"query\":\"A<> ArmA.Completed\",\"explanation\":\"This liveness query states that on all execution paths ArmA will eventually reach its Completed location. In the model ArmA enters Completed when it has finished claiming/working on all sections (transition guarded by claimed_count == NUM_SECTIONS), so A<> ArmA.Completed precisely captures \u201cArmA eventually completes its tasks.\u201d\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> ArmA.Completed",
+              "explanation": "This liveness query states that on all execution paths ArmA will eventually reach its Completed location. In the model ArmA enters Completed when it has finished claiming/working on all sections (transition guarded by claimed_count == NUM_SECTIONS), so A<> ArmA.Completed precisely captures \u201cArmA eventually completes its tasks.\u201d",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmA.Completed"
+          },
+          "total_time": 12.08357858657837,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmB eventually completes its tasks",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.891083478927612,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"completes\",\"complete\",\"must\",\"finish\",\"finishes\"],\"cues\":[\"eventually\",\"completes\",\"tasks\",\"must\",\"finish\"],\"trigger_text\":null,\"response_text\":\"A<> ArmB.TasksCompleted\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.245112419128418,
+            "tokens": 0,
+            "prompt_chars": 7175,
+            "raw_text": "{\"query\":\"A<> ArmB.Completed\",\"explanation\":\"The constraint says ArmB must eventually complete its tasks. In the model the Completed location of template ArmB represents that ArmB has finished its tasks, so A<> ArmB.Completed asserts that on all paths ArmB will eventually reach that Completed location.\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> ArmB.Completed",
+              "explanation": "The constraint says ArmB must eventually complete its tasks. In the model the Completed location of template ArmB represents that ArmB has finished its tasks, so A<> ArmB.Completed asserts that on all paths ArmB will eventually reach that Completed location.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmB.Completed"
+          },
+          "total_time": 18.16739273071289,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmA eventually reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.6438844203948975,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"must eventually\",\"reach\",\"idle\",\"finish\"],\"cues\":[\"eventually\",\"reach\",\"idle\",\"ArmA\",\"must\"],\"trigger_text\":null,\"response_text\":\"ArmA.Idle\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.932060718536377,
+            "tokens": 0,
+            "prompt_chars": 7103,
+            "raw_text": "{\n  \"query\": \"A<> ArmA.Idle\",\n  \"explanation\": \"The requirement 'ArmA eventually reach idle state' is a liveness property: on all executions ArmA must at some point be in its Idle location. This is expressed by the UPPAAL eventuality operator A<> applied to the model location ArmA.Idle.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A<> ArmA.Idle",
+              "explanation": "The requirement 'ArmA eventually reach idle state' is a liveness property: on all executions ArmA must at some point be in its Idle location. This is expressed by the UPPAAL eventuality operator A<> applied to the model location ArmA.Idle.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmA.Idle"
+          },
+          "total_time": 11.613465070724487,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmB eventually reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.825853586196899,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"must\",\"finish\",\"reach\"],\"cues\":[\"eventually\",\"reach\",\"idle\",\"ArmB\"],\"trigger_text\":null,\"response_text\":\"ArmB.Idle\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.0378944873809814,
+            "tokens": 0,
+            "prompt_chars": 7076,
+            "raw_text": "{\"query\":\"A<> ArmB.Idle\",\"explanation\":\"The constraint states that ArmB must eventually reach its Idle state. The UPPAAL reachability liveness pattern A<> asserts that on all paths at some time ArmB is in the Idle location (ArmB.Idle from the model). This exactly matches the 'eventual_completion' requirement.\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> ArmB.Idle",
+              "explanation": "The constraint states that ArmB must eventually reach its Idle state. The UPPAAL reachability liveness pattern A<> asserts that on all paths at some time ArmB is in the Idle location (ArmB.Idle from the model). This exactly matches the 'eventual_completion' requirement.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmB.Idle"
+          },
+          "total_time": 12.907487154006958,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "ArmA and ArmB never weld the same section simultaneously",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.690696954727173,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"never\",\"prohibited\",\"must not\",\"cannot\"],\"cues\":[\"never\",\"same section\",\"simultaneously\"],\"trigger_text\":\"ArmA.welding_section == ArmB.welding_section at the same time\",\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 20.24891686439514,
+            "tokens": 0,
+            "prompt_chars": 7364,
+            "raw_text": "{\"query\":\"A[] not (ArmA.section == ArmB.section && ArmA.section != -1 && ArmB.section != -1)\",\"explanation\":\"The property forbids any reachable scenario where both arms have the same non-negative section value, i.e., both are welding the same section at the same time. This matches 'ArmA.welding_section == ArmB.welding_section at the same time' under the model where section stores the chosen welding target and -1 indicates no active welding.\",\"confidence\":0.85,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\",\"&&\",\"==\",\"!=\"]}",
+            "uppaal_result": {
+              "query": "A[] not (ArmA.section == ArmB.section && ArmA.section != -1 && ArmB.section != -1)",
+              "explanation": "The property forbids any reachable scenario where both arms have the same non-negative section value, i.e., both are welding the same section at the same time. This matches 'ArmA.welding_section == ArmB.welding_section at the same time' under the model where section stores the chosen welding target and -1 indicates no active welding.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "&&",
+                "==",
+                "!="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (ArmA.section == ArmB.section && ArmA.section != -1 && ArmB.section != -1)"
+          },
+          "total_time": 25.977438926696777,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmA eventually completes its tasks",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.671074628829956,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"will\",\"must complete\",\"finish\"],\"cues\":[\"eventually\",\"ArmA\",\"tasks\",\"completes\",\"ArmA eventually completes its tasks\"],\"trigger_text\":\"ArmA eventually completes its tasks\",\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.155766010284424,
+            "tokens": 0,
+            "prompt_chars": 7196,
+            "raw_text": "{\"query\":\"A<> ArmA.Completed\",\"explanation\":\"ArmA.Completed represents the completion of ArmA's tasks (the Completed location after Welding). The UPPAAL query A<> ArmA.Completed asserts that ArmA will eventually reach this state, i.e., ArmA will eventually complete its tasks on all possible runs.\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> ArmA.Completed",
+              "explanation": "ArmA.Completed represents the completion of ArmA's tasks (the Completed location after Welding). The UPPAAL query A<> ArmA.Completed asserts that ArmA will eventually reach this state, i.e., ArmA will eventually complete its tasks on all possible runs.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmA.Completed"
+          },
+          "total_time": 14.865172624588013,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmB eventually completes its tasks",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.107323884963989,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"will\",\"must complete\",\"finish\",\"completes\",\"complete\"],\"cues\":[\"eventually\",\"must\",\"complete\",\"will\",\"after\",\"then\"],\"trigger_text\":\"ArmB eventually completes its tasks\",\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.460602521896362,
+            "tokens": 0,
+            "prompt_chars": 7197,
+            "raw_text": "{\"query\":\"A<> ArmB.Completed\",\"explanation\":\"The constraint states that ArmB must eventually finish its task by reaching the Completed location. In UPPAAL this is expressed as a liveness property that ArmB will eventually reach the Completed state, i.e., A<> ArmB.Completed.\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> ArmB.Completed",
+              "explanation": "The constraint states that ArmB must eventually finish its task by reaching the Completed location. In UPPAAL this is expressed as a liveness property that ArmB will eventually reach the Completed state, i.e., A<> ArmB.Completed.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmB.Completed"
+          },
+          "total_time": 14.60306715965271,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmA eventually reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.1441075801849365,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"will\",\"must complete\",\"finish\"],\"cues\":[\"eventually\"],\"trigger_text\":null,\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 19.895210027694702,
+            "tokens": 0,
+            "prompt_chars": 7093,
+            "raw_text": "{\"query\":\"A<> ArmA.Idle\",\"explanation\":\"ArmA will eventually reach the Idle location in its template, expressing a liveness property that ArmA completes its work and becomes idle.\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> ArmA.Idle",
+              "explanation": "ArmA will eventually reach the Idle location in its template, expressing a liveness property that ArmA completes its work and becomes idle.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmA.Idle"
+          },
+          "total_time": 24.080916166305542,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmB eventually reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.889988899230957,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"will\",\"must complete\",\"finish\"],\"cues\":[\"eventually\",\"ArmB\",\"idle\"],\"trigger_text\":\"ArmB\",\"response_text\":\"idle state\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.265557289123535,
+            "tokens": 0,
+            "prompt_chars": 7115,
+            "raw_text": "{\"query\":\"A<> ArmB.Idle\",\"explanation\":\"ArmB has a location named Idle; the constraint asks that ArmB eventually reaches the Idle state. Using the liveness query A<> ArmB.Idle expresses that ArmB can eventually reach the Idle state on some execution, which matches the 'eventually' constraint.\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\",\"ArmB.Idle\"]}",
+            "uppaal_result": {
+              "query": "A<> ArmB.Idle",
+              "explanation": "ArmB has a location named Idle; the constraint asks that ArmB eventually reaches the Idle state. Using the liveness query A<> ArmB.Idle expresses that ArmB can eventually reach the Idle state on some execution, which matches the 'eventually' constraint.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>",
+                "ArmB.Idle"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmB.Idle"
+          },
+          "total_time": 16.19187355041504,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "ArmA and ArmB never weld the same section simultaneously",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.16615104675293,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\n    \"never\",\n    \"simultaneously\"\n  ],\n  \"cues\": [\n    \"never\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.727922677993774,
+            "tokens": 0,
+            "prompt_chars": 7277,
+            "raw_text": "```json\n{\n  \"query\": \"A[] not (ArmA.Welding and ArmB.Welding and ArmA.section == ArmB.section)\",\n  \"explanation\": \"The constraint specifies a state that must never occur, which corresponds to the 'forbidden_state' pattern 'A[] not (bad_state)'. The 'bad state' is when both arms are welding simultaneously on the same section. In the model, 'ArmA is welding' is represented by the location 'ArmA.Welding', 'ArmB is welding' by 'ArmB.Welding', and them working on the same section is captured by comparing their local variables: 'ArmA.section == ArmB.section'. Combining these conditions with 'and' defines the forbidden state.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\n    \"A[]\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not (ArmA.Welding and ArmB.Welding and ArmA.section == ArmB.section)",
+              "explanation": "The constraint specifies a state that must never occur, which corresponds to the 'forbidden_state' pattern 'A[] not (bad_state)'. The 'bad state' is when both arms are welding simultaneously on the same section. In the model, 'ArmA is welding' is represented by the location 'ArmA.Welding', 'ArmB is welding' by 'ArmB.Welding', and them working on the same section is captured by comparing their local variables: 'ArmA.section == ArmB.section'. Combining these conditions with 'and' defines the forbidden state.",
+              "confidence": 1.0,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (ArmA.Welding and ArmB.Welding and ArmA.section == ArmB.section)"
+          },
+          "total_time": 16.93567132949829,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmA eventually completes its tasks",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.71814489364624,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\",\n    \"completes\"\n  ],\n  \"cues\": [\n    \"eventually\"\n  ],\n  \"trigger_text\": null,\n  \"response_text\": \"completes its tasks\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.49043321609497,
+            "tokens": 0,
+            "prompt_chars": 7037,
+            "raw_text": "```json\n{\n  \"query\": \"A<> ArmA.Completed\",\n  \"explanation\": \"The constraint requires that ArmA 'eventually completes its tasks'. This is a liveness property that maps to the `eventual_completion` pattern with the template `A<> final_state`. The operator `A<>` means 'always eventually'. In the UPPAAL model, the `ArmA` process reaches the `Completed` location when all tasks are finished (indicated by the guard `claimed_count == NUM_SECTIONS`). Therefore, `ArmA.Completed` is the state representing task completion for ArmA, and the query verifies that this state is always eventually reached.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> ArmA.Completed",
+              "explanation": "The constraint requires that ArmA 'eventually completes its tasks'. This is a liveness property that maps to the `eventual_completion` pattern with the template `A<> final_state`. The operator `A<>` means 'always eventually'. In the UPPAAL model, the `ArmA` process reaches the `Completed` location when all tasks are finished (indicated by the guard `claimed_count == NUM_SECTIONS`). Therefore, `ArmA.Completed` is the state representing task completion for ArmA, and the query verifies that this state is always eventually reached.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmA.Completed"
+          },
+          "total_time": 19.251299142837524,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmB eventually completes its tasks",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.086344480514526,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": \"eventually completes\",\n  \"cues\": [\n    \"eventually\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.29357099533081,
+            "tokens": 0,
+            "prompt_chars": 7028,
+            "raw_text": "```json\n{\n  \"query\": \"A<> ArmB.Completed\",\n  \"explanation\": \"The constraint 'ArmB eventually completes its tasks' is a liveness property, stating that a certain condition must eventually be met. The 'eventual_completion' pattern uses the UPPAAL operator 'A<>' (finally) to verify this. In the provided model, the location 'ArmB.Completed' represents the state where ArmB has finished its work, which is entered when all sections are claimed (the guard 'claimed_count == NUM_SECTIONS' is met). Therefore, the query 'A<> ArmB.Completed' correctly checks if it is always the case that ArmB will eventually reach its 'Completed' state.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> ArmB.Completed",
+              "explanation": "The constraint 'ArmB eventually completes its tasks' is a liveness property, stating that a certain condition must eventually be met. The 'eventual_completion' pattern uses the UPPAAL operator 'A<>' (finally) to verify this. In the provided model, the location 'ArmB.Completed' represents the state where ArmB has finished its work, which is entered when all sections are claimed (the guard 'claimed_count == NUM_SECTIONS' is met). Therefore, the query 'A<> ArmB.Completed' correctly checks if it is always the case that ArmB will eventually reach its 'Completed' state.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmB.Completed"
+          },
+          "total_time": 18.41937017440796,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmA eventually reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 12.118745803833008,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\",\n    \"reach\"\n  ],\n  \"cues\": [\n    \"eventually\"\n  ],\n  \"trigger_text/response_text\": null\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.847049474716187,
+            "tokens": 0,
+            "prompt_chars": 7028,
+            "raw_text": "```json\n{\n  \"query\": \"A<> ArmA.Idle\",\n  \"explanation\": \"The constraint requires that the process 'ArmA' must eventually reach its 'idle state'. The keyword 'eventually' corresponds to the UPPAAL liveness operator 'A<>' (for all paths, eventually). The model for the 'ArmA' template contains a location named 'Idle'. Therefore, the query 'A<> ArmA.Idle' checks if, from any reachable state, all possible execution paths will eventually lead to a state where 'ArmA' is in its 'Idle' location.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> ArmA.Idle",
+              "explanation": "The constraint requires that the process 'ArmA' must eventually reach its 'idle state'. The keyword 'eventually' corresponds to the UPPAAL liveness operator 'A<>' (for all paths, eventually). The model for the 'ArmA' template contains a location named 'Idle'. Therefore, the query 'A<> ArmA.Idle' checks if, from any reachable state, all possible execution paths will eventually lead to a state where 'ArmA' is in its 'Idle' location.",
+              "confidence": 1.0,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmA.Idle"
+          },
+          "total_time": 22.007975578308105,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmB eventually reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 13.065088033676147,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\"\n  ],\n  \"cues\": [\n    \"eventually\"\n  ],\n  \"trigger_text\": null,\n  \"response_text\": \"ArmB reach idle state\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.62652325630188,
+            "tokens": 0,
+            "prompt_chars": 7023,
+            "raw_text": "```json\n{\n  \"query\": \"A<> ArmB.Idle\",\n  \"explanation\": \"The constraint requires that 'ArmB eventually reach idle state'. This is a liveness property, stating that a specific state must be reached at some point in the future along all possible execution paths. The UPPAAL operator 'A<>' means 'eventually for all paths'. The state 'ArmB reach idle state' is directly represented by the location 'Idle' in the 'ArmB' template, written as 'ArmB.Idle'. Combining these gives the query A<> ArmB.Idle.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> ArmB.Idle",
+              "explanation": "The constraint requires that 'ArmB eventually reach idle state'. This is a liveness property, stating that a specific state must be reached at some point in the future along all possible execution paths. The UPPAAL operator 'A<>' means 'eventually for all paths'. The state 'ArmB reach idle state' is directly represented by the location 'Idle' in the 'ArmB' template, written as 'ArmB.Idle'. Combining these gives the query A<> ArmB.Idle.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmB.Idle"
+          },
+          "total_time": 22.729783058166504,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "ArmA and ArmB never weld the same section simultaneously",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.21965742111206,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\"],\n  \"cues\": [\"never\", \"simultaneously\"],\n  \"trigger_text\": \"ArmA and ArmB never weld the same section simultaneously\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.396886587142944,
+            "tokens": 0,
+            "prompt_chars": 7329,
+            "raw_text": "{\n  \"query\": \"A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)\",\n  \"explanation\": \"The forbidden_state pattern translates 'never ... simultaneously' directly to A[] not (bad_state). Here the bad state is both arms being in their Welding locations while sharing the same section value, matching the constraint without adding extraneous conjuncts.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\", \"not\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)",
+              "explanation": "The forbidden_state pattern translates 'never ... simultaneously' directly to A[] not (bad_state). Here the bad state is both arms being in their Welding locations while sharing the same section value, matching the constraint without adding extraneous conjuncts.",
+              "confidence": 0.8,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)"
+          },
+          "total_time": 22.653820753097534,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmA eventually completes its tasks",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.138670206069946,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\", \"tasks\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"\",\n  \"response_text\": \"completes its tasks\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.08370566368103,
+            "tokens": 0,
+            "prompt_chars": 7042,
+            "raw_text": "{\n  \"query\": \"A<> ArmA.Completed\",\n  \"explanation\": \"The eventual_completion pattern uses A<> final_state for liveness properties that must eventually occur. ArmA.Completed is the location reached exactly when claimed_count == NUM_SECTIONS (all tasks claimed), directly representing completion of tasks, matching the NL constraint and model locations.\",\n  \"confidence\": 0.75,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> ArmA.Completed",
+              "explanation": "The eventual_completion pattern uses A<> final_state for liveness properties that must eventually occur. ArmA.Completed is the location reached exactly when claimed_count == NUM_SECTIONS (all tasks claimed), directly representing completion of tasks, matching the NL constraint and model locations.",
+              "confidence": 0.75,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmA.Completed"
+          },
+          "total_time": 23.258159637451172,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmB eventually completes its tasks",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.399260520935059,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\", \"complete\"],\n  \"cues\": [\"eventually\"]\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.247704029083252,
+            "tokens": 0,
+            "prompt_chars": 7086,
+            "raw_text": "{\n  \"query\": \"A<> ArmB.Completed\",\n  \"explanation\": \"The eventual_completion pattern for the constraint 'ArmB eventually completes its tasks' maps to the template A<> final_state. The Completed location in the ArmB template is the model's representation of task completion, so A<> ArmB.Completed ensures this state is eventually reached on all paths.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> ArmB.Completed",
+              "explanation": "The eventual_completion pattern for the constraint 'ArmB eventually completes its tasks' maps to the template A<> final_state. The Completed location in the ArmB template is the model's representation of task completion, so A<> ArmB.Completed ensures this state is eventually reached on all paths.",
+              "confidence": 0.8,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmB.Completed"
+          },
+          "total_time": 16.685377836227417,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmA eventually reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 12.881715536117554,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\"],\n  \"cues\": [\"eventually\"]\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.433951616287231,
+            "tokens": 0,
+            "prompt_chars": 7006,
+            "raw_text": "{\n  \"query\": \"A<> ArmA.Idle\",\n  \"explanation\": \"The eventual_completion pattern maps directly to A<> final_state per the template and decision rules for liveness with 'eventually'. This uses A<> to assert ArmA must reach its Idle location (the model location representing the idle state), matching the constraint without adding extra conjuncts.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> ArmA.Idle",
+              "explanation": "The eventual_completion pattern maps directly to A<> final_state per the template and decision rules for liveness with 'eventually'. This uses A<> to assert ArmA must reach its Idle location (the model location representing the idle state), matching the constraint without adding extra conjuncts.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmA.Idle"
+          },
+          "total_time": 22.3544864654541,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmB eventually reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 15.291346073150635,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\"],\n  \"cues\": [\"eventually\"]\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.349392890930176,
+            "tokens": 0,
+            "prompt_chars": 7006,
+            "raw_text": "{\n  \"query\": \"A<> ArmB.Idle\",\n  \"explanation\": \"The eventual_completion pattern for the constraint 'ArmB eventually reach idle state' directly maps to the liveness query A<> final_state per the template and decision rules (keywords: eventually). The model's ArmB template has a named Idle location representing the target idle state, so A<> ArmB.Idle asserts that ArmB must eventually reach it on all paths.\",\n  \"confidence\": 85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> ArmB.Idle",
+              "explanation": "The eventual_completion pattern for the constraint 'ArmB eventually reach idle state' directly maps to the liveness query A<> final_state per the template and decision rules (keywords: eventually). The model's ArmB template has a named Idle location representing the target idle state, so A<> ArmB.Idle asserts that ArmB must eventually reach it on all paths.",
+              "confidence": 85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmB.Idle"
+          },
+          "total_time": 22.682002544403076,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "ArmA and ArmB never weld the same section simultaneously",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 18.1849262714386,
+            "tokens": 2326,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\n    \"never\",\n    \"simultaneously\",\n    \"same section\",\n    \"weld\"\n  ],\n  \"cues\": [\n    \"never\",\n    \"simultaneously\",\n    \"same section\",\n    \"weld\"\n  ],\n  \"trigger_text\": \"ArmA and ArmB weld the same section simultaneously\",\n  \"response_text\": \"never\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 28.85524272918701,
+            "tokens": 2944,
+            "prompt_chars": 7390,
+            "raw_text": "{\n  \"query\": \"A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)\",\n  \"explanation\": \"The forbidden state is both arms being in their Welding location at the same time while their local section variables are equal. The A[] not query checks that this state is never reachable.\",\n  \"confidence\": 0.98,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\n    \"A[]\",\n    \"not\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)",
+              "explanation": "The forbidden state is both arms being in their Welding location at the same time while their local section variables are equal. The A[] not query checks that this state is never reachable.",
+              "confidence": 0.98,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)"
+          },
+          "total_time": 47.0804603099823,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmA eventually completes its tasks",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 15.303548812866211,
+            "tokens": 2253,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\", \"tasks\"],\n  \"cues\": [\"eventually\", \"completes\"],\n  \"trigger_text\": \"ArmA eventually completes its tasks\",\n  \"response_text\": \"ArmA completes its tasks\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 48.96563696861267,
+            "tokens": 3315,
+            "prompt_chars": 7095,
+            "raw_text": "{\n  \"query\": \"A<> ArmA.Completed\",\n  \"explanation\": \"The constraint says ArmA must eventually complete its tasks. In the model, the location that best represents ArmA having completed its tasks is ArmA.Completed, so the eventual completion property is expressed as the universal liveness query A<> ArmA.Completed.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A<> ArmA.Completed",
+              "explanation": "The constraint says ArmA must eventually complete its tasks. In the model, the location that best represents ArmA having completed its tasks is ArmA.Completed, so the eventual completion property is expressed as the universal liveness query A<> ArmA.Completed.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmA.Completed"
+          },
+          "total_time": 64.3117790222168,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmB eventually completes its tasks",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 18.38982057571411,
+            "tokens": 2325,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\", \"tasks\"],\n  \"cues\": [\"eventually\", \"completes\"],\n  \"response_text\": \"ArmB completes its tasks\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 42.79453468322754,
+            "tokens": 3164,
+            "prompt_chars": 7064,
+            "raw_text": "{\n  \"query\": \"A<> ArmB.Completed\",\n  \"explanation\": \"The constraint requires that ArmB eventually reaches a completion state. In the model, the location named Completed in the ArmB template best represents ArmB having completed its tasks, so the liveness property is expressed as A<> ArmB.Completed.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> ArmB.Completed",
+              "explanation": "The constraint requires that ArmB eventually reaches a completion state. In the model, the location named Completed in the ArmB template best represents ArmB having completed its tasks, so the liveness property is expressed as A<> ArmB.Completed.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmB.Completed"
+          },
+          "total_time": 61.226454734802246,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmA eventually reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 12.34756326675415,
+            "tokens": 2182,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"reach\", \"idle state\"],\n  \"cues\": [\"eventually\", \"reach\"],\n  \"trigger_text\": \"ArmA\",\n  \"response_text\": \"idle state\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.313865661621094,
+            "tokens": 2381,
+            "prompt_chars": 7057,
+            "raw_text": "{\n  \"query\": \"A<> ArmA.Idle\",\n  \"explanation\": \"The constraint says ArmA must eventually reach the idle state. In the model, ArmA has a named location Idle, so the eventual completion pattern is expressed as the universal liveness property A<> ArmA.Idle.\",\n  \"confidence\": 0.98,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> ArmA.Idle",
+              "explanation": "The constraint says ArmA must eventually reach the idle state. In the model, ArmA has a named location Idle, so the eventual completion pattern is expressed as the universal liveness property A<> ArmA.Idle.",
+              "confidence": 0.98,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmA.Idle"
+          },
+          "total_time": 21.705819845199585,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmB eventually reach idle state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 19.10156273841858,
+            "tokens": 2341,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"reach\", \"idle state\"],\n  \"cues\": [\"eventually\", \"reach\"],\n  \"trigger_text\": \"ArmB eventually reach idle state\",\n  \"response_text\": \"idle state\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.498288631439209,
+            "tokens": 2415,
+            "prompt_chars": 7085,
+            "raw_text": "{\n  \"query\": \"A<> ArmB.Idle\",\n  \"explanation\": \"The constraint says ArmB must eventually reach the idle state. In the model, ArmB has a named location Idle, so the liveness property is expressed as A<> ArmB.Idle.\",\n  \"confidence\": 0.98,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> ArmB.Idle",
+              "explanation": "The constraint says ArmB must eventually reach the idle state. In the model, ArmB has a named location Idle, so the liveness property is expressed as A<> ArmB.Idle.",
+              "confidence": 0.98,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> ArmB.Idle"
+          },
+          "total_time": 29.642277002334595,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

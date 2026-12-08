@@ -1,0 +1,699 @@
+{
+  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
+  "evaluation_date": "2026-11-26T09:14:37+00:00",
+  "scenario_id": "scenario_006",
+  "constraints": [
+    "SprayDrone stops spraying when wind speed exceeds 25 km/h",
+    "SoilRover reports humidity every 10 minutes",
+    "SprayDrone pauses spraying if humidity below 20%"
+  ],
+  "gold_properties": [
+    {
+      "index": 0,
+      "text": "A[] not (wind_speed > MAX_WIND && SprayDrone.Spraying)"
+    },
+    {
+      "index": 1,
+      "text": "A[] SoilRover.t <= REPORT_PERIOD"
+    },
+    {
+      "index": 2,
+      "text": "A[] not (humidity < MIN_HUMIDITY && SprayDrone.Spraying)"
+    }
+  ],
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SprayDrone.Spraying imply wind_speed <= MAX_WIND)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.t <= REPORT_PERIOD imply SoilRover.t >= 0) and A<> (SoilRover.t == REPORT_PERIOD)",
+          "syntax_status": "syntax",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (SprayDrone.Spraying imply humidity >= MIN_HUMIDITY)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "wind_high --> A[] (SprayDrone.Spraying imply false)",
+          "syntax_status": "syntax",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        },
+        {
+          "index": 1,
+          "text": "A<> SoilRover.Monitoring",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property A<> SoilRover.Monitoring only says the rover's single location is eventually reached, which holds trivially. It does not bound the clock t by REPORT_PERIOD as gold [1] does, and it uses a different operator (A<> instead of A[])."
+          }
+        },
+        {
+          "index": 2,
+          "text": "humidity_low --> A[] (SprayDrone.Spraying imply false)",
+          "syntax_status": "syntax",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (Environment.Windy imply SprayDrone.Paused)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property requires the drone to be in Paused whenever the environment is Windy. That is much stronger than gold [0], which only forbids Spraying while wind exceeds the limit. The drone can be Idle or Done while Windy, which the generated property rules out."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] ((humidity < MIN_HUMIDITY and SprayDrone.Spraying) imply false)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        1,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "(SprayDrone.Spraying && wind_speed > MAX_WIND) --> SprayDrone.Paused",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (liveness) requirement that spraying under high wind eventually leads to Paused. Gold [0] is a safety invariant that Spraying never holds while wind exceeds the limit, so the operator and the requirement both differ."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A<> (SoilRover.t == 0)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a liveness claim (A<>) that the rover clock is eventually reset to 0. Gold [1] is a safety invariant (A[]) bounding SoilRover.t by REPORT_PERIOD, which is a different operator and a different requirement."
+          }
+        },
+        {
+          "index": 2,
+          "text": "(SprayDrone.Spraying && humidity < MIN_HUMIDITY) --> SprayDrone.Paused",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (response) property, which allows the low-humidity-while-spraying state to occur as long as Paused follows eventually. Gold [2] is an A[] safety invariant forbidding that state outright, so the operators and meanings differ."
+          }
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SprayDrone.Spraying imply wind_speed <= MAX_WIND)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.Monitoring imply t <= REPORT_PERIOD)",
+          "syntax_status": "grounding",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        },
+        {
+          "index": 2,
+          "text": "(SprayDrone.Spraying && humidity < MIN_HUMIDITY) --> SprayDrone.Paused",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (response) property, which allows the low-humidity-while-spraying state to occur as long as Paused follows eventually. Gold [2] is an A[] safety invariant forbidding that state outright, so the operators and meanings differ."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SprayDrone.Spraying imply wind_speed <= MAX_WIND)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (SprayDrone.Spraying imply humidity >= MIN_HUMIDITY)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SprayDrone.Spraying imply wind_speed <= MAX_WIND)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "SoilRover.t >= REPORT_PERIOD --> SoilRover.t == 0",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to liveness property (t reaching the period leads to a reset), whereas gold [1] is an A[] safety invariant bounding t by REPORT_PERIOD. They use different operators and express different requirements."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (SprayDrone.Spraying imply humidity >= MIN_HUMIDITY)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SprayDrone.Spraying imply wind_speed <= MAX_WIND)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.t <= REPORT_PERIOD)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (SprayDrone.Spraying imply humidity >= MIN_HUMIDITY)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SprayDrone.Spraying imply wind_speed <= MAX_WIND)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (SprayDrone.Spraying imply humidity >= MIN_HUMIDITY)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (Environment.Windy imply not SprayDrone.Spraying)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 0,
+            "confidence": "high",
+            "reason": "In this model the Environment is in Windy exactly when wind_speed has been set to a value in [26,40], i.e. wind_speed > MAX_WIND. In Calm it is always <= 25. So the generated property expresses the same invariant as gold [0]."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (humidity < MIN_HUMIDITY imply not SprayDrone.Spraying)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        1,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "wind_speed > MAX_WIND --> SprayDrone.Paused",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (-->) liveness property requiring eventual Paused after high wind. Gold [0] is a safety invariant (A[]) forbidding high wind while Spraying, so the operator and the requirement both differ."
+          }
+        },
+        {
+          "index": 1,
+          "text": "SoilRover.Monitoring and SoilRover.t == REPORT_PERIOD --> SoilRover.t == 0",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to liveness property, saying that a report (clock reset) eventually follows once t reaches the period. Gold [1] is an A[] safety invariant bounding t by REPORT_PERIOD, so the operators and meanings differ."
+          }
+        },
+        {
+          "index": 2,
+          "text": "humidity < MIN_HUMIDITY --> SprayDrone.Paused",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to liveness property: whenever humidity drops below the minimum, the drone eventually reaches Paused. Gold [2] is an A[] safety invariant forbidding Spraying while humidity is low, so the operator and meaning differ."
+          }
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (wind_speed > MAX_WIND imply not SprayDrone.Spraying)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "SoilRover.t >= REPORT_PERIOD --> SoilRover.t == 0",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to liveness property (t reaching the period leads to a reset), whereas gold [1] is an A[] safety invariant bounding t by REPORT_PERIOD. They use different operators and express different requirements."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (SprayDrone.Spraying imply humidity >= MIN_HUMIDITY)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    }
+  ]
+}

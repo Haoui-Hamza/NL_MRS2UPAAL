@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: kg, meters, speed in cm/s (30 = 0.3 m/s), time in seconds
+const int NUM_ORDERS = 2;
+const int MAX_PAYLOAD = 10;
+const int SAFE_HUMAN_DISTANCE = 2;
+const int REDUCED_SPEED = 30;
+const int NORMAL_SPEED = 100;
+const int HELP_TIMEOUT = 10;
+const int MAX_HUMAN_EVENTS = 2;
+
+int human_distance = 5;
+int speed = NORMAL_SPEED;    // PickerBot base speed, set by its safety layer
+
+broadcast chan human_near, human_far;</declaration>
+	<template>
+		<name>PickerBot</name>
+		<declaration>clock x, blocked_time;
+int orders_done = 0;
+int item_weight = 0;
+bool item_verified = false;
+bool obstacle_seen = false;</declaration>
+		<location id="id0" x="0" y="-245">
+			<name x="-10" y="-279">NavigatingToShelf</name>
+			<label kind="invariant" x="-10" y="-228">x &lt;= 20</label>
+		</location>
+		<location id="id1" x="133" y="-206">
+			<name x="123" y="-240">Blocked</name>
+			<label kind="invariant" x="123" y="-189">blocked_time &lt;= HELP_TIMEOUT</label>
+		</location>
+		<location id="id2" x="223" y="-102">
+			<name x="213" y="-136">RequestingAssistance</name>
+			<label kind="invariant" x="213" y="-85">x &lt;= 10</label>
+		</location>
+		<location id="id3" x="243" y="35">
+			<name x="233" y="1">ScanningQR</name>
+			<label kind="invariant" x="233" y="52">x &lt;= 3</label>
+		</location>
+		<location id="id4" x="185" y="161">
+			<name x="175" y="127">Grasping</name>
+			<label kind="invariant" x="175" y="178">x &lt;= 5</label>
+		</location>
+		<location id="id5" x="69" y="235">
+			<name x="59" y="201">Transporting</name>
+			<label kind="invariant" x="59" y="252">x &lt;= 15</label>
+		</location>
+		<location id="id6" x="-69" y="235">
+			<name x="-79" y="201">Aborting</name>
+			<label kind="invariant" x="-79" y="252">x &lt;= 2</label>
+		</location>
+		<location id="id7" x="-185" y="161">
+			<name x="-195" y="127">NotifyingSupervisor</name>
+			<label kind="invariant" x="-195" y="178">x &lt;= 2</label>
+		</location>
+		<location id="id8" x="-243" y="35">
+			<name x="-253" y="1">OrderFinished</name>
+			<committed/>
+		</location>
+		<location id="id9" x="-223" y="-102">
+			<name x="-233" y="-136">AllOrdersDone</name>
+			<label kind="invariant" x="-233" y="-85">x &lt;= 2</label>
+		</location>
+		<location id="id10" x="-133" y="-206">
+			<name x="-143" y="-240">ReportSent</name>
+		</location>
+		<init ref="id0"/>
+		<transition id="id11">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="guard" x="72" y="-226">!obstacle_seen</label>
+			<label kind="assignment" x="72" y="-209">obstacle_seen = true, blocked_time = 0</label>
+		</transition>
+		<transition id="id12">
+			<source ref="id1"/>
+			<target ref="id0"/>
+			<label kind="guard" x="72" y="-226">blocked_time &gt;= 1</label>
+			<label kind="assignment" x="72" y="-209">x = 0</label>
+		</transition>
+		<transition id="id13">
+			<source ref="id1"/>
+			<target ref="id2"/>
+			<label kind="guard" x="184" y="-154">blocked_time &gt;= HELP_TIMEOUT</label>
+			<label kind="assignment" x="184" y="-137">x = 0</label>
+		</transition>
+		<transition id="id14">
+			<source ref="id2"/>
+			<target ref="id0"/>
+			<label kind="guard" x="117" y="-174">x &gt;= 2</label>
+			<label kind="assignment" x="117" y="-157">x = 0</label>
+		</transition>
+		<transition id="id15">
+			<source ref="id0"/>
+			<target ref="id3"/>
+			<label kind="guard" x="127" y="-105">x &gt;= 5</label>
+			<label kind="assignment" x="127" y="-88">x = 0</label>
+		</transition>
+		<transition id="id16">
+			<source ref="id3"/>
+			<target ref="id4"/>
+			<label kind="guard" x="220" y="98">x &gt;= 1</label>
+			<label kind="assignment" x="220" y="115">item_verified = true, x = 0</label>
+		</transition>
+		<transition id="id17">
+			<source ref="id4"/>
+			<target ref="id5"/>
+			<label kind="select" x="133" y="198">w : int[1, 15]</label>
+			<label kind="guard" x="133" y="215">x &gt;= 2 &amp;&amp; w &lt;= MAX_PAYLOAD</label>
+			<label kind="assignment" x="133" y="232">item_weight = w, x = 0</label>
+		</transition>
+		<transition id="id18">
+			<source ref="id4"/>
+			<target ref="id6"/>
+			<label kind="select" x="64" y="198">w : int[1, 15]</label>
+			<label kind="guard" x="64" y="215">x &gt;= 2 &amp;&amp; w &gt; MAX_PAYLOAD</label>
+			<label kind="assignment" x="64" y="232">item_weight = w, x = 0</label>
+		</transition>
+		<transition id="id19">
+			<source ref="id6"/>
+			<target ref="id7"/>
+			<label kind="guard" x="-121" y="198">x &gt;= 1</label>
+			<label kind="assignment" x="-121" y="215">x = 0</label>
+		</transition>
+		<transition id="id20">
+			<source ref="id7"/>
+			<target ref="id8"/>
+			<label kind="guard" x="-208" y="98">x &gt;= 1</label>
+			<label kind="assignment" x="-208" y="115">item_weight = 0</label>
+		</transition>
+		<transition id="id21">
+			<source ref="id5"/>
+			<target ref="id8"/>
+			<label kind="guard" x="-81" y="135">x &gt;= 5</label>
+		</transition>
+		<transition id="id22">
+			<source ref="id8"/>
+			<target ref="id0"/>
+			<label kind="guard" x="-116" y="-105">orders_done + 1 &lt; NUM_ORDERS</label>
+			<label kind="assignment" x="-116" y="-88">orders_done++, item_weight = 0, item_verified = false, obstacle_seen = false, x = 0</label>
+		</transition>
+		<transition id="id23">
+			<source ref="id8"/>
+			<target ref="id9"/>
+			<label kind="guard" x="-227" y="-34">orders_done + 1 == NUM_ORDERS</label>
+			<label kind="assignment" x="-227" y="-17">orders_done++, item_weight = 0, item_verified = false, x = 0</label>
+		</transition>
+		<transition id="id24">
+			<source ref="id9"/>
+			<target ref="id10"/>
+			<label kind="guard" x="-172" y="-154">x &gt;= 1</label>
+		</transition>
+	</template>
+	<template>
+		<name>HumanDetector</name>
+		<declaration>clock t;
+int events = 0;</declaration>
+		<location id="id25" x="0" y="-120">
+			<name x="-10" y="-154">Clear</name>
+		</location>
+		<location id="id26" x="0" y="120">
+			<name x="-10" y="86">HumanNear</name>
+			<label kind="invariant" x="-10" y="137">t &lt;= 5</label>
+		</location>
+		<init ref="id25"/>
+		<transition id="id27">
+			<source ref="id25"/>
+			<target ref="id26"/>
+			<label kind="select" x="6" y="0">d : int[0, 1]</label>
+			<label kind="guard" x="6" y="17">t &gt;= 1 &amp;&amp; events &lt; MAX_HUMAN_EVENTS</label>
+			<label kind="synchronisation" x="6" y="34">human_near!</label>
+			<label kind="assignment" x="6" y="51">human_distance = d, speed = REDUCED_SPEED, events++, t = 0</label>
+		</transition>
+		<transition id="id28">
+			<source ref="id26"/>
+			<target ref="id25"/>
+			<label kind="guard" x="6" y="0">t &gt;= 1</label>
+			<label kind="synchronisation" x="6" y="17">human_far!</label>
+			<label kind="assignment" x="6" y="34">human_distance = 5, speed = NORMAL_SPEED, t = 0</label>
+		</transition>
+	</template>
+	<system>system PickerBot, HumanDetector;</system>
+	<queries>
+		<option key="--diagnostic" value="0"/>
+		<query>
+			<formula>A[] PickerBot.Grasping imply PickerBot.item_verified</formula>
+			<comment>PickerBot verifies item via QR before grasping</comment>
+		</query>
+		<query>
+			<formula>A[] PickerBot.Transporting imply PickerBot.item_weight &lt;= MAX_PAYLOAD</formula>
+			<comment>PickerBot aborts pick  when load exceeds limit</comment>
+		</query>
+		<query>
+			<formula>PickerBot.item_weight &gt; MAX_PAYLOAD --&gt; PickerBot.NotifyingSupervisor</formula>
+			<comment>when load exceeds limit PickerBot notifies supervisor</comment>
+		</query>
+		<query>
+			<formula>A[] human_distance &lt; SAFE_HUMAN_DISTANCE imply speed &lt;= REDUCED_SPEED</formula>
+			<comment>PickerBot reduces speed to 0.3 m/s when human &lt; 2 m</comment>
+		</query>
+		<query>
+			<formula>A[] PickerBot.Blocked imply PickerBot.blocked_time &lt;= HELP_TIMEOUT</formula>
+			<comment>PickerBot requests help if obstacle persists &gt; 10 s</comment>
+		</query>
+		<query>
+			<formula>A&lt;&gt; PickerBot.AllOrdersDone</formula>
+			<comment>Eventually all orders completed</comment>
+		</query>
+		<query>
+			<formula>A&lt;&gt; PickerBot.ReportSent</formula>
+			<comment>Eventually all orders reported</comment>
+		</query>
+	</queries>
+</nta>

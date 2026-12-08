@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Place global declarations here.
+broadcast chan start_mission;
+
+chan scan_complete, agv_loaded, tapis_arrived, placement_complete;
+
+
+// Timing clocks
+clock global_time;
+
+// Status flags for verification
+bool mission_complete = false;
+
+</declaration>
+	<template>
+		<name>Controller</name>
+		<location id="id0" x="-1020" y="-306">
+			<name x="-1030" y="-340">start</name>
+		</location>
+		<location id="id1" x="-748" y="-306">
+			<name x="-758" y="-340">Running</name>
+		</location>
+		<location id="id2" x="-892" y="-187">
+			<name x="-935" y="-161">Complete</name>
+		</location>
+		<init ref="id0" />
+		<transition id="id3">
+			<source ref="id1" />
+			<target ref="id2" />
+			<label kind="synchronisation" x="-824" y="-238">placement_complete?</label>
+			<label kind="assignment" x="-824" y="-221">mission_complete = true</label>
+		</transition>
+		<transition id="id4">
+			<source ref="id0" />
+			<target ref="id1" />
+			<label kind="synchronisation" x="-935" y="-340">start_mission!</label>
+		</transition>
+	</template>
+	<template>
+		<name>RobotArm</name>
+		<declaration>clock work_time;</declaration>
+		<location id="id5" x="-1020" y="-280">
+			<name x="-1030" y="-314">Idle</name>
+		</location>
+		<location id="id6" x="-714" y="-280">
+			<name x="-724" y="-314">WaitingForConveyor</name>
+		</location>
+		<location id="id7" x="-433" y="-280">
+			<name x="-443" y="-314">Moving</name>
+			<label kind="invariant" x="-443" y="-263">work_time &lt;= 10</label>
+		</location>
+		<location id="id8" x="-586" y="-93">
+			<name x="-552" y="-110">Placing</name>
+			<label kind="invariant" x="-596" y="-76">work_time &lt;= 8</label>
+		</location>
+		<location id="id9" x="-916" y="-93">
+			<name x="-926" y="-127">Done</name>
+		</location>
+		<init ref="id5" />
+		<transition id="id10">
+			<source ref="id8" />
+			<target ref="id9" />
+			<label kind="guard" x="-841" y="-76">work_time &gt;= 6</label>
+			<label kind="synchronisation" x="-858" y="-51">placement_complete!</label>
+		</transition>
+		<transition id="id11">
+			<source ref="id7" />
+			<target ref="id8" />
+			<label kind="guard" x="-459" y="-204">work_time &gt;= 5</label>
+			<label kind="assignment" x="-467" y="-178">work_time = 0</label>
+		</transition>
+		<transition id="id12">
+			<source ref="id6" />
+			<target ref="id7" />
+			<label kind="synchronisation" x="-663" y="-263">tapis_arrived?</label>
+			<label kind="assignment" x="-663" y="-238">work_time = 0</label>
+		</transition>
+		<transition id="id13">
+			<source ref="id5" />
+			<target ref="id6" />
+			<label kind="synchronisation" x="-943" y="-306">start_mission?</label>
+		</transition>
+	</template>
+	<template>
+		<name>Conveyor</name>
+		<declaration>clock work_time;</declaration>
+		<location id="id14" x="-841" y="-229">
+			<name x="-851" y="-263">Idle</name>
+		</location>
+		<location id="id15" x="-484" y="-229">
+			<name x="-494" y="-263">WaitingForAGV</name>
+		</location>
+		<location id="id16" x="-603" y="-110">
+			<name x="-561" y="-127">Moving</name>
+			<label kind="invariant" x="-613" y="-93">work_time &lt;= 20</label>
+		</location>
+		<location id="id17" x="-848" y="-110">
+			<name x="-943" y="-119">Arrived</name>
+		</location>
+		<init ref="id14" />
+		<transition id="id18">
+			<source ref="id16" />
+			<target ref="id17" />
+			<label kind="guard" x="-765" y="-161">work_time &gt;= 2</label>
+			<label kind="synchronisation" x="-782" y="-136">tapis_arrived!</label>
+		</transition>
+		<transition id="id19">
+			<source ref="id15" />
+			<target ref="id16" />
+			<label kind="synchronisation" x="-518" y="-187">agv_loaded?</label>
+			<label kind="assignment" x="-518" y="-170">work_time=0</label>
+		</transition>
+		<transition id="id20">
+			<source ref="id14" />
+			<target ref="id15" />
+			<label kind="synchronisation" x="-739" y="-255">start_mission?</label>
+			<label kind="assignment" x="-739" y="-280">work_time = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name x="5" y="5">Camera</name>
+		<declaration>// Place local declarations here.
+clock work_time;</declaration>
+		<location id="id21" x="-714" y="-323">
+			<name x="-724" y="-357">Idle</name>
+		</location>
+		<location id="id22" x="-314" y="-323">
+			<name x="-324" y="-357">Scanning</name>
+			<label kind="invariant" x="-324" y="-306">work_time &lt;= 10</label>
+		</location>
+		<location id="id23" x="-510" y="-170">
+			<name x="-484" y="-144">Scanned</name>
+		</location>
+		<init ref="id21" />
+		<transition id="id24">
+			<source ref="id22" />
+			<target ref="id23" />
+			<label kind="guard" x="-408" y="-238">work_time &gt;= 1</label>
+			<label kind="synchronisation" x="-408" y="-212">scan_complete!</label>
+		</transition>
+		<transition id="id25">
+			<source ref="id21" />
+			<target ref="id22" />
+			<label kind="synchronisation" x="-595" y="-348">start_mission?</label>
+			<label kind="assignment" x="-595" y="-374">work_time = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>Agv</name>
+		<declaration>clock work_time;
+</declaration>
+		<location id="id26" x="-739" y="-204">
+			<name x="-749" y="-238">Idle</name>
+		</location>
+		<location id="id27" x="-374" y="-212">
+			<name x="-384" y="-246">WaitingForScan</name>
+		</location>
+		<location id="id28" x="-85" y="-212">
+			<name x="-95" y="-246">Moving</name>
+			<label kind="invariant" x="-59" y="-280">work_time &lt;= 10</label>
+		</location>
+		<location id="id29" x="-161" y="-17">
+			<name x="-127" y="-42">PickingUp</name>
+		</location>
+		<location id="id30" x="-602" y="-42">
+			<name x="-610" y="-17">Loaded</name>
+		</location>
+		<init ref="id26" />
+		<transition id="id31">
+			<source ref="id29" />
+			<target ref="id30" />
+			<label kind="guard" x="-425" y="-110">work_time &gt;= 5</label>
+			<label kind="synchronisation" x="-399" y="-85">agv_loaded!</label>
+			<label kind="assignment" x="-408" y="-59">work_time = 0</label>
+		</transition>
+		<transition id="id32">
+			<source ref="id28" />
+			<target ref="id29" />
+			<label kind="guard" x="-68" y="-153">work_time &gt;= 3</label>
+			<label kind="assignment" x="-68" y="-136">work_time = 0</label>
+		</transition>
+		<transition id="id33">
+			<source ref="id27" />
+			<target ref="id28" />
+			<label kind="synchronisation" x="-255" y="-255">scan_complete?</label>
+			<label kind="assignment" x="-246" y="-238">work_time = 0</label>
+		</transition>
+		<transition id="id34">
+			<source ref="id26" />
+			<target ref="id27" />
+			<label kind="synchronisation" x="-637" y="-238">start_mission?</label>
+			<label kind="assignment" x="-637" y="-263">work_time =0</label>
+		</transition>
+	</template>
+	<system>
+// List one or more processes to be composed into a system.
+system Camera, Agv, Conveyor, RobotArm, Controller;
+</system>
+	</nta>

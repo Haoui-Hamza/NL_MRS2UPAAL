@@ -1,0 +1,190 @@
+{
+  "id": "scenario_033",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A[] (InspectDrone.Inspecting imply InspectDrone.section_time <= MAX_SECTION_TIME)",
+        "A[] (InspectDrone.temperature > MAX_TEMP imply InspectDrone.ThermalProtection)",
+        "A[] (InspectDrone.temperature > MAX_TEMP imply InspectDrone.sections_done > 0)",
+        "InspectDrone.localization_lost --> InspectDrone.Mapping",
+        "A[] (InspectDrone.sections_done == NUM_SECTIONS imply InspectDrone.Landing or InspectDrone.LandedAtDock or InspectDrone.LogsUploaded)",
+        "A[] (InspectDrone.LogsUploaded imply InspectDrone.LandedAtDock)",
+        "E<> InspectDrone.LandedAtDock"
+      ],
+      "timing": 3.7785568237304688,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "A[] (InspectDrone.Inspecting imply section_time <= MAX_SECTION_TIME)",
+        "temperature > MAX_TEMP --> InspectDrone.ThermalProtection",
+        "InspectDrone.ThermalProtection --> InspectDrone.Transit",
+        "localization_lost --> InspectDrone.Mapping",
+        "sections_done == NUM_SECTIONS --> InspectDrone.Landing",
+        "InspectDrone.LandedAtDock --> InspectDrone.LogsUploaded",
+        "E<> InspectDrone.LogsUploaded"
+      ],
+      "timing": 2.05107045173645,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A[] (InspectDrone.Inspecting imply InspectDrone.section_time <= MAX_SECTION_TIME)",
+        "A[] (InspectDrone.temperature > MAX_TEMP imply InspectDrone.ThermalProtection)",
+        "A[] ((InspectDrone.temperature > MAX_TEMP && InspectDrone.sections_done < NUM_SECTIONS) imply InspectDrone.ThermalProtection)",
+        "InspectDrone.localization_lost --> InspectDrone.Mapping",
+        "(InspectDrone.sections_done == NUM_SECTIONS) --> InspectDrone.Landing",
+        "InspectDrone.LandedAtDock --> InspectDrone.LogsUploaded",
+        "E<> InspectDrone.LandedAtDock"
+      ],
+      "timing": 2.4320600032806396,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "A[] (InspectDrone.Inspecting imply InspectDrone.section_time <= MAX_SECTION_TIME)",
+        "InspectDrone.temperature > MAX_TEMP --> InspectDrone.ThermalProtection",
+        "A[] (InspectDrone.Inspecting imply InspectDrone.temperature <= MAX_TEMP)",
+        "InspectDrone.localization_lost --> InspectDrone.Mapping",
+        "InspectDrone.sections_done == NUM_SECTIONS --> InspectDrone.Landing",
+        "InspectDrone.Landing --> InspectDrone.LogsUploaded",
+        "E<> InspectDrone.LandedAtDock"
+      ],
+      "timing": 20.396092653274536,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "A[] (InspectDrone.Inspecting imply section_time <= MAX_SECTION_TIME)",
+        "InspectDrone.temperature > 60 --> InspectDrone.ThermalProtection",
+        "A[] (InspectDrone.Inspecting imply temperature <= MAX_TEMP)",
+        "InspectDrone.localization_lost --> InspectDrone.Mapping",
+        "A[] (InspectDrone.sections_done == NUM_SECTIONS imply InspectDrone.Landing)",
+        "InspectDrone.Landing --> InspectDrone.LogsUploaded",
+        "E<> InspectDrone.LandedAtDock"
+      ],
+      "timing": 60.50634503364563,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "A[] (InspectDrone.Inspecting imply section_time <= MAX_SECTION_TIME)",
+        "A[] (temperature > MAX_TEMP imply InspectDrone.ThermalProtection)",
+        "A[] (InspectDrone.ThermalProtection imply temperature > MAX_TEMP)",
+        "A[] (localization_lost imply InspectDrone.Mapping)",
+        "InspectDrone.LogsUploaded --> InspectDrone.LandedAtDock",
+        "InspectDrone.LandedAtDock --> InspectDrone.LogsUploaded",
+        "E<> InspectDrone.LandedAtDock"
+      ],
+      "timing": 1.8377575874328613,
+      "tokens": 2679
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "A[] (InspectDrone.Inspecting imply InspectDrone.section_time <= MAX_SECTION_TIME)",
+        "A[] (InspectDrone.temperature > MAX_TEMP imply InspectDrone.ThermalProtection)",
+        "A[] (InspectDrone.Inspecting imply InspectDrone.temperature <= MAX_TEMP)",
+        "A[] (InspectDrone.localization_lost imply InspectDrone.Mapping)",
+        "InspectDrone.Landing --> InspectDrone.LandedAtDock",
+        "InspectDrone.LandedAtDock --> InspectDrone.LogsUploaded",
+        "E<> InspectDrone.LandedAtDock"
+      ],
+      "timing": 79.68001556396484,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "A[] (InspectDrone.Inspecting imply InspectDrone.section_time <= MAX_SECTION_TIME)",
+        "InspectDrone.temperature > MAX_TEMP --> InspectDrone.ThermalProtection",
+        "A[] (InspectDrone.temperature > MAX_TEMP imply !InspectDrone.Inspecting)",
+        "InspectDrone.localization_lost --> InspectDrone.Mapping",
+        "(InspectDrone.sections_done == NUM_SECTIONS && !InspectDrone.LogsUploaded) --> InspectDrone.LandedAtDock",
+        "InspectDrone.LandedAtDock --> InspectDrone.LogsUploaded",
+        "E<> InspectDrone.LandedAtDock"
+      ],
+      "timing": 89.92177557945251,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (InspectDrone.Inspecting imply InspectDrone.section_time <= MAX_SECTION_TIME)",
+        "A[] (InspectDrone.temperature > MAX_TEMP imply InspectDrone.ThermalProtection)",
+        "A[] (InspectDrone.ThermalProtection imply InspectDrone.temperature > MAX_TEMP)",
+        "A[] (InspectDrone.localization_lost imply InspectDrone.Mapping)",
+        "InspectDrone.sections_done == NUM_SECTIONS --> InspectDrone.LandedAtDock",
+        "InspectDrone.LandedAtDock --> InspectDrone.LogsUploaded",
+        "E<> InspectDrone.LandedAtDock"
+      ],
+      "timing": 16.710484981536865,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "A[] InspectDrone.Inspecting imply InspectDrone.section_time <= MAX_SECTION_TIME",
+        "InspectDrone.ThermalProtection imply InspectDrone.temperature > MAX_TEMP",
+        "InspectDrone.ThermalProtection imply InspectDrone.sections_done > 0",
+        "InspectDrone.Mapping imply InspectDrone.localization_lost",
+        "InspectDrone.LandedAtDock imply InspectDrone.sections_done == NUM_SECTIONS",
+        "InspectDrone.LogsUploaded imply InspectDrone.LandedAtDock",
+        "E<> InspectDrone.LandedAtDock"
+      ],
+      "timing": 5.581234693527222,
+      "tokens": 2985
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (InspectDrone.Inspecting imply InspectDrone.section_time &lt;= MAX_SECTION_TIME)",
+        "A[] (InspectDrone.temperature &gt; MAX_TEMP imply InspectDrone.ThermalProtection)",
+        "A[] (InspectDrone.temperature &gt; MAX_TEMP imply not InspectDrone.Inspecting)",
+        "A[] (InspectDrone.localization_lost imply InspectDrone.Mapping)",
+        "InspectDrone.sections_done == NUM_SECTIONS --> InspectDrone.Landing",
+        "InspectDrone.Landing --> InspectDrone.LogsUploaded",
+        "E&lt;&gt; InspectDrone.LandedAtDock"
+      ],
+      "timing": 24.07309627532959,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (InspectDrone.Inspecting imply InspectDrone.section_time <= MAX_SECTION_TIME)",
+        "(InspectDrone.temperature > MAX_TEMP) --> InspectDrone.ThermalProtection",
+        "A[] (InspectDrone.Inspecting imply InspectDrone.temperature <= MAX_TEMP)",
+        "InspectDrone.localization_lost --> InspectDrone.Mapping",
+        "(InspectDrone.sections_done == NUM_SECTIONS) --> InspectDrone.LandedAtDock",
+        "InspectDrone.LandedAtDock --> InspectDrone.LogsUploaded",
+        "A<> InspectDrone.LogsUploaded"
+      ],
+      "timing": 41.09346961975098,
+      "tokens": 0
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "id": "scenario_030",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A[] (SearchBot1.Searching imply SearchBot1.zone == -1 || SearchBot2.zone == -1 || SearchBot1.zone != SearchBot2.zone)",
+        "A[] (MedicalBot.DeliveringAid imply survivors_found >= 1)",
+        "A[] (TransportAMR.Transporting imply MedicalBot.Done)",
+        "E<> survivors_rescued == TOTAL_SURVIVORS"
+      ],
+      "timing": 2.937419891357422,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "A[] (SearchBot1.Searching imply !SearchBot2.Searching)",
+        "MedicalBot.DeliveringAid --> survivors_aided == TOTAL_SURVIVORS",
+        "MedicalBot.Done --> TransportAMR.Transporting",
+        "A<> (survivors_rescued == TOTAL_SURVIVORS)"
+      ],
+      "timing": 1.3406872749328613,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A[] forall (i:int[0, NUM_ZONES-1]) !(SearchBot1.zone == i && SearchBot2.zone == i && SearchBot1.zone != -1 && SearchBot2.zone != -1)",
+        "A[] (MedicalBot.DeliveringAid imply survivors_found > 0)",
+        "A[] (TransportAMR.Transporting imply survivors_aided == TOTAL_SURVIVORS)",
+        "A<> survivors_rescued == TOTAL_SURVIVORS"
+      ],
+      "timing": 2.721662998199463,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "A[] !(SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)",
+        "A[] (MedicalBot.DeliveringAid imply survivors_found > 0)",
+        "A[] (TransportAMR.Transporting imply MedicalBot.Done)",
+        "E<> (survivors_rescued == TOTAL_SURVIVORS)"
+      ],
+      "timing": 16.463310956954956,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "A[] ((SearchBot1.zone == -1) || (SearchBot2.zone == -1) || (SearchBot1.zone != SearchBot2.zone))",
+        "A[] (MedicalBot.DeliveringAid imply survivors_found > survivors_aided)",
+        "A[] (TransportAMR.Transporting imply MedicalBot.Done)",
+        "E<> (survivors_rescued == TOTAL_SURVIVORS)"
+      ],
+      "timing": 34.93672251701355,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "A[] (SearchBot1.zone != SearchBot2.zone)",
+        "A[] (MedicalBot.DeliveringAid imply survivors_found > 0)",
+        "A[] (TransportAMR.Transporting imply MedicalBot.Done)",
+        "E<> survivors_rescued == TOTAL_SURVIVORS"
+      ],
+      "timing": 2.1159932613372803,
+      "tokens": 3601
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "A[] (SearchBot1.Searching && SearchBot2.Searching imply SearchBot1.zone != SearchBot2.zone)",
+        "A[] (MedicalBot.DeliveringAid imply survivors_found > 0)",
+        "A[] (TransportAMR.Transporting imply MedicalBot.Done)",
+        "A<> (survivors_rescued == TOTAL_SURVIVORS)"
+      ],
+      "timing": 44.031193017959595,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "A[] ((SearchBot1.Searching && SearchBot2.Searching) imply SearchBot1.zone != SearchBot2.zone)",
+        "A[] (MedicalBot.DeliveringAid imply survivors_found >= 1)",
+        "A[] (TransportAMR.Transporting imply MedicalBot.Done)",
+        "E<> survivors_rescued == TOTAL_SURVIVORS"
+      ],
+      "timing": 29.910407066345215,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] !(SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)",
+        "A[] (MedicalBot.DeliveringAid imply survivors_found > 0)",
+        "A[] (TransportAMR.Transporting imply MedicalBot.Done)",
+        "E<> survivors_rescued == TOTAL_SURVIVORS"
+      ],
+      "timing": 11.139583110809326,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "A[] (SearchBot1.Searching and SearchBot2.Searching imply SearchBot1.zone != SearchBot2.zone)",
+        "A[] (MedicalBot.DeliveringAid imply survivors_found >= 1)",
+        "A[] (TransportAMR.Transporting imply survivors_aided == TOTAL_SURVIVORS)",
+        "E<> survivors_rescued == TOTAL_SURVIVORS"
+      ],
+      "timing": 4.180896043777466,
+      "tokens": 4020
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] ((SearchBot1.zone != -1 && SearchBot2.zone != -1) imply SearchBot1.zone != SearchBot2.zone)",
+        "A[] (MedicalBot.DeliveringAid imply survivors_found > 0)",
+        "A[] (TransportAMR.Transporting imply survivors_aided == TOTAL_SURVIVORS)",
+        "E<> (survivors_rescued == TOTAL_SURVIVORS)"
+      ],
+      "timing": 7.472820043563843,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] ((SearchBot1.Searching and SearchBot2.Searching) imply SearchBot1.zone != SearchBot2.zone)",
+        "A[] (MedicalBot.DeliveringAid imply survivors_found > 0)",
+        "A[] (TransportAMR.Transporting imply MedicalBot.Done)",
+        "E<> (survivors_rescued == TOTAL_SURVIVORS)"
+      ],
+      "timing": 23.246430158615112,
+      "tokens": 0
+    }
+  ]
+}

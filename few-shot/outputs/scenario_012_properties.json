@@ -1,0 +1,142 @@
+{
+  "id": "scenario_012",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A[] (ArmBot.WaitingVerification imply VisionBot.Verifying or VisionBot.Correcting or VisionBot.CorrectionConfirmed)",
+        "A[] (misalignment > MAX_MISALIGNMENT imply ArmBot.Halted)",
+        "ArmBot.Halted --> ArmBot.Assembling"
+      ],
+      "timing": 2.2280735969543457,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "ArmBot.step_done --> VisionBot.Verifying",
+        "A[] (ArmBot.Halted imply misalignment > MAX_MISALIGNMENT)",
+        "ArmBot.Halted --> ArmBot.Assembling"
+      ],
+      "timing": 1.1289544105529785,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+        "A[] (ArmBot.Halted imply misalignment > MAX_MISALIGNMENT)",
+        "ArmBot.Halted --> ArmBot.Assembling"
+      ],
+      "timing": 1.6939043998718262,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+        "misalignment > MAX_MISALIGNMENT --> ArmBot.Halted",
+        "(VisionBot.CorrectionConfirmed && ArmBot.steps < NUM_STEPS) --> ArmBot.Assembling"
+      ],
+      "timing": 14.936311721801758,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+        "misalignment > 2 --> ArmBot.Halted",
+        "ArmBot.Halted --> ArmBot.Assembling"
+      ],
+      "timing": 33.68304181098938,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+        "A[] (ArmBot.Halted imply misalignment > MAX_MISALIGNMENT)",
+        "VisionBot.CorrectionConfirmed --> ArmBot.Assembling"
+      ],
+      "timing": 0.914039134979248,
+      "tokens": 2555
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+        "A[] (misalignment > MAX_MISALIGNMENT imply ArmBot.Halted)",
+        "VisionBot.CorrectionConfirmed --> ArmBot.Assembling"
+      ],
+      "timing": 27.438497304916382,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+        "A[] (misalignment > MAX_MISALIGNMENT imply ArmBot.Halted)",
+        "VisionBot.CorrectionConfirmed --> ArmBot.Assembling"
+      ],
+      "timing": 25.902154445648193,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "ArmBot.WaitingVerification --> VisionBot.Verifying",
+        "A[] (misalignment > MAX_MISALIGNMENT imply ArmBot.Halted)",
+        "ArmBot.Halted --> ArmBot.Assembling"
+      ],
+      "timing": 31.45222544670105,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+        "VisionBot.Verifying --> ArmBot.Halted",
+        "VisionBot.CorrectionConfirmed --> ArmBot.Assembling"
+      ],
+      "timing": 2.038339138031006,
+      "tokens": 2832
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+        "A[] (misalignment > MAX_MISALIGNMENT imply ArmBot.Halted)",
+        "VisionBot.CorrectionConfirmed --> ArmBot.Assembling"
+      ],
+      "timing": 5.906470775604248,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "ArmBot.WaitingVerification --> VisionBot.Verifying",
+        "A[] (misalignment > MAX_MISALIGNMENT imply ArmBot.Halted)",
+        "(VisionBot.CorrectionConfirmed and ArmBot.steps < NUM_STEPS) --> ArmBot.Assembling"
+      ],
+      "timing": 36.757214307785034,
+      "tokens": 0
+    }
+  ]
+}

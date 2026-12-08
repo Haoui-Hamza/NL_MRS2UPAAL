@@ -1,0 +1,143 @@
+{
+  "id": "scenario_014",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A[] (RepairBot.Repairing imply InspectionDrone.Done or InspectionDrone.Stopped)",
+        "A[] (vibration > MAX_VIBRATION imply (not InspectionDrone.Inspecting or InspectionDrone.Stopped))",
+        "A[] (vibration > MAX_VIBRATION imply (not RepairBot.Repairing or RepairBot.Stopped))"
+      ],
+      "timing": 2.562565803527832,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "InspectionDrone.Inspecting --> InspectionDrone.Done",
+        "RepairBot.WaitingForInspection --> RepairBot.Repairing",
+        "A[] (InspectionDrone.Stopped imply vibration > MAX_VIBRATION)",
+        "A[] (RepairBot.Stopped imply vibration > MAX_VIBRATION)"
+      ],
+      "timing": 1.4274415969848633,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A[] (RepairBot.Repairing imply InspectionDrone.Done)",
+        "A[] (InspectionDrone.Stopped imply vibration &gt; MAX_VIBRATION)",
+        "A[] (RepairBot.Stopped imply vibration &gt; MAX_VIBRATION)"
+      ],
+      "timing": 1.7663538455963135,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "A[] (RepairBot.Repairing imply InspectionDrone.Done)",
+        "vibration > MAX_VIBRATION --> InspectionDrone.Stopped",
+        "vibration > MAX_VIBRATION --> RepairBot.Stopped"
+      ],
+      "timing": 9.78466796875,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "A[] (Repairing imply InspectionDrone.Done)",
+        "vibration > MAX_VIBRATION --> InspectionDrone.Stopped",
+        "vibration > MAX_VIBRATION --> RepairBot.Stopped"
+      ],
+      "timing": 33.90949058532715,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "RepairBot.WaitingForInspection --> InspectionDrone.Done",
+        "A[] (InspectionDrone.Stopped imply vibration >= MAX_VIBRATION)",
+        "A[] (RepairBot.Stopped imply vibration >= MAX_VIBRATION)"
+      ],
+      "timing": 0.9592678546905518,
+      "tokens": 2289
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "A[] (RepairBot.Repairing imply InspectionDrone.Done)",
+        "A[] (vibration > MAX_VIBRATION imply InspectionDrone.Stopped)",
+        "A[] (vibration > MAX_VIBRATION imply RepairBot.Stopped)"
+      ],
+      "timing": 45.030887603759766,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "A[] (RepairBot.Repairing imply InspectionDrone.Done)",
+        "vibration > MAX_VIBRATION --> InspectionDrone.Stopped",
+        "vibration > MAX_VIBRATION --> RepairBot.Stopped"
+      ],
+      "timing": 28.92098879814148,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (RepairBot.Repairing imply InspectionDrone.Done)",
+        "A[] (vibration > MAX_VIBRATION imply InspectionDrone.Stopped)",
+        "A[] (vibration > MAX_VIBRATION imply RepairBot.Stopped)"
+      ],
+      "timing": 20.29413342475891,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "A[] (RepairBot.Repairing imply InspectionDrone.Done)",
+        "InspectionDrone.Inspecting --> InspectionDrone.Stopped",
+        "RepairBot.Repairing --> RepairBot.Stopped"
+      ],
+      "timing": 2.346312999725342,
+      "tokens": 2534
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (RepairBot.Repairing imply InspectionDrone.Done)",
+        "vibration > MAX_VIBRATION --> InspectionDrone.Stopped",
+        "vibration > MAX_VIBRATION --> RepairBot.Stopped"
+      ],
+      "timing": 15.039893865585327,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (RepairBot.Repairing imply InspectionDrone.Done)",
+        "(vibration > MAX_VIBRATION) --> InspectionDrone.Stopped",
+        "(vibration > MAX_VIBRATION) --> RepairBot.Stopped"
+      ],
+      "timing": 14.33964991569519,
+      "tokens": 0
+    }
+  ]
+}

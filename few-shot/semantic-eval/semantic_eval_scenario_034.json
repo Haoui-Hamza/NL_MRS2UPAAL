@@ -1,0 +1,1853 @@
+{
+  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
+  "evaluation_date": "2026-11-26T09:14:45+00:00",
+  "scenario_id": "scenario_034",
+  "constraints": [
+    "PickerBot verifies item via QR before grasping",
+    "PickerBot aborts pick  when load exceeds limit",
+    "when load exceeds limit PickerBot notifies supervisor",
+    "PickerBot reduces speed to 0.3 m/s when human < 2 m",
+    "PickerBot requests help if obstacle persists > 10 s",
+    "Eventually all orders completed",
+    "Eventually all orders reported"
+  ],
+  "gold_properties": [
+    {
+      "index": 0,
+      "text": "A[] PickerBot.Grasping imply PickerBot.item_verified"
+    },
+    {
+      "index": 1,
+      "text": "A[] PickerBot.Transporting imply PickerBot.item_weight <= MAX_PAYLOAD"
+    },
+    {
+      "index": 2,
+      "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor"
+    },
+    {
+      "index": 3,
+      "text": "A[] human_distance < SAFE_HUMAN_DISTANCE imply speed <= REDUCED_SPEED"
+    },
+    {
+      "index": 4,
+      "text": "A[] PickerBot.Blocked imply PickerBot.blocked_time <= HELP_TIMEOUT"
+    },
+    {
+      "index": 5,
+      "text": "A<> PickerBot.AllOrdersDone"
+    },
+    {
+      "index": 6,
+      "text": "A<> PickerBot.ReportSent"
+    }
+  ],
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (PickerBot.Aborting imply PickerBot.item_weight > MAX_PAYLOAD)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a safety invariant saying that being in Aborting implies the weight is over the limit. Gold [1] constrains the weight during Transporting, and gold [2] is a leads-to from overweight to NotifyingSupervisor, so neither expresses this requirement."
+          }
+        },
+        {
+          "index": 2,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A[] (HumanDetector.HumanNear imply speed == REDUCED_SPEED)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 3,
+            "confidence": "low",
+            "reason": "In this model human_distance < 2 holds exactly when HumanDetector is in HumanNear, since entering it sets d∈{0,1} and leaving it resets the distance to 5. Speed only ever takes the values 30 or 100, so speed <= REDUCED_SPEED is the same as speed == REDUCED_SPEED, although syntactically the generated property is stronger."
+          }
+        },
+        {
+          "index": 4,
+          "text": "PickerBot.blocked_time >= HELP_TIMEOUT --> PickerBot.RequestingAssistance",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to liveness property: reaching the timeout forces the bot into RequestingAssistance. Gold [4] is an A[] safety invariant that bounds blocked_time while in Blocked, so the operator and the requirement differ. The generated property also fails in the model, because blocked_time keeps growing after the bot leaves Blocked."
+          }
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 5
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 6
+        }
+      ],
+      "gold_covered": [
+        0,
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (PickerBot.Transporting imply item_weight <= MAX_PAYLOAD)",
+          "syntax_status": "grounding",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        },
+        {
+          "index": 2,
+          "text": "PickerBot.Aborting --> PickerBot.NotifyingSupervisor",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 2,
+            "confidence": "low",
+            "reason": "In this model item_weight > MAX_PAYLOAD holds exactly in Aborting and NotifyingSupervisor: it is set on entering Aborting and reset when leaving NotifyingSupervisor. NotifyingSupervisor satisfies the leads-to target trivially, so gold [2] reduces to Aborting --> NotifyingSupervisor, though the state conditions are written differently."
+          }
+        },
+        {
+          "index": 3,
+          "text": "A[] (speed == REDUCED_SPEED imply human_distance < SAFE_HUMAN_DISTANCE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is the converse of gold [3]: it says reduced speed implies a nearby human, whereas the gold says a nearby human implies speed <= REDUCED_SPEED. These are different requirements, even though both may happen to hold in this model."
+          }
+        },
+        {
+          "index": 4,
+          "text": "PickerBot.Blocked && blocked_time >= HELP_TIMEOUT --> PickerBot.RequestingAssistance",
+          "syntax_status": "grounding",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.orders_done == NUM_ORDERS",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 5,
+            "confidence": "high",
+            "reason": "In the model, orders_done reaches NUM_ORDERS only on the transition into AllOrdersDone, and it never changes afterwards. So eventually reaching orders_done == NUM_ORDERS is the same as eventually reaching AllOrdersDone."
+          }
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 6
+        }
+      ],
+      "gold_covered": [
+        0,
+        6
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] ((PickerBot.item_weight > MAX_PAYLOAD) imply PickerBot.Aborting)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated invariant says excess weight implies being in Aborting. Gold [2] is a leads-to property toward NotifyingSupervisor, and gold [1] constrains the weight during Transporting; neither states this. It is also false in this model, because the excess weight persists into NotifyingSupervisor."
+          }
+        },
+        {
+          "index": 2,
+          "text": "E<> (PickerBot.item_weight > MAX_PAYLOAD and PickerBot.NotifyingSupervisor)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a reachability check (E<>) for a state where the weight exceeds the limit while the bot is in NotifyingSupervisor. Gold [2] is a leads-to property (-->) requiring that every overweight state is eventually followed by NotifyingSupervisor, so the temporal operators and meanings differ."
+          }
+        },
+        {
+          "index": 3,
+          "text": "A[] ((human_distance < SAFE_HUMAN_DISTANCE) imply speed == REDUCED_SPEED)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 3,
+            "confidence": "low",
+            "reason": "In this model `speed` only ever takes the values NORMAL_SPEED (100) and REDUCED_SPEED (30), so `speed <= REDUCED_SPEED` and `speed == REDUCED_SPEED` hold in exactly the same reachable states. Syntactically, though, `==` is a stronger condition than `<=`, which is why confidence is low."
+          }
+        },
+        {
+          "index": 4,
+          "text": "A[] ((PickerBot.Blocked and PickerBot.blocked_time >= HELP_TIMEOUT) imply PickerBot.RequestingAssistance)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "stronger",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property's antecedent requires being in Blocked, while its consequent requires being in RequestingAssistance, and these are mutually exclusive locations. It is violated whenever Blocked is reached with blocked_time == HELP_TIMEOUT (the invariant allows this), so it expresses a different requirement from gold [4], which bounds blocked_time in Blocked."
+          }
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 5
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 6
+        }
+      ],
+      "gold_covered": [
+        0,
+        5,
+        6
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.Aborting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property requires reaching Aborting, while gold [2] requires reaching NotifyingSupervisor. These are different locations and different requirements: one checks that the pick is aborted, the other that the supervisor is notified."
+          }
+        },
+        {
+          "index": 2,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "human_distance < SAFE_HUMAN_DISTANCE --> speed == REDUCED_SPEED",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator, so speed only has to reach the reduced value eventually. Gold [3] is an invariant (A[]) requiring speed <= REDUCED_SPEED in every state where a human is close, so the temporal meaning differs."
+          }
+        },
+        {
+          "index": 4,
+          "text": "(PickerBot.Blocked && PickerBot.blocked_time >= HELP_TIMEOUT) --> PickerBot.RequestingAssistance",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to response property: once blocked past the timeout, assistance is eventually requested. Gold [4] is a safety invariant bounding blocked_time while in Blocked. The operators and the requirements both differ (the generated one would even fail, since Blocked can go back to NavigatingToShelf), and no other gold property matches."
+          }
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 5
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 6
+        }
+      ],
+      "gold_covered": [
+        0,
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.Aborting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property requires reaching Aborting, while gold [2] requires reaching NotifyingSupervisor. These are different locations and different requirements: one checks that the pick is aborted, the other that the supervisor is notified."
+          }
+        },
+        {
+          "index": 2,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "HumanDetector.HumanNear --> speed == REDUCED_SPEED",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (eventual response) about the HumanNear location. Gold [3] is an invariant A[] requiring human_distance < SAFE_HUMAN_DISTANCE to imply speed <= REDUCED_SPEED at all times, so the operator and the conditions both differ."
+          }
+        },
+        {
+          "index": 4,
+          "text": "PickerBot.Blocked && blocked_time >= HELP_TIMEOUT --> PickerBot.RequestingAssistance",
+          "syntax_status": "grounding",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 5
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 6
+        }
+      ],
+      "gold_covered": [
+        0,
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (PickerBot.Aborting imply PickerBot.item_weight > MAX_PAYLOAD)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a safety invariant saying that being in Aborting implies the weight is over the limit. Gold [1] constrains the weight during Transporting, and gold [2] is a leads-to from overweight to NotifyingSupervisor, so neither expresses this requirement."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (PickerBot.NotifyingSupervisor imply PickerBot.item_weight > MAX_PAYLOAD)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is an A[] invariant saying that being in NotifyingSupervisor implies the weight exceeds the limit, a necessity condition. Gold [2] is a leads-to property: an overweight item eventually leads to NotifyingSupervisor, which is a response requirement and a different temporal operator and direction."
+          }
+        },
+        {
+          "index": 3,
+          "text": "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 3,
+            "confidence": "low",
+            "reason": "In this model speed only ever takes the values NORMAL_SPEED (100) and REDUCED_SPEED (30), so speed <= REDUCED_SPEED holds exactly when speed == REDUCED_SPEED. The generated property therefore matches gold [3] for this model, although it is syntactically stronger."
+          }
+        },
+        {
+          "index": 4,
+          "text": "PickerBot.Blocked --> PickerBot.RequestingAssistance",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated leads-to property requires that being Blocked always leads to RequestingAssistance. Gold [4] is a safety invariant bounding blocked_time while Blocked, so the operator and meaning differ. The generated property is also false in this model, because Blocked can return to NavigatingToShelf."
+          }
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 5
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 6
+        }
+      ],
+      "gold_covered": [
+        0,
+        5,
+        6
+      ]
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (PickerBot.Aborting imply PickerBot.item_weight > MAX_PAYLOAD)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a safety invariant saying that being in Aborting implies the weight is over the limit. Gold [1] constrains the weight during Transporting, and gold [2] is a leads-to from overweight to NotifyingSupervisor, so neither expresses this requirement."
+          }
+        },
+        {
+          "index": 2,
+          "text": "(PickerBot.item_weight > MAX_PAYLOAD) --> PickerBot.NotifyingSupervisor",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 3,
+            "confidence": "low",
+            "reason": "In this model speed only ever takes the values NORMAL_SPEED (100) and REDUCED_SPEED (30), so speed <= REDUCED_SPEED holds exactly when speed == REDUCED_SPEED. The generated property therefore matches gold [3] for this model, although it is syntactically stronger."
+          }
+        },
+        {
+          "index": 4,
+          "text": "(PickerBot.Blocked && PickerBot.blocked_time >= HELP_TIMEOUT) --> PickerBot.RequestingAssistance",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to response property: once blocked past the timeout, assistance is eventually requested. Gold [4] is a safety invariant bounding blocked_time while in Blocked. The operators and the requirements both differ (the generated one would even fail, since Blocked can go back to NavigatingToShelf), and no other gold property matches."
+          }
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 5
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 6
+        }
+      ],
+      "gold_covered": [
+        0,
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.Aborting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property requires reaching Aborting, while gold [2] requires reaching NotifyingSupervisor. These are different locations and different requirements: one checks that the pick is aborted, the other that the supervisor is notified."
+          }
+        },
+        {
+          "index": 2,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 3,
+            "confidence": "low",
+            "reason": "In this model speed only ever takes the values NORMAL_SPEED (100) and REDUCED_SPEED (30), so speed <= REDUCED_SPEED holds exactly when speed == REDUCED_SPEED. The generated property therefore matches gold [3] for this model, although it is syntactically stronger."
+          }
+        },
+        {
+          "index": 4,
+          "text": "PickerBot.blocked_time > HELP_TIMEOUT --> PickerBot.RequestingAssistance",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [4] is a safety invariant (A[] Blocked imply blocked_time <= HELP_TIMEOUT), whereas the generated property is a leads-to response property with a different condition. It uses a different operator and expresses a different requirement."
+          }
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 5
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 6
+        }
+      ],
+      "gold_covered": [
+        0,
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (PickerBot.Aborting imply PickerBot.item_weight > MAX_PAYLOAD)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a safety invariant saying that being in Aborting implies the weight is over the limit. Gold [1] constrains the weight during Transporting, and gold [2] is a leads-to from overweight to NotifyingSupervisor, so neither expresses this requirement."
+          }
+        },
+        {
+          "index": 2,
+          "text": "PickerBot.Aborting --> PickerBot.NotifyingSupervisor",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 2,
+            "confidence": "low",
+            "reason": "In this model item_weight > MAX_PAYLOAD holds exactly in Aborting and NotifyingSupervisor: it is set on entering Aborting and reset when leaving NotifyingSupervisor. NotifyingSupervisor satisfies the leads-to target trivially, so gold [2] reduces to Aborting --> NotifyingSupervisor, though the state conditions are written differently."
+          }
+        },
+        {
+          "index": 3,
+          "text": "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 3,
+            "confidence": "low",
+            "reason": "In this model speed only ever takes the values NORMAL_SPEED (100) and REDUCED_SPEED (30), so speed <= REDUCED_SPEED holds exactly when speed == REDUCED_SPEED. The generated property therefore matches gold [3] for this model, although it is syntactically stronger."
+          }
+        },
+        {
+          "index": 4,
+          "text": "A[] (PickerBot.RequestingAssistance imply PickerBot.blocked_time >= HELP_TIMEOUT)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [4] requires that while Blocked the blocked_time stays <= HELP_TIMEOUT. The generated property instead requires that in RequestingAssistance the blocked_time is >= HELP_TIMEOUT, which is a different location and a different bound direction, so it is a different requirement."
+          }
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 5
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 6
+        }
+      ],
+      "gold_covered": [
+        0,
+        5,
+        6
+      ]
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.Aborting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property requires reaching Aborting, while gold [2] requires reaching NotifyingSupervisor. These are different locations and different requirements: one checks that the pick is aborted, the other that the supervisor is notified."
+          }
+        },
+        {
+          "index": 2,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 3,
+            "confidence": "low",
+            "reason": "In this model speed only ever takes the values NORMAL_SPEED (100) and REDUCED_SPEED (30), so speed <= REDUCED_SPEED holds exactly when speed == REDUCED_SPEED. The generated property therefore matches gold [3] for this model, although it is syntactically stronger."
+          }
+        },
+        {
+          "index": 4,
+          "text": "PickerBot.blocked_time >= HELP_TIMEOUT --> PickerBot.RequestingAssistance",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to liveness property: reaching the timeout forces the bot into RequestingAssistance. Gold [4] is an A[] safety invariant that bounds blocked_time while in Blocked, so the operator and the requirement differ. The generated property also fails in the model, because blocked_time keeps growing after the bot leaves Blocked."
+          }
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 5
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 6
+        }
+      ],
+      "gold_covered": [
+        0,
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> (PickerBot.Aborting or PickerBot.NotifyingSupervisor)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "weaker",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is weaker than gold [2] because the disjunction with Aborting lets it hold as soon as the bot aborts. In this model the heavy weight is set exactly on entering Aborting, so the property holds trivially. It does not require that the supervisor is ever notified."
+          }
+        },
+        {
+          "index": 2,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 3,
+            "confidence": "low",
+            "reason": "In this model speed only ever takes the values NORMAL_SPEED (100) and REDUCED_SPEED (30), so speed <= REDUCED_SPEED holds exactly when speed == REDUCED_SPEED. The generated property therefore matches gold [3] for this model, although it is syntactically stronger."
+          }
+        },
+        {
+          "index": 4,
+          "text": "(PickerBot.Blocked && PickerBot.blocked_time >= HELP_TIMEOUT) --> PickerBot.RequestingAssistance",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to response property: once blocked past the timeout, assistance is eventually requested. Gold [4] is a safety invariant bounding blocked_time while in Blocked. The operators and the requirements both differ (the generated one would even fail, since Blocked can go back to NavigatingToShelf), and no other gold property matches."
+          }
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 5
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 6
+        }
+      ],
+      "gold_covered": [
+        0,
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (PickerBot.Transporting imply PickerBot.item_weight <= MAX_PAYLOAD)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "PickerBot.Aborting --> PickerBot.NotifyingSupervisor",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 2,
+            "confidence": "low",
+            "reason": "In this model item_weight > MAX_PAYLOAD holds exactly in Aborting and NotifyingSupervisor: it is set on entering Aborting and reset when leaving NotifyingSupervisor. NotifyingSupervisor satisfies the leads-to target trivially, so gold [2] reduces to Aborting --> NotifyingSupervisor, though the state conditions are written differently."
+          }
+        },
+        {
+          "index": 3,
+          "text": "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 3,
+            "confidence": "low",
+            "reason": "In this model speed only ever takes the values NORMAL_SPEED (100) and REDUCED_SPEED (30), so speed <= REDUCED_SPEED holds exactly when speed == REDUCED_SPEED. The generated property therefore matches gold [3] for this model, although it is syntactically stronger."
+          }
+        },
+        {
+          "index": 4,
+          "text": "(PickerBot.Blocked and PickerBot.blocked_time >= HELP_TIMEOUT) --> PickerBot.RequestingAssistance",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to liveness statement: once blocked time reaches the timeout, assistance is eventually requested. Gold [4] is an A[] safety invariant bounding blocked_time while in Blocked, so the operator and the requirement differ."
+          }
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 5
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 6
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        5,
+        6
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "scenario_036",
+  "domain": "industrial",
+  "prompt": "A maintenance bot operates in a refrigerated warehouse maintaining conveyor motors. It must warm up sensors for 30 seconds before measurements. If temperature drops below −25°C, it enters standby mode until heating pads raise it above −15°C. The robot performs vibration analysis for each motor and logs anomalies. It is always possible for the bot to recover from standby to active operation.",
+  "robots": ["FrostBot"],
+  "constraints": [
+    "FrostBot warms sensors for 30 s before measurements",
+    "FrostBot enters standby when temperature < −25°C",
+    "FrostBot resumes when temperature > −15°C",
+    "FrostBot performs vibration analysis for each motor",
+    "FrostBot logs anomalies for each motor",
+    "Always possible to recover from standby to active"
+  ],
+  "reference_properties": [
+    "A[] FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME",
+    "A[] temperature < STANDBY_TEMP imply FrostBot.Standby",
+    "(FrostBot.Standby && temperature > RESUME_TEMP) --> (FrostBot.WarmingUp || FrostBot.LoggingAnomaly)",
+    "A<> FrostBot.motors_analysed == NUM_MOTORS",
+    "A[] FrostBot.MovingToNextMotor imply !FrostBot.anomaly_pending",
+    "FrostBot.Standby --> (FrostBot.WarmingUp || FrostBot.LoggingAnomaly)"
+  ],
+  "llm_output_properties": [],
+  "metadata": {
+    "annotator": "hamza_haoui",
+    "creation_date": "2025-11-10",
+    "validation_status": "validated"
+  },
+  "uppaal_model": "scenario_036.xml"
+}

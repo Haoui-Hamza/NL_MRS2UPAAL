@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: sections along the hull, %, seconds
+const int NUM_SECTIONS = 4;
+const int MAX_RANGE = 1;          // max section gap that keeps the acoustic link
+const int MIN_VISIBILITY = 30;
+const int INSPECT_TIME = 10;
+const int ASCENT_TIME = 5;
+const int MAX_VIS_DROPS = 1;
+
+int posA = 0, posB = 0;
+int visibility = 80;
+
+broadcast chan visibility_low;
+// urgent broadcast with no receivers: makes an edge fire as soon as its data guard holds
+urgent broadcast chan asap;</declaration>
+	<template>
+		<name>SubDroneA</name>
+		<declaration>clock x;
+bool finished = false;</declaration>
+		<location id="id0" x="0" y="-134">
+			<name x="-10" y="-168">Inspecting</name>
+			<label kind="invariant" x="-10" y="-117">x &lt;= INSPECT_TIME</label>
+		</location>
+		<location id="id1" x="116" y="-67">
+			<name x="106" y="-101">SectionDone</name>
+			<committed/>
+		</location>
+		<location id="id2" x="116" y="67">
+			<name x="106" y="33">WaitingForPartner</name>
+		</location>
+		<location id="id3" x="0" y="134">
+			<name x="-10" y="100">AllSectionsDone</name>
+		</location>
+		<location id="id4" x="-116" y="67">
+			<name x="-126" y="33">Returning</name>
+			<label kind="invariant" x="-126" y="84">x &lt;= ASCENT_TIME</label>
+		</location>
+		<location id="id5" x="-116" y="-67">
+			<name x="-126" y="-101">Surfaced</name>
+		</location>
+		<init ref="id0"/>
+		<transition id="id6">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="guard" x="64" y="-101">x &gt;= 5</label>
+		</transition>
+		<transition id="id7">
+			<source ref="id1"/>
+			<target ref="id3"/>
+			<label kind="guard" x="64" y="33">posA == NUM_SECTIONS - 1</label>
+			<label kind="assignment" x="64" y="50">finished = true</label>
+		</transition>
+		<transition id="id8">
+			<source ref="id1"/>
+			<target ref="id0"/>
+			<label kind="guard" x="64" y="-101">posA &lt; NUM_SECTIONS - 1 &amp;&amp; posA + 1 - posB &lt;= MAX_RANGE</label>
+			<label kind="assignment" x="64" y="-84">posA++, x = 0</label>
+		</transition>
+		<transition id="id9">
+			<source ref="id1"/>
+			<target ref="id2"/>
+			<label kind="guard" x="122" y="0">posA &lt; NUM_SECTIONS - 1 &amp;&amp; posA + 1 - posB &gt; MAX_RANGE</label>
+		</transition>
+		<transition id="id10">
+			<source ref="id2"/>
+			<target ref="id0"/>
+			<label kind="guard" x="64" y="-34">posA + 1 - posB &lt;= MAX_RANGE</label>
+			<label kind="synchronisation" x="64" y="-17">asap!</label>
+			<label kind="assignment" x="64" y="0">posA++, x = 0</label>
+		</transition>
+		<transition id="id11">
+			<source ref="id0"/>
+			<target ref="id4"/>
+			<label kind="synchronisation" x="-52" y="-34">visibility_low?</label>
+			<label kind="assignment" x="-52" y="-17">x = 0</label>
+		</transition>
+		<transition id="id12">
+			<source ref="id2"/>
+			<target ref="id4"/>
+			<label kind="synchronisation" x="6" y="67">visibility_low?</label>
+			<label kind="assignment" x="6" y="84">x = 0</label>
+		</transition>
+		<transition id="id13">
+			<source ref="id3"/>
+			<target ref="id4"/>
+			<label kind="synchronisation" x="-52" y="100">visibility_low?</label>
+			<label kind="assignment" x="-52" y="117">x = 0</label>
+		</transition>
+		<transition id="id14">
+			<source ref="id4"/>
+			<target ref="id5"/>
+			<label kind="guard" x="-110" y="0">x &gt;= 2</label>
+		</transition>
+		<transition id="id15">
+			<source ref="id5"/>
+			<target ref="id0"/>
+			<label kind="guard" x="-52" y="-101">visibility &gt;= MIN_VISIBILITY &amp;&amp; !finished</label>
+			<label kind="synchronisation" x="-52" y="-84">asap!</label>
+			<label kind="assignment" x="-52" y="-67">x = 0</label>
+		</transition>
+		<transition id="id16">
+			<source ref="id5"/>
+			<target ref="id3"/>
+			<label kind="guard" x="-52" y="33">visibility &gt;= MIN_VISIBILITY &amp;&amp; finished</label>
+			<label kind="synchronisation" x="-52" y="50">asap!</label>
+		</transition>
+	</template>
+	<template>
+		<name>SubDroneB</name>
+		<declaration>clock x;
+bool finished = false;</declaration>
+		<location id="id17" x="0" y="-134">
+			<name x="-10" y="-168">Inspecting</name>
+			<label kind="invariant" x="-10" y="-117">x &lt;= INSPECT_TIME</label>
+		</location>
+		<location id="id18" x="116" y="-67">
+			<name x="106" y="-101">SectionDone</name>
+			<committed/>
+		</location>
+		<location id="id19" x="116" y="67">
+			<name x="106" y="33">WaitingForPartner</name>
+		</location>
+		<location id="id20" x="0" y="134">
+			<name x="-10" y="100">AllSectionsDone</name>
+		</location>
+		<location id="id21" x="-116" y="67">
+			<name x="-126" y="33">Returning</name>
+			<label kind="invariant" x="-126" y="84">x &lt;= ASCENT_TIME</label>
+		</location>
+		<location id="id22" x="-116" y="-67">
+			<name x="-126" y="-101">Surfaced</name>
+		</location>
+		<init ref="id17"/>
+		<transition id="id23">
+			<source ref="id17"/>
+			<target ref="id18"/>
+			<label kind="guard" x="64" y="-101">x &gt;= 5</label>
+		</transition>
+		<transition id="id24">
+			<source ref="id18"/>
+			<target ref="id20"/>
+			<label kind="guard" x="64" y="33">posB == NUM_SECTIONS - 1</label>
+			<label kind="assignment" x="64" y="50">finished = true</label>
+		</transition>
+		<transition id="id25">
+			<source ref="id18"/>
+			<target ref="id17"/>
+			<label kind="guard" x="64" y="-101">posB &lt; NUM_SECTIONS - 1 &amp;&amp; posB + 1 - posA &lt;= MAX_RANGE</label>
+			<label kind="assignment" x="64" y="-84">posB++, x = 0</label>
+		</transition>
+		<transition id="id26">
+			<source ref="id18"/>
+			<target ref="id19"/>
+			<label kind="guard" x="122" y="0">posB &lt; NUM_SECTIONS - 1 &amp;&amp; posB + 1 - posA &gt; MAX_RANGE</label>
+		</transition>
+		<transition id="id27">
+			<source ref="id19"/>
+			<target ref="id17"/>
+			<label kind="guard" x="64" y="-34">posB + 1 - posA &lt;= MAX_RANGE</label>
+			<label kind="synchronisation" x="64" y="-17">asap!</label>
+			<label kind="assignment" x="64" y="0">posB++, x = 0</label>
+		</transition>
+		<transition id="id28">
+			<source ref="id17"/>
+			<target ref="id21"/>
+			<label kind="synchronisation" x="-52" y="-34">visibility_low?</label>
+			<label kind="assignment" x="-52" y="-17">x = 0</label>
+		</transition>
+		<transition id="id29">
+			<source ref="id19"/>
+			<target ref="id21"/>
+			<label kind="synchronisation" x="6" y="67">visibility_low?</label>
+			<label kind="assignment" x="6" y="84">x = 0</label>
+		</transition>
+		<transition id="id30">
+			<source ref="id20"/>
+			<target ref="id21"/>
+			<label kind="synchronisation" x="-52" y="100">visibility_low?</label>
+			<label kind="assignment" x="-52" y="117">x = 0</label>
+		</transition>
+		<transition id="id31">
+			<source ref="id21"/>
+			<target ref="id22"/>
+			<label kind="guard" x="-110" y="0">x &gt;= 2</label>
+		</transition>
+		<transition id="id32">
+			<source ref="id22"/>
+			<target ref="id17"/>
+			<label kind="guard" x="-52" y="-101">visibility &gt;= MIN_VISIBILITY &amp;&amp; !finished</label>
+			<label kind="synchronisation" x="-52" y="-84">asap!</label>
+			<label kind="assignment" x="-52" y="-67">x = 0</label>
+		</transition>
+		<transition id="id33">
+			<source ref="id22"/>
+			<target ref="id20"/>
+			<label kind="guard" x="-52" y="33">visibility &gt;= MIN_VISIBILITY &amp;&amp; finished</label>
+			<label kind="synchronisation" x="-52" y="50">asap!</label>
+		</transition>
+	</template>
+	<template>
+		<name>Environment</name>
+		<declaration>clock t;
+int drops = 0;</declaration>
+		<location id="id34" x="0" y="-120">
+			<name x="-10" y="-154">Clear</name>
+		</location>
+		<location id="id35" x="0" y="120">
+			<name x="-10" y="86">Murky</name>
+			<label kind="invariant" x="-10" y="137">t &lt;= 20</label>
+		</location>
+		<init ref="id34"/>
+		<transition id="id36">
+			<source ref="id34"/>
+			<target ref="id35"/>
+			<label kind="select" x="6" y="0">v : int[1, 2]</label>
+			<label kind="guard" x="6" y="17">t &gt;= 1 &amp;&amp; drops &lt; MAX_VIS_DROPS</label>
+			<label kind="synchronisation" x="6" y="34">visibility_low!</label>
+			<label kind="assignment" x="6" y="51">visibility = v * 10, drops++, t = 0</label>
+		</transition>
+		<transition id="id37">
+			<source ref="id35"/>
+			<target ref="id34"/>
+			<label kind="guard" x="6" y="0">t &gt;= 5</label>
+			<label kind="assignment" x="6" y="17">visibility = 80, t = 0</label>
+		</transition>
+	</template>
+	<system>system SubDroneA, SubDroneB, Environment;</system>
+	<queries>
+		<option key="--diagnostic" value="0"/>
+		<query>
+			<formula>A[] (posA - posB &lt;= MAX_RANGE &amp;&amp; posB - posA &lt;= MAX_RANGE)</formula>
+			<comment>Both drones maintain communication range at all times</comment>
+		</query>
+		<query>
+			<formula>A&lt;&gt; (SubDroneA.AllSectionsDone &amp;&amp; SubDroneB.AllSectionsDone)</formula>
+			<comment>All sections eventually inspected</comment>
+		</query>
+		<query>
+			<formula>A[] visibility &lt; MIN_VISIBILITY imply ((SubDroneA.Returning || SubDroneA.Surfaced) &amp;&amp; (SubDroneB.Returning || SubDroneB.Surfaced))</formula>
+			<comment>If visibility &lt; 30%, both start returning to surface </comment>
+		</query>
+	</queries>
+</nta>

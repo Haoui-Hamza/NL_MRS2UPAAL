@@ -1,0 +1,188 @@
+{
+  "id": "scenario_035",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A[] (ExploroRover.distance_since_sample == SAMPLE_INTERVAL imply ExploroRover.CollectingData)",
+        "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE or ExploroRover.Detouring)",
+        "A[] (ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on)",
+        "A[] (ExploroRover.tx_failures == MAX_TX_FAILURES imply ExploroRover.LoggingFailure)",
+        "ExploroRover.tx_failures == MAX_TX_FAILURES --> (ExploroRover.PlanningStep or ExploroRover.Driving or ExploroRover.CollectingData)",
+        "A<> ExploroRover.checkpoints_reached == NUM_CHECKPOINTS",
+        "A<> ExploroRover.packets_sent * 100 >= NUM_CHECKPOINTS * MIN_SUCCESS_RATE"
+      ],
+      "timing": 3.9651777744293213,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE)",
+        "A[] (ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on)",
+        "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.LoggingFailure",
+        "A<> ExploroRover.checkpoints_reached == NUM_CHECKPOINTS",
+        "A<> (ExploroRover.packets_sent * 100 >= NUM_CHECKPOINTS * MIN_SUCCESS_RATE)"
+      ],
+      "timing": 1.9305930137634277,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A[] (ExploroRover.Driving imply distance_since_sample < SAMPLE_INTERVAL)",
+        "A[] (distance_to_lava >= MIN_LAVA_DISTANCE)",
+        "A[] (slope > MAX_SLOPE imply stabilizers_on)",
+        "A[] (tx_failures == MAX_TX_FAILURES imply ExploroRover.LoggingFailure)",
+        "(tx_failures == MAX_TX_FAILURES) --> (ExploroRover.PlanningStep or ExploroRover.Driving or ExploroRover.Detouring or ExploroRover.ActivatingStabilizers or ExploroRover.CollectingData or ExploroRover.Transmitting or ExploroRover.MissionComplete)",
+        "A<> (checkpoints_reached == NUM_CHECKPOINTS)",
+        "A<> (100 * (packets_sent - tx_failures) >= MIN_SUCCESS_RATE * packets_sent)"
+      ],
+      "timing": 2.3088152408599854,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "A[] (ExploroRover.CollectingData imply ExploroRover.distance_since_sample == SAMPLE_INTERVAL)",
+        "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE)",
+        "ExploroRover.slope > MAX_SLOPE --> ExploroRover.stabilizers_on",
+        "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.LoggingFailure",
+        "ExploroRover.tx_failures == MAX_TX_FAILURES --> (ExploroRover.PlanningStep or ExploroRover.MissionComplete)",
+        "A<> (ExploroRover.checkpoints_reached == NUM_CHECKPOINTS)",
+        "A<> (ExploroRover.packets_sent * 100 >= ExploroRover.checkpoints_reached * MIN_SUCCESS_RATE)"
+      ],
+      "timing": 18.27845549583435,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "ExploroRover.distance_since_sample == SAMPLE_INTERVAL --> ExploroRover.CollectingData",
+        "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE)",
+        "ExploroRover.slope > MAX_SLOPE --> ExploroRover.ActivatingStabilizers",
+        "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.LoggingFailure",
+        "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.Driving",
+        "A<> (ExploroRover.checkpoints_reached == NUM_CHECKPOINTS)",
+        "A<> (ExploroRover.packets_sent >= MIN_SUCCESS_RATE)"
+      ],
+      "timing": 72.5205671787262,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "A[] (ExploroRover.distance_since_sample == SAMPLE_INTERVAL imply ExploroRover.CollectingData)",
+        "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE)",
+        "A[] (ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on)",
+        "A[] (ExploroRover.tx_failures == MAX_TX_FAILURES imply ExploroRover.LoggingFailure)",
+        "ExploroRover.LoggingFailure --> ExploroRover.PlanningStep",
+        "A<> (ExploroRover.checkpoints_reached == NUM_CHECKPOINTS)",
+        "A<> (100 * ExploroRover.packets_sent / (ExploroRover.checkpoints_reached * SAMPLE_INTERVAL / DRIVE_STEP) >= MIN_SUCCESS_RATE)"
+      ],
+      "timing": 2.3046181201934814,
+      "tokens": 3406
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "A[] (ExploroRover.CollectingData imply ExploroRover.distance_since_sample == SAMPLE_INTERVAL)",
+        "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE)",
+        "A[] (ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on)",
+        "A[] (ExploroRover.LoggingFailure imply ExploroRover.tx_failures == MAX_TX_FAILURES)",
+        "ExploroRover.LoggingFailure --> (ExploroRover.PlanningStep || ExploroRover.MissionComplete)",
+        "A<> (ExploroRover.checkpoints_reached == NUM_CHECKPOINTS)",
+        "A<> (ExploroRover.checkpoints_reached == NUM_CHECKPOINTS && ExploroRover.packets_sent * 100 >= ExploroRover.checkpoints_reached * MIN_SUCCESS_RATE)"
+      ],
+      "timing": 71.93094944953918,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "ExploroRover.distance_since_sample == SAMPLE_INTERVAL --> ExploroRover.CollectingData",
+        "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE)",
+        "A[] (ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on)",
+        "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.LoggingFailure",
+        "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.PlanningStep || ExploroRover.MissionComplete",
+        "A<> ExploroRover.checkpoints_reached == NUM_CHECKPOINTS",
+        "A<> ExploroRover.packets_sent * 100 >= MIN_SUCCESS_RATE * NUM_CHECKPOINTS"
+      ],
+      "timing": 76.90476536750793,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (ExploroRover.CollectingData imply ExploroRover.distance_since_sample == SAMPLE_INTERVAL)",
+        "A[] (ExploroRover.distance_to_lava < MIN_LAVA_DISTANCE imply ExploroRover.Detouring)",
+        "A[] (ExploroRover.ActivatingStabilizers imply ExploroRover.next_slope > MAX_SLOPE)",
+        "A[] (ExploroRover.LoggingFailure imply ExploroRover.tx_failures == MAX_TX_FAILURES)",
+        "ExploroRover.LoggingFailure --> ExploroRover.PlanningStep",
+        "A<> ExploroRover.checkpoints_reached == NUM_CHECKPOINTS",
+        "A<> ExploroRover.MissionComplete"
+      ],
+      "timing": 22.165017127990723,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "A[] (ExploroRover.CollectingData imply ExploroRover.distance_since_sample == SAMPLE_INTERVAL)",
+        "A[] (ExploroRover.Detouring imply ExploroRover.distance_to_lava < MIN_LAVA_DISTANCE)",
+        "A[] (ExploroRover.ActivatingStabilizers imply ExploroRover.slope > MAX_SLOPE)",
+        "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.LoggingFailure",
+        "ExploroRover.tx_failures == MAX_TX_FAILURES --> A[] (ExploroRover.tx_failures < MAX_TX_FAILURES)",
+        "A<> ExploroRover.checkpoints_reached == NUM_CHECKPOINTS",
+        "A<> (ExploroRover.packets_sent * 100 / (ExploroRover.checkpoints_reached > 0 ? ExploroRover.checkpoints_reached : 1) >= MIN_SUCCESS_RATE)"
+      ],
+      "timing": 8.913429498672485,
+      "tokens": 3808
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "(ExploroRover.Driving && ExploroRover.distance_since_sample + DRIVE_STEP == SAMPLE_INTERVAL) --> ExploroRover.CollectingData",
+        "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE)",
+        "A[] (ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on)",
+        "(ExploroRover.Transmitting && ExploroRover.tx_failures == MAX_TX_FAILURES - 1) --> ExploroRover.LoggingFailure",
+        "ExploroRover.LoggingFailure --> (ExploroRover.PlanningStep || ExploroRover.MissionComplete)",
+        "A<> (ExploroRover.checkpoints_reached == NUM_CHECKPOINTS)",
+        "A<> ((ExploroRover.packets_sent * 100) / NUM_CHECKPOINTS >= MIN_SUCCESS_RATE)"
+      ],
+      "timing": 38.435704469680786,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (ExploroRover.CollectingData imply ExploroRover.distance_since_sample == SAMPLE_INTERVAL)",
+        "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE)",
+        "A[] (ExploroRover.Driving and ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on)",
+        "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.LoggingFailure",
+        "ExploroRover.LoggingFailure --> (ExploroRover.PlanningStep or ExploroRover.MissionComplete)",
+        "A<> ExploroRover.MissionComplete",
+        "A<> (ExploroRover.MissionComplete and ExploroRover.packets_sent * 100 / NUM_CHECKPOINTS >= MIN_SUCCESS_RATE)"
+      ],
+      "timing": 44.601216316223145,
+      "tokens": 0
+    }
+  ]
+}

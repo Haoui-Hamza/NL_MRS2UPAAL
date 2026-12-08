@@ -1,0 +1,695 @@
+{
+  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
+  "evaluation_date": "2026-11-26T09:14:38+00:00",
+  "scenario_id": "scenario_013",
+  "constraints": [
+    "SurveillanceDrone maintains altitude between 10 and 50 meters when flying",
+    "SurveillanceDrone lands when visibility below 50%",
+    "PatrolAGV stops when SurveillanceDrone is landing nearby"
+  ],
+  "gold_properties": [
+    {
+      "index": 0,
+      "text": "A[] SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)"
+    },
+    {
+      "index": 1,
+      "text": "visibility < MIN_VISIBILITY --> SurveillanceDrone.Landed"
+    },
+    {
+      "index": 2,
+      "text": "A[] SurveillanceDrone.Landing imply PatrolAGV.Stopped"
+    }
+  ],
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "(visibility < MIN_VISIBILITY) --> SurveillanceDrone.Landed",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "SurveillanceDrone.Landing --> PatrolAGV.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (Landing eventually leads to Stopped), whereas gold [2] is an invariant A[] requiring Stopped to hold whenever the drone is in Landing. These are different temporal operators with different meanings."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "visibility < MIN_VISIBILITY --> SurveillanceDrone.Landed",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "SurveillanceDrone.Landing imply PatrolAGV.Stopped",
+          "syntax_status": "syntax",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude &gt;= MIN_ALTITUDE && SurveillanceDrone.altitude &lt;= MAX_ALTITUDE))",
+          "syntax_status": "syntax",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (visibility &lt; MIN_VISIBILITY imply (SurveillanceDrone.Landing || SurveillanceDrone.Landed || SurveillanceDrone.LandingRequested))",
+          "syntax_status": "syntax",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (PatrolAGV.Stopped imply (SurveillanceDrone.Landing || SurveillanceDrone.LandingRequested))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property states the converse implication: whenever the AGV is stopped, the drone is landing or has requested landing. Gold [2] requires that whenever the drone is landing, the AGV is stopped, which is a different requirement."
+          }
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "(visibility < MIN_VISIBILITY) --> SurveillanceDrone.Landing",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [1] requires that low visibility leads to the Landed location, while the generated property only requires reaching the Landing location. These are different target states. Moreover, if visibility drops while the drone is already Landed, Landing is never reached, so the two properties differ in truth value as well."
+          }
+        },
+        {
+          "index": 2,
+          "text": "SurveillanceDrone.Landing --> PatrolAGV.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (Landing eventually leads to Stopped), whereas gold [2] is an invariant A[] requiring Stopped to hold whenever the drone is in Landing. These are different temporal operators with different meanings."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SurveillanceDrone.Flying imply SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "visibility < MIN_VISIBILITY --> SurveillanceDrone.Landed",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "SurveillanceDrone.Landing --> PatrolAGV.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (Landing eventually leads to Stopped), whereas gold [2] is an invariant A[] requiring Stopped to hold whenever the drone is in Landing. These are different temporal operators with different meanings."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SurveillanceDrone.Flying imply SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (visibility < MIN_VISIBILITY imply SurveillanceDrone.LandingRequested || SurveillanceDrone.Landing || SurveillanceDrone.Landed)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [1] is a leads-to (liveness) property requiring the drone eventually to reach Landed after visibility drops. The generated property is an A[] safety invariant that only constrains which locations the drone may be in while visibility is low, so it uses a different operator and expresses a different requirement."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (PatrolAGV.Moving imply !SurveillanceDrone.Landing)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "(visibility < MIN_VISIBILITY) --> SurveillanceDrone.Landed",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (SurveillanceDrone.Landing imply PatrolAGV.Stopped)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "visibility < MIN_VISIBILITY --> SurveillanceDrone.Landed",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "SurveillanceDrone.Landing --> PatrolAGV.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (Landing eventually leads to Stopped), whereas gold [2] is an invariant A[] requiring Stopped to hold whenever the drone is in Landing. These are different temporal operators with different meanings."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "visibility < MIN_VISIBILITY --> SurveillanceDrone.Landed",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (SurveillanceDrone.Landing imply PatrolAGV.Stopped)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SurveillanceDrone.Flying imply altitude >= MIN_ALTITUDE && altitude <= MAX_ALTITUDE)",
+          "syntax_status": "grounding",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        },
+        {
+          "index": 1,
+          "text": "visibility < MIN_VISIBILITY --> SurveillanceDrone.Landing || SurveillanceDrone.Landed",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "weaker",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "low",
+            "reason": "The generated property accepts reaching either Landing or Landed, which is formally weaker than gold [1]'s `--> SurveillanceDrone.Landed`. In this model Landing always progresses to Landed, so the two may have the same truth value, but the requirement is stated differently."
+          }
+        },
+        {
+          "index": 2,
+          "text": "SurveillanceDrone.Landing --> PatrolAGV.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (Landing eventually leads to Stopped), whereas gold [2] is an invariant A[] requiring Stopped to hold whenever the drone is in Landing. These are different temporal operators with different meanings."
+          }
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "visibility < MIN_VISIBILITY --> SurveillanceDrone.Landing",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [1] requires that low visibility eventually leads to the drone being Landed. The generated property instead targets the Landing location, which is a different state and a different requirement (and in this model it is not reached if the drone is already Landed)."
+          }
+        },
+        {
+          "index": 2,
+          "text": "SurveillanceDrone.Landing --> PatrolAGV.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (Landing eventually leads to Stopped), whereas gold [2] is an invariant A[] requiring Stopped to hold whenever the drone is in Landing. These are different temporal operators with different meanings."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SurveillanceDrone.Flying imply SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "(visibility < MIN_VISIBILITY) --> SurveillanceDrone.Landed",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (SurveillanceDrone.Landing imply PatrolAGV.Stopped)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2
+      ]
+    }
+  ]
+}

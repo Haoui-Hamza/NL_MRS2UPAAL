@@ -1,0 +1,178 @@
+{
+  "id": "scenario_036",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A[] (FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME)",
+        "A[] (FrostBot.Standby imply temperature < STANDBY_TEMP)",
+        "A[] (temperature > RESUME_TEMP imply not FrostBot.Standby)",
+        "A[] (FrostBot.LoggingAnomaly imply FrostBot.motors_analysed < NUM_MOTORS or (FrostBot.motors_analysed == NUM_MOTORS and FrostBot.anomaly_pending))",
+        "FrostBot.VibrationAnalysis --> FrostBot.LoggingAnomaly or FrostBot.MovingToNextMotor",
+        "A[] (FrostBot.Standby imply E<> FrostBot.WarmingUp)"
+      ],
+      "timing": 3.5497727394104004,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "FrostBot.WarmingUp --> FrostBot.Measuring",
+        "A[] (FrostBot.Standby imply temperature <= STANDBY_TEMP)",
+        "temperature > RESUME_TEMP --> FrostBot.WarmingUp",
+        "A[] (FrostBot.VibrationAnalysis imply FrostBot.motors_analysed >= 0)",
+        "A[] (FrostBot.LoggingAnomaly imply FrostBot.anomaly_pending)",
+        "E<> FrostBot.WarmingUp"
+      ],
+      "timing": 1.867849588394165,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A[] (FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME)",
+        "A[] (temperature < STANDBY_TEMP imply FrostBot.Standby)",
+        "A[] (FrostBot.Standby && temperature > RESUME_TEMP imply !FrostBot.Standby)",
+        "A[] (FrostBot.motors_analysed <= NUM_MOTORS)",
+        "A[] (!FrostBot.anomaly_pending || FrostBot.LoggingAnomaly)",
+        "A[] (FrostBot.Standby --> !FrostBot.Standby)"
+      ],
+      "timing": 2.5783729553222656,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "A[] (FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME)",
+        "A[] (temperature < STANDBY_TEMP imply FrostBot.Standby)",
+        "A[] (temperature > RESUME_TEMP imply !FrostBot.Standby)",
+        "A<> (FrostBot.motors_analysed == NUM_MOTORS)",
+        "FrostBot.anomaly_pending --> FrostBot.LoggingAnomaly",
+        "E<> (FrostBot.WarmingUp or FrostBot.LoggingAnomaly)"
+      ],
+      "timing": 23.300458431243896,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "FrostBot.WarmingUp --> FrostBot.Measuring",
+        "A[] (FrostBot.Standby imply temperature < STANDBY_TEMP)",
+        "temperature > RESUME_TEMP --> FrostBot.WarmingUp",
+        "E<> FrostBot.VibrationAnalysis",
+        "E<> FrostBot.LoggingAnomaly",
+        "A[] (FrostBot.Standby imply E<> FrostBot.WarmingUp)"
+      ],
+      "timing": 53.84756684303284,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "A[] (FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME)",
+        "A[] (temperature < STANDBY_TEMP imply FrostBot.Standby)",
+        "A[] (FrostBot.Standby imply temperature > RESUME_TEMP)",
+        "A[] (FrostBot.VibrationAnalysis imply motors_analysed < NUM_MOTORS)",
+        "A[] (FrostBot.LoggingAnomaly imply anomaly_pending)",
+        "E<> FrostBot.WarmingUp"
+      ],
+      "timing": 1.3740472793579102,
+      "tokens": 3239
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "A[] (FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME)",
+        "(temperature < STANDBY_TEMP) --> FrostBot.Standby",
+        "(FrostBot.Standby && temperature > RESUME_TEMP) --> !FrostBot.Standby",
+        "A<> (FrostBot.motors_analysed == NUM_MOTORS)",
+        "FrostBot.anomaly_pending --> FrostBot.LoggingAnomaly",
+        "FrostBot.Standby --> !FrostBot.Standby"
+      ],
+      "timing": 98.73144602775574,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "A[] (FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME)",
+        "temperature < STANDBY_TEMP --> FrostBot.Standby",
+        "temperature > RESUME_TEMP --> !FrostBot.Standby",
+        "A<> FrostBot.motors_analysed == NUM_MOTORS",
+        "FrostBot.anomaly_pending --> FrostBot.LoggingAnomaly",
+        "E<> FrostBot.WarmingUp"
+      ],
+      "timing": 128.4692726135254,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME)",
+        "A[] (temperature < STANDBY_TEMP imply FrostBot.Standby)",
+        "A[] (FrostBot.Standby imply temperature <= RESUME_TEMP)",
+        "A<> FrostBot.VibrationAnalysis",
+        "A<> FrostBot.LoggingAnomaly",
+        "FrostBot.Standby --> FrostBot.WarmingUp"
+      ],
+      "timing": 23.051421403884888,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "A[] (FrostBot.Measuring imply warmup_time >= WARMUP_TIME)",
+        "A[] (cold_snap imply temperature <= STANDBY_TEMP)",
+        "A<> (FrostBot.Standby imply temperature > RESUME_TEMP)",
+        "E<> (FrostBot.VibrationAnalysis)",
+        "E<> (FrostBot.LoggingAnomaly)",
+        "E<> (FrostBot.WarmingUp)"
+      ],
+      "timing": 4.425082206726074,
+      "tokens": 3596
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME)",
+        "A[] (temperature < STANDBY_TEMP imply FrostBot.Standby)",
+        "FrostBot.Standby and temperature > RESUME_TEMP --> not FrostBot.Standby",
+        "A<> (FrostBot.motors_analysed == NUM_MOTORS)",
+        "FrostBot.anomaly_pending --> FrostBot.LoggingAnomaly",
+        "FrostBot.Standby --> not FrostBot.Standby"
+      ],
+      "timing": 22.117377281188965,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME)",
+        "(temperature < STANDBY_TEMP) --> FrostBot.Standby",
+        "(FrostBot.Standby and temperature > RESUME_TEMP) --> not FrostBot.Standby",
+        "A<> (FrostBot.motors_analysed == NUM_MOTORS)",
+        "FrostBot.anomaly_pending --> not FrostBot.anomaly_pending",
+        "FrostBot.Standby --> not FrostBot.Standby"
+      ],
+      "timing": 44.7936065196991,
+      "tokens": 0
+    }
+  ]
+}

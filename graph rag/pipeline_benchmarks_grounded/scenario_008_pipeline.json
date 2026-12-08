@@ -1,0 +1,1154 @@
+{
+  "id": "scenario_008",
+  "domain": "harbor",
+  "prompt": "An unmanned crane unloads containers onto automated trucks. Trucks can move only after the crane signals unloading complete. If wind gusts exceed 40 km/h, unloading must be paused for safety.",
+  "robots": [
+    "CraneBot",
+    "TruckAMR"
+  ],
+  "constraints": [
+    "TruckAMR starts moving only after CraneBot finishes unloading",
+    "CraneBot pauses unloading when wind gusts exceed 40 km/h"
+  ],
+  "reference_properties": [
+    "A[] TruckAMR.Moving imply CraneBot.Done",
+    "A[] wind_speed > MAX_WIND imply !CraneBot.Unloading"
+  ],
+  "uppaal_model": "scenario_008.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "TruckAMR starts moving only after CraneBot finishes unloading",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.9918291568756104,
+            "tokens": 1913,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts after\", \"finishes\"],\n  \"cues\": [\"only after\", \"starts\", \"finishes\"],\n  \"trigger_text\": \"CraneBot finishes unloading\",\n  \"response_text\": \"TruckAMR starts moving\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.233898639678955,
+            "tokens": 2582,
+            "prompt_chars": 9335,
+            "raw_text": "{\n  \"query\": \"A[] TruckAMR.Moving imply CraneBot.Done\",\n  \"explanation\": \"The constraint specifies that TruckAMR starts moving only after CraneBot finishes unloading. In the UPPAAL model, 'Moving' is the location where TruckAMR performs the activity of moving, and 'Done' is the location where CraneBot has completed unloading. The query uses the 'safety_immediate_response' pattern to ensure that whenever TruckAMR is in the 'Moving' state, CraneBot must be in the 'Done' state, satisfying the precedence requirement.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] TruckAMR.Moving imply CraneBot.Done",
+              "explanation": "The constraint specifies that TruckAMR starts moving only after CraneBot finishes unloading. In the UPPAAL model, 'Moving' is the location where TruckAMR performs the activity of moving, and 'Done' is the location where CraneBot has completed unloading. The query uses the 'safety_immediate_response' pattern to ensure that whenever TruckAMR is in the 'Moving' state, CraneBot must be in the 'Done' state, satisfying the precedence requirement.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TruckAMR.Moving imply CraneBot.Done"
+          },
+          "total_time": 3.2580647468566895,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "CraneBot pauses unloading when wind gusts exceed 40 km/h",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0436546802520752,
+            "tokens": 1929,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"pauses\", \"when\", \"exceed\"],\n  \"cues\": [\"pauses\", \"when\", \"exceed\"],\n  \"trigger_text/response_text\": {\n    \"trigger_text\": \"wind gusts exceed 40 km/h\",\n    \"response_text\": \"CraneBot pauses unloading\"\n  }\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.3317384719848633,
+            "tokens": 2550,
+            "prompt_chars": 9267,
+            "raw_text": "{\n  \"query\": \"A[] wind_speed > MAX_WIND imply !CraneBot.Unloading\",\n  \"explanation\": \"The query ensures that whenever the wind speed exceeds the maximum allowed wind speed (MAX_WIND), the CraneBot is not in the Unloading state. This matches the constraint that CraneBot pauses unloading when wind gusts exceed 40 km/h, as exceeding the wind speed limit triggers the pause.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] wind_speed > MAX_WIND imply !CraneBot.Unloading",
+              "explanation": "The query ensures that whenever the wind speed exceeds the maximum allowed wind speed (MAX_WIND), the CraneBot is not in the Unloading state. This matches the constraint that CraneBot pauses unloading when wind gusts exceed 40 km/h, as exceeding the wind speed limit triggers the pause.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] wind_speed > MAX_WIND imply !CraneBot.Unloading"
+          },
+          "total_time": 2.4129409790039062,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "TruckAMR starts moving only after CraneBot finishes unloading",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.6193592548370361,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"starts moving\",\"only after\",\"finishes\"],\"cues\":[\"only after\"],\"trigger_text\":\"TruckAMR starts moving\",\"response_text\":\"CraneBot finishes unloading\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.738084077835083,
+            "tokens": 0,
+            "prompt_chars": 9314,
+            "raw_text": "{\"query\":\"A[] TruckAMR.Moving imply CraneBot.Done\",\"explanation\":\"The constraint says that TruckAMR may start/ be moving only after CraneBot has finished unloading. In the model, TruckAMR being in its moving phase corresponds to the location `Moving`, and CraneBot having finished unloading corresponds to the location `Done`. The safety immediate-response pattern encodes such precedence as an invariant: whenever B is doing the restricted activity (TruckAMR.Moving), A must already be in the finished state (CraneBot.Done). Hence the query `A[] TruckAMR.Moving imply CraneBot.Done`.\",\"confidence\":0.93,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] TruckAMR.Moving imply CraneBot.Done",
+              "explanation": "The constraint says that TruckAMR may start/ be moving only after CraneBot has finished unloading. In the model, TruckAMR being in its moving phase corresponds to the location `Moving`, and CraneBot having finished unloading corresponds to the location `Done`. The safety immediate-response pattern encodes such precedence as an invariant: whenever B is doing the restricted activity (TruckAMR.Moving), A must already be in the finished state (CraneBot.Done). Hence the query `A[] TruckAMR.Moving imply CraneBot.Done`.",
+              "confidence": 0.93,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TruckAMR.Moving imply CraneBot.Done"
+          },
+          "total_time": 4.389852046966553,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "CraneBot pauses unloading when wind gusts exceed 40 km/h",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.1832618713378906,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"pauses\",\"when\",\"exceed\"],\"cues\":[\"when\"],\"trigger_text\":\"wind gusts exceed 40 km/h\",\"response_text\":\"CraneBot pauses unloading (is not unloading)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.174558877944946,
+            "tokens": 0,
+            "prompt_chars": 9308,
+            "raw_text": "{\"query\":\"A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)\",\"explanation\":\"The constraint says that whenever wind gusts exceed 40 km/h, CraneBot must pause unloading, i.e., it must not be unloading at that same time. In the model, wind speed is represented by the global variable wind_speed and the limit 40 km/h by MAX_WIND, so \u201cexceed 40 km/h\u201d is wind_speed > MAX_WIND. CraneBot\u2019s unloading activity corresponds to its location Unloading, so \u201cpauses unloading\u201d is captured by requiring that it is not in CraneBot.Unloading. Using the safety_immediate_response pattern, we encode this as an invariant: at all times, if wind_speed > MAX_WIND holds, then CraneBot is not in its Unloading location.\",\"confidence\":0.93,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"!\"]}",
+            "uppaal_result": {
+              "query": "A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)",
+              "explanation": "The constraint says that whenever wind gusts exceed 40 km/h, CraneBot must pause unloading, i.e., it must not be unloading at that same time. In the model, wind speed is represented by the global variable wind_speed and the limit 40 km/h by MAX_WIND, so \u201cexceed 40 km/h\u201d is wind_speed > MAX_WIND. CraneBot\u2019s unloading activity corresponds to its location Unloading, so \u201cpauses unloading\u201d is captured by requiring that it is not in CraneBot.Unloading. Using the safety_immediate_response pattern, we encode this as an invariant: at all times, if wind_speed > MAX_WIND holds, then CraneBot is not in its Unloading location.",
+              "confidence": 0.93,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)"
+          },
+          "total_time": 8.392281293869019,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "TruckAMR starts moving only after CraneBot finishes unloading",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.6777024269104004,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts\",\"finishes\",\"unloading\",\"precedence\"],\"cues\":[\"only after\",\"after\"],\"trigger_text\":\"TruckAMR starts moving\",\"response_text\":\"CraneBot finishes unloading\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.593993902206421,
+            "tokens": 0,
+            "prompt_chars": 9346,
+            "raw_text": "{\"query\":\"A[] TruckAMR.Moving imply CraneBot.Done\",\"explanation\":\"The constraint is a precedence requirement: TruckAMR may be in its moving activity only if CraneBot has already finished unloading. In the model, TruckAMR's moving activity is represented by TruckAMR.Moving, and CraneBot's completed unloading state is CraneBot.Done. Thus the safety invariant requires that whenever TruckAMR is Moving, CraneBot is Done.\",\"confidence\":0.98,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] TruckAMR.Moving imply CraneBot.Done",
+              "explanation": "The constraint is a precedence requirement: TruckAMR may be in its moving activity only if CraneBot has already finished unloading. In the model, TruckAMR's moving activity is represented by TruckAMR.Moving, and CraneBot's completed unloading state is CraneBot.Done. Thus the safety invariant requires that whenever TruckAMR is Moving, CraneBot is Done.",
+              "confidence": 0.98,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TruckAMR.Moving imply CraneBot.Done"
+          },
+          "total_time": 3.325083017349243,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "CraneBot pauses unloading when wind gusts exceed 40 km/h",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8665533065795898,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"safety_immediate_response\", \"keywords\": [\"pauses\", \"stops\", \"halts\", \"suspends\", \"when\", \"wind gusts\", \"exceed\", \"unloading\"], \"cues\": [\"when\", \"pauses\", \"exceed\", \">\"], \"trigger_text\": \"wind gusts exceed 40 km/h\", \"response_text\": \"CraneBot pauses unloading (must not be unloading while the condition holds)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.7007999420166016,
+            "tokens": 0,
+            "prompt_chars": 9421,
+            "raw_text": "{\n  \"query\": \"A[] wind_speed > MAX_WIND imply !CraneBot.Unloading\",\n  \"explanation\": \"The constraint is an immediate stop reaction: whenever wind gusts exceed 40 km/h (wind_speed > MAX_WIND), CraneBot must not be in its Unloading location. This is expressed as the same-state safety invariant A[] (condition imply !activity), exactly as in the pattern's 'X pauses <activity> when C' rule.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] wind_speed > MAX_WIND imply !CraneBot.Unloading",
+              "explanation": "The constraint is an immediate stop reaction: whenever wind gusts exceed 40 km/h (wind_speed > MAX_WIND), CraneBot must not be in its Unloading location. This is expressed as the same-state safety invariant A[] (condition imply !activity), exactly as in the pattern's 'X pauses <activity> when C' rule.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] wind_speed > MAX_WIND imply !CraneBot.Unloading"
+          },
+          "total_time": 3.5958902835845947,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "TruckAMR starts moving only after CraneBot finishes unloading",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2183852195739746,
+            "tokens": 2154,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts\", \"only after\", \"finishes\", \"precedence\"],\n  \"cues\": [\"only after\", \"starts\", \"finishes\"],\n  \"trigger_text\": \"CraneBot finishes unloading\",\n  \"response_text\": \"TruckAMR starts moving\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.540161371231079,
+            "tokens": 3061,
+            "prompt_chars": 9346,
+            "raw_text": "```json\n{\n  \"query\": \"A[] TruckAMR.Moving imply CraneBot.Done\",\n  \"explanation\": \"This is a precedence constraint: TruckAMR must not start moving until CraneBot has finished unloading. The pattern is 'B starts (only) after A finishes', which translates to A[] B_doing_state imply A_done_state. TruckAMR.Moving is the working location where TruckAMR performs the restricted activity (moving), and CraneBot.Done is the completed state CraneBot reaches after finishing unloading and emitting the unloading_done signal. The query ensures that whenever TruckAMR is in its Moving location, CraneBot must simultaneously be in its Done location.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] TruckAMR.Moving imply CraneBot.Done",
+              "explanation": "This is a precedence constraint: TruckAMR must not start moving until CraneBot has finished unloading. The pattern is 'B starts (only) after A finishes', which translates to A[] B_doing_state imply A_done_state. TruckAMR.Moving is the working location where TruckAMR performs the restricted activity (moving), and CraneBot.Done is the completed state CraneBot reaches after finishing unloading and emitting the unloading_done signal. The query ensures that whenever TruckAMR is in its Moving location, CraneBot must simultaneously be in its Done location.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TruckAMR.Moving imply CraneBot.Done"
+          },
+          "total_time": 3.7946581840515137,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "CraneBot pauses unloading when wind gusts exceed 40 km/h",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1560473442077637,
+            "tokens": 2152,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"pauses\", \"when\", \"condition\"],\n  \"cues\": [\"pauses\", \"when\", \"exceeds\"],\n  \"trigger_text\": \"wind gusts exceed 40 km/h\",\n  \"response_text\": \"CraneBot pauses unloading\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.6487605571746826,
+            "tokens": 3042,
+            "prompt_chars": 9313,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)\",\n  \"explanation\": \"The constraint specifies an immediate reaction: CraneBot must pause (stop) unloading when wind gusts exceed 40 km/h. This is a safety_immediate_response pattern of type 'immediate stop reaction'. The condition is wind_speed > MAX_WIND (gusts exceed 40 km/h). The required state is that CraneBot is NOT in its Unloading location. The query uses A[] (condition imply !activity_location) to enforce that whenever the wind condition holds, CraneBot cannot be actively unloading.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)",
+              "explanation": "The constraint specifies an immediate reaction: CraneBot must pause (stop) unloading when wind gusts exceed 40 km/h. This is a safety_immediate_response pattern of type 'immediate stop reaction'. The condition is wind_speed > MAX_WIND (gusts exceed 40 km/h). The required state is that CraneBot is NOT in its Unloading location. The query uses A[] (condition imply !activity_location) to enforce that whenever the wind condition holds, CraneBot cannot be actively unloading.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)"
+          },
+          "total_time": 3.838853597640991,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "TruckAMR starts moving only after CraneBot finishes unloading",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.6455557346343994,
+            "tokens": 2890,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts moving\", \"only after\", \"finishes unloading\", \"precedence\", \"start precondition\"],\n  \"cues\": [\"only after\", \"starts\", \"after\", \"finishes\"],\n  \"trigger_text\": \"TruckAMR starts moving\",\n  \"response_text\": \"CraneBot finishes unloading (CraneBot is in its completed/unloaded state)\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.216332197189331,
+            "tokens": 3898,
+            "prompt_chars": 9424,
+            "raw_text": "{\n  \"query\": \"A[] TruckAMR.Moving imply CraneBot.Done\",\n  \"explanation\": \"This is a precedence constraint, so it uses the same-state invariant form. TruckAMR performs the restricted activity in its Moving location. CraneBot's completed/unloaded state is its Done location, which it enters after emitting unloading_done. The query requires CraneBot.Done to hold whenever TruckAMR is in Moving, so TruckAMR cannot move before CraneBot has finished unloading. The precedence is not reversed, and no response operator (-->) is used.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] TruckAMR.Moving imply CraneBot.Done",
+              "explanation": "This is a precedence constraint, so it uses the same-state invariant form. TruckAMR performs the restricted activity in its Moving location. CraneBot's completed/unloaded state is its Done location, which it enters after emitting unloading_done. The query requires CraneBot.Done to hold whenever TruckAMR is in Moving, so TruckAMR cannot move before CraneBot has finished unloading. The precedence is not reversed, and no response operator (-->) is used.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TruckAMR.Moving imply CraneBot.Done"
+          },
+          "total_time": 3.898745059967041,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "CraneBot pauses unloading when wind gusts exceed 40 km/h",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.981224536895752,
+            "tokens": 2876,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"pauses\",\"unloading\",\"wind gusts\",\"exceed\",\"40 km/h\",\"when\",\"CraneBot\"],\"cues\":[\"pauses\",\"when\",\">\"],\"trigger_text\":\"wind gusts exceed 40 km/h\",\"response_text\":\"CraneBot pauses unloading (CraneBot is not in the unloading location)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.8236820697784424,
+            "tokens": 3860,
+            "prompt_chars": 9398,
+            "raw_text": "{\n  \"query\": \"A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)\",\n  \"explanation\": \"Pausing is an immediate same-state reaction, so the query says that whenever wind_speed exceeds MAX_WIND (40 km/h), CraneBot is not in its activity location Unloading. It does not require a specific Paused location, as the decision rules specify.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \">\", \"!\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)",
+              "explanation": "Pausing is an immediate same-state reaction, so the query says that whenever wind_speed exceeds MAX_WIND (40 km/h), CraneBot is not in its activity location Unloading. It does not require a specific Paused location, as the decision rules specify.",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                ">",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)"
+          },
+          "total_time": 3.838299512863159,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "TruckAMR starts moving only after CraneBot finishes unloading",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 13.242094278335571,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts moving\", \"finishes unloading\"],\n  \"cues\": [\"only after\", \"after\"],\n  \"trigger_text\": \"CraneBot finishes unloading\",\n  \"response_text\": \"TruckAMR starts moving\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.582199811935425,
+            "tokens": 0,
+            "prompt_chars": 9320,
+            "raw_text": "{\n  \"query\": \"A[] TruckAMR.Moving imply CraneBot.Done\",\n  \"explanation\": \"Precedence constraint 'TruckAMR starts moving only after CraneBot finishes unloading' maps directly to A[] B.Moving imply A.Done per the safety_immediate_response rules (B's activity location on left, A's completed location on right).\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] TruckAMR.Moving imply CraneBot.Done",
+              "explanation": "Precedence constraint 'TruckAMR starts moving only after CraneBot finishes unloading' maps directly to A[] B.Moving imply A.Done per the safety_immediate_response rules (B's activity location on left, A's completed location on right).",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TruckAMR.Moving imply CraneBot.Done"
+          },
+          "total_time": 17.859144926071167,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "CraneBot pauses unloading when wind gusts exceed 40 km/h",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.77972674369812,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"pauses\", \"when\"],\n  \"cues\": [\"when\", \"pauses\"],\n  \"trigger_text\": \"wind gusts exceed 40 km/h\",\n  \"response_text\": \"pauses unloading\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.5219855308532715,
+            "tokens": 0,
+            "prompt_chars": 9280,
+            "raw_text": "{\n  \"query\": \"A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)\",\n  \"explanation\": \"Matches safety_immediate_response immediate-pause rule: A[] C imply !X.ActivityLocation with C=wind_speed>MAX_WIND and X.ActivityLocation=CraneBot.Unloading\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)",
+              "explanation": "Matches safety_immediate_response immediate-pause rule: A[] C imply !X.ActivityLocation with C=wind_speed>MAX_WIND and X.ActivityLocation=CraneBot.Unloading",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)"
+          },
+          "total_time": 9.331902265548706,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "TruckAMR starts moving only after CraneBot finishes unloading",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.65073037147522,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only after\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"CraneBot finishes unloading\",\n  \"response_text\": \"TruckAMR starts moving\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.920823335647583,
+            "tokens": 0,
+            "prompt_chars": 9272,
+            "raw_text": "```json\n{\n  \"query\": \"A[] TruckAMR.Moving imply CraneBot.Done\",\n  \"explanation\": \"The constraint 'TruckAMR starts moving only after CraneBot finishes unloading' is a precedence safety constraint, which falls under the 'safety_immediate_response' pattern. The decision rule for precedence states that for 'B starts (only) after A finishes Y', the query should be `A[] B.DoingX imply A.Done`. Here, 'B' is TruckAMR, and its activity 'starts moving' is represented by the `TruckAMR.Moving` location. 'A' is CraneBot, and its completion 'finishes unloading' is represented by the `CraneBot.Done` location. Thus, the query `A[] TruckAMR.Moving imply CraneBot.Done` asserts that it is always true that if TruckAMR is in the `Moving` state, then CraneBot must have completed its unloading.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] TruckAMR.Moving imply CraneBot.Done",
+              "explanation": "The constraint 'TruckAMR starts moving only after CraneBot finishes unloading' is a precedence safety constraint, which falls under the 'safety_immediate_response' pattern. The decision rule for precedence states that for 'B starts (only) after A finishes Y', the query should be `A[] B.DoingX imply A.Done`. Here, 'B' is TruckAMR, and its activity 'starts moving' is represented by the `TruckAMR.Moving` location. 'A' is CraneBot, and its completion 'finishes unloading' is represented by the `CraneBot.Done` location. Thus, the query `A[] TruckAMR.Moving imply CraneBot.Done` asserts that it is always true that if TruckAMR is in the `Moving` state, then CraneBot must have completed its unloading.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TruckAMR.Moving imply CraneBot.Done"
+          },
+          "total_time": 8.606378555297852,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "CraneBot pauses unloading when wind gusts exceed 40 km/h",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.921807050704956,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"pauses\",\n    \"when\"\n  ],\n  \"cues\": [\n    \"when\"\n  ],\n  \"trigger_text\": \"wind gusts exceed 40 km/h\",\n  \"response_text\": \"CraneBot pauses unloading\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.5975542068481445,
+            "tokens": 0,
+            "prompt_chars": 9279,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)\",\n  \"explanation\": \"This query uses the 'safety_immediate_response' pattern for an immediate stop reaction. It states that 'at all times' (A[]), if the 'wind_speed' exceeds the 'MAX_WIND' threshold (the condition 'wind gusts exceed 40 km/h'), then 'CraneBot' must 'not' be in its 'Unloading' location (!CraneBot.Unloading), thereby 'pausing unloading'. This directly matches the rule 'X stops / pauses / halts <activity> when C': A[] C imply !X.ActivityLocation.\",\n  \"confidence\": 0.98,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)",
+              "explanation": "This query uses the 'safety_immediate_response' pattern for an immediate stop reaction. It states that 'at all times' (A[]), if the 'wind_speed' exceeds the 'MAX_WIND' threshold (the condition 'wind gusts exceed 40 km/h'), then 'CraneBot' must 'not' be in its 'Unloading' location (!CraneBot.Unloading), thereby 'pausing unloading'. This directly matches the rule 'X stops / pauses / halts <activity> when C': A[] C imply !X.ActivityLocation.",
+              "confidence": 0.98,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)"
+          },
+          "total_time": 9.55069613456726,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "TruckAMR starts moving only after CraneBot finishes unloading",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.531221151351929,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts\",\"finishes\",\"after\",\"only when\"],\"cues\":[\"only after\",\"starts\",\"after\",\"finishes\",\"only when\"],\"trigger_text\":\"CraneBot finishes unloading\",\"response_text\":\"TruckAMR starts moving\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.7730817794799805,
+            "tokens": 0,
+            "prompt_chars": 9376,
+            "raw_text": "{\"query\":\"A[] (TruckAMR.Moving imply CraneBot.Done)\",\"explanation\":\"This encodes the precedence 'TruckAMR starts moving only after CraneBot finishes unloading'. TruckAMR.Moving is the location where the truck is moving; CraneBot.Done is the CraneBot location reached when unloading is completed (it is also where unloading_done! is emitted). The safety property requires that whenever the truck is in Moving, the crane is already in Done.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (TruckAMR.Moving imply CraneBot.Done)",
+              "explanation": "This encodes the precedence 'TruckAMR starts moving only after CraneBot finishes unloading'. TruckAMR.Moving is the location where the truck is moving; CraneBot.Done is the CraneBot location reached when unloading is completed (it is also where unloading_done! is emitted). The safety property requires that whenever the truck is in Moving, the crane is already in Done.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (TruckAMR.Moving imply CraneBot.Done)"
+          },
+          "total_time": 13.341456413269043,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "CraneBot pauses unloading when wind gusts exceed 40 km/h",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.5056312084198,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"pauses\",\"stops\",\"when\",\"wind gusts\",\"exceed\",\"40 km/h\"],\"cues\":[\"when\",\"pauses\",\"exceed\",\"wind\",\"gusts\",\"40 km/h\"],\"trigger_text\":\"wind_gusts > 40_km_h\",\"response_text\":\"CraneBot not Unloading (CraneBot.Paused or !CraneBot.Unloading)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.427524328231812,
+            "tokens": 0,
+            "prompt_chars": 9404,
+            "raw_text": "{\"query\":\"A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)\",\"explanation\":\"This is a safety immediate-response property: whenever the wind speed exceeds the maximum (wind_speed > MAX_WIND) the CraneBot must not be in its Unloading location (i.e. it must pause/stop unloading immediately). This directly encodes the natural-language constraint 'CraneBot pauses unloading when wind gusts exceed 40 km/h' using the model's global variable MAX_WIND and the CraneBot.Unloading location.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\">\",\"!\"]}",
+            "uppaal_result": {
+              "query": "A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)",
+              "explanation": "This is a safety immediate-response property: whenever the wind speed exceeds the maximum (wind_speed > MAX_WIND) the CraneBot must not be in its Unloading location (i.e. it must pause/stop unloading immediately). This directly encodes the natural-language constraint 'CraneBot pauses unloading when wind gusts exceed 40 km/h' using the model's global variable MAX_WIND and the CraneBot.Unloading location.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                ">",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)"
+          },
+          "total_time": 15.967930555343628,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "TruckAMR starts moving only after CraneBot finishes unloading",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.573509454727173,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"starts moving\",\n    \"only after\",\n    \"finishes\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"TruckAMR starts moving\",\n  \"response_text\": \"CraneBot finishes unloading\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.170243263244629,
+            "tokens": 0,
+            "prompt_chars": 9314,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (TruckAMR.Moving imply CraneBot.Done)\",\n  \"explanation\": \"The constraint \\\"TruckAMR starts moving only after CraneBot finishes unloading\\\" is a precedence requirement. It specifies a safety property that must always hold: whenever TruckAMR is in its moving state, the CraneBot must have already completed its unloading task. The `safety_immediate_response` pattern template `A[] (condition imply required_state)` is used. In the model, `TruckAMR.Moving` represents the state where the truck is moving, and `CraneBot.Done` represents the state where the crane has finished. The query `A[] (TruckAMR.Moving imply CraneBot.Done)` thus asserts that for all reachable states (`A[]`), if `TruckAMR` is in its `Moving` location, it implies that `CraneBot` must be in its `Done` location.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (TruckAMR.Moving imply CraneBot.Done)",
+              "explanation": "The constraint \"TruckAMR starts moving only after CraneBot finishes unloading\" is a precedence requirement. It specifies a safety property that must always hold: whenever TruckAMR is in its moving state, the CraneBot must have already completed its unloading task. The `safety_immediate_response` pattern template `A[] (condition imply required_state)` is used. In the model, `TruckAMR.Moving` represents the state where the truck is moving, and `CraneBot.Done` represents the state where the crane has finished. The query `A[] (TruckAMR.Moving imply CraneBot.Done)` thus asserts that for all reachable states (`A[]`), if `TruckAMR` is in its `Moving` location, it implies that `CraneBot` must be in its `Done` location.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (TruckAMR.Moving imply CraneBot.Done)"
+          },
+          "total_time": 21.788010120391846,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "CraneBot pauses unloading when wind gusts exceed 40 km/h",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 12.373444080352783,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"pauses\",\n    \"when\"\n  ],\n  \"cues\": [\n    \"when\",\n    \">\"\n  ],\n  \"trigger_text\": \"wind gusts exceed 40 km/h\",\n  \"response_text\": \"CraneBot pauses unloading\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 14.18868613243103,
+            "tokens": 0,
+            "prompt_chars": 9284,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)\",\n  \"explanation\": \"This query enforces a safety property. The 'A[]' operator ensures it is checked in all states. The expression 'wind_speed > MAX_WIND' captures the trigger condition 'when wind gusts exceed 40 km/h', using the model's global variable `wind_speed` and constant `MAX_WIND`. The 'imply' operator enforces an immediate consequence. According to the pattern for 'pauses <activity>', the required state is that the activity is not happening, which is expressed as '!CraneBot.Unloading', meaning CraneBot cannot be in its 'Unloading' location when the wind is too high.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)",
+              "explanation": "This query enforces a safety property. The 'A[]' operator ensures it is checked in all states. The expression 'wind_speed > MAX_WIND' captures the trigger condition 'when wind gusts exceed 40 km/h', using the model's global variable `wind_speed` and constant `MAX_WIND`. The 'imply' operator enforces an immediate consequence. According to the pattern for 'pauses <activity>', the required state is that the activity is not happening, which is expressed as '!CraneBot.Unloading', meaning CraneBot cannot be in its 'Unloading' location when the wind is too high.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)"
+          },
+          "total_time": 26.601763010025024,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "TruckAMR starts moving only after CraneBot finishes unloading",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.017714977264404,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts only after\", \"finishes\"],\n  \"cues\": [\"only after\", \"starts\", \"after\", \"finishes\"],\n  \"trigger_text\": \"CraneBot finishes unloading\",\n  \"response_text\": \"TruckAMR starts moving\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.704416036605835,
+            "tokens": 0,
+            "prompt_chars": 9349,
+            "raw_text": "{\n  \"query\": \"A[] (TruckAMR.Moving imply CraneBot.Done)\",\n  \"explanation\": \"The constraint is a precedence requiring TruckAMR to start moving only after CraneBot finishes unloading. Per the safety_immediate_response decision rules, this is encoded as A[] B.DoingX imply A.Done using TruckAMR's performing location (Moving) on the left and CraneBot's completed location (Done) on the right.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (TruckAMR.Moving imply CraneBot.Done)",
+              "explanation": "The constraint is a precedence requiring TruckAMR to start moving only after CraneBot finishes unloading. Per the safety_immediate_response decision rules, this is encoded as A[] B.DoingX imply A.Done using TruckAMR's performing location (Moving) on the left and CraneBot's completed location (Done) on the right.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (TruckAMR.Moving imply CraneBot.Done)"
+          },
+          "total_time": 17.760518789291382,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "CraneBot pauses unloading when wind gusts exceed 40 km/h",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.9154298305511475,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"pauses\", \"when\"],\n  \"cues\": [\"pauses\", \"when\", \"exceed\"],\n  \"trigger_text\": \"wind gusts exceed 40 km/h\",\n  \"response_text\": \"pauses unloading\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.709165811538696,
+            "tokens": 0,
+            "prompt_chars": 9290,
+            "raw_text": "{\n  \"query\": \"A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)\",\n  \"explanation\": \"Matches the safety_immediate_response pattern for 'X pauses/halts activity when C': the query enforces that whenever the trigger (wind_speed > MAX_WIND) holds, the activity location is not occupied (!CraneBot.Unloading), ensuring the pause is immediate and simultaneous per the decision rules and similar examples like 'pauses welding when temperature exceeds'.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)",
+              "explanation": "Matches the safety_immediate_response pattern for 'X pauses/halts activity when C': the query enforces that whenever the trigger (wind_speed > MAX_WIND) holds, the activity location is not occupied (!CraneBot.Unloading), ensuring the pause is immediate and simultaneous per the decision rules and similar examples like 'pauses welding when temperature exceeds'.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)"
+          },
+          "total_time": 14.658508062362671,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "TruckAMR starts moving only after CraneBot finishes unloading",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.488084554672241,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"after\",\"then\",\"eventually\",\"is followed by\"],\"cues\":[\"after\",\"finishes\",\"then\",\"eventually\",\"once\",\"is followed by\"],\"trigger_text\":\"CraneBot finishes unloading\",\"response_text\":\"TruckAMR starts moving\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.918384313583374,
+            "tokens": 0,
+            "prompt_chars": 7326,
+            "raw_text": "{\"query\":\"CraneBot.Done --> TruckAMR.Moving\",\"explanation\":\"Pattern sequential_workflow: after CraneBot finishes unloading (CraneBot.Done), TruckAMR starts moving (TruckAMR.Moving) eventually due to the unloading_done synchronization in the model. This encodes the obligation that the second step occurs after the first finishes.\",\"confidence\":0.85,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "CraneBot.Done --> TruckAMR.Moving",
+              "explanation": "Pattern sequential_workflow: after CraneBot finishes unloading (CraneBot.Done), TruckAMR starts moving (TruckAMR.Moving) eventually due to the unloading_done synchronization in the model. This encodes the obligation that the second step occurs after the first finishes.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "CraneBot.Done --> TruckAMR.Moving"
+          },
+          "total_time": 15.447875499725342,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "CraneBot pauses unloading when wind gusts exceed 40 km/h",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.57184362411499,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"when\",\"pauses\",\"exceed\",\"wind gusts\",\"40 km/h\"],\"cues\":[\"when\",\"exceed\",\"pause\",\"wind gusts\",\"40 km/h\"],\"trigger_text\":\"wind gusts exceed 40 km/h\",\"response_text\":\"unloading paused\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 22.59665060043335,
+            "tokens": 0,
+            "prompt_chars": 9349,
+            "raw_text": "{\"query\":\"A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)\",\"explanation\":\"The constraint states that when wind gusts exceed 40 km/h, CraneBot must pause unloading. In the model, wind_speed > MAX_WIND captures gusts (>40), and the activity Unloading is represented by the CraneBot.Unloading location. The safety-immediate-response pattern is used: whenever the triggering condition holds, the system must not be in the restricted activity (Unloading). This encodes the immediate halt of unloading when gusts occur.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"!\"]}",
+            "uppaal_result": {
+              "query": "A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)",
+              "explanation": "The constraint states that when wind gusts exceed 40 km/h, CraneBot must pause unloading. In the model, wind_speed > MAX_WIND captures gusts (>40), and the activity Unloading is represented by the CraneBot.Unloading location. The safety-immediate-response pattern is used: whenever the triggering condition holds, the system must not be in the restricted activity (Unloading). This encodes the immediate halt of unloading when gusts occur.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)"
+          },
+          "total_time": 27.20139217376709,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "TruckAMR starts moving only after CraneBot finishes unloading",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 31.500252962112427,
+            "tokens": 2623,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only after\",\n    \"starts moving\",\n    \"finishes unloading\",\n    \"precedence\",\n    \"start precondition\"\n  ],\n  \"cues\": [\n    \"only after\",\n    \"starts\",\n    \"finishes\",\n    \"after\"\n  ],\n  \"trigger_text\": \"TruckAMR starts moving\",\n  \"response_text\": \"CraneBot finishes unloading\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 38.28410220146179,
+            "tokens": 3404,
+            "prompt_chars": 9378,
+            "raw_text": "{\n  \"query\": \"A[] TruckAMR.Moving imply CraneBot.Done\",\n  \"explanation\": \"The constraint is a precedence/start precondition: TruckAMR may be in its Moving location only if CraneBot has already reached its completed unloading state. In the model, CraneBot emits unloading_done! when entering Done, and TruckAMR can enter Moving only on unloading_done?, so the same-state invariant is TruckAMR.Moving imply CraneBot.Done.\",\n  \"confidence\": 0.98,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] TruckAMR.Moving imply CraneBot.Done",
+              "explanation": "The constraint is a precedence/start precondition: TruckAMR may be in its Moving location only if CraneBot has already reached its completed unloading state. In the model, CraneBot emits unloading_done! when entering Done, and TruckAMR can enter Moving only on unloading_done?, so the same-state invariant is TruckAMR.Moving imply CraneBot.Done.",
+              "confidence": 0.98,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TruckAMR.Moving imply CraneBot.Done"
+          },
+          "total_time": 69.8291928768158,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "CraneBot pauses unloading when wind gusts exceed 40 km/h",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 16.649431467056274,
+            "tokens": 2305,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"pauses\", \"when\", \"exceed\", \"wind gusts\", \"40 km/h\"],\n  \"cues\": [\"pauses\", \"when\", \"exceed\", \">\"],\n  \"trigger_text\": \"wind gusts exceed 40 km/h\",\n  \"response_text\": \"CraneBot pauses unloading\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 56.51250457763672,
+            "tokens": 4029,
+            "prompt_chars": 9339,
+            "raw_text": "{\n  \"query\": \"A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)\",\n  \"explanation\": \"The constraint is an immediate safety response: whenever the wind condition holds, CraneBot must not be in the unloading activity. The model represents 'wind gusts exceed 40 km/h' as wind_speed > MAX_WIND, and the unloading activity as CraneBot.Unloading. Therefore the same-state invariant is A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading).\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)",
+              "explanation": "The constraint is an immediate safety response: whenever the wind condition holds, CraneBot must not be in the unloading activity. The model represents 'wind gusts exceed 40 km/h' as wind_speed > MAX_WIND, and the unloading activity as CraneBot.Unloading. Therefore the same-state invariant is A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading).",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (wind_speed > MAX_WIND imply !CraneBot.Unloading)"
+          },
+          "total_time": 73.20713305473328,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

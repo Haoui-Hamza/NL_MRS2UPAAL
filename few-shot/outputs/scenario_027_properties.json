@@ -1,0 +1,160 @@
+{
+  "id": "scenario_027",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A[] (AGV1.Transporting imply unloading_complete)",
+        "A[] (AGV2.Transporting imply unloading_complete)",
+        "A[] (Forklift.Transporting imply transfer_reached)",
+        "A[] (drone_crane_distance >= MIN_DRONE_DISTANCE)",
+        "A<> (containers_in_storage == TOTAL_CONTAINERS)"
+      ],
+      "timing": 2.085585355758667,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "AGV1.Loaded imply unloading_complete --> AGV1.Transporting",
+        "AGV2.Loaded imply unloading_complete --> AGV2.Transporting",
+        "A[] (Forklift.Transporting imply transfer_reached)",
+        "A[] (drone_crane_distance >= MIN_DRONE_DISTANCE)",
+        "A<> (containers_in_storage == TOTAL_CONTAINERS)"
+      ],
+      "timing": 1.467479944229126,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A[] ((AGV1.Transporting or AGV2.Transporting) imply unloading_complete)",
+        "A[] (Forklift.Transporting imply transfer_reached)",
+        "A[] (drone_crane_distance &gt;= MIN_DRONE_DISTANCE)",
+        "A<> (containers_in_storage == TOTAL_CONTAINERS)"
+      ],
+      "timing": 1.7066915035247803,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "A[] ((AGV1.Transporting imply CraneBot.SignalComplete) && (AGV2.Transporting imply CraneBot.SignalComplete))",
+        "A[] (Forklift.Transporting imply transfer_reached)",
+        "A[] (drone_crane_distance >= MIN_DRONE_DISTANCE)",
+        "A<> (containers_in_storage == TOTAL_CONTAINERS)"
+      ],
+      "timing": 10.96142292022705,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "A[] ((AGV1.Loaded imply unloading_complete) && (AGV2.Loaded imply unloading_complete))",
+        "A[] (Forklift.Transporting imply AGV1.AtTransferZone || AGV2.AtTransferZone)",
+        "A[] (drone_crane_distance >= MIN_DRONE_DISTANCE)",
+        "A<> (containers_in_storage == TOTAL_CONTAINERS)"
+      ],
+      "timing": 55.13268423080444,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "A[] (AGV1.Transporting imply CraneBot.Done)",
+        "A[] (AGV2.Transporting imply CraneBot.Done)",
+        "A[] (Forklift.Transporting imply transfer_reached)",
+        "A[] (drone_crane_distance >= MIN_DRONE_DISTANCE)",
+        "A<> (containers_in_storage == TOTAL_CONTAINERS)"
+      ],
+      "timing": 1.5856733322143555,
+      "tokens": 3159
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "A[] ((AGV1.Transporting || AGV2.Transporting) imply unloading_complete)",
+        "A[] (Forklift.Transporting imply transfer_reached)",
+        "A[] (drone_crane_distance >= MIN_DRONE_DISTANCE)",
+        "A<> (containers_in_storage == TOTAL_CONTAINERS)"
+      ],
+      "timing": 11.663355350494385,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "A[] ((AGV1.Transporting || AGV1.AtTransferZone || AGV2.Transporting || AGV2.AtTransferZone) imply unloading_complete)",
+        "A[] (Forklift.Transporting imply transfer_reached)",
+        "A[] (drone_crane_distance >= MIN_DRONE_DISTANCE)",
+        "A<> containers_in_storage == TOTAL_CONTAINERS"
+      ],
+      "timing": 19.70375943183899,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (AGV1.Transporting imply unloading_complete)",
+        "A[] (AGV2.Transporting imply unloading_complete)",
+        "A[] (Forklift.Transporting imply transfer_reached)",
+        "A[] (drone_crane_distance >= MIN_DRONE_DISTANCE)",
+        "A<> (containers_in_storage == TOTAL_CONTAINERS)"
+      ],
+      "timing": 20.611908674240112,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "A[] (AGV1.Transporting imply unloading_complete)",
+        "A[] (AGV2.Transporting imply unloading_complete)",
+        "A[] (Forklift.Transporting imply transfer_reached)",
+        "A[] (drone_crane_distance >= MIN_DRONE_DISTANCE)",
+        "A<> (containers_in_storage == TOTAL_CONTAINERS)"
+      ],
+      "timing": 3.8152339458465576,
+      "tokens": 3538
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (AGV1.Transporting imply unloading_complete)",
+        "A[] (AGV2.Transporting imply unloading_complete)",
+        "A[] (Forklift.Transporting imply transfer_reached)",
+        "A[] (drone_crane_distance >= MIN_DRONE_DISTANCE)",
+        "A<> (containers_in_storage == TOTAL_CONTAINERS)"
+      ],
+      "timing": 11.808531284332275,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] ((AGV1.Transporting or AGV2.Transporting) imply unloading_complete)",
+        "A[] (Forklift.Transporting imply transfer_reached)",
+        "A[] (drone_crane_distance >= MIN_DRONE_DISTANCE)",
+        "A<> (containers_in_storage == TOTAL_CONTAINERS)"
+      ],
+      "timing": 17.40458869934082,
+      "tokens": 0
+    }
+  ]
+}

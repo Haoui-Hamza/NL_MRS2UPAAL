@@ -1,0 +1,1135 @@
+{
+  "id": "scenario_007",
+  "domain": "drone_inspection",
+  "prompt": "A UAV performs an inspection flight around a building. It must maintain a distance of at least 3 meters from any obstacle and return to the base after completing the inspection.",
+  "robots": [
+    "UAV"
+  ],
+  "constraints": [
+    "UAV must maintain a safe distance of 3 meters from obstacles",
+    "UAV must eventually return to base"
+  ],
+  "reference_properties": [
+    "A[] UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE",
+    "A<> UAV.AtBase"
+  ],
+  "uppaal_model": "scenario_007.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "UAV must maintain a safe distance of 3 meters from obstacles",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.9700367450714111,
+            "tokens": 1912,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintains\", \"keeps\", \"while operating\"],\n  \"cues\": [\"maintain\", \"distance\", \"from\"],\n  \"trigger_text/response_text\": \"UAV maintains a safe distance of 3 meters from obstacles\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.5349302291870117,
+            "tokens": 2564,
+            "prompt_chars": 9142,
+            "raw_text": "{\n  \"query\": \"A[] (UAV.Inspecting || UAV.Avoiding || UAV.Returning) imply UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE\",\n  \"explanation\": \"The query ensures that while the UAV is in any of its operating states (Inspecting, Avoiding, Returning), it maintains a safe distance from obstacles, which is defined as being greater than or equal to the constant MIN_OBSTACLE_DISTANCE. This aligns with the constraint that the UAV must maintain a safe distance of 3 meters from obstacles.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (UAV.Inspecting || UAV.Avoiding || UAV.Returning) imply UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE",
+              "explanation": "The query ensures that while the UAV is in any of its operating states (Inspecting, Avoiding, Returning), it maintains a safe distance from obstacles, which is defined as being greater than or equal to the constant MIN_OBSTACLE_DISTANCE. This aligns with the constraint that the UAV must maintain a safe distance of 3 meters from obstacles.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (UAV.Inspecting || UAV.Avoiding || UAV.Returning) imply UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE"
+          },
+          "total_time": 2.5305798053741455,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "UAV must eventually return to base",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.8945724964141846,
+            "tokens": 1891,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"must\"],\n  \"cues\": [\"eventually\", \"must\"],\n  \"trigger_text/response_text\": \"UAV must eventually return to base\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.5259625911712646,
+            "tokens": 1875,
+            "prompt_chars": 6412,
+            "raw_text": "{\n  \"query\": \"A<> UAV.AtBase\",\n  \"explanation\": \"The constraint states that the UAV must eventually return to base. In the UPPAAL model, the location 'AtBase' represents the UAV being at the base. The 'eventual_completion' pattern is used here, which is appropriate for liveness properties where something must eventually happen. The operator A<> is used to express that it is always possible to eventually reach the 'AtBase' location.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> UAV.AtBase",
+              "explanation": "The constraint states that the UAV must eventually return to base. In the UPPAAL model, the location 'AtBase' represents the UAV being at the base. The 'eventual_completion' pattern is used here, which is appropriate for liveness properties where something must eventually happen. The operator A<> is used to express that it is always possible to eventually reach the 'AtBase' location.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> UAV.AtBase"
+          },
+          "total_time": 4.4484827518463135,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "UAV must maintain a safe distance of 3 meters from obstacles",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.158984899520874,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"maintain\",\"safe distance\",\"must\",\"distance\"],\"cues\":[],\"trigger_text\":\"UAV operating (implied condition where distance matters)\",\"response_text\":\"UAV keeps distance >= SAFE_DISTANCE from obstacles\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.0937368869781494,
+            "tokens": 0,
+            "prompt_chars": 9239,
+            "raw_text": "{\"query\":\"A[] (UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE)\",\"explanation\":\"The constraint says the UAV must always maintain a safe distance of 3 meters from obstacles. In the model, this minimum safe distance is represented by the constant MIN_OBSTACLE_DISTANCE, and the current distance is UAV.distance_to_obstacle. Using the safety_immediate_response pattern for a maintained condition, we encode that in all reachable states, the distance to the obstacle is at least the minimum safe distance: A[] (UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE). This directly matches the stated requirement without adding extra conditions about specific locations or phases of operation.\",\"confidence\":0.86,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\">=\"]}",
+            "uppaal_result": {
+              "query": "A[] (UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE)",
+              "explanation": "The constraint says the UAV must always maintain a safe distance of 3 meters from obstacles. In the model, this minimum safe distance is represented by the constant MIN_OBSTACLE_DISTANCE, and the current distance is UAV.distance_to_obstacle. Using the safety_immediate_response pattern for a maintained condition, we encode that in all reachable states, the distance to the obstacle is at least the minimum safe distance: A[] (UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE). This directly matches the stated requirement without adding extra conditions about specific locations or phases of operation.",
+              "confidence": 0.86,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                ">="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE)"
+          },
+          "total_time": 5.284569263458252,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "UAV must eventually return to base",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.860111951828003,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"must\",\"eventually\",\"return\"],\"cues\":[\"must\",\"eventually\"],\"trigger_text\":null,\"response_text\":\"UAV.return_to_base\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.288297653198242,
+            "tokens": 0,
+            "prompt_chars": 6436,
+            "raw_text": "{\"query\":\"A<> UAV.AtBase\",\"explanation\":\"The constraint says the UAV must eventually return to base. In the model, the location `AtBase` represents being at the base. Using the eventual-completion pattern, `A<> UAV.AtBase` states that on all paths, at some point in the future the UAV will be in location `AtBase`, matching the requirement that it must eventually return to base.\",\"confidence\":0.96,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> UAV.AtBase",
+              "explanation": "The constraint says the UAV must eventually return to base. In the model, the location `AtBase` represents being at the base. Using the eventual-completion pattern, `A<> UAV.AtBase` states that on all paths, at some point in the future the UAV will be in location `AtBase`, matching the requirement that it must eventually return to base.",
+              "confidence": 0.96,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> UAV.AtBase"
+          },
+          "total_time": 4.179723262786865,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "UAV must maintain a safe distance of 3 meters from obstacles",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.231838703155518,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"must maintain\",\"safe distance\",\"distance from obstacles\",\"maintains\",\"keeps\",\"while operating\"],\"cues\":[\"must\",\"maintain\",\"distance\"],\"trigger_text\":\"UAV is operating\",\"response_text\":\"UAV maintains a safe distance of 3 meters from obstacles\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.357038736343384,
+            "tokens": 0,
+            "prompt_chars": 9267,
+            "raw_text": "{\"query\":\"A[] (UAV.Inspecting || UAV.Avoiding) imply UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE\",\"explanation\":\"The UAV maintains the safe obstacle distance while it is operating in the Inspecting and Avoiding locations. The model uses MIN_OBSTACLE_DISTANCE = 3 and tracks UAV.distance_to_obstacle, so the invariant requires that this distance never falls below 3 meters during those operating states.\",\"confidence\":0.9,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (UAV.Inspecting || UAV.Avoiding) imply UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE",
+              "explanation": "The UAV maintains the safe obstacle distance while it is operating in the Inspecting and Avoiding locations. The model uses MIN_OBSTACLE_DISTANCE = 3 and tracks UAV.distance_to_obstacle, so the invariant requires that this distance never falls below 3 meters during those operating states.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (UAV.Inspecting || UAV.Avoiding) imply UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE"
+          },
+          "total_time": 9.620670795440674,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "UAV must eventually return to base",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.4697437286376953,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"must\",\"return to base\",\"UAV\"],\"cues\":[\"eventually\",\"must\"],\"response_text\":\"UAV returns to base\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.9047722816467285,
+            "tokens": 0,
+            "prompt_chars": 6452,
+            "raw_text": "{\"query\": \"A<> UAV.AtBase\", \"explanation\": \"The constraint says the UAV must eventually return to base, a liveness property. In the model, the base state is the location AtBase of process UAV (reached via Returning). The eventual_completion pattern prescribes A<> target for things that must eventually happen, so A<> UAV.AtBase asserts that along every run the UAV eventually reaches AtBase.\", \"confidence\": 0.95, \"pattern_used\": \"eventual_completion\", \"operator_used\": [\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> UAV.AtBase",
+              "explanation": "The constraint says the UAV must eventually return to base, a liveness property. In the model, the base state is the location AtBase of process UAV (reached via Returning). The eventual_completion pattern prescribes A<> target for things that must eventually happen, so A<> UAV.AtBase asserts that along every run the UAV eventually reaches AtBase.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> UAV.AtBase"
+          },
+          "total_time": 3.404895067214966,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "UAV must maintain a safe distance of 3 meters from obstacles",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1907002925872803,
+            "tokens": 2130,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintain\", \"distance\", \"safe\"],\n  \"cues\": [\"maintains\"],\n  \"trigger_text\": \"UAV is operating\",\n  \"response_text\": \"distance from obstacles >= 3 meters\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.931640863418579,
+            "tokens": 3010,
+            "prompt_chars": 9157,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (UAV.Inspecting || UAV.Avoiding) imply UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE\",\n  \"explanation\": \"The constraint 'UAV must maintain a safe distance of 3 meters from obstacles' is a same-state invariant requiring that while the UAV is operating (in its working states Inspecting or Avoiding), the distance_to_obstacle variable must always be at least MIN_OBSTACLE_DISTANCE (3 meters). This follows the 'maintains <condition> while operating' pattern: A[] (operating_locations) imply condition. The UAV's operating locations are Inspecting and Avoiding; Ready and Returning are transitional/non-operating states, and AtBase is the idle state. The required condition is that distance_to_obstacle >= MIN_OBSTACLE_DISTANCE.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (UAV.Inspecting || UAV.Avoiding) imply UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE",
+              "explanation": "The constraint 'UAV must maintain a safe distance of 3 meters from obstacles' is a same-state invariant requiring that while the UAV is operating (in its working states Inspecting or Avoiding), the distance_to_obstacle variable must always be at least MIN_OBSTACLE_DISTANCE (3 meters). This follows the 'maintains <condition> while operating' pattern: A[] (operating_locations) imply condition. The UAV's operating locations are Inspecting and Avoiding; Ready and Returning are transitional/non-operating states, and AtBase is the idle state. The required condition is that distance_to_obstacle >= MIN_OBSTACLE_DISTANCE.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (UAV.Inspecting || UAV.Avoiding) imply UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE"
+          },
+          "total_time": 4.15131402015686,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "UAV must eventually return to base",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0885272026062012,
+            "tokens": 2121,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"return\", \"must\"],\n  \"cues\": [\"must\", \"eventually\", \"return to\"],\n  \"trigger_text\": null,\n  \"response_text\": \"UAV returns to base\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.8686285018920898,
+            "tokens": 2168,
+            "prompt_chars": 6450,
+            "raw_text": "```json\n{\n  \"query\": \"A<> UAV.AtBase\",\n  \"explanation\": \"The constraint 'UAV must eventually return to base' is a liveness property stating that the UAV must reach the AtBase location at some point in all execution paths. This matches the eventual_completion pattern with the A<> operator, which asserts that a target state must be reachable in all possible executions. The AtBase location in the model represents the base, and it is the final destination state after the Returning state.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> UAV.AtBase",
+              "explanation": "The constraint 'UAV must eventually return to base' is a liveness property stating that the UAV must reach the AtBase location at some point in all execution paths. This matches the eventual_completion pattern with the A<> operator, which asserts that a target state must be reachable in all possible executions. The AtBase location in the model represents the base, and it is the final destination state after the Returning state.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> UAV.AtBase"
+          },
+          "total_time": 2.985884189605713,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "UAV must maintain a safe distance of 3 meters from obstacles",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.954901456832886,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintain\", \"safe distance\", \"obstacles\", \"3 meters\"],\n  \"cues\": [\"must maintain\", \"distance\"],\n  \"trigger_text\": \"UAV must maintain a safe distance of 3 meters from obstacles\",\n  \"response_text\": null\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.378120183944702,
+            "tokens": 0,
+            "prompt_chars": 9208,
+            "raw_text": "{\n  \"query\": \"A[] UAV.Inspecting imply distance_to_obstacle >= MIN_OBSTACLE_DISTANCE\",\n  \"explanation\": \"Matches safety_immediate_response for 'maintains <condition>' while operating: A[] (operating location) imply condition, using Inspecting as the operating location and the model's MIN_OBSTACLE_DISTANCE constant for the 3m requirement.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] UAV.Inspecting imply distance_to_obstacle >= MIN_OBSTACLE_DISTANCE",
+              "explanation": "Matches safety_immediate_response for 'maintains <condition>' while operating: A[] (operating location) imply condition, using Inspecting as the operating location and the model's MIN_OBSTACLE_DISTANCE constant for the 3m requirement.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": false,
+            "error": "Unknown identifier: distance_to_obstacle.",
+            "query": "A[] UAV.Inspecting imply distance_to_obstacle >= MIN_OBSTACLE_DISTANCE"
+          },
+          "total_time": 14.372021675109863,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "UAV must eventually return to base",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.586120843887329,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"must\"],\n  \"cues\": [\"eventually\", \"must\", \"return\"],\n  \"trigger_text\": \"UAV must eventually return to base\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.868496417999268,
+            "tokens": 0,
+            "prompt_chars": 6452,
+            "raw_text": "{\n  \"query\": \"A<> UAV.AtBase\",\n  \"explanation\": \"Matches eventual_completion pattern with A<> final_state; AtBase is the location reached after returning to base per the model's transitions from Returning.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> UAV.AtBase",
+              "explanation": "Matches eventual_completion pattern with A<> final_state; AtBase is the location reached after returning to base per the model's transitions from Returning.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> UAV.AtBase"
+          },
+          "total_time": 10.480509042739868,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "UAV must maintain a safe distance of 3 meters from obstacles",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.312584400177002,
+            "tokens": 2856,
+            "raw_text": "{\"pattern\": \"safety_immediate_response\", \"keywords\": [\"maintain\", \"safe distance\", \"3 meters\", \"obstacles\", \"UAV\"], \"cues\": [\"must\", \"maintain\"], \"trigger_text\": \"UAV is operating (flying)\", \"response_text\": \"distance to obstacles is at least 3 meters\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.08435583114624,
+            "tokens": 4206,
+            "prompt_chars": 9209,
+            "raw_text": "I read \"operating (flying)\" as the UAV's flight locations. Those are Inspecting and Avoiding, since the UAV is airborne there. Ready is pre-flight, Returning is also flying, and AtBase is landed.\n\nReturning is flying too, but the model resets distance_to_obstacle to SENSE_RANGE when it leaves Avoiding, so the condition holds there anyway. I list the main operating locations Inspecting, Avoiding and Returning. Ready is excluded because the UAV has not started flying.\n\nThe condition is UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE. The variable is template-local, so it is written UAV.distance_to_obstacle.\n\nThe query follows the \"maintains while operating\" rule: A[] (operating locations) imply condition.\n\n```json\n{\n  \"query\": \"A[] (UAV.Inspecting || UAV.Avoiding || UAV.Returning) imply UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE\",\n  \"explanation\": \"The constraint says the UAV maintains a safe distance while operating. Following the 'maintains while operating' rule, whenever the UAV is in one of its flying locations (Inspecting, Avoiding, Returning), the distance to obstacles must be at least MIN_OBSTACLE_DISTANCE (3 m). This is a same-state invariant, so it uses A[] with imply.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (UAV.Inspecting || UAV.Avoiding || UAV.Returning) imply UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE",
+              "explanation": "The constraint says the UAV maintains a safe distance while operating. Following the 'maintains while operating' rule, whenever the UAV is in one of its flying locations (Inspecting, Avoiding, Returning), the distance to obstacles must be at least MIN_OBSTACLE_DISTANCE (3 m). This is a same-state invariant, so it uses A[] with imply.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (UAV.Inspecting || UAV.Avoiding || UAV.Returning) imply UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE"
+          },
+          "total_time": 5.423803806304932,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "UAV must eventually return to base",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8845202922821045,
+            "tokens": 2932,
+            "raw_text": "The constraint \"UAV must eventually return to base\" has no condition, only a liveness requirement that something must eventually happen. The rules say 'eventually' and 'must eventually' map to `A<> target`, which is eventual_completion. A conditional_response would need an \"if/when\" trigger, and none appears here.\n\n```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"must\", \"eventually\", \"return to base\", \"UAV\", \"liveness\"],\n  \"cues\": [\"must\", \"eventually\"],\n  \"trigger_text\": null,\n  \"response_text\": \"UAV return to base\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.5747783184051514,
+            "tokens": 2794,
+            "prompt_chars": 6463,
+            "raw_text": "{\n  \"query\": \"A<> UAV.AtBase\",\n  \"explanation\": \"The constraint says the UAV must eventually return to base, which is a liveness property, so the eventual_completion pattern A<> target applies. The system declaration names the process UAV, and its location AtBase is the one that represents being back at base (Returning is only the transit state).\",\n  \"confidence\": 0.93,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> UAV.AtBase",
+              "explanation": "The constraint says the UAV must eventually return to base, which is a liveness property, so the eventual_completion pattern A<> target applies. The system declaration names the process UAV, and its location AtBase is the one that represents being back at base (Returning is only the transit state).",
+              "confidence": 0.93,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> UAV.AtBase"
+          },
+          "total_time": 3.494661331176758,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "UAV must maintain a safe distance of 3 meters from obstacles",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.094597101211548,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"must maintain\"\n  ],\n  \"cues\": [\n    \"must\",\n    \"maintain\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 21.76776146888733,
+            "tokens": 0,
+            "prompt_chars": 9106,
+            "raw_text": "```json\n{\n  \"query\": \"A[] ((UAV.Inspecting || UAV.Avoiding || UAV.Returning) imply (UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE))\",\n  \"explanation\": \"The constraint 'UAV must maintain a safe distance of 3 meters from obstacles' aligns with the 'safety_immediate_response' pattern, specifically the rule for 'X maintains / keeps <condition> while operating'. This rule dictates the query structure 'A[] (X's operating locations) imply condition'.\\n- **Robot (X):** Identified as `UAV`.\\n- **Operating Locations:** The UAV is actively flying and managing its environment in the `Inspecting`, `Avoiding`, and `Returning` states. `Ready` is a pre-operational phase, and `AtBase` is a terminal state. Thus, the disjunction `UAV.Inspecting || UAV.Avoiding || UAV.Returning` represents the operating locations.\\n- **Condition:** 'a safe distance of 3 meters from obstacles' is mapped to `UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE`. The model defines `MIN_OBSTACLE_DISTANCE` as 3, and the `Avoiding` state is entered when `distance_to_obstacle == MIN_OBSTACLE_DISTANCE`, indicating that 3 meters is considered the minimum 'safe' distance before evasive action.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"||\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] ((UAV.Inspecting || UAV.Avoiding || UAV.Returning) imply (UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE))",
+              "explanation": "The constraint 'UAV must maintain a safe distance of 3 meters from obstacles' aligns with the 'safety_immediate_response' pattern, specifically the rule for 'X maintains / keeps <condition> while operating'. This rule dictates the query structure 'A[] (X's operating locations) imply condition'.\n- **Robot (X):** Identified as `UAV`.\n- **Operating Locations:** The UAV is actively flying and managing its environment in the `Inspecting`, `Avoiding`, and `Returning` states. `Ready` is a pre-operational phase, and `AtBase` is a terminal state. Thus, the disjunction `UAV.Inspecting || UAV.Avoiding || UAV.Returning` represents the operating locations.\n- **Condition:** 'a safe distance of 3 meters from obstacles' is mapped to `UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE`. The model defines `MIN_OBSTACLE_DISTANCE` as 3, and the `Avoiding` state is entered when `distance_to_obstacle == MIN_OBSTACLE_DISTANCE`, indicating that 3 meters is considered the minimum 'safe' distance before evasive action.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "||"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] ((UAV.Inspecting || UAV.Avoiding || UAV.Returning) imply (UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE))"
+          },
+          "total_time": 27.893481016159058,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "UAV must eventually return to base",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.353473424911499,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"must\",\n    \"eventually\",\n    \"return to base\"\n  ],\n  \"cues\": [\n    \"must\",\n    \"eventually\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.245587348937988,
+            "tokens": 0,
+            "prompt_chars": 6430,
+            "raw_text": "```json\n{\n  \"query\": \"A<> UAV.AtBase\",\n  \"explanation\": \"The constraint 'UAV must eventually return to base' indicates a liveness property where a specific state must eventually be reached. The 'eventual_completion' pattern, with its associated decision rule for 'must eventually' and 'A<> target' template, is directly applicable. In the UPPAAL model, 'UAV' is the process name, and 'AtBase' is the location that represents the UAV having returned to base. Therefore, 'A<> UAV.AtBase' means that it is always possible that the UAV will eventually reach the 'AtBase' location.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> UAV.AtBase",
+              "explanation": "The constraint 'UAV must eventually return to base' indicates a liveness property where a specific state must eventually be reached. The 'eventual_completion' pattern, with its associated decision rule for 'must eventually' and 'A<> target' template, is directly applicable. In the UPPAAL model, 'UAV' is the process name, and 'AtBase' is the location that represents the UAV having returned to base. Therefore, 'A<> UAV.AtBase' means that it is always possible that the UAV will eventually reach the 'AtBase' location.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> UAV.AtBase"
+          },
+          "total_time": 12.628061771392822,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "UAV must maintain a safe distance of 3 meters from obstacles",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.600069522857666,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"must\",\"maintain\",\"maintains\",\"safe distance\",\"distance\",\"obstacles\"],\"cues\":[\"must\",\"maintain\",\"distance\",\"from\",\"obstacles\",\">=3\"],\"trigger_text\":null,\"response_text\":\"UAV must always keep distance to any obstacle >= 3 meters (maintain safe distance)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.756072521209717,
+            "tokens": 0,
+            "prompt_chars": 9303,
+            "raw_text": "{\"query\":\"A[] (UAV.Inspecting || UAV.Avoiding || UAV.Returning) imply distance_to_obstacle >= MIN_OBSTACLE_DISTANCE\",\"explanation\":\"The natural-language constraint requires the UAV to maintain at least 3 m from obstacles while operating. Following the safety_immediate_response pattern for 'maintains while operating', the UAV's active/operating locations in the model are Inspecting, Avoiding and Returning (Ready and AtBase represent pre/post idle states). The query states that whenever the UAV is in any of those operating locations, the measured distance_to_obstacle must be >= MIN_OBSTACLE_DISTANCE (which equals 3).\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (UAV.Inspecting || UAV.Avoiding || UAV.Returning) imply distance_to_obstacle >= MIN_OBSTACLE_DISTANCE",
+              "explanation": "The natural-language constraint requires the UAV to maintain at least 3 m from obstacles while operating. Following the safety_immediate_response pattern for 'maintains while operating', the UAV's active/operating locations in the model are Inspecting, Avoiding and Returning (Ready and AtBase represent pre/post idle states). The query states that whenever the UAV is in any of those operating locations, the measured distance_to_obstacle must be >= MIN_OBSTACLE_DISTANCE (which equals 3).",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": false,
+            "error": "Unknown identifier: distance_to_obstacle.",
+            "query": "A[] (UAV.Inspecting || UAV.Avoiding || UAV.Returning) imply distance_to_obstacle >= MIN_OBSTACLE_DISTANCE"
+          },
+          "total_time": 17.389529943466187,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "UAV must eventually return to base",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.654200315475464,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"must\",\"return\",\"base\",\"UAV\"],\"cues\":[\"must\",\"eventually\",\"return\",\"to base\",\"UAV\"],\"trigger_text\":null,\"response_text\":\"UAV at base\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.5727784633636475,
+            "tokens": 0,
+            "prompt_chars": 6472,
+            "raw_text": "{\"query\":\"A<> UAV.AtBase\",\"explanation\":\"The requirement 'UAV must eventually return to base' is a liveness property. A<> UAV.AtBase asserts that on all paths the UAV will eventually reach the AtBase location in the UAV template, which corresponds to being at base in the model.\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> UAV.AtBase",
+              "explanation": "The requirement 'UAV must eventually return to base' is a liveness property. A<> UAV.AtBase asserts that on all paths the UAV will eventually reach the AtBase location in the UAV template, which corresponds to being at base in the model.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> UAV.AtBase"
+          },
+          "total_time": 12.256335496902466,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "UAV must maintain a safe distance of 3 meters from obstacles",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.58432126045227,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"maintain\",\n    \"distance\"\n  ],\n  \"cues\": [\n    \"must\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 16.096869468688965,
+            "tokens": 0,
+            "prompt_chars": 9101,
+            "raw_text": "```json\n{\n  \"query\": \"A[] UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE\",\n  \"explanation\": \"The constraint 'UAV must maintain a safe distance' is a safety property that must hold at all times. This is translated using the UPPAAL 'always' operator `A[]`. The 'safe distance of 3 meters from obstacles' is represented by the condition `UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE`, using the model's variable `distance_to_obstacle` and the globally defined constant `MIN_OBSTACLE_DISTANCE`, which is set to 3.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE",
+              "explanation": "The constraint 'UAV must maintain a safe distance' is a safety property that must hold at all times. This is translated using the UPPAAL 'always' operator `A[]`. The 'safe distance of 3 meters from obstacles' is represented by the condition `UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE`, using the model's variable `distance_to_obstacle` and the globally defined constant `MIN_OBSTACLE_DISTANCE`, which is set to 3.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE"
+          },
+          "total_time": 26.721059799194336,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "UAV must eventually return to base",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 15.463215589523315,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"must eventually\",\n    \"return to\"\n  ],\n  \"cues\": [\n    \"must\",\n    \"eventually\"\n  ],\n  \"trigger_text\": null,\n  \"response_text\": \"return to base\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.816635847091675,
+            "tokens": 0,
+            "prompt_chars": 6445,
+            "raw_text": "```json\n{\n  \"query\": \"A<> UAV.AtBase\",\n  \"explanation\": \"The constraint 'UAV must eventually return to base' is a liveness property. The keywords 'must eventually' directly map to the UPPAAL 'A<>' (Always Eventually) operator, which asserts that for all possible paths, a state is eventually reached. The state 'at base' corresponds to the location 'AtBase' in the 'UAV' process template. Thus, the query checks if the UAV will always, eventually, be in the AtBase location.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> UAV.AtBase",
+              "explanation": "The constraint 'UAV must eventually return to base' is a liveness property. The keywords 'must eventually' directly map to the UPPAAL 'A<>' (Always Eventually) operator, which asserts that for all possible paths, a state is eventually reached. The state 'at base' corresponds to the location 'AtBase' in the 'UAV' process template. Thus, the query checks if the UAV will always, eventually, be in the AtBase location.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> UAV.AtBase"
+          },
+          "total_time": 26.319119930267334,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "UAV must maintain a safe distance of 3 meters from obstacles",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.793943166732788,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"maintain\",\"distance\",\"obstacles\"],\"cues\":[\"maintain\",\"distance\",\"obstacles\",\"while operating\"],\"trigger_text\":\"UAV must maintain a safe distance of 3 meters from obstacles\",\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 31.470612049102783,
+            "tokens": 0,
+            "prompt_chars": 9218,
+            "raw_text": "{\"query\":\"A[] UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE\",\"explanation\":\"The constraint requires the UAV to keep at least 3 meters from obstacles. In the given model, MIN_OBSTACLE_DISTANCE is 3 and distance_to_obstacle tracks the current obstacle distance. The query asserts that distance_to_obstacle is always >= MIN_OBSTACLE_DISTANCE, enforcing the safety invariant across all reachable states. This matches the pattern \u201cmaintain a condition while operating\u201d as an immediate safety property (if the distance would drop below the threshold, the system\u2019s transitions ensure the constraint is violated).\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"+=\"]}",
+            "uppaal_result": {
+              "query": "A[] UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE",
+              "explanation": "The constraint requires the UAV to keep at least 3 meters from obstacles. In the given model, MIN_OBSTACLE_DISTANCE is 3 and distance_to_obstacle tracks the current obstacle distance. The query asserts that distance_to_obstacle is always >= MIN_OBSTACLE_DISTANCE, enforcing the safety invariant across all reachable states. This matches the pattern \u201cmaintain a condition while operating\u201d as an immediate safety property (if the distance would drop below the threshold, the system\u2019s transitions ensure the constraint is violated).",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "+="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE"
+          },
+          "total_time": 39.30220031738281,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "UAV must eventually return to base",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.319728374481201,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"must\",\"complete\",\"finish\"],\"cues\":[\"eventually\",\"must\",\"will\",\"complete\",\"finish\"],\"trigger_text\":\"UAV must eventually\",\"response_text\":\"return to base\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.6823058128356934,
+            "tokens": 0,
+            "prompt_chars": 6541,
+            "raw_text": "{\"query\":\"A<> UAV.AtBase\",\"explanation\":\"In the model UAV must eventually reach the AtBase location (returning to base). The AtBase state represents returning to base, so A<> expresses that this eventual state must occur (a liveness property).\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> UAV.AtBase",
+              "explanation": "In the model UAV must eventually reach the AtBase location (returning to base). The AtBase state represents returning to base, so A<> expresses that this eventual state must occur (a liveness property).",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> UAV.AtBase"
+          },
+          "total_time": 9.039852142333984,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "UAV must maintain a safe distance of 3 meters from obstacles",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.616694450378418,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintains\", \"keeps\", \"distance\"],\n  \"cues\": [\"must maintain\", \"safe distance\"],\n  \"trigger_text\": \"UAV must maintain a safe distance of 3 meters from obstacles\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 30.74118137359619,
+            "tokens": 0,
+            "prompt_chars": 9193,
+            "raw_text": "{\n  \"query\": \"A[] UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE\",\n  \"explanation\": \"The NL constraint requires the UAV to maintain a safe distance (distance_to_obstacle >= MIN_OBSTACLE_DISTANCE) at all times. Per the safety_immediate_response pattern decision rules, this is expressed as a plain invariant A[] condition when the requirement holds globally rather than only while operating in specific locations.\",\n  \"confidence\": 0.7,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\"]\n}",
+            "uppaal_result": {
+              "query": "A[] UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE",
+              "explanation": "The NL constraint requires the UAV to maintain a safe distance (distance_to_obstacle >= MIN_OBSTACLE_DISTANCE) at all times. Per the safety_immediate_response pattern decision rules, this is expressed as a plain invariant A[] condition when the requirement holds globally rather than only while operating in specific locations.",
+              "confidence": 0.7,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE"
+          },
+          "total_time": 39.395108222961426,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "UAV must eventually return to base",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 19.046032905578613,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"must eventually\"],\n  \"cues\": [\"must\", \"eventually\"],\n  \"trigger_text\": null,\n  \"response_text\": \"return to base\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.081024169921875,
+            "tokens": 0,
+            "prompt_chars": 6432,
+            "raw_text": "{\n  \"query\": \"A<> UAV.AtBase\",\n  \"explanation\": \"The eventual_completion pattern uses A<> to specify that the UAV must eventually reach the final AtBase location representing return to base, matching the liveness requirement and model locations exactly.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> UAV.AtBase",
+              "explanation": "The eventual_completion pattern uses A<> to specify that the UAV must eventually reach the final AtBase location representing return to base, matching the liveness requirement and model locations exactly.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> UAV.AtBase"
+          },
+          "total_time": 25.161144495010376,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "UAV must maintain a safe distance of 3 meters from obstacles",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 25.47637915611267,
+            "tokens": 2456,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintain\", \"safe distance\", \"3 meters\", \"obstacles\", \"must\"],\n  \"cues\": [\"maintain\", \"must\", \"3 meters\", \"obstacles\"],\n  \"trigger_text\": \"UAV must maintain\",\n  \"response_text\": \"a safe distance of 3 meters from obstacles\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 137.1989049911499,
+            "tokens": 5593,
+            "prompt_chars": 9248,
+            "raw_text": "{\n  \"query\": \"A[] ((UAV.Inspecting || UAV.Avoiding || UAV.Returning) imply UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE)\",\n  \"explanation\": \"The constraint is a same-state safety requirement: while the UAV is operating, it must keep at least the minimum safe distance from obstacles. The model represents 3 meters with MIN_OBSTACLE_DISTANCE, so the query checks that in the UAV's operating locations (Inspecting, Avoiding, Returning) the variable distance_to_obstacle is never below that constant.\",\n  \"confidence\": 0.88,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] ((UAV.Inspecting || UAV.Avoiding || UAV.Returning) imply UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE)",
+              "explanation": "The constraint is a same-state safety requirement: while the UAV is operating, it must keep at least the minimum safe distance from obstacles. The model represents 3 meters with MIN_OBSTACLE_DISTANCE, so the query checks that in the UAV's operating locations (Inspecting, Avoiding, Returning) the variable distance_to_obstacle is never below that constant.",
+              "confidence": 0.88,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] ((UAV.Inspecting || UAV.Avoiding || UAV.Returning) imply UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE)"
+          },
+          "total_time": 162.71652936935425,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "UAV must eventually return to base",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 12.716875553131104,
+            "tokens": 2168,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"must\", \"eventually\", \"return to base\"],\n  \"cues\": [\"must\", \"eventually\", \"return to base\"],\n  \"response_text\": \"return to base\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 14.9858980178833,
+            "tokens": 2266,
+            "prompt_chars": 6458,
+            "raw_text": "{\n  \"query\": \"A<> UAV.AtBase\",\n  \"explanation\": \"The constraint requires that the UAV must eventually return to base. In the model, the location representing being back at base is UAV.AtBase, so the liveness property is expressed as A<> UAV.AtBase.\",\n  \"confidence\": 0.98,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A<> UAV.AtBase",
+              "explanation": "The constraint requires that the UAV must eventually return to base. In the model, the location representing being back at base is UAV.AtBase, so the liveness property is expressed as A<> UAV.AtBase.",
+              "confidence": 0.98,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> UAV.AtBase"
+          },
+          "total_time": 27.74598264694214,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

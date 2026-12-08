@@ -1,0 +1,741 @@
+{
+  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
+  "evaluation_date": "2026-11-26T09:14:39+00:00",
+  "scenario_id": "scenario_019",
+  "constraints": [
+    "MediBot waits if elevator busy",
+    "Each delivery request eventually fulfilled",
+    "MediBot never leaves safe areas"
+  ],
+  "gold_properties": [
+    {
+      "index": 0,
+      "text": "A[] MediBot.RidingElevator imply !elevator_busy"
+    },
+    {
+      "index": 1,
+      "text": "Hospital.RequestPending --> MediBot.RequestFulfilled"
+    },
+    {
+      "index": 2,
+      "text": "A[] MediBot.zone != RESTRICTED_ZONE"
+    }
+  ],
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MediBot.WaitingForElevator imply elevator_busy)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property says that while MediBot waits for the elevator, the elevator is busy. Gold [0] instead says that while MediBot rides the elevator, the elevator is not busy. These are different state conditions, and the generated property expresses a different requirement."
+          }
+        },
+        {
+          "index": 1,
+          "text": "Hospital.RequestPending --> MediBot.RequestFulfilled",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (MediBot.zone != RESTRICTED_ZONE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        1,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MediBot.AtElevator and elevator_busy imply MediBot.WaitingForElevator)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property requires that being in AtElevator while the elevator is busy implies being in WaitingForElevator. These are different locations, so it is equivalent to never being in AtElevator while the elevator is busy, which is not what gold [0] states (RidingElevator imply !elevator_busy). It matches none of the gold properties."
+          }
+        },
+        {
+          "index": 1,
+          "text": "Hospital.RequestPending --> MediBot.RequestFulfilled",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (MediBot.zone imply MediBot.zone != RESTRICTED_ZONE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        1,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MediBot.AtElevator && elevator_busy imply MediBot.WaitingForElevator)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property states that being AtElevator while the elevator is busy implies being in WaitingForElevator, which is false or contradictory because the robot cannot be in both locations. Gold [0] instead requires that whenever the robot is RidingElevator, the elevator is not busy, which is a different condition."
+          }
+        },
+        {
+          "index": 1,
+          "text": "Hospital.RequestPending --> MediBot.RequestFulfilled",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (MediBot.zone != RESTRICTED_ZONE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        1,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "(MediBot.AtElevator && elevator_busy) --> MediBot.WaitingForElevator",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to from AtElevator with the elevator busy to WaitingForElevator. Gold [0] is an A[] safety invariant saying the elevator is never busy while MediBot rides it, so the operator and the requirement are both different."
+          }
+        },
+        {
+          "index": 1,
+          "text": "Hospital.RequestPending --> MediBot.RequestFulfilled",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (MediBot.zone != RESTRICTED_ZONE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        1,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "elevator_busy --> MediBot.WaitingForElevator",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated leads-to property (elevator busy eventually leads to MediBot waiting) is a liveness claim that differs from gold [0], an invariant stating MediBot is never riding while the elevator is busy. It matches no other gold property either."
+          }
+        },
+        {
+          "index": 1,
+          "text": "Hospital.RequestPending --> MediBot.RequestFulfilled",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] MediBot.zone != RESTRICTED_ZONE",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        1,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MediBot.WaitingForElevator imply elevator_busy)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property says that while MediBot waits for the elevator, the elevator is busy. Gold [0] instead says that while MediBot rides the elevator, the elevator is not busy. These are different state conditions, and the generated property expresses a different requirement."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A<> MediBot.RequestFulfilled",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "A<> MediBot.RequestFulfilled asks that every path eventually fulfils a request starting from the initial state. Gold [1] is a leads-to property conditioned on Hospital.RequestPending, so the operator and the requirement both differ."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (MediBot.zone != RESTRICTED_ZONE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "(MediBot.AtElevator && elevator_busy) --> MediBot.WaitingForElevator",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to from AtElevator with the elevator busy to WaitingForElevator. Gold [0] is an A[] safety invariant saying the elevator is never busy while MediBot rides it, so the operator and the requirement are both different."
+          }
+        },
+        {
+          "index": 1,
+          "text": "Hospital.RequestPending --> MediBot.RequestFulfilled",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (MediBot.zone != RESTRICTED_ZONE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        1,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MediBot.RidingElevator imply !elevator_busy)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "Hospital.RequestPending --> MediBot.RequestFulfilled",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (MediBot.zone != RESTRICTED_ZONE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MediBot.WaitingForElevator imply elevator_busy)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property says that while MediBot waits for the elevator, the elevator is busy. Gold [0] instead says that while MediBot rides the elevator, the elevator is not busy. These are different state conditions, and the generated property expresses a different requirement."
+          }
+        },
+        {
+          "index": 1,
+          "text": "Hospital.RequestPending --> MediBot.RequestFulfilled",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (MediBot.zone != RESTRICTED_ZONE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        1,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (elevator_busy imply MediBot.WaitingForElevator)",
+          "syntax_status": "valid",
+          "relations": [
+            "stronger",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property says the robot is waiting whenever the elevator is busy. Gold [0] instead says the robot is never riding while the elevator is busy, which is a different and weaker implication. The generated one is also false in the model, since the elevator can be busy while MediBot is Idle."
+          }
+        },
+        {
+          "index": 1,
+          "text": "MediBot.Idle --> MediBot.RequestFulfilled",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [1] says that whenever Hospital.RequestPending holds, MediBot.RequestFulfilled eventually follows. The generated property uses MediBot.Idle as the trigger, which is a different premise, and the two are not the same state condition in the model."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (MediBot.zone != 0 && MediBot.zone != 1 && MediBot.zone != 2 imply false)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "stronger"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 2,
+            "confidence": "low",
+            "reason": "The generated property states that zone is always 0, 1 or 2. The model declares zones 0–3 and only ever assigns 0, 1 or 2, so within that domain this means the same as zone never being 3 (RESTRICTED_ZONE). As a formula, though, it is strictly stronger than the gold property, so equivalence depends on reading zone as limited to 0–3."
+          }
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "MediBot.AtElevator && elevator_busy --> MediBot.WaitingForElevator",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to from AtElevator with elevator_busy to WaitingForElevator. Gold [0] is an A[] invariant that RidingElevator implies !elevator_busy, so the operator and the requirement both differ."
+          }
+        },
+        {
+          "index": 1,
+          "text": "MediBot.TravelingToElevator --> MediBot.RequestFulfilled",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [1] takes Hospital.RequestPending as its premise, while the generated property takes MediBot.TravelingToElevator. These states differ: a pending request may never be accepted by MediBot, for example while it is busy. The generated property therefore expresses a different (weaker) leads-to requirement."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (MediBot.zone != RESTRICTED_ZONE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "(MediBot.AtElevator and elevator_busy) --> MediBot.WaitingForElevator",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to property: being at the elevator while it is busy eventually leads to waiting. Gold [0] is a safety invariant (A[]) saying the robot is never riding while the elevator is busy, so the two use different operators and state different requirements."
+          }
+        },
+        {
+          "index": 1,
+          "text": "MediBot.TravelingToElevator --> MediBot.RequestFulfilled",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [1] takes Hospital.RequestPending as its premise, while the generated property takes MediBot.TravelingToElevator. These states differ: a pending request may never be accepted by MediBot, for example while it is busy. The generated property therefore expresses a different (weaker) leads-to requirement."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (MediBot.zone != RESTRICTED_ZONE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        2
+      ]
+    }
+  ]
+}

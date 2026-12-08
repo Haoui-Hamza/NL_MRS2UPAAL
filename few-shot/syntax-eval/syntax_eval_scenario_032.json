@@ -1,0 +1,698 @@
+{
+  "evaluation": "syntax (verifyta type-check against the scenario model)",
+  "evaluation_date": "2026-11-26T09:09:16+00:00",
+  "scenario_id": "scenario_032",
+  "uppaal_model": "scenario_032.xml",
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (AgroDrone.altitude >= MIN_ALTITUDE or AgroDrone.Calibrating)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "AgroDrone.wind_speed > MAX_WIND --> AgroDrone.ClimbingToSafeAltitude",
+          "syntax_status": "grounding",
+          "syntax_error": "has no member named wind_speed.; Type error."
+        },
+        {
+          "index": 2,
+          "text": "A[] (AgroDrone.Hovering imply (AgroDrone.wind_speed > MAX_WIND and AgroDrone.altitude == SAFE_ALTITUDE))",
+          "syntax_status": "grounding",
+          "syntax_error": "has no member named wind_speed.; Type error."
+        },
+        {
+          "index": 3,
+          "text": "AgroDrone.Hovering --> AgroDrone.Surveying",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (AgroDrone.battery < LOW_BATTERY imply AgroDrone.return_time <= RETURN_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> AgroDrone.DataTransmitted",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> AgroDrone.zones_scanned == NUM_ZONES",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 5,
+        "syntax": 0,
+        "grounding": 2,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (AgroDrone.Calibrating imply AgroDrone.altitude == CALIBRATION_ALTITUDE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (AgroDrone.Surveying imply AgroDrone.altitude >= MIN_ALTITUDE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "wind_speed > MAX_WIND --> AgroDrone.ClimbingToSafeAltitude",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (AgroDrone.Hovering imply AgroDrone.altitude == SAFE_ALTITUDE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "AgroDrone.Hovering --> (wind_speed <= MAX_WIND imply AgroDrone.Surveying)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A[] (AgroDrone.battery < LOW_BATTERY imply AgroDrone.ReturningToBase)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> AgroDrone.DataTransmitted",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 7,
+          "text": "A<> (AgroDrone.zones_scanned == NUM_ZONES)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 8,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (AgroDrone.altitude &gt;= MIN_ALTITUDE || AgroDrone.altitude == CALIBRATION_ALTITUDE)",
+          "syntax_status": "syntax",
+          "syntax_error": "Unknown identifier: gt.; syntax error: unexpected ';'."
+        },
+        {
+          "index": 1,
+          "text": "A[] (wind_speed &gt; MAX_WIND imply AgroDrone.ClimbingToSafeAltitude)",
+          "syntax_status": "syntax",
+          "syntax_error": "Unknown identifier: gt.; syntax error: unexpected ';'."
+        },
+        {
+          "index": 2,
+          "text": "A[] ((wind_speed &gt; MAX_WIND &amp;&amp; AgroDrone.altitude == SAFE_ALTITUDE) imply AgroDrone.Hovering)",
+          "syntax_status": "syntax",
+          "syntax_error": "Unknown identifier: gt.; syntax error: unexpected ';'."
+        },
+        {
+          "index": 3,
+          "text": "AgroDrone.Hovering --> (wind_speed &lt;= MAX_WIND &amp;&amp; AgroDrone.Surveying)",
+          "syntax_status": "syntax",
+          "syntax_error": "Unknown identifier: lt.; syntax error: unexpected ';'."
+        },
+        {
+          "index": 4,
+          "text": "A[] (AgroDrone.ReturningToBase imply AgroDrone.return_time &lt;= RETURN_LIMIT)",
+          "syntax_status": "syntax",
+          "syntax_error": "Unknown identifier: lt.; syntax error: unexpected ';'."
+        },
+        {
+          "index": 5,
+          "text": "A<> AgroDrone.DataTransmitted",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> (AgroDrone.zones_scanned == NUM_ZONES)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 2,
+        "syntax": 5,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] ((not AgroDrone.Calibrating) imply AgroDrone.altitude >= MIN_ALTITUDE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "(wind_speed > MAX_WIND) --> AgroDrone.ClimbingToSafeAltitude",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "(wind_speed > MAX_WIND && AgroDrone.altitude == SAFE_ALTITUDE) --> AgroDrone.Hovering",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "(AgroDrone.Hovering && wind_speed <= MAX_WIND) --> AgroDrone.Surveying",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "(AgroDrone.battery < LOW_BATTERY) --> AgroDrone.ReturningToBase",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> AgroDrone.DataTransmitted",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> (AgroDrone.zones_scanned == NUM_ZONES)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (AgroDrone.altitude < MIN_ALTITUDE imply AgroDrone.Calibrating)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "Weather.wind_speed > MAX_WIND --> AgroDrone.altitude = SAFE_ALTITUDE",
+          "syntax_status": "grounding",
+          "syntax_error": "has no member named wind_speed.; Type error.; Left hand side value expected."
+        },
+        {
+          "index": 2,
+          "text": "(Weather.wind_speed > MAX_WIND && AgroDrone.altitude = SAFE_ALTITUDE) --> AgroDrone.Hovering",
+          "syntax_status": "grounding",
+          "syntax_error": "has no member named wind_speed.; Type error."
+        },
+        {
+          "index": 3,
+          "text": "(AgroDrone.Hovering && Weather.wind_speed <= MAX_WIND) --> AgroDrone.Surveying",
+          "syntax_status": "grounding",
+          "syntax_error": "has no member named wind_speed.; Type error."
+        },
+        {
+          "index": 4,
+          "text": "AgroDrone.battery < LOW_BATTERY --> AgroDrone.ReturningToBase",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> AgroDrone.DataTransmitted",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> AgroDrone.zones_scanned == NUM_ZONES",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 4,
+        "syntax": 0,
+        "grounding": 3,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (AgroDrone.altitude < MIN_ALTITUDE imply AgroDrone.Calibrating)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (wind_speed > MAX_WIND imply AgroDrone.ClimbingToSafeAltitude)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (wind_speed > MAX_WIND && AgroDrone.altitude == SAFE_ALTITUDE imply AgroDrone.Hovering)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "AgroDrone.Hovering --> wind_speed <= MAX_WIND",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (AgroDrone.battery < LOW_BATTERY imply AgroDrone.ReturningToBase)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> AgroDrone.DataTransmitted",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> zones_scanned == NUM_ZONES",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: zones_scanned."
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 1,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] ((!AgroDrone.Calibrating) imply (AgroDrone.altitude >= MIN_ALTITUDE));",
+          "syntax_status": "syntax",
+          "syntax_error": "syntax error: unexpected ';', expecting end of file."
+        },
+        {
+          "index": 1,
+          "text": "wind_speed > MAX_WIND --> (AgroDrone.altitude == SAFE_ALTITUDE);",
+          "syntax_status": "syntax",
+          "syntax_error": "syntax error: unexpected ';', expecting end of file."
+        },
+        {
+          "index": 2,
+          "text": "A[] ((wind_speed > MAX_WIND && AgroDrone.altitude == SAFE_ALTITUDE) imply AgroDrone.Hovering);",
+          "syntax_status": "syntax",
+          "syntax_error": "syntax error: unexpected ';', expecting end of file."
+        },
+        {
+          "index": 3,
+          "text": "(AgroDrone.Hovering && wind_speed <= MAX_WIND) --> AgroDrone.Surveying;",
+          "syntax_status": "syntax",
+          "syntax_error": "syntax error: unexpected ';', expecting end of file."
+        },
+        {
+          "index": 4,
+          "text": "AgroDrone.battery < LOW_BATTERY --> (AgroDrone.AtBase && AgroDrone.return_time <= RETURN_LIMIT);",
+          "syntax_status": "syntax",
+          "syntax_error": "syntax error: unexpected ';', expecting end of file."
+        },
+        {
+          "index": 5,
+          "text": "A<> AgroDrone.DataTransmitted;",
+          "syntax_status": "syntax",
+          "syntax_error": "syntax error: unexpected ';', expecting end of file."
+        },
+        {
+          "index": 6,
+          "text": "A<> (AgroDrone.zones_scanned == NUM_ZONES);",
+          "syntax_status": "syntax",
+          "syntax_error": "syntax error: unexpected ';', expecting end of file."
+        }
+      ],
+      "syntax_summary": {
+        "valid": 0,
+        "syntax": 7,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (AgroDrone.altitude >= MIN_ALTITUDE || AgroDrone.Calibrating)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "wind_speed > MAX_WIND --> AgroDrone.altitude == SAFE_ALTITUDE",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] ((wind_speed > MAX_WIND && AgroDrone.altitude == SAFE_ALTITUDE) imply AgroDrone.Hovering)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "(AgroDrone.Hovering && wind_speed <= MAX_WIND) --> AgroDrone.Surveying",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "AgroDrone.battery < LOW_BATTERY --> AgroDrone.AtBase",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> AgroDrone.DataTransmitted",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> AgroDrone.zones_scanned == NUM_ZONES",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (AgroDrone.altitude < MIN_ALTITUDE imply AgroDrone.Calibrating)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (wind_speed > MAX_WIND imply AgroDrone.ClimbingToSafeAltitude || AgroDrone.Hovering)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (wind_speed > MAX_WIND && AgroDrone.altitude == SAFE_ALTITUDE imply AgroDrone.Hovering)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "AgroDrone.Hovering && wind_speed <= MAX_WIND --> AgroDrone.Surveying",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "AgroDrone.battery < LOW_BATTERY --> AgroDrone.AtBase",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> AgroDrone.DataTransmitted",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> (AgroDrone.zones_scanned == NUM_ZONES)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] !(AgroDrone.Calibrating) imply AgroDrone.altitude >= MIN_ALTITUDE",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (AgroDrone.Surveying && wind_speed > MAX_WIND) imply AgroDrone.altitude <= SAFE_ALTITUDE",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "AgroDrone.Surveying && wind_speed > MAX_WIND --> AgroDrone.Hovering",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "AgroDrone.Hovering --> AgroDrone.Surveying",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "AgroDrone.Surveying && battery < LOW_BATTERY --> AgroDrone.ReturningToBase",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: battery."
+        },
+        {
+          "index": 5,
+          "text": "A<> AgroDrone.DataTransmitted",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> AgroDrone.zones_scanned == NUM_ZONES",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 1,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (AgroDrone.Calibrating or AgroDrone.altitude >= MIN_ALTITUDE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "wind_speed > MAX_WIND --> AgroDrone.ClimbingToSafeAltitude",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] ((wind_speed > MAX_WIND and AgroDrone.altitude == SAFE_ALTITUDE) imply AgroDrone.Hovering)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "AgroDrone.Hovering and wind_speed <= MAX_WIND --> AgroDrone.Surveying",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "AgroDrone.battery < LOW_BATTERY --> AgroDrone.AtBase",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> AgroDrone.DataTransmitted",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> (AgroDrone.zones_scanned == NUM_ZONES)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (not AgroDrone.Calibrating imply AgroDrone.altitude >= MIN_ALTITUDE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "(wind_speed > MAX_WIND) --> AgroDrone.ClimbingToSafeAltitude",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] ((wind_speed > MAX_WIND and AgroDrone.altitude == SAFE_ALTITUDE) imply AgroDrone.Hovering)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "(AgroDrone.Hovering and wind_speed <= MAX_WIND) --> AgroDrone.Surveying",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "AgroDrone.ReturningToBase --> AgroDrone.AtBase",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> AgroDrone.DataTransmitted",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> (AgroDrone.zones_scanned == NUM_ZONES)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    }
+  ]
+}

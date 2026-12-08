@@ -1,0 +1,775 @@
+{
+  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
+  "evaluation_date": "2026-11-26T09:14:39+00:00",
+  "scenario_id": "scenario_021",
+  "constraints": [
+    "Both drones maintain communication range at all times",
+    "All sections eventually inspected",
+    "If visibility < 30%, both start returning to surface "
+  ],
+  "gold_properties": [
+    {
+      "index": 0,
+      "text": "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)"
+    },
+    {
+      "index": 1,
+      "text": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)"
+    },
+    {
+      "index": 2,
+      "text": "A[] visibility < MIN_VISIBILITY imply ((SubDroneA.Returning || SubDroneA.Surfaced) && (SubDroneB.Returning || SubDroneB.Surfaced))"
+    }
+  ],
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (posA - posB >= -MAX_RANGE && posA - posB <= MAX_RANGE)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "visibility < MIN_VISIBILITY --> (SubDroneA.Returning || SubDroneA.Surfaced)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (-->) instead of A[] ... imply, which is a different temporal meaning. It also covers only SubDroneA and omits SubDroneB, so it is weaker than gold [2]."
+          }
+        },
+        {
+          "index": 3,
+          "text": "visibility < MIN_VISIBILITY --> (SubDroneB.Returning || SubDroneB.Surfaced)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (-->) and covers only SubDroneB. Gold [2] is an invariant (A[] ... imply ...) that requires both drones to be Returning or Surfaced whenever visibility is low."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (posA + 1 - posB <= MAX_RANGE || posB + 1 - posA <= MAX_RANGE || SubDroneA.AllSectionsDone || SubDroneB.AllSectionsDone || SubDroneA.Returning || SubDroneA.Surfaced || SubDroneB.Returning || SubDroneB.Surfaced)",
+          "syntax_status": "valid",
+          "relations": [
+            "weaker",
+            "different",
+            "weaker"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a large disjunction with extra escape conditions (location disjuncts and off-by-one position terms), so it is much weaker than gold [0], which requires |posA - posB| <= MAX_RANGE in every state. It does not express the same communication-range requirement."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "visibility < MIN_VISIBILITY --> (SubDroneA.Returning || SubDroneA.Surfaced) && (SubDroneB.Returning || SubDroneB.Surfaced)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (-->), which only requires both drones to eventually be Returning or Surfaced. Gold [2] is an A[] invariant requiring this in every state where visibility is low, so the two have different temporal meanings."
+          }
+        }
+      ],
+      "gold_covered": [
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (visibility < MIN_VISIBILITY imply (SubDroneA.Returning && SubDroneB.Returning))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "stronger"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property requires both drones to be in Returning whenever visibility is low. Gold [2] also accepts the Surfaced location, so the generated property is strictly stronger. In the model a drone reaches Surfaced after x>=2 while visibility is still low, since Murky lasts at least 5 time units."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (-->) and requires both drones to be Returning, while gold [2] is an invariant (A[]) that only requires each drone to be Returning or Surfaced whenever visibility is low. The operator and the state condition both differ."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "visibility < MIN_VISIBILITY --> (SubDroneA.Returning && SubDroneB.Returning)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (eventually), whereas gold [2] is an invariant (A[] ... imply) that holds immediately. It also requires both drones to be in Returning only, excluding Surfaced, so the state condition differs as well."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (abs(posA - posB) <= MAX_RANGE)",
+          "syntax_status": "valid",
+          "relations": null,
+          "label": "correct",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": 0,
+          "analysis_error": "expected ')'",
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 0,
+            "confidence": "high",
+            "reason": "abs(posA - posB) <= MAX_RANGE is mathematically identical to posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE, and the operator A[] is the same."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (visibility < MIN_VISIBILITY imply (SubDroneA.Returning && SubDroneB.Returning))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "stronger"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property requires both drones to be in Returning whenever visibility is low. Gold [2] also accepts the Surfaced location, so the generated property is strictly stronger. In the model a drone reaches Surfaced after x>=2 while visibility is still low, since Murky lasts at least 5 time units."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "visibility < MIN_VISIBILITY --> ((SubDroneA.Returning || SubDroneA.Surfaced) && (SubDroneB.Returning || SubDroneB.Surfaced))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (-->), meaning eventually after low visibility both drones return. Gold [2] uses A[] ... imply, an invariant requiring that both drones are returning or surfaced in every state where visibility is low. These are different temporal operators with different meanings."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A<> (SubDroneA.finished && SubDroneB.finished)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The `finished` flag is set when a drone enters AllSectionsDone, but it stays true after the drone leaves for Returning or Surfaced. So it does not denote the same state as being in AllSectionsDone. The generated property is therefore a weaker condition than gold [1], which requires both drones to be in AllSectionsDone at the same time."
+          }
+        },
+        {
+          "index": 2,
+          "text": "visibility < MIN_VISIBILITY --> SubDroneA.Returning && SubDroneB.Returning",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (-->) and requires both drones to be in Returning, whereas gold [2] is an A[] invariant that also accepts Surfaced. The temporal meaning and the state condition both differ."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (!SubDroneA.WaitingForPartner && !SubDroneB.WaitingForPartner)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property states that neither drone is ever in WaitingForPartner. That is a different requirement from the range invariant on posA/posB, from eventual completion of all sections, and from returning to the surface on low visibility."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "visibility < MIN_VISIBILITY --> (SubDroneA.Returning && SubDroneB.Returning)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (eventually), whereas gold [2] is an invariant (A[] ... imply) that holds immediately. It also requires both drones to be in Returning only, excluding Surfaced, so the state condition differs as well."
+          }
+        }
+      ],
+      "gold_covered": [
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (abs(posA - posB) <= MAX_RANGE)",
+          "syntax_status": "valid",
+          "relations": null,
+          "label": "correct",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": 0,
+          "analysis_error": "expected ')'",
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 0,
+            "confidence": "high",
+            "reason": "abs(posA - posB) <= MAX_RANGE is mathematically identical to posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE, and the operator A[] is the same."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (SubDroneA.AllSectionsDone and SubDroneB.AllSectionsDone)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses A[] (always both done), which differs from gold [1]'s A<> (eventually both done). The two operators express different requirements."
+          }
+        },
+        {
+          "index": 2,
+          "text": "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning and SubDroneB.Returning)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (-->) and requires both drones to eventually be in Returning only. Gold [2] is an invariant (A[]) that whenever visibility is low, each drone is currently in Returning or Surfaced, so the operator and the state conditions both differ."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (abs(posA - posB) <= MAX_RANGE)",
+          "syntax_status": "valid",
+          "relations": null,
+          "label": "correct",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": 0,
+          "analysis_error": "expected ')'",
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 0,
+            "confidence": "high",
+            "reason": "abs(posA - posB) <= MAX_RANGE is mathematically identical to posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE, and the operator A[] is the same."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A<> (SubDroneA.finished && SubDroneB.finished)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The `finished` flag is set when a drone enters AllSectionsDone, but it stays true after the drone leaves for Returning or Surfaced. So it does not denote the same state as being in AllSectionsDone. The generated property is therefore a weaker condition than gold [1], which requires both drones to be in AllSectionsDone at the same time."
+          }
+        },
+        {
+          "index": 2,
+          "text": "visibility < MIN_VISIBILITY --> (SubDroneA.Returning && SubDroneB.Returning)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (eventually), whereas gold [2] is an invariant (A[] ... imply) that holds immediately. It also requires both drones to be in Returning only, excluding Surfaced, so the state condition differs as well."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (posA - posB <= MAX_RANGE and posB - posA <= MAX_RANGE)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A<> (SubDroneA.AllSectionsDone and SubDroneB.AllSectionsDone)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "visibility < MIN_VISIBILITY --> (SubDroneA.Returning and SubDroneB.Returning)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (-->) and requires both drones to be in Returning at the same time. Gold [2] is an invariant (A[] ... imply) that also allows each drone to be in Surfaced, so the two differ in both operator and condition."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    }
+  ]
+}

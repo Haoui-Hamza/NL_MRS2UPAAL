@@ -1,0 +1,739 @@
+
+######## scenario_001
+  G0: A[] not deadlock
+  G1: A[] Ugv.Moving imply Drone.Done
+  G2: A[] Forklift.Loading imply Ugv.Done
+  G3: A<> Controller.Complete
+[0] x1 A<> (Drone.Done && Ugv.Done && Forklift.Done)
+      z3: G0:diff G1:diff G2:diff G3:diff
+[1] x1 A[] ((Ugv.Moving || Ugv.Collecting) imply Drone.Done)
+      z3: G0:diff G1:stro G2:diff G3:diff
+[2] x1 A[] (Ugv.Moving or Ugv.Collecting) imply Drone.Done
+      z3: G0:diff G1:stro G2:diff G3:diff
+[3] x2 A[] Forklift.Loading imply (Ugv.Collecting || Ugv.Done)
+      z3: G0:diff G1:diff G2:weak G3:diff
+[4] x1 A[] Forklift.Loading imply Ugv.Collecting
+      z3: G0:diff G1:diff G2:diff G3:diff
+[5] x2 A[] Ugv.WaitingFroScan imply Drone.Done
+      z3: G0:diff G1:diff G2:diff G3:diff
+
+######## scenario_002
+  G0: A[] Agv.Moving imply Camera.Scanned
+  G1: A[] Conveyor.Moving imply Agv.Loaded
+  G2: A[] RobotArm.Moving imply Conveyor.Arrived
+  G3: A<> Controller.Complete
+[6] x1 A<> mission_complete == true
+      z3: G0:diff G1:diff G2:diff G3:diff
+[7] x1 A[] (Agv.Moving || Agv.PickingUp || Agv.Loaded) imply Camera.Scanned
+      z3: G0:stro G1:diff G2:diff G3:diff
+[8] x1 A[] Agv.Idle imply Camera.Scanned
+      z3: G0:diff G1:diff G2:diff G3:diff
+[9] x9 A[] RobotArm.Placing imply Conveyor.Arrived
+      z3: G0:diff G1:diff G2:diff G3:diff
+
+######## scenario_003
+  G0: InspectorBot.battery_level < LOW_BATTERY --> InspectorBot.Returning
+  G1: A[] CollectorAMR.Collecting imply InspectorBot.Done
+  G2: A[] (InspectorBot.Scanning || InspectorBot.Rerouting) imply distance_to_human >= SAFE_DISTANCE
+  G3: A[] (InspectorBot.Scanning || InspectorBot.Rerouting) imply distance_to_robot >= SAFE_DISTANCE
+  G4: A[] (CollectorAMR.Collecting || CollectorAMR.Rerouting) imply distance_to_human >= SAFE_DISTANCE
+  G5: A[] (CollectorAMR.Collecting || CollectorAMR.Rerouting) imply distance_to_robot >= SAFE_DISTANCE
+  G6: A[] InspectorBot.Rerouting imply InspectorBot.reroute_timer <= REROUTE_LIMIT
+  G7: A[] CollectorAMR.Rerouting imply CollectorAMR.reroute_timer <= REROUTE_LIMIT
+[10] x1 A[] ((InspectorBot.Scanning || InspectorBot.Rerouting || InspectorBot.Returning) imply distance_to_robot >= SAFE_DISTANCE)
+      z3: G0:diff G1:diff G2:diff G3:stro G4:diff G5:diff G6:diff G7:diff
+[11] x2 A[] (CollectorAMR.Collecting imply distance_to_human >= SAFE_DISTANCE)
+      z3: G0:diff G1:diff G2:diff G3:diff G4:weak G5:diff G6:diff G7:diff
+[12] x2 A[] (CollectorAMR.Collecting imply distance_to_robot >= SAFE_DISTANCE)
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:weak G6:diff G7:diff
+[13] x1 A[] (InspectorBot.Scanning or InspectorBot.Rerouting or InspectorBot.Returning) imply distance_to_robot >= SAFE_DISTANCE
+      z3: G0:diff G1:diff G2:diff G3:stro G4:diff G5:diff G6:diff G7:diff
+[14] x1 A[] (InspectorBot.Scanning || InspectorBot.Rerouting || InspectorBot.Returning || InspectorBot.Charging) imply distance_to_robot >= SAFE_DISTANCE
+      z3: G0:diff G1:diff G2:diff G3:stro G4:diff G5:diff G6:diff G7:diff
+[15] x1 A[] (InspectorBot.Scanning || InspectorBot.Rerouting || InspectorBot.Returning) imply (distance_to_human >= SAFE_DISTANCE)
+      z3: G0:diff G1:diff G2:stro G3:diff G4:diff G5:diff G6:diff G7:diff
+[16] x8 A[] (InspectorBot.Scanning || InspectorBot.Rerouting || InspectorBot.Returning) imply distance_to_human >= SAFE_DISTANCE
+      z3: G0:diff G1:diff G2:stro G3:diff G4:diff G5:diff G6:diff G7:diff
+[17] x7 A[] (InspectorBot.Scanning || InspectorBot.Rerouting || InspectorBot.Returning) imply distance_to_robot >= SAFE_DISTANCE
+      z3: G0:diff G1:diff G2:diff G3:stro G4:diff G5:diff G6:diff G7:diff
+[18] x1 A[] (InspectorBot.Scanning || InspectorBot.Returning || InspectorBot.Rerouting) imply distance_to_human >= SAFE_DISTANCE
+      z3: G0:diff G1:diff G2:stro G3:diff G4:diff G5:diff G6:diff G7:diff
+[19] x1 A[] (InspectorBot.battery_level < LOW_BATTERY imply (InspectorBot.Returning || InspectorBot.Charging))
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff G7:diff
+[20] x2 A[] CollectorAMR.Collecting imply distance_to_human >= SAFE_DISTANCE
+      z3: G0:diff G1:diff G2:diff G3:diff G4:weak G5:diff G6:diff G7:diff
+[21] x1 A[] CollectorAMR.Collecting imply distance_to_robot >= SAFE_DISTANCE
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:weak G6:diff G7:diff
+[22] x1 A[] InspectorBot.Scanning imply (distance_to_human >= SAFE_DISTANCE && distance_to_robot >= SAFE_DISTANCE)
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff G7:diff
+
+######## scenario_004
+  G0: A[] InspectorDrone.Scanning imply WelderBot.Done
+  G1: A[] WelderBot.temperature > PAUSE_TEMP imply WelderBot.Paused
+  G2: WelderBot.Paused --> (WelderBot.Welding && WelderBot.temperature < RESUME_TEMP)
+[23] x9 (WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding
+      z3: G0:diff G1:diff G2:weak
+[24] x1 (WelderBot.Paused and WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding
+      z3: G0:diff G1:diff G2:weak
+[25] x11 A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)
+      z3: G0:diff G1:weak G2:diff
+[26] x1 A[] WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding
+      z3: G0:diff G1:weak G2:diff
+
+######## scenario_005
+  G0: A[] Conveyor.Moving imply Forklift.Done
+  G1: A[] PickerBot.Picking imply human_distance > SAFE_DISTANCE
+[27] x1 A[] (PickerBot.Picking || PickerBot.Paused) imply human_distance > SAFE_DISTANCE
+      z3: G0:diff G1:stro
+
+######## scenario_006
+  G0: A[] not (wind_speed > MAX_WIND && SprayDrone.Spraying)
+  G1: A[] SoilRover.t <= REPORT_PERIOD
+  G2: A[] not (humidity < MIN_HUMIDITY && SprayDrone.Spraying)
+[28] x1 A[] (humidity < MIN_HUMIDITY) imply SprayDrone.Paused
+      z3: G0:diff G1:diff G2:stro
+[29] x1 A[] SoilRover.t >= REPORT_PERIOD imply SoilRover.Monitoring
+      z3: G0:weak G1:weak G2:weak
+
+######## scenario_007
+  G0: A[] UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE
+  G1: A<> UAV.AtBase
+[30] x1 A[] ((UAV.Inspecting || UAV.Avoiding || UAV.Returning) imply (UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE))
+      z3: G0:weak G1:diff
+[31] x1 A[] ((UAV.Inspecting || UAV.Avoiding || UAV.Returning) imply UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE)
+      z3: G0:weak G1:diff
+[32] x2 A[] (UAV.Inspecting || UAV.Avoiding || UAV.Returning) imply UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE
+      z3: G0:weak G1:diff
+[33] x2 A[] (UAV.Inspecting || UAV.Avoiding) imply UAV.distance_to_obstacle >= MIN_OBSTACLE_DISTANCE
+      z3: G0:weak G1:diff
+
+######## scenario_009
+  G0: A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed
+  G1: A[] (human_in_zone && human_timer > HALT_TIME) imply !(CraneBot.Lifting || CraneBot.Halting)
+  G2: A[] (human_in_zone && human_timer > HALT_TIME) imply !(GroundBot.Bolting || GroundBot.Halting)
+[34] x1 A[] (Environment.HumanInZone imply (GroundBot.Halting && human_timer <= HALT_TIME))
+      z3: G0:diff G1:diff G2:diff
+[35] x1 A[] (human_in_zone && !CraneBot.Halting) imply (CraneBot.Halting && human_timer <= HALT_TIME)
+      z3: G0:diff G1:diff G2:diff
+[36] x1 A[] (human_in_zone && !CraneBot.Stopped imply human_timer <= HALT_TIME)
+      z3: G0:diff G1:stro G2:diff
+[37] x1 A[] (human_in_zone && !GroundBot.Halting imply human_timer <= HALT_TIME)
+      z3: G0:diff G1:diff G2:diff
+[38] x1 A[] (human_in_zone && not GroundBot.Stopped imply human_timer <= HALT_TIME)
+      z3: G0:diff G1:diff G2:stro
+[39] x1 A[] (human_in_zone and CraneBot.Lifting imply human_timer <= HALT_TIME)
+      z3: G0:diff G1:weak G2:diff
+[40] x1 A[] (human_in_zone and not GroundBot.Stopped) imply human_timer <= HALT_TIME
+      z3: G0:diff G1:diff G2:stro
+[41] x4 A[] (human_in_zone imply ((CraneBot.Halting && human_timer <= HALT_TIME) || CraneBot.Stopped))
+      z3: G0:diff G1:stro G2:diff
+[42] x1 A[] (human_in_zone imply ((GroundBot.Halting && GroundBot.y <= HALT_TIME) || GroundBot.Stopped))
+      z3: G0:diff G1:diff G2:diff
+[43] x3 A[] (human_in_zone imply ((GroundBot.Halting && human_timer <= HALT_TIME) || GroundBot.Stopped))
+      z3: G0:diff G1:diff G2:stro
+[44] x2 A[] (human_in_zone imply (CraneBot.Halting && human_timer <= HALT_TIME))
+      z3: G0:diff G1:stro G2:stro
+[45] x1 A[] (human_in_zone imply GroundBot.y <= HALT_TIME)
+      z3: G0:diff G1:diff G2:diff
+[46] x1 A[] GroundBot.Halting imply human_timer <= HALT_TIME
+      z3: G0:diff G1:diff G2:diff
+[47] x2 A[] human_in_zone imply ((CraneBot.Halting && human_timer <= HALT_TIME) || CraneBot.Stopped)
+      z3: G0:diff G1:stro G2:diff
+[48] x1 A[] human_in_zone imply ((GroundBot.Halting && human_timer <= HALT_TIME) || GroundBot.Stopped)
+      z3: G0:diff G1:diff G2:stro
+
+######## scenario_010
+  G0: A[] Drone.Scanning imply Amr.Idle
+  G1: A[] (obstacle_distance <= 1) imply (!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning)
+[49] x1 A[] obstacle_distance <= OBSTACLE_THRESHOLD imply Amr.Stopped && Drone.Stopped
+      z3: G0:diff G1:stro
+
+######## scenario_011
+  G0: A[] TrailerBot.Following imply distance <= FOLLOW_DISTANCE
+  G1: A[] distance > MAX_SEPARATION imply Harvester.Stopped
+  G2: A[] distance > MAX_SEPARATION imply TrailerBot.Stopped
+  G3: A[] (Harvester.Stopped || TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT
+[50] x1 A[] ((Harvester.Stopped && TrailerBot.Stopped) imply (resync_clock <= RESYNC_LIMIT))
+      z3: G0:diff G1:diff G2:diff G3:weak
+[51] x2 A[] (Harvester.Stopped && TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT
+      z3: G0:diff G1:diff G2:diff G3:weak
+[52] x1 A[] (TrailerBot.Following || TrailerBot.Stopped) imply distance <= FOLLOW_DISTANCE
+      z3: G0:stro G1:stro G2:stro G3:diff
+[53] x1 A[] distance <= FOLLOW_DISTANCE
+      z3: G0:stro G1:stro G2:stro G3:diff
+
+######## scenario_012
+  G0: ArmBot.AssemblyStepDone --> VisionBot.Verifying
+  G1: A[] misalignment > MAX_MISALIGNMENT imply ArmBot.Halted
+  G2: VisionBot.CorrectionConfirmed --> (ArmBot.Assembling || ArmBot.Done)
+[54] x8 A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)
+      z3: G0:diff G1:weak G2:diff
+[55] x1 A[] (misalignment > MAX_MISALIGNMENT) imply !ArmBot.Assembling
+      z3: G0:diff G1:weak G2:diff
+[56] x1 A[] misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling
+      z3: G0:diff G1:weak G2:diff
+
+######## scenario_013
+  G0: A[] SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)
+  G1: visibility < MIN_VISIBILITY --> SurveillanceDrone.Landed
+  G2: A[] SurveillanceDrone.Landing imply PatrolAGV.Stopped
+[57] x1 (visibility < MIN_VISIBILITY) --> (SurveillanceDrone.LandingRequested || SurveillanceDrone.Landing || SurveillanceDrone.Landed)
+      z3: G0:diff G1:weak G2:diff
+[58] x1 A[] (visibility < MIN_VISIBILITY imply SurveillanceDrone.Landed)
+      z3: G0:diff G1:diff G2:diff
+[59] x1 A[] (visibility < MIN_VISIBILITY) imply (SurveillanceDrone.Landing || SurveillanceDrone.Landed)
+      z3: G0:diff G1:diff G2:diff
+
+######## scenario_015
+  G0: LoaderBot.BatchStacked --> MonitorDrone.Inspecting
+  G1: A[] tilt > MAX_TILT imply !LoaderBot.Stacking
+[60] x1 LoaderBot.stacked % BATCH_SIZE == 0 --> MonitorDrone.Inspecting
+      z3: G0:diff G1:diff
+
+######## scenario_016
+  G0: A[] SorterA.MisalignmentDetected imply !Conveyor.Running
+  G1: A[] SorterB.Sorting imply !package_misaligned
+  G2: SorterA.MisalignmentDetected --> SorterA.Sorting
+  G3: SorterB.Repositioning --> SorterB.Sorting
+  G4: A[] Conveyor.Stopped imply Conveyor.stop_time <= MAX_STOP_TIME
+[61] x1 !package_misaligned --> SorterA.Sorting
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff
+[62] x3 !package_misaligned --> SorterB.Sorting
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff
+[63] x1 A[] (Conveyor.Running imply not package_misaligned)
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff
+[64] x1 A[] (package_misaligned == true imply !Conveyor.Running)
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff
+[65] x2 A[] (package_misaligned imply !Conveyor.Running)
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff
+[66] x1 A[] Conveyor.Running imply package_misaligned == false
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff
+[67] x3 A[] package_misaligned imply !Conveyor.Running
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff
+[68] x1 A[] package_misaligned imply Conveyor.Stopped
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff
+[69] x1 SorterB.Repositioning && SorterB.y >= 2 --> SorterA.Sorting
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff
+[70] x2 package_misaligned == false --> SorterB.Sorting
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff
+
+######## scenario_017
+  G0: A<> zones_inspected == NUM_ZONES
+  G1: A[] SoilRover.Sampling imply SoilRover.zone < zones_inspected
+  G2: A[] comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling)
+[71] x1 A<> (AgriDrone.Done && SoilRover.Done)
+      z3: G0:diff G1:diff G2:diff
+[72] x1 A[] (SoilRover.Sampling imply AgriDrone.ZoneFinished)
+      z3: G0:diff G1:diff G2:diff
+[73] x1 A[] SoilRover.Sampling imply AgriDrone.Done
+      z3: G0:diff G1:diff G2:diff
+[74] x4 A[] SoilRover.Sampling imply AgriDrone.ZoneFinished
+      z3: G0:diff G1:diff G2:diff
+[75] x1 A[] comm_lost imply (not AgriDrone.Surveying && not SoilRover.Sampling)
+      z3: G0:diff G1:diff G2:weak
+
+######## scenario_018
+  G0: A[] LiftBot.Stacking imply DeliveryDrone.Delivered
+  G1: A[] DeliveryDrone.battery < LOW_BATTERY imply (DeliveryDrone.Landing || DeliveryDrone.Charging)
+  G2: A<> DeliveryDrone.Delivered
+[76] x2 DeliveryDrone.battery < LOW_BATTERY --> DeliveryDrone.Landing
+      z3: G0:diff G1:diff G2:diff
+
+######## scenario_019
+  G0: A[] MediBot.RidingElevator imply !elevator_busy
+  G1: Hospital.RequestPending --> MediBot.RequestFulfilled
+  G2: A[] MediBot.zone != RESTRICTED_ZONE
+[77] x2 A[] (elevator_busy imply MediBot.WaitingForElevator)
+      z3: G0:stro G1:diff G2:diff
+[78] x1 A[] Elevator.BusyOther imply MediBot.WaitingForElevator
+      z3: G0:diff G1:diff G2:diff
+[79] x1 A[] MediBot.WaitingForElevator imply elevator_busy
+      z3: G0:diff G1:diff G2:diff
+[80] x5 A[] elevator_busy imply MediBot.WaitingForElevator
+      z3: G0:stro G1:diff G2:diff
+[81] x1 MediBot.TravelingToElevator --> MediBot.RequestFulfilled
+      z3: G0:diff G1:diff G2:diff
+
+######## scenario_020
+  G0: A<> RepairDrone.SafeShutdown
+  G1: A[] InspectBot.MisalignmentDetected imply InspectBot.misalign_time <= MISALIGN_LIMIT
+[82] x2 A[] ((InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT) imply InspectBot.EmergencyStop)
+      z3: G0:diff G1:stro
+[83] x1 A[] (InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT imply InspectBot.EmergencyStop)
+      z3: G0:diff G1:stro
+[84] x1 A[] (InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT) imply InspectBot.EmergencyStop
+      z3: G0:diff G1:stro
+[85] x4 A[] (InspectBot.misalign_time >= MISALIGN_LIMIT imply InspectBot.EmergencyStop)
+      z3: G0:diff G1:stro
+
+######## scenario_021
+  G0: A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)
+  G1: A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)
+  G2: A[] visibility < MIN_VISIBILITY imply ((SubDroneA.Returning || SubDroneA.Surfaced) && (SubDroneB.Returning || SubDroneB.Surfaced))
+[86] x1 (visibility < MIN_VISIBILITY) --> (SubDroneA.Returning and SubDroneB.Returning)
+      z3: G0:diff G1:diff G2:diff
+[87] x1 A<> (SubDroneA.AllSectionsDone || SubDroneB.AllSectionsDone)
+      z3: G0:diff G1:weak G2:diff
+[88] x1 A[] ((SubDroneA.Inspecting || SubDroneA.WaitingForPartner || SubDroneA.AllSectionsDone) || (SubDroneB.Inspecting || SubDroneB.WaitingForPartner || SubDroneB.AllSectionsDone)) imply (abs(posA - posB) <= MAX_RANGE)
+      z3: ERR expected ')'
+[89] x1 A[] (SubDroneA.Inspecting || SubDroneA.SectionDone || SubDroneA.WaitingForPartner || SubDroneA.Returning || SubDroneB.Inspecting || SubDroneB.SectionDone || SubDroneB.WaitingForPartner || SubDroneB.Returning) imply (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)
+      z3: G0:weak G1:diff G2:diff
+[90] x3 A[] (abs(posA - posB) <= MAX_RANGE)
+      z3: ERR expected ')'
+[91] x1 A[] not (SubDroneA.WaitingForPartner && SubDroneB.WaitingForPartner)
+      z3: G0:diff G1:diff G2:diff
+[92] x4 visibility < MIN_VISIBILITY --> (SubDroneA.Returning && SubDroneB.Returning)
+      z3: G0:diff G1:diff G2:diff
+[93] x1 visibility < MIN_VISIBILITY --> SubDroneA.Returning && SubDroneB.Returning
+      z3: G0:diff G1:diff G2:diff
+
+######## scenario_022
+  G0: A[] not (ArmA.Welding && ArmB.Welding && ArmA.section == ArmB.section)
+  G1: A<> ArmA.Completed
+  G2: A<> ArmB.Completed
+  G3: A<> ArmA.Idle
+  G4: A<> ArmB.Idle
+[94] x1 A[] not (ArmA.section == ArmB.section && ArmA.section != -1 && ArmB.section != -1)
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff
+
+######## scenario_023
+  G0: A<> (RescueDrone.Done && MedicBot.Done)
+  G1: A[] RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging)
+[95] x1 (RescueDrone.battery < LOW_BATTERY) --> RescueDrone.ReturningToBase
+      z3: G0:diff G1:diff
+[96] x1 A[] (RescueDrone.battery < LOW_BATTERY imply ((RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT) || RescueDrone.Charging || RescueDrone.Done))
+      z3: G0:diff G1:weak
+[97] x2 A[] (RescueDrone.battery < LOW_BATTERY imply (RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT))
+      z3: G0:diff G1:stro
+[98] x1 A[] RescueDrone.battery < LOW_BATTERY imply (RescueDrone.ReturningToBase && RescueDrone.return_time <= RETURN_LIMIT)
+      z3: G0:diff G1:stro
+
+######## scenario_025
+  G0: A[] (DockAMR1.Charging || DockAMR2.Charging || DockAMR3.Charging)
+  G1: DockAMR1.Charging --> DockAMR1.Operating
+  G2: DockAMR2.Charging --> DockAMR2.Operating
+  G3: DockAMR3.Charging --> DockAMR3.Operating
+[99] x1 (DockAMR3.level == FULL_CHARGE) --> DockAMR3.Operating
+      z3: G0:diff G1:diff G2:diff G3:diff
+[100] x1 A[] (DockAMR1.Operating imply DockAMR1.level == FULL_CHARGE)
+      z3: G0:diff G1:diff G2:diff G3:diff
+[101] x1 A[] (DockAMR2.Operating imply DockAMR2.level == FULL_CHARGE)
+      z3: G0:diff G1:diff G2:diff G3:diff
+[102] x1 A[] (DockAMR3.Operating imply DockAMR3.level == FULL_CHARGE)
+      z3: G0:diff G1:diff G2:diff G3:diff
+[103] x3 A[] DockAMR1.Operating imply DockAMR1.level == FULL_CHARGE
+      z3: G0:diff G1:diff G2:diff G3:diff
+[104] x2 A[] DockAMR2.Operating imply DockAMR2.level == FULL_CHARGE
+      z3: G0:diff G1:diff G2:diff G3:diff
+[105] x2 A[] DockAMR3.Operating imply DockAMR3.level == FULL_CHARGE
+      z3: G0:diff G1:diff G2:diff G3:diff
+[106] x1 A[] charging_count > 0
+      z3: G0:diff G1:diff G2:diff G3:diff
+[107] x1 E<> (DockAMR1.Operating && DockAMR1.level == FULL_CHARGE)
+      z3: G0:diff G1:diff G2:diff G3:diff
+[108] x1 E<> (DockAMR2.Operating && DockAMR2.level == FULL_CHARGE)
+      z3: G0:diff G1:diff G2:diff G3:diff
+[109] x1 E<> (DockAMR3.Operating && DockAMR3.level == FULL_CHARGE)
+      z3: G0:diff G1:diff G2:diff G3:diff
+
+######## scenario_026
+  G0: A[] WelderBot.Welding imply assembly_complete
+  G1: A[] PainterBot.Painting imply welding_complete
+  G2: A[] InspectorBot.Inspecting imply painting_complete
+  G3: A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)
+[110] x1 A[] (InspectorBot.Inspecting imply PainterBot.Idle)
+      z3: G0:diff G1:diff G2:diff G3:diff
+[111] x1 A[] (PainterBot.Painting imply WelderBot.Idle)
+      z3: G0:diff G1:diff G2:diff G3:diff
+[112] x4 A[] InspectorBot.Inspecting imply PainterBot.Idle
+      z3: G0:diff G1:diff G2:diff G3:diff
+[113] x7 A[] PainterBot.Painting imply WelderBot.Idle
+      z3: G0:diff G1:diff G2:diff G3:diff
+
+######## scenario_027
+  G0: A[] (AGV1.Transporting || AGV2.Transporting) imply unloading_complete
+  G1: A[] Forklift.Transporting imply transfer_reached
+  G2: A[] drone_crane_distance >= MIN_DRONE_DISTANCE
+  G3: A<> containers_in_storage == TOTAL_CONTAINERS
+[114] x1 A[] (AGV1.Transporting || AGV1.AtTransferZone || AGV2.Transporting || AGV2.AtTransferZone) imply unloading_complete
+      z3: G0:stro G1:diff G2:diff G3:diff
+[115] x1 A[] (AGV1.Transporting || AGV1.AtTransferZone) imply unloading_complete
+      z3: G0:diff G1:diff G2:diff G3:diff
+[116] x2 A[] (AGV1.Transporting || AGV2.Transporting) imply CraneBot.Done
+      z3: G0:diff G1:diff G2:diff G3:diff
+[117] x2 A[] Forklift.Transporting imply (AGV1.AtTransferZone || AGV2.AtTransferZone)
+      z3: G0:diff G1:diff G2:diff G3:diff
+
+######## scenario_028
+  G0: A[] SprayerDrone.Spraying imply SprayerDrone.zone < zones_marked_safe
+  G1: A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)
+  G2: A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)
+  G3: A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)
+[118] x3 A<> (SprayerDrone.AllZonesFertilized && samples_collected == NUM_ZONES)
+      z3: G0:diff G1:diff G2:diff G3:diff
+[119] x1 A<> zones_fertilized == NUM_ZONES and samples_collected >= NUM_ZONES
+      z3: G0:diff G1:diff G2:diff G3:weak
+[120] x1 A[] (SprayerDrone.Spraying imply SurveyDrone.Done)
+      z3: G0:diff G1:diff G2:diff G3:diff
+[121] x1 A[] (TransportAMR.Transporting imply (rovers_done == 2))
+      z3: G0:diff G1:diff G2:diff G3:diff
+[122] x4 A[] SprayerDrone.Spraying imply SurveyDrone.Done
+      z3: G0:diff G1:diff G2:diff G3:diff
+[123] x4 A[] SprayerDrone.Spraying imply zones_marked_safe > 0
+      z3: G0:diff G1:diff G2:diff G3:diff
+[124] x2 A[] TransportAMR.Transporting imply rovers_done == 2
+      z3: G0:diff G1:diff G2:diff G3:diff
+
+######## scenario_029
+  G0: A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)
+  G1: A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)
+  G2: A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)
+  G3: A<> (beams_welded == NUM_BEAMS && MonitorDrone.ReportSent)
+[125] x3 A[] (MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS))
+      z3: G0:diff G1:weak G2:diff G3:diff
+[126] x1 A[] (MonitorDrone.Monitoring imply MonitorDrone.dist_to_crane_a <= MAX_RADIUS and MonitorDrone.dist_to_crane_b <= MAX_RADIUS)
+      z3: G0:diff G1:weak G2:diff G3:diff
+[127] x1 A[] (WelderBot.Welding imply cranes_done == 2)
+      z3: G0:diff G1:diff G2:diff G3:diff
+[128] x5 A[] MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)
+      z3: G0:diff G1:weak G2:diff G3:diff
+[129] x1 A[] MonitorDrone.Monitoring imply MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS
+      z3: G0:diff G1:weak G2:diff G3:diff
+[130] x1 A[] WelderBot.Welding imply cranes_done == 2
+      z3: G0:diff G1:diff G2:diff G3:diff
+
+######## scenario_030
+  G0: A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)
+  G1: A[] MedicalBot.DeliveringAid imply survivors_found > 0
+  G2: A[] TransportAMR.Transporting imply MedicalBot.Done
+  G3: A<> survivors_rescued == TOTAL_SURVIVORS
+[131] x1 A<> TransportAMR.Waiting
+      z3: G0:diff G1:diff G2:diff G3:diff
+[132] x1 A[] (TransportAMR.Transporting imply (survivors_aided == TOTAL_SURVIVORS))
+      z3: G0:diff G1:diff G2:diff G3:diff
+[133] x1 A[] MedicalBot.DeliveringAid imply (SearchBot1.Done || SearchBot2.Done)
+      z3: G0:diff G1:diff G2:diff G3:diff
+[134] x1 A[] MedicalBot.DeliveringAid imply survivors_aided < survivors_found
+      z3: G0:diff G1:diff G2:diff G3:diff
+[135] x1 A[] not (SearchBot1.Searching && SearchBot2.Searching)
+      z3: G0:stro G1:diff G2:diff G3:diff
+[136] x1 A[] not (SearchBot1.zone == SearchBot2.zone and SearchBot1.zone != -1)
+      z3: G0:diff G1:diff G2:diff G3:diff
+[137] x1 survivors_found > survivors_aided --> MedicalBot.DeliveringAid
+      z3: G0:diff G1:diff G2:diff G3:diff
+
+######## scenario_031
+  G0: A[] MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected
+  G1: A[] gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode
+  G2: (MaintenanceRover.VentilationMode && gas_level < GAS_CLEAR) --> !MaintenanceRover.VentilationMode
+  G3: A[] MaintenanceRover.battery < LOW_BATTERY imply (MaintenanceRover.ReturningToDock || MaintenanceRover.Charging || MaintenanceRover.VentilationMode)
+  G4: A[] (MaintenanceRover.MovingToNextZone || MaintenanceRover.UploadingReports) imply !MaintenanceRover.anomaly_pending
+  G5: A<> MaintenanceRover.ReportsUploaded
+[138] x1 (MaintenanceRover.VentilationMode && gas_level < GAS_CLEAR) --> MaintenanceRover.Inspecting
+      z3: G0:diff G1:diff G2:stro G3:diff G4:diff G5:diff
+[139] x1 (gas_level < GAS_CLEAR && MaintenanceRover.VentilationMode) --> (MaintenanceRover.Inspecting || MaintenanceRover.RecordingAnomaly || MaintenanceRover.MovingToNextZone || MaintenanceRover.ReturningToDock || MaintenanceRover.Charging || MaintenanceRover.ReturningToZone || MaintenanceRover.UploadingReports)
+      z3: G0:diff G1:diff G2:stro G3:diff G4:diff G5:diff
+[140] x1 (gas_level < GAS_CLEAR && MaintenanceRover.VentilationMode) --> MaintenanceRover.Inspecting
+      z3: G0:diff G1:diff G2:stro G3:diff G4:diff G5:diff
+[141] x2 A[] (MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending)
+      z3: G0:diff G1:diff G2:diff G3:diff G4:weak G5:diff
+[142] x1 A[] (MaintenanceRover.battery < LOW_BATTERY imply MaintenanceRover.ReturningToDock || MaintenanceRover.Charging)
+      z3: G0:diff G1:diff G2:diff G3:stro G4:diff G5:diff
+[143] x5 A[] MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending
+      z3: G0:diff G1:diff G2:diff G3:diff G4:weak G5:diff
+[144] x4 A[] MaintenanceRover.battery < LOW_BATTERY imply (MaintenanceRover.ReturningToDock || MaintenanceRover.Charging)
+      z3: G0:diff G1:diff G2:diff G3:stro G4:diff G5:diff
+[145] x1 MaintenanceRover.MovingToNextZone --> MaintenanceRover.Inspecting
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff
+[146] x1 MaintenanceRover.VentilationMode && gas_level < GAS_CLEAR --> MaintenanceRover.Inspecting
+      z3: G0:diff G1:diff G2:stro G3:diff G4:diff G5:diff
+[147] x1 gas_level < GAS_CLEAR --> (MaintenanceRover.Inspecting || MaintenanceRover.RecordingAnomaly || MaintenanceRover.MovingToNextZone || MaintenanceRover.ReturningToDock || MaintenanceRover.Charging || MaintenanceRover.ReturningToZone || MaintenanceRover.UploadingReports)
+      z3: G0:diff G1:diff G2:stro G3:diff G4:diff G5:diff
+
+######## scenario_032
+  G0: A[] AgroDrone.altitude < MIN_ALTITUDE imply (AgroDrone.Calibrating || AgroDrone.AtBase)
+  G1: wind_speed > MAX_WIND --> AgroDrone.altitude >= SAFE_ALTITUDE
+  G2: A[] (wind_speed > MAX_WIND && AgroDrone.altitude >= SAFE_ALTITUDE) imply AgroDrone.Hovering
+  G3: (AgroDrone.Hovering && wind_speed <= MAX_WIND) --> AgroDrone.Surveying
+  G4: A[] AgroDrone.battery < LOW_BATTERY imply ((AgroDrone.ReturningToBase && AgroDrone.return_time <= RETURN_LIMIT) || AgroDrone.AtBase)
+  G5: A<> AgroDrone.DataTransmitted
+  G6: A<> AgroDrone.zones_scanned == NUM_ZONES
+[148] x1 (AgroDrone.battery < LOW_BATTERY) --> (AgroDrone.ReturningToBase && AgroDrone.return_time <= RETURN_LIMIT)
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[149] x3 (wind_speed > MAX_WIND) --> AgroDrone.altitude == SAFE_ALTITUDE
+      z3: G0:diff G1:stro G2:diff G3:diff G4:diff G5:diff G6:diff
+[150] x1 A[] !AgroDrone.Calibrating imply AgroDrone.altitude >= MIN_ALTITUDE
+      z3: G0:stro G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[151] x3 A[] (!AgroDrone.Calibrating imply AgroDrone.altitude >= MIN_ALTITUDE)
+      z3: G0:stro G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[152] x4 A[] (AgroDrone.Surveying || AgroDrone.ClimbingToSafeAltitude || AgroDrone.Hovering || AgroDrone.ReturningToBase || AgroDrone.AtBase || AgroDrone.Transmitting || AgroDrone.DataTransmitted) imply AgroDrone.altitude >= MIN_ALTITUDE
+      z3: G0:stro G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[153] x1 A[] (AgroDrone.Surveying || AgroDrone.ClimbingToSafeAltitude || AgroDrone.Hovering || AgroDrone.ReturningToBase || AgroDrone.Transmitting) imply AgroDrone.altitude >= MIN_ALTITUDE
+      z3: G0:weak G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[154] x7 A[] (wind_speed > MAX_WIND && AgroDrone.altitude == SAFE_ALTITUDE imply AgroDrone.Hovering)
+      z3: G0:diff G1:diff G2:weak G3:diff G4:diff G5:diff G6:diff
+[155] x3 A[] (wind_speed > MAX_WIND && AgroDrone.altitude == SAFE_ALTITUDE) imply AgroDrone.Hovering
+      z3: G0:diff G1:diff G2:weak G3:diff G4:diff G5:diff G6:diff
+[156] x1 AgroDrone.battery < LOW_BATTERY --> AgroDrone.AtBase
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[157] x2 wind_speed > MAX_WIND --> AgroDrone.ClimbingToSafeAltitude
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[158] x4 wind_speed > MAX_WIND --> AgroDrone.altitude == SAFE_ALTITUDE
+      z3: G0:diff G1:stro G2:diff G3:diff G4:diff G5:diff G6:diff
+[159] x1 wind_speed > MAX_WIND --> AgroDrone.altitude > SAFE_ALTITUDE
+      z3: G0:diff G1:stro G2:diff G3:diff G4:diff G5:diff G6:diff
+
+######## scenario_033
+  G0: A[] (InspectDrone.Inspecting || InspectDrone.Mapping) imply InspectDrone.section_time <= MAX_SECTION_TIME
+  G1: A[] InspectDrone.temperature > MAX_TEMP imply InspectDrone.ThermalProtection
+  G2: A[] InspectDrone.Inspecting imply InspectDrone.temperature <= MAX_TEMP
+  G3: A[] InspectDrone.localization_lost imply InspectDrone.Mapping
+  G4: A[] InspectDrone.LandedAtDock imply InspectDrone.sections_done == NUM_SECTIONS
+  G5: InspectDrone.LandedAtDock --> InspectDrone.LogsUploaded
+  G6: A<> InspectDrone.LandedAtDock
+[160] x1 (InspectDrone.sections_done == NUM_SECTIONS && InspectDrone.Landing) --> InspectDrone.LandedAtDock
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[161] x2 A<> InspectDrone.LogsUploaded
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[162] x4 A[] InspectDrone.Inspecting imply InspectDrone.section_time <= MAX_SECTION_TIME
+      z3: G0:weak G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+
+######## scenario_034
+  G0: A[] PickerBot.Grasping imply PickerBot.item_verified
+  G1: A[] PickerBot.Transporting imply PickerBot.item_weight <= MAX_PAYLOAD
+  G2: PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor
+  G3: A[] human_distance < SAFE_HUMAN_DISTANCE imply speed <= REDUCED_SPEED
+  G4: A[] PickerBot.Blocked imply PickerBot.blocked_time <= HELP_TIMEOUT
+  G5: A<> PickerBot.AllOrdersDone
+  G6: A<> PickerBot.ReportSent
+[163] x1 (PickerBot.Blocked && PickerBot.blocked_time > 10) --> PickerBot.RequestingAssistance
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[164] x1 (PickerBot.Blocked and PickerBot.blocked_time >= HELP_TIMEOUT) --> PickerBot.RequestingAssistance
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[165] x1 (PickerBot.obstacle_seen && PickerBot.blocked_time >= HELP_TIMEOUT) --> PickerBot.RequestingAssistance
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[166] x1 (human_distance < SAFE_HUMAN_DISTANCE) --> speed == REDUCED_SPEED
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[167] x3 A[] (PickerBot.item_weight > MAX_PAYLOAD imply !PickerBot.Grasping)
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[168] x2 A[] (PickerBot.item_weight > MAX_PAYLOAD imply (PickerBot.Aborting || PickerBot.NotifyingSupervisor))
+      z3: G0:diff G1:stro G2:diff G3:diff G4:diff G5:diff G6:diff
+[169] x1 A[] (PickerBot.item_weight > MAX_PAYLOAD) imply !PickerBot.Grasping
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[170] x2 A[] human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED
+      z3: G0:diff G1:diff G2:diff G3:stro G4:diff G5:diff G6:diff
+[171] x2 PickerBot.Blocked && PickerBot.blocked_time >= HELP_TIMEOUT --> PickerBot.RequestingAssistance
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+
+######## scenario_035
+  G0: A[] ExploroRover.CollectingData imply ExploroRover.distance_since_sample == SAMPLE_INTERVAL
+  G1: A[] ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE
+  G2: A[] ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on
+  G3: A[] ExploroRover.tx_failures == MAX_TX_FAILURES imply ExploroRover.LoggingFailure
+  G4: ExploroRover.LoggingFailure --> (ExploroRover.Driving || ExploroRover.MissionComplete)
+  G5: A<> ExploroRover.checkpoints_reached == NUM_CHECKPOINTS
+  G6: A<> (ExploroRover.MissionComplete && ExploroRover.packets_sent * 100 >= MIN_SUCCESS_RATE * NUM_CHECKPOINTS)
+[172] x1 (ExploroRover.Driving && ExploroRover.distance_since_sample == SAMPLE_INTERVAL - DRIVE_STEP) --> ExploroRover.CollectingData
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[173] x1 (ExploroRover.LoggingFailure && ExploroRover.checkpoints_reached < NUM_CHECKPOINTS) --> ExploroRover.PlanningStep
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[174] x1 (ExploroRover.LoggingFailure && ExploroRover.tx_failures == MAX_TX_FAILURES) --> ExploroRover.PlanningStep
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[175] x3 A<> (ExploroRover.packets_sent * 100 >= MIN_SUCCESS_RATE * NUM_CHECKPOINTS)
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:weak
+[176] x1 A<> (ExploroRover.packets_sent * 100 >= NUM_CHECKPOINTS * MIN_SUCCESS_RATE)
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:weak
+[177] x1 A<> ExploroRover.packets_sent >= (MIN_SUCCESS_RATE * NUM_CHECKPOINTS) / 100
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:weak
+[178] x1 A[] ((ExploroRover.slope > MAX_SLOPE) imply (ExploroRover.ActivatingStabilizers || ExploroRover.stabilizers_on))
+      z3: G0:diff G1:diff G2:weak G3:diff G4:diff G5:diff G6:diff
+[179] x1 A[] (ExploroRover.CollectingData imply ExploroRover.x <= COLLECT_TIME)
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[180] x1 A[] (ExploroRover.Driving imply (ExploroRover.distance_since_sample < SAMPLE_INTERVAL))
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[181] x1 A[] (ExploroRover.Driving || ExploroRover.Detouring || ExploroRover.ActivatingStabilizers || ExploroRover.CollectingData || ExploroRover.Transmitting || ExploroRover.LoggingFailure) imply ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE
+      z3: G0:diff G1:weak G2:diff G3:diff G4:diff G5:diff G6:diff
+[182] x1 A[] (ExploroRover.Driving || ExploroRover.Detouring || ExploroRover.ActivatingStabilizers || ExploroRover.CollectingData) imply ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE
+      z3: G0:diff G1:weak G2:diff G3:diff G4:diff G5:diff G6:diff
+[183] x1 A[] (ExploroRover.Transmitting && ExploroRover.tx_failures == MAX_TX_FAILURES imply ExploroRover.LoggingFailure)
+      z3: G0:diff G1:diff G2:diff G3:weak G4:diff G5:diff G6:diff
+[184] x1 A[] (ExploroRover.Transmitting and ExploroRover.tx_failures == MAX_TX_FAILURES) imply ExploroRover.LoggingFailure
+      z3: G0:diff G1:diff G2:diff G3:weak G4:diff G5:diff G6:diff
+[185] x1 A[] (ExploroRover.distance_since_sample == SAMPLE_INTERVAL) imply (ExploroRover.CollectingData || ExploroRover.Transmitting)
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[186] x1 A[] (ExploroRover.distance_since_sample >= SAMPLE_INTERVAL imply ExploroRover.CollectingData)
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[187] x1 A[] (ExploroRover.slope > MAX_SLOPE imply (ExploroRover.ActivatingStabilizers || ExploroRover.stabilizers_on))
+      z3: G0:diff G1:diff G2:weak G3:diff G4:diff G5:diff G6:diff
+[188] x1 A[] (ExploroRover.slope > MAX_SLOPE imply ExploroRover.ActivatingStabilizers)
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[189] x1 A[] (ExploroRover.slope > MAX_SLOPE) imply (ExploroRover.ActivatingStabilizers || ExploroRover.Driving && ExploroRover.stabilizers_on)
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[190] x1 A[] ExploroRover.Driving imply ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE
+      z3: G0:diff G1:weak G2:diff G3:diff G4:diff G5:diff G6:diff
+[191] x3 A[] ExploroRover.distance_since_sample <= SAMPLE_INTERVAL
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[192] x1 A[] ExploroRover.slope > MAX_SLOPE imply ExploroRover.ActivatingStabilizers
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[193] x1 ExploroRover.Driving && ExploroRover.distance_since_sample + DRIVE_STEP == SAMPLE_INTERVAL --> ExploroRover.CollectingData
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[194] x1 ExploroRover.Transmitting && ExploroRover.tx_failures == 3 --> ExploroRover.PlanningStep
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[195] x1 ExploroRover.distance_since_sample + DRIVE_STEP >= SAMPLE_INTERVAL --> ExploroRover.CollectingData
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[196] x5 ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.LoggingFailure
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[197] x1 ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.PlanningStep
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+[198] x1 ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.PlanningStep or ExploroRover.MissionComplete
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff G6:diff
+
+######## scenario_036
+  G0: A[] FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME
+  G1: A[] temperature < STANDBY_TEMP imply FrostBot.Standby
+  G2: (FrostBot.Standby && temperature > RESUME_TEMP) --> (FrostBot.WarmingUp || FrostBot.LoggingAnomaly)
+  G3: A<> FrostBot.motors_analysed == NUM_MOTORS
+  G4: A[] FrostBot.MovingToNextMotor imply !FrostBot.anomaly_pending
+  G5: FrostBot.Standby --> (FrostBot.WarmingUp || FrostBot.LoggingAnomaly)
+[199] x7 (FrostBot.Standby && temperature > RESUME_TEMP) --> FrostBot.WarmingUp
+      z3: G0:diff G1:diff G2:stro G3:diff G4:diff G5:diff
+[200] x1 (FrostBot.Standby and temperature > RESUME_TEMP) --> not FrostBot.Standby
+      z3: G0:diff G1:diff G2:weak G3:diff G4:diff G5:weak
+[201] x1 A<> (FrostBot.MovingToNextMotor && FrostBot.motors_analysed == NUM_MOTORS)
+      z3: G0:diff G1:diff G2:diff G3:stro G4:diff G5:diff
+[202] x1 A[] (FrostBot.VibrationAnalysis imply FrostBot.motors_analysed >= 1)
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff
+[203] x2 A[] (FrostBot.anomaly_pending imply FrostBot.LoggingAnomaly)
+      z3: G0:diff G1:diff G2:diff G3:diff G4:stro G5:diff
+[204] x1 A[] FrostBot.Measuring imply !FrostBot.MovingToNextMotor
+      z3: G0:weak G1:weak G2:diff G3:diff G4:weak G5:diff
+[205] x1 A[] FrostBot.anomaly_pending imply FrostBot.LoggingAnomaly
+      z3: G0:diff G1:diff G2:diff G3:diff G4:stro G5:diff
+[206] x1 E<> FrostBot.LoggingAnomaly
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff
+[207] x2 FrostBot.MovingToNextMotor --> FrostBot.VibrationAnalysis
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff
+[208] x1 FrostBot.Standby && temperature > RESUME_TEMP --> !FrostBot.Standby
+      z3: G0:diff G1:diff G2:weak G3:diff G4:diff G5:weak
+[209] x1 FrostBot.Standby && temperature > RESUME_TEMP --> FrostBot.WarmingUp
+      z3: G0:diff G1:diff G2:stro G3:diff G4:diff G5:diff
+[210] x1 FrostBot.Standby --> !FrostBot.Standby
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:weak
+[211] x1 FrostBot.Standby --> FrostBot.Measuring
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff
+[212] x1 FrostBot.VibrationAnalysis --> FrostBot.MovingToNextMotor
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff
+[213] x1 FrostBot.anomaly_pending --> !FrostBot.anomaly_pending
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff
+[214] x2 FrostBot.anomaly_pending --> FrostBot.LoggingAnomaly
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff
+
+######## scenario_037
+  G0: A[] (HarborDrone.Filming || HarborDrone.Uploading || HarborDrone.TransitToNextSection) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)
+  G1: A[] not (HarborDrone.TransitToNextSection && HarborDrone.via_corridor && corridor_restricted)
+  G2: magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE
+  G3: A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded
+  G4: A<> HarborDrone.AtBase
+[215] x1 !on_patrol --> HarborDrone.AtBase
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff
+[216] x1 (HarborDrone.Uploading and HarborDrone.section == NUM_SECTIONS - 1) --> HarborDrone.AtBase
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff
+[217] x1 (HarborDrone.section == NUM_SECTIONS - 1 && HarborDrone.footage_uploaded && !on_patrol) --> HarborDrone.AtBase
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff
+[218] x1 A[] (on_patrol imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE))
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff
+[219] x3 HarborDrone.ReturningToBase --> HarborDrone.AtBase
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff
+[220] x1 HarborDrone.Uploading && !on_patrol --> HarborDrone.AtBase
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff
+[221] x1 HarborDrone.Uploading && HarborDrone.section == NUM_SECTIONS - 1 --> HarborDrone.ReturningToBase
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff
+[222] x1 MagneticField.Interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff
+[223] x1 on_patrol --> HarborDrone.ReturningToBase
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff
+
+######## scenario_038
+  G0: A[] MediRover.InElevator imply MediRover.elevator_checked
+  G1: A[] !MediRover.AllDeliveriesDone imply MediRover.tray_timer <= DISINFECT_PERIOD
+  G2: A[] emergency_alarm imply (MediRover.Stopped || MediRover.MovingToSafeCorridor || MediRover.InSafeCorridor)
+  G3: (MediRover.Stopped && emergency_alarm) --> MediRover.MovingToSafeCorridor
+  G4: A[] comm_lost imply MediRover.pending_stored
+  G5: A<> MediRover.AllDeliveriesDone
+[224] x1 (MediRover.Stopped and emergency_alarm) --> MediRover.InSafeCorridor
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff
+[225] x1 A[] (!MediRover.Disinfecting imply MediRover.tray_timer <= DISINFECT_PERIOD)
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff
+[226] x2 A[] (MediRover.tray_timer <= DISINFECT_PERIOD)
+      z3: G0:diff G1:stro G2:diff G3:diff G4:diff G5:diff
+[227] x1 A[] (emergency_alarm imply !(MediRover.Disinfecting || MediRover.Loading || MediRover.TravelingToElevator || MediRover.WaitingForElevator || MediRover.InElevator || MediRover.DeliveringToWard || MediRover.ReturningToPharmacy))
+      z3: G0:diff G1:diff G2:weak G3:diff G4:diff G5:diff
+[228] x1 A[] MediRover.CheckingElevator imply !Elevator.BusyOther
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff
+[229] x3 A[] MediRover.Disinfecting imply MediRover.tray_timer <= DISINFECT_PERIOD
+      z3: G0:diff G1:weak G2:diff G3:diff G4:diff G5:diff
+[230] x1 A[] MediRover.Disinfecting imply MediRover.tray_timer <= DISINFECT_PERIOD - 1
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff
+[231] x1 A[] MediRover.Disinfecting imply MediRover.x <= DISINFECT_PERIOD
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff
+[232] x2 A[] MediRover.tray_timer <= DISINFECT_PERIOD
+      z3: G0:diff G1:stro G2:diff G3:diff G4:diff G5:diff
+[233] x2 A[] emergency_alarm imply !(MediRover.Disinfecting || MediRover.Loading || MediRover.TravelingToElevator || MediRover.CheckingElevator || MediRover.WaitingForElevator || MediRover.InElevator || MediRover.DeliveringToWard || MediRover.ReturningToPharmacy)
+      z3: G0:diff G1:diff G2:weak G3:diff G4:diff G5:diff
+[234] x1 A[] emergency_alarm imply !(MediRover.Disinfecting || MediRover.Loading || MediRover.TravelingToElevator || MediRover.WaitingForElevator || MediRover.InElevator || MediRover.DeliveringToWard || MediRover.ReturningToPharmacy)
+      z3: G0:diff G1:diff G2:weak G3:diff G4:diff G5:diff
+[235] x1 A[] emergency_alarm imply !(MediRover.TravelingToElevator || MediRover.DeliveringToWard || MediRover.ReturningToPharmacy)
+      z3: G0:diff G1:diff G2:weak G3:diff G4:diff G5:diff
+[236] x1 A[] emergency_alarm imply !MediRover.Disinfecting && !MediRover.Loading && !MediRover.TravelingToElevator && !MediRover.CheckingElevator && !MediRover.WaitingForElevator && !MediRover.InElevator && !MediRover.DeliveringToWard && !MediRover.ReturningToPharmacy
+      z3: G0:diff G1:diff G2:weak G3:diff G4:diff G5:diff
+[237] x3 A[] emergency_alarm imply MediRover.Stopped
+      z3: G0:diff G1:diff G2:stro G3:diff G4:diff G5:diff
+[238] x1 A[] emergency_alarm imply not (MediRover.Disinfecting or MediRover.Loading or MediRover.TravelingToElevator or MediRover.CheckingElevator or MediRover.WaitingForElevator or MediRover.InElevator or MediRover.DeliveringToWard or MediRover.ReturningToPharmacy)
+      z3: G0:diff G1:diff G2:weak G3:diff G4:diff G5:diff
+[239] x1 A[] not MediRover.Disinfecting imply MediRover.tray_timer <= DISINFECT_PERIOD
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff
+[240] x1 MediRover.Stopped && emergency_alarm --> MediRover.InSafeCorridor
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff G5:diff
+
+######## scenario_039
+  G0: A[] OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)
+  G1: A[] radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield)
+  G2: A[] OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME
+  G3: A[] OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT
+  G4: A<> OrbitalServicer.AllSatellitesServiced
+[241] x1 A[] (OrbitalServicer.Diagnostics imply OrbitalServicer.diag_time >= 120)
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff
+[242] x1 A[] (OrbitalServicer.Diagnostics imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff
+[243] x1 A[] (radiation > RADIATION_THRESHOLD) imply (OrbitalServicer.Retreating)
+      z3: G0:diff G1:stro G2:diff G3:diff G4:diff
+[244] x1 A[] OrbitalServicer.Diagnostics imply OrbitalServicer.x >= MIN_DIAG_TIME
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff
+[245] x1 A[] OrbitalServicer.Docking imply OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR
+      z3: G0:weak G1:diff G2:diff G3:diff G4:diff
+[246] x1 OrbitalServicer.Maintenance --> OrbitalServicer.Diagnostics
+      z3: G0:diff G1:diff G2:diff G3:diff G4:diff
+
+######## scenario_040
+  G0: A[] pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE imply !CleanBot.Cleaning
+  G1: CleanBot.debris_full --> CleanBot.AtDepot
+  G2: CleanBot.AtDepot --> CleanBot.ResumingRoute
+  G3: A[] rain_intensity > MAX_RAIN imply !CleanBot.Cleaning
+  G4: rain_intensity > MAX_RAIN --> (CleanBot.Sheltering || CleanBot.AtDepot)
+  G5: A<> (CleanBot.AllRoutesCleaned && night_clock <= SUNRISE_TIME)
+[247] x1 A[] (pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE) imply not (CleanBot.Cleaning or CleanBot.ReturningToDepot or CleanBot.ResumingRoute or CleanBot.MovingToShelter)
+      z3: G0:stro G1:diff G2:diff G3:diff G4:diff G5:diff
+[248] x1 A[] (rain_intensity > MAX_RAIN imply !(CleanBot.Cleaning || CleanBot.Paused || CleanBot.ResumingRoute))
+      z3: G0:diff G1:diff G2:diff G3:stro G4:diff G5:diff
+[249] x1 A[] (rain_intensity > MAX_RAIN imply !CleanBot.Cleaning && !CleanBot.ResumingRoute && !CleanBot.ReturningToDepot && !CleanBot.MovingToShelter)
+      z3: G0:diff G1:diff G2:diff G3:stro G4:diff G5:diff
+[250] x2 A[] (rain_intensity > MAX_RAIN imply (CleanBot.MovingToShelter || CleanBot.Sheltering))
+      z3: G0:diff G1:diff G2:diff G3:stro G4:diff G5:diff
+[251] x1 A[] (rain_intensity > MAX_RAIN) imply (CleanBot.MovingToShelter || CleanBot.Sheltering)
+      z3: G0:diff G1:diff G2:diff G3:stro G4:diff G5:diff
+[252] x1 A[] rain_intensity > MAX_RAIN imply CleanBot.Paused
+      z3: G0:diff G1:diff G2:diff G3:stro G4:diff G5:diff
+[253] x2 A[] rain_intensity > MAX_RAIN imply CleanBot.Sheltering
+      z3: G0:diff G1:diff G2:diff G3:stro G4:diff G5:diff
+[254] x1 A[] rain_intensity > MAX_RAIN imply not (CleanBot.Cleaning or CleanBot.ResumingRoute)
+      z3: G0:diff G1:diff G2:diff G3:stro G4:diff G5:diff

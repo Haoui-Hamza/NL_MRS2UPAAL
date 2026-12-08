@@ -1,0 +1,1141 @@
+{
+  "id": "scenario_015",
+  "domain": "harbor",
+  "prompt": "A loading robot stacks containers while a drone monitors alignment. The drone starts inspection after every 5 containers are stacked. If container tilt exceeds 3 degrees, stacking stops immediately.",
+  "robots": [
+    "LoaderBot",
+    "MonitorDrone"
+  ],
+  "constraints": [
+    "MonitorDrone inspects after every 5 containers stacked",
+    "LoaderBot stops stacking when tilt exceeds 3 degrees"
+  ],
+  "reference_properties": [
+    "LoaderBot.BatchStacked --> MonitorDrone.Inspecting",
+    "A[] tilt > MAX_TILT imply !LoaderBot.Stacking"
+  ],
+  "uppaal_model": "scenario_015.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "MonitorDrone inspects after every 5 containers stacked",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.006504774093628,
+            "tokens": 1929,
+            "raw_text": "{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\"after each\", \"once\", \"then\", \"eventually\", \"is followed by\", \"resumes after\", \"uploads after\", \"verifies after\", \"can operate after\"],\n  \"cues\": [\"after\", \"every\"],\n  \"trigger_text\": \"5 containers stacked\",\n  \"response_text\": \"MonitorDrone inspects\"\n}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.09088134765625,
+            "tokens": 2390,
+            "prompt_chars": 8166,
+            "raw_text": "{\n  \"query\": \"LoaderBot.BatchStacked --> MonitorDrone.Inspecting\",\n  \"explanation\": \"The constraint specifies that the MonitorDrone inspects after every 5 containers are stacked. In the UPPAAL model, the LoaderBot reaches the 'BatchStacked' location when 5 containers are stacked, as indicated by the transition with the guard 'stacked % BATCH_SIZE == 0'. The MonitorDrone then moves to the 'Inspecting' location upon receiving the 'batch_ready' signal, which is synchronized with the LoaderBot's transition from 'BatchStacked'. This matches the sequential_workflow pattern where an event (5 containers stacked) is followed by an obligation (MonitorDrone inspects).\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "LoaderBot.BatchStacked --> MonitorDrone.Inspecting",
+              "explanation": "The constraint specifies that the MonitorDrone inspects after every 5 containers are stacked. In the UPPAAL model, the LoaderBot reaches the 'BatchStacked' location when 5 containers are stacked, as indicated by the transition with the guard 'stacked % BATCH_SIZE == 0'. The MonitorDrone then moves to the 'Inspecting' location upon receiving the 'batch_ready' signal, which is synchronized with the LoaderBot's transition from 'BatchStacked'. This matches the sequential_workflow pattern where an event (5 containers stacked) is followed by an obligation (MonitorDrone inspects).",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "LoaderBot.BatchStacked --> MonitorDrone.Inspecting"
+          },
+          "total_time": 3.13234543800354,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "LoaderBot stops stacking when tilt exceeds 3 degrees",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0910165309906006,
+            "tokens": 1922,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"when\", \"exceeds\"],\n  \"cues\": [\"stops\", \"when\", \"exceeds\"],\n  \"trigger_text/response_text\": {\n    \"trigger_text\": \"tilt exceeds 3 degrees\",\n    \"response_text\": \"LoaderBot stops stacking\"\n  }\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.4226927757263184,
+            "tokens": 2816,
+            "prompt_chars": 10109,
+            "raw_text": "{\n  \"query\": \"A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)\",\n  \"explanation\": \"The query ensures that whenever the tilt exceeds the maximum allowed tilt (MAX_TILT), the LoaderBot is not in the Stacking location. This matches the constraint 'LoaderBot stops stacking when tilt exceeds 3 degrees' by using the safety_immediate_response pattern, where the condition is the tilt exceeding the limit and the required state is that LoaderBot is not stacking.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)",
+              "explanation": "The query ensures that whenever the tilt exceeds the maximum allowed tilt (MAX_TILT), the LoaderBot is not in the Stacking location. This matches the constraint 'LoaderBot stops stacking when tilt exceeds 3 degrees' by using the safety_immediate_response pattern, where the condition is the tilt exceeding the limit and the required state is that LoaderBot is not stacking.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)"
+          },
+          "total_time": 2.5514817237854004,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "MonitorDrone inspects after every 5 containers stacked",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.6207666397094727,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"after\",\"every\",\"inspects\"],\"cues\":[\"after\",\"every\"],\"trigger_text\":\"every 5 containers stacked\",\"response_text\":\"MonitorDrone inspects\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.5327305793762207,
+            "tokens": 0,
+            "prompt_chars": 8073,
+            "raw_text": "{\"query\":\"LoaderBot.BatchStacked --> MonitorDrone.Inspecting\",\"explanation\":\"The constraint says that whenever 5 containers have been stacked, the MonitorDrone must inspect afterwards. In the model, each batch of 5 containers corresponds to LoaderBot reaching location BatchStacked (stacked % BATCH_SIZE == 0). Inspection is represented by MonitorDrone being in location Inspecting. Using the sequential_workflow pattern A --> B, the query `LoaderBot.BatchStacked --> MonitorDrone.Inspecting` states that every time a batch of 5 containers is completed (A), the drone will eventually perform an inspection (B).\",\"confidence\":0.88,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "LoaderBot.BatchStacked --> MonitorDrone.Inspecting",
+              "explanation": "The constraint says that whenever 5 containers have been stacked, the MonitorDrone must inspect afterwards. In the model, each batch of 5 containers corresponds to LoaderBot reaching location BatchStacked (stacked % BATCH_SIZE == 0). Inspection is represented by MonitorDrone being in location Inspecting. Using the sequential_workflow pattern A --> B, the query `LoaderBot.BatchStacked --> MonitorDrone.Inspecting` states that every time a batch of 5 containers is completed (A), the drone will eventually perform an inspection (B).",
+              "confidence": 0.88,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "LoaderBot.BatchStacked --> MonitorDrone.Inspecting"
+          },
+          "total_time": 5.1805384159088135,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "LoaderBot stops stacking when tilt exceeds 3 degrees",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.7331175804138184,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stops\",\"when\",\"exceeds\"],\"cues\":[\"stops\",\"when\",\">\"],\"trigger_text\":\"tilt exceeds 3 degrees\",\"response_text\":\"LoaderBot not stacking\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.409327745437622,
+            "tokens": 0,
+            "prompt_chars": 10139,
+            "raw_text": "{\"query\":\"A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)\",\"explanation\":\"The constraint says: whenever the tilt exceeds 3 degrees, LoaderBot must stop stacking. In the model, tilt is a global variable and MAX_TILT is the limit constant (3 degrees). LoaderBot.Stacking is the location where stacking occurs. Using the safety_immediate_response pattern, we express that in all reachable states, if the condition tilt > MAX_TILT holds, then LoaderBot is not in its Stacking location, meaning it has stopped stacking under excessive tilt.\",\"confidence\":0.9,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"!\"]}",
+            "uppaal_result": {
+              "query": "A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)",
+              "explanation": "The constraint says: whenever the tilt exceeds 3 degrees, LoaderBot must stop stacking. In the model, tilt is a global variable and MAX_TILT is the limit constant (3 degrees). LoaderBot.Stacking is the location where stacking occurs. Using the safety_immediate_response pattern, we express that in all reachable states, if the condition tilt > MAX_TILT holds, then LoaderBot is not in its Stacking location, meaning it has stopped stacking under excessive tilt.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)"
+          },
+          "total_time": 4.177670955657959,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "MonitorDrone inspects after every 5 containers stacked",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.707275152206421,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"after every\",\"inspects\",\"containers stacked\",\"inspection follows stacking\",\"progress obligation\"],\"cues\":[\"after\",\"every\"],\"trigger_text\":\"every 5 containers stacked\",\"response_text\":\"MonitorDrone inspects\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.683044195175171,
+            "tokens": 0,
+            "prompt_chars": 8146,
+            "raw_text": "{\"query\":\"LoaderBot.BatchStacked --> MonitorDrone.Inspecting\",\"explanation\":\"LoaderBot enters BatchStacked whenever a batch of BATCH_SIZE (5) containers has been stacked. The sequential-workflow obligation says that after this stacking milestone, MonitorDrone must eventually perform an inspection, represented by MonitorDrone.Inspecting.\",\"confidence\":0.95,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "LoaderBot.BatchStacked --> MonitorDrone.Inspecting",
+              "explanation": "LoaderBot enters BatchStacked whenever a batch of BATCH_SIZE (5) containers has been stacked. The sequential-workflow obligation says that after this stacking milestone, MonitorDrone must eventually perform an inspection, represented by MonitorDrone.Inspecting.",
+              "confidence": 0.95,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "LoaderBot.BatchStacked --> MonitorDrone.Inspecting"
+          },
+          "total_time": 11.42533278465271,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "LoaderBot stops stacking when tilt exceeds 3 degrees",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.7665576934814453,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"safety_immediate_response\", \"keywords\": [\"stops\", \"when\", \"exceeds\", \"tilt\", \"stacking\", \"immediate stop\"], \"cues\": [\"when\", \"stops\"], \"trigger_text\": \"tilt exceeds 3 degrees\", \"response_text\": \"LoaderBot stops stacking\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.592158317565918,
+            "tokens": 0,
+            "prompt_chars": 10174,
+            "raw_text": "{\"query\":\"A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)\",\"explanation\":\"The constraint says LoaderBot must stop stacking whenever tilt exceeds 3 degrees. In the model, stacking is the LoaderBot.Stacking location and the threshold is MAX_TILT (=3). Thus, whenever tilt > MAX_TILT, LoaderBot must not be in its Stacking location.\",\"confidence\":0.97,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"!\"]}",
+            "uppaal_result": {
+              "query": "A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)",
+              "explanation": "The constraint says LoaderBot must stop stacking whenever tilt exceeds 3 degrees. In the model, stacking is the LoaderBot.Stacking location and the threshold is MAX_TILT (=3). Thus, whenever tilt > MAX_TILT, LoaderBot must not be in its Stacking location.",
+              "confidence": 0.97,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)"
+          },
+          "total_time": 4.39543342590332,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "MonitorDrone inspects after every 5 containers stacked",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.243577241897583,
+            "tokens": 2152,
+            "raw_text": "```json\n{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\n    \"after\",\n    \"inspects\",\n    \"stacked\"\n  ],\n  \"cues\": [\n    \"after\",\n    \"every\"\n  ],\n  \"trigger_text\": \"every 5 containers stacked\",\n  \"response_text\": \"MonitorDrone inspects\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.0869507789611816,
+            "tokens": 2812,
+            "prompt_chars": 8334,
+            "raw_text": "```json\n{\n  \"query\": \"LoaderBot.stacked % BATCH_SIZE == 0 --> MonitorDrone.Inspecting\",\n  \"explanation\": \"The constraint specifies a conditional_response pattern: 'MonitorDrone inspects after every 5 containers stacked'. The condition is that 5 containers have been stacked (LoaderBot.stacked % BATCH_SIZE == 0, which triggers when stacked is a multiple of 5). The response is that MonitorDrone must eventually be inspecting (MonitorDrone.Inspecting location). The --> operator is used because inspection is a time-taking activity that must eventually occur following the stacking condition. The model shows that when stacked % BATCH_SIZE == 0, LoaderBot transitions to BatchStacked and sends batch_ready!, which MonitorDrone receives to enter the Inspecting state.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}\n```",
+            "uppaal_result": {
+              "query": "LoaderBot.stacked % BATCH_SIZE == 0 --> MonitorDrone.Inspecting",
+              "explanation": "The constraint specifies a conditional_response pattern: 'MonitorDrone inspects after every 5 containers stacked'. The condition is that 5 containers have been stacked (LoaderBot.stacked % BATCH_SIZE == 0, which triggers when stacked is a multiple of 5). The response is that MonitorDrone must eventually be inspecting (MonitorDrone.Inspecting location). The --> operator is used because inspection is a time-taking activity that must eventually occur following the stacking condition. The model shows that when stacked % BATCH_SIZE == 0, LoaderBot transitions to BatchStacked and sends batch_ready!, which MonitorDrone receives to enter the Inspecting state.",
+              "confidence": 0.92,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "LoaderBot.stacked % BATCH_SIZE == 0 --> MonitorDrone.Inspecting"
+          },
+          "total_time": 4.362443685531616,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "LoaderBot stops stacking when tilt exceeds 3 degrees",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1588783264160156,
+            "tokens": 2137,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"when\", \"immediate reaction\"],\n  \"cues\": [\"stops\", \"when\"],\n  \"trigger_text\": \"tilt exceeds 3 degrees\",\n  \"response_text\": \"LoaderBot stops stacking\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.7883307933807373,
+            "tokens": 3285,
+            "prompt_chars": 10098,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (tilt > MAX_TILT) imply !LoaderBot.Stacking\",\n  \"explanation\": \"The constraint 'LoaderBot stops stacking when tilt exceeds 3 degrees' is an immediate stop reaction. When the condition 'tilt > MAX_TILT' (i.e., tilt > 3) becomes true, LoaderBot must NOT be in its Stacking location. The query uses A[] with imply to enforce that whenever tilt exceeds the threshold, LoaderBot cannot be actively stacking. This matches the safety_immediate_response pattern for immediate stop reactions: 'X stops <activity> when C' translates to A[] C imply !X.ActivityLocation.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (tilt > MAX_TILT) imply !LoaderBot.Stacking",
+              "explanation": "The constraint 'LoaderBot stops stacking when tilt exceeds 3 degrees' is an immediate stop reaction. When the condition 'tilt > MAX_TILT' (i.e., tilt > 3) becomes true, LoaderBot must NOT be in its Stacking location. The query uses A[] with imply to enforce that whenever tilt exceeds the threshold, LoaderBot cannot be actively stacking. This matches the safety_immediate_response pattern for immediate stop reactions: 'X stops <activity> when C' translates to A[] C imply !X.ActivityLocation.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (tilt > MAX_TILT) imply !LoaderBot.Stacking"
+          },
+          "total_time": 3.976313591003418,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "MonitorDrone inspects after every 5 containers stacked",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3295531272888184,
+            "tokens": 2839,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"inspects\",\"after every\",\"containers stacked\",\"MonitorDrone\",\"obligation\"],\"cues\":[\"after\",\"every\",\"inspects\"],\"trigger_text\":\"5 containers stacked\",\"response_text\":\"MonitorDrone inspects\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.425556182861328,
+            "tokens": 3793,
+            "prompt_chars": 8128,
+            "raw_text": "```json\n{\n  \"query\": \"LoaderBot.BatchStacked --> MonitorDrone.Inspecting\",\n  \"explanation\": \"This is a sequential-workflow obligation: once a batch of BATCH_SIZE (5) containers has been stacked, MonitorDrone must eventually inspect. LoaderBot.BatchStacked is the committed location entered when stacked % BATCH_SIZE == 0, so it marks every completed batch of 5. The batch_ready synchronisation then moves MonitorDrone to Inspecting. The leads-to operator --> expresses 'after every ... inspects' as a top-level query.\",\n  \"confidence\": 0.88,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}\n```",
+            "uppaal_result": {
+              "query": "LoaderBot.BatchStacked --> MonitorDrone.Inspecting",
+              "explanation": "This is a sequential-workflow obligation: once a batch of BATCH_SIZE (5) containers has been stacked, MonitorDrone must eventually inspect. LoaderBot.BatchStacked is the committed location entered when stacked % BATCH_SIZE == 0, so it marks every completed batch of 5. The batch_ready synchronisation then moves MonitorDrone to Inspecting. The leads-to operator --> expresses 'after every ... inspects' as a top-level query.",
+              "confidence": 0.88,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "LoaderBot.BatchStacked --> MonitorDrone.Inspecting"
+          },
+          "total_time": 5.786354064941406,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "LoaderBot stops stacking when tilt exceeds 3 degrees",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.5438010692596436,
+            "tokens": 2885,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"stacking\", \"tilt\", \"exceeds\", \"3 degrees\", \"immediate stop reaction\"],\n  \"cues\": [\"stops\", \"when\", \"exceeds\", \">\"],\n  \"trigger_text\": \"tilt exceeds 3 degrees\",\n  \"response_text\": \"LoaderBot stops stacking\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.5353567600250244,
+            "tokens": 4324,
+            "prompt_chars": 10204,
+            "raw_text": "{\n  \"query\": \"A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)\",\n  \"explanation\": \"This is an immediate stop reaction: whenever the global variable tilt exceeds MAX_TILT (3 degrees), LoaderBot must not be in its activity location Stacking. The pattern template A[] (condition imply !X.ActivityLocation) is used, without requiring any particular Stopped location. Note that the model may not satisfy this query: Environment sets tilt = v and sends tilt_alarm in a single transition, but LoaderBot's Stacking invariant and the committed Placed location mean it may still be in Stacking when the alarm arrives. The query still reflects the constraint as stated.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"!\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)",
+              "explanation": "This is an immediate stop reaction: whenever the global variable tilt exceeds MAX_TILT (3 degrees), LoaderBot must not be in its activity location Stacking. The pattern template A[] (condition imply !X.ActivityLocation) is used, without requiring any particular Stopped location. Note that the model may not satisfy this query: Environment sets tilt = v and sends tilt_alarm in a single transition, but LoaderBot's Stacking invariant and the committed Placed location mean it may still be in Stacking when the alarm arrives. The query still reflects the constraint as stated.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)"
+          },
+          "total_time": 4.109421253204346,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "MonitorDrone inspects after every 5 containers stacked",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.4610090255737305,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\n    \"after\",\n    \"every\"\n  ],\n  \"cues\": [\n    \"after\"\n  ],\n  \"trigger_text\": \"5 containers stacked\",\n  \"response_text\": \"MonitorDrone inspects\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.571729421615601,
+            "tokens": 0,
+            "prompt_chars": 8046,
+            "raw_text": "```json\n{\n  \"query\": \"LoaderBot.BatchStacked --> MonitorDrone.Inspecting\",\n  \"explanation\": \"The constraint 'MonitorDrone inspects after every 5 containers stacked' indicates a progress obligation where an event (5 containers stacked) must eventually be followed by another event (MonitorDrone inspects). This directly matches the 'sequential_workflow' pattern, which uses the '-->' operator. In the model, '5 containers stacked' is represented by the `LoaderBot` process reaching its `BatchStacked` location (which occurs when `stacked % BATCH_SIZE == 0` and subsequently triggers the `batch_ready!` synchronization). 'MonitorDrone inspects' is represented by the `MonitorDrone` process being in its `Inspecting` location. Therefore, the query `LoaderBot.BatchStacked --> MonitorDrone.Inspecting` correctly translates the constraint.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}\n```",
+            "uppaal_result": {
+              "query": "LoaderBot.BatchStacked --> MonitorDrone.Inspecting",
+              "explanation": "The constraint 'MonitorDrone inspects after every 5 containers stacked' indicates a progress obligation where an event (5 containers stacked) must eventually be followed by another event (MonitorDrone inspects). This directly matches the 'sequential_workflow' pattern, which uses the '-->' operator. In the model, '5 containers stacked' is represented by the `LoaderBot` process reaching its `BatchStacked` location (which occurs when `stacked % BATCH_SIZE == 0` and subsequently triggers the `batch_ready!` synchronization). 'MonitorDrone inspects' is represented by the `MonitorDrone` process being in its `Inspecting` location. Therefore, the query `LoaderBot.BatchStacked --> MonitorDrone.Inspecting` correctly translates the constraint.",
+              "confidence": 0.95,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "LoaderBot.BatchStacked --> MonitorDrone.Inspecting"
+          },
+          "total_time": 15.066936492919922,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "LoaderBot stops stacking when tilt exceeds 3 degrees",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.162209510803223,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"stops\",\n    \"when\",\n    \"exceeds\"\n  ],\n  \"cues\": [\n    \"stops\",\n    \"when\",\n    \">\"\n  ],\n  \"trigger_text\": \"tilt exceeds 3 degrees\",\n  \"response_text\": \"LoaderBot stops stacking\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.649049758911133,
+            "tokens": 0,
+            "prompt_chars": 10141,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)\",\n  \"explanation\": \"The constraint \\\"LoaderBot stops stacking when tilt exceeds 3 degrees\\\" is an 'immediate stop reaction'. This falls under the `safety_immediate_response` pattern, which uses the template `A[] (condition imply required_state)`. Specifically, the rule for 'X stops <activity> when C' is `A[] C imply !X.ActivityLocation`. Here, the condition 'C' is `tilt > MAX_TILT` (as `MAX_TILT` is defined as 3). The activity 'stacking' is represented by the `LoaderBot.Stacking` location. Thus, the query ensures that it is 'always' (`A[]`) true that 'if' (`imply`) the `tilt` exceeds `MAX_TILT`, then `LoaderBot` is 'not' (`!`) in its `Stacking` location.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"!\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)",
+              "explanation": "The constraint \"LoaderBot stops stacking when tilt exceeds 3 degrees\" is an 'immediate stop reaction'. This falls under the `safety_immediate_response` pattern, which uses the template `A[] (condition imply required_state)`. Specifically, the rule for 'X stops <activity> when C' is `A[] C imply !X.ActivityLocation`. Here, the condition 'C' is `tilt > MAX_TILT` (as `MAX_TILT` is defined as 3). The activity 'stacking' is represented by the `LoaderBot.Stacking` location. Thus, the query ensures that it is 'always' (`A[]`) true that 'if' (`imply`) the `tilt` exceeds `MAX_TILT`, then `LoaderBot` is 'not' (`!`) in its `Stacking` location.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)"
+          },
+          "total_time": 10.850355386734009,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "MonitorDrone inspects after every 5 containers stacked",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.9075727462768555,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\"after every\", \"after\"],\n  \"cues\": [\"after\", \"every\"],\n  \"trigger_text\": \"5 containers stacked\",\n  \"response_text\": \"MonitorDrone inspects\"\n}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.100276947021484,
+            "tokens": 0,
+            "prompt_chars": 8061,
+            "raw_text": "{\n  \"query\": \"LoaderBot.BatchStacked --> MonitorDrone.Inspecting\",\n  \"explanation\": \"sequential_workflow pattern maps 'after every 5 containers stacked' (LoaderBot reaching BatchStacked on batch_ready) to the obligation that MonitorDrone must eventually inspect (reach Inspecting)\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "LoaderBot.BatchStacked --> MonitorDrone.Inspecting",
+              "explanation": "sequential_workflow pattern maps 'after every 5 containers stacked' (LoaderBot reaching BatchStacked on batch_ready) to the obligation that MonitorDrone must eventually inspect (reach Inspecting)",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "LoaderBot.BatchStacked --> MonitorDrone.Inspecting"
+          },
+          "total_time": 14.048095464706421,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "LoaderBot stops stacking when tilt exceeds 3 degrees",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.602076292037964,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"when\"],\n  \"cues\": [\"stops\", \"when\"],\n  \"trigger_text\": \"tilt exceeds 3 degrees\",\n  \"response_text\": \"stops stacking\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.592398405075073,
+            "tokens": 0,
+            "prompt_chars": 10066,
+            "raw_text": "{\n  \"query\": \"A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)\",\n  \"explanation\": \"safety_immediate_response pattern: A[] C imply !X.ActivityLocation for 'stops stacking when tilt exceeds 3 degrees' (C=tilt>MAX_TILT, X.ActivityLocation=LoaderBot.Stacking)\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)",
+              "explanation": "safety_immediate_response pattern: A[] C imply !X.ActivityLocation for 'stops stacking when tilt exceeds 3 degrees' (C=tilt>MAX_TILT, X.ActivityLocation=LoaderBot.Stacking)",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)"
+          },
+          "total_time": 18.227851629257202,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "MonitorDrone inspects after every 5 containers stacked",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.3648316860198975,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\n    \"after every\",\n    \"after\",\n    \"every\",\n    \"inspects\",\n    \"stacked\",\n    \"once\",\n    \"then\"\n  ],\n  \"cues\": [\n    \"after every\",\n    \"after\",\n    \"every\",\n    \"inspects\",\n    \"stacked\"\n  ],\n  \"trigger_text\": \"every 5 containers stacked\",\n  \"response_text\": \"MonitorDrone inspects\"\n}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.390004634857178,
+            "tokens": 0,
+            "prompt_chars": 8153,
+            "raw_text": "{\"query\":\"LoaderBot.BatchStacked --> MonitorDrone.Inspecting\",\"explanation\":\"The requirement says: after every 5 containers are stacked, the MonitorDrone must inspect. In the model LoaderBot.BatchStacked is reached whenever stacked % BATCH_SIZE == 0 (i.e. every BATCH_SIZE = 5 containers), and MonitorDrone enters Inspecting when it responds to batch_ready. The sequential_workflow response operator (-->) expresses that whenever LoaderBot reaches BatchStacked, MonitorDrone must eventually enter Inspecting, matching the natural-language obligation.\",\"confidence\":0.85,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "LoaderBot.BatchStacked --> MonitorDrone.Inspecting",
+              "explanation": "The requirement says: after every 5 containers are stacked, the MonitorDrone must inspect. In the model LoaderBot.BatchStacked is reached whenever stacked % BATCH_SIZE == 0 (i.e. every BATCH_SIZE = 5 containers), and MonitorDrone enters Inspecting when it responds to batch_ready. The sequential_workflow response operator (-->) expresses that whenever LoaderBot reaches BatchStacked, MonitorDrone must eventually enter Inspecting, matching the natural-language obligation.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "LoaderBot.BatchStacked --> MonitorDrone.Inspecting"
+          },
+          "total_time": 12.787822008132935,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "LoaderBot stops stacking when tilt exceeds 3 degrees",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 13.000822067260742,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stops\",\"when\",\"exceeds\",\"tilt\",\"stop\",\"halt\"],\"cues\":[\"stops\",\"when\",\"exceeds\",\"tilt\",\"3 degrees\",\">\"],\"trigger_text\":\"tilt exceeds 3 degrees\",\"response_text\":\"LoaderBot stops stacking (i.e., not performing stacking activity)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.431684494018555,
+            "tokens": 0,
+            "prompt_chars": 10239,
+            "raw_text": "{\"query\":\"A[] (tilt > MAX_TILT imply not LoaderBot.Stacking)\",\"explanation\":\"The requirement says LoaderBot must stop stacking whenever tilt exceeds 3 degrees. In the model tilt is the global variable and MAX_TILT = 3; LoaderBot's stacking activity corresponds to the location LoaderBot.Stacking. This safety property enforces that at all times when tilt > MAX_TILT, LoaderBot is not in the Stacking location (i.e. it has stopped stacking).\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"not\"]}",
+            "uppaal_result": {
+              "query": "A[] (tilt > MAX_TILT imply not LoaderBot.Stacking)",
+              "explanation": "The requirement says LoaderBot must stop stacking whenever tilt exceeds 3 degrees. In the model tilt is the global variable and MAX_TILT = 3; LoaderBot's stacking activity corresponds to the location LoaderBot.Stacking. This safety property enforces that at all times when tilt > MAX_TILT, LoaderBot is not in the Stacking location (i.e. it has stopped stacking).",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (tilt > MAX_TILT imply not LoaderBot.Stacking)"
+          },
+          "total_time": 23.46845316886902,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "MonitorDrone inspects after every 5 containers stacked",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 13.73551893234253,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\n    \"after every\"\n  ],\n  \"cues\": [\n    \"after\"\n  ],\n  \"trigger_text\": \"every 5 containers stacked\",\n  \"response_text\": \"MonitorDrone inspects\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.306732892990112,
+            "tokens": 0,
+            "prompt_chars": 8049,
+            "raw_text": "```json\n{\n  \"query\": \"LoaderBot.BatchStacked --> MonitorDrone.Inspecting\",\n  \"explanation\": \"The constraint requires that after a batch of 5 containers is stacked, the MonitorDrone must perform an inspection. In the model, the `LoaderBot` enters the `BatchStacked` location when `stacked % BATCH_SIZE == 0` (i.e., after every 5 containers). The `MonitorDrone`'s inspection activity is represented by its `Inspecting` location. The `-->` (leads to) operator correctly specifies that whenever the system enters the state `LoaderBot.BatchStacked`, it must eventually reach a state where the `MonitorDrone` is in `Inspecting`.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\n    \"-->\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "LoaderBot.BatchStacked --> MonitorDrone.Inspecting",
+              "explanation": "The constraint requires that after a batch of 5 containers is stacked, the MonitorDrone must perform an inspection. In the model, the `LoaderBot` enters the `BatchStacked` location when `stacked % BATCH_SIZE == 0` (i.e., after every 5 containers). The `MonitorDrone`'s inspection activity is represented by its `Inspecting` location. The `-->` (leads to) operator correctly specifies that whenever the system enters the state `LoaderBot.BatchStacked`, it must eventually reach a state where the `MonitorDrone` is in `Inspecting`.",
+              "confidence": 0.95,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "LoaderBot.BatchStacked --> MonitorDrone.Inspecting"
+          },
+          "total_time": 27.08775806427002,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "LoaderBot stops stacking when tilt exceeds 3 degrees",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.097479104995728,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"stops\",\n    \"when\"\n  ],\n  \"cues\": [\n    \"when\",\n    \">\"\n  ],\n  \"trigger_text\": \"tilt exceeds 3 degrees\",\n  \"response_text\": \"LoaderBot stops stacking\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 15.943196773529053,
+            "tokens": 0,
+            "prompt_chars": 10072,
+            "raw_text": "```json\n{\n  \"query\": \"A[] tilt > MAX_TILT imply !LoaderBot.Stacking\",\n  \"explanation\": \"This query formalizes a safety property, stating that a condition must always hold. The 'A[]' operator enforces this for all reachable states. The trigger 'when tilt exceeds 3 degrees' is translated to the antecedent of the implication, `tilt > MAX_TILT`, using the global variable `tilt` and constant `MAX_TILT`. The required reaction 'LoaderBot stops stacking' means the robot must not be in its activity state, which is represented by the consequent `!LoaderBot.Stacking`. The `imply` operator models the immediate, same-state requirement inherent in the word 'when'.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] tilt > MAX_TILT imply !LoaderBot.Stacking",
+              "explanation": "This query formalizes a safety property, stating that a condition must always hold. The 'A[]' operator enforces this for all reachable states. The trigger 'when tilt exceeds 3 degrees' is translated to the antecedent of the implication, `tilt > MAX_TILT`, using the global variable `tilt` and constant `MAX_TILT`. The required reaction 'LoaderBot stops stacking' means the robot must not be in its activity state, which is represented by the consequent `!LoaderBot.Stacking`. The `imply` operator models the immediate, same-state requirement inherent in the word 'when'.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] tilt > MAX_TILT imply !LoaderBot.Stacking"
+          },
+          "total_time": 25.086467027664185,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "MonitorDrone inspects after every 5 containers stacked",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.983015537261963,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"after\",\"every\",\"then\",\"eventually\"],\"cues\":[\"after\",\"every\",\"then\",\"eventually\",\"<\",\"1\"],\"trigger_text\":\"after every 5 containers stacked\",\"response_text\":\"inspects\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 16.58152484893799,
+            "tokens": 0,
+            "prompt_chars": 8108,
+            "raw_text": "{\"query\":\"LoaderBot.BatchStacked --> MonitorDrone.Inspecting\",\"explanation\":\"The constraint states that after every batch of 5 containers is stacked, the MonitorDrone must inspect. In the model, a batch completion is represented by LoaderBot reaching the committed location BatchStacked, and the MonitorDrone begins inspection by moving to Inspecting upon the batch_ready synchronization. This pattern corresponds to the sequential_workflow form A_done --> B, where A_done is BatchStacked and B is Inspecting (i.e., Inspecting will eventually occur after each BatchStacked).\",\"confidence\":0.85,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "LoaderBot.BatchStacked --> MonitorDrone.Inspecting",
+              "explanation": "The constraint states that after every batch of 5 containers is stacked, the MonitorDrone must inspect. In the model, a batch completion is represented by LoaderBot reaching the committed location BatchStacked, and the MonitorDrone begins inspection by moving to Inspecting upon the batch_ready synchronization. This pattern corresponds to the sequential_workflow form A_done --> B, where A_done is BatchStacked and B is Inspecting (i.e., Inspecting will eventually occur after each BatchStacked).",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "LoaderBot.BatchStacked --> MonitorDrone.Inspecting"
+          },
+          "total_time": 22.60405468940735,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "LoaderBot stops stacking when tilt exceeds 3 degrees",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.164273738861084,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stops\",\"when\",\"exceeds\",\"tilt\"],\"cues\":[\"when\"],\"trigger_text\":\"tilt exceeds 3 degrees\",\"response_text\":\"stops stacking\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 22.878847360610962,
+            "tokens": 0,
+            "prompt_chars": 10125,
+            "raw_text": "{\"query\":\"A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)\", \"explanation\":\"Pattern: safety_immediate_response. The constraint says LoaderBot stops stacking when tilt exceeds 3 degrees. In the model, tilt is a global variable with MAX_TILT = 3, and LoaderBot has a stacking location. The property enforces that whenever tilt > MAX_TILT, LoaderBot is not in the Stacking location (i.e., it stops stacking immediately). This matches the immediate-stop behavior: an over-limit condition implies the restricted activity must not be active.\", \"confidence\":0.85, \"pattern_used\":\"safety_immediate_response\", \"operator_used\":[\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)",
+              "explanation": "Pattern: safety_immediate_response. The constraint says LoaderBot stops stacking when tilt exceeds 3 degrees. In the model, tilt is a global variable with MAX_TILT = 3, and LoaderBot has a stacking location. The property enforces that whenever tilt > MAX_TILT, LoaderBot is not in the Stacking location (i.e., it stops stacking immediately). This matches the immediate-stop behavior: an over-limit condition implies the restricted activity must not be active.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)"
+          },
+          "total_time": 29.08327317237854,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "MonitorDrone inspects after every 5 containers stacked",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.716751337051392,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\"after\", \"inspects\", \"every\"],\n  \"cues\": [\"after\"],\n  \"trigger_text\": \"5 containers stacked\",\n  \"response_text\": \"MonitorDrone inspects\"\n}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 15.049525737762451,
+            "tokens": 0,
+            "prompt_chars": 8058,
+            "raw_text": "{\n  \"query\": \"LoaderBot.BatchStacked --> MonitorDrone.Inspecting\",\n  \"explanation\": \"The sequential_workflow pattern requires that once 5 containers are stacked (represented by LoaderBot.BatchStacked after increments reach BATCH_SIZE), the response obligation of MonitorDrone inspecting must eventually follow. This is captured directly by the top-level leads-to operator ensuring progress from the trigger state to MonitorDrone.Inspecting without additional conjuncts.\",\n  \"confidence\": 0.75,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "LoaderBot.BatchStacked --> MonitorDrone.Inspecting",
+              "explanation": "The sequential_workflow pattern requires that once 5 containers are stacked (represented by LoaderBot.BatchStacked after increments reach BATCH_SIZE), the response obligation of MonitorDrone inspecting must eventually follow. This is captured directly by the top-level leads-to operator ensuring progress from the trigger state to MonitorDrone.Inspecting without additional conjuncts.",
+              "confidence": 0.75,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "LoaderBot.BatchStacked --> MonitorDrone.Inspecting"
+          },
+          "total_time": 21.80570650100708,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "LoaderBot stops stacking when tilt exceeds 3 degrees",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.562055587768555,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"when\"],\n  \"cues\": [\"stops\", \"when\", \"exceeds\"],\n  \"trigger_text\": \"tilt exceeds 3 degrees\",\n  \"response_text\": \"stops stacking\",\n  \"confidence\": 85\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.651259183883667,
+            "tokens": 0,
+            "prompt_chars": 10077,
+            "raw_text": "{\n  \"query\": \"A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)\",\n  \"explanation\": \"The constraint is an immediate stop reaction ('stops stacking when tilt exceeds 3 degrees'), which maps to the safety_immediate_response pattern. Per decision rules, this translates to A[] (condition imply !X.ActivityLocation) where condition is 'tilt > MAX_TILT' (using model's global variable and constant) and ActivityLocation is LoaderBot.Stacking (the named location where stacking occurs). This ensures that whenever tilt exceeds MAX_TILT, LoaderBot is never in the Stacking location at the same time.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)",
+              "explanation": "The constraint is an immediate stop reaction ('stops stacking when tilt exceeds 3 degrees'), which maps to the safety_immediate_response pattern. Per decision rules, this translates to A[] (condition imply !X.ActivityLocation) where condition is 'tilt > MAX_TILT' (using model's global variable and constant) and ActivityLocation is LoaderBot.Stacking (the named location where stacking occurs). This ensures that whenever tilt exceeds MAX_TILT, LoaderBot is never in the Stacking location at the same time.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)"
+          },
+          "total_time": 15.25829267501831,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "MonitorDrone inspects after every 5 containers stacked",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 21.581075429916382,
+            "tokens": 2415,
+            "raw_text": "{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\n    \"after every\",\n    \"inspects\",\n    \"containers stacked\"\n  ],\n  \"cues\": [\n    \"after\",\n    \"every\",\n    \"inspects\",\n    \"stacked\"\n  ],\n  \"trigger_text\": \"every 5 containers stacked\",\n  \"response_text\": \"MonitorDrone inspects\"\n}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 98.89232516288757,
+            "tokens": 4774,
+            "prompt_chars": 8115,
+            "raw_text": "{\n  \"query\": \"LoaderBot.BatchStacked --> MonitorDrone.Inspecting\",\n  \"explanation\": \"LoaderBot.BatchStacked is entered exactly when stacked % BATCH_SIZE == 0, i.e., after every 5 containers are stacked. MonitorDrone.Inspecting is the state in which the drone inspects. The top-level --> operator expresses the sequential progress obligation that after each such batch-stacked state, the inspection state is eventually reached.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "LoaderBot.BatchStacked --> MonitorDrone.Inspecting",
+              "explanation": "LoaderBot.BatchStacked is entered exactly when stacked % BATCH_SIZE == 0, i.e., after every 5 containers are stacked. MonitorDrone.Inspecting is the state in which the drone inspects. The top-level --> operator expresses the sequential progress obligation that after each such batch-stacked state, the inspection state is eventually reached.",
+              "confidence": 0.95,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "LoaderBot.BatchStacked --> MonitorDrone.Inspecting"
+          },
+          "total_time": 120.5117130279541,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "LoaderBot stops stacking when tilt exceeds 3 degrees",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 15.799660444259644,
+            "tokens": 2274,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"when\", \"exceeds\", \"tilt\", \"3 degrees\"],\n  \"cues\": [\"stops\", \"when\", \"exceeds\", \">\"],\n  \"trigger_text\": \"tilt exceeds 3 degrees\",\n  \"response_text\": \"LoaderBot stops stacking\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 32.80710315704346,
+            "tokens": 3710,
+            "prompt_chars": 10173,
+            "raw_text": "{\n  \"query\": \"A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)\",\n  \"explanation\": \"The constraint is an immediate safety response: whenever the global tilt variable exceeds the named limit MAX_TILT, LoaderBot must not be in its active stacking location. The model represents stacking with LoaderBot.Stacking, so the required same-state condition is !LoaderBot.Stacking.\",\n  \"confidence\": 0.97,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)",
+              "explanation": "The constraint is an immediate safety response: whenever the global tilt variable exceeds the named limit MAX_TILT, LoaderBot must not be in its active stacking location. The model represents stacking with LoaderBot.Stacking, so the required same-state condition is !LoaderBot.Stacking.",
+              "confidence": 0.97,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (tilt > MAX_TILT imply !LoaderBot.Stacking)"
+          },
+          "total_time": 48.649046897888184,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

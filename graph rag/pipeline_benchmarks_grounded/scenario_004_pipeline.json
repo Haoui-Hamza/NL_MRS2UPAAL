@@ -1,0 +1,1673 @@
+{
+  "id": "scenario_004",
+  "domain": "manufacturing",
+  "prompt": "An assembly robot welds metal frames while a quality inspection drone hovers to scan the joints. The drone can start scanning only after welding is complete. If temperature exceeds 90\u00b0C, welding must pause until it drops below 70\u00b0C.",
+  "robots": [
+    "WelderBot",
+    "InspectorDrone"
+  ],
+  "constraints": [
+    "InspectorDrone starts scanning only after WelderBot finishes welding",
+    "WelderBot pauses welding when temperature exceeds 90\u00b0C",
+    "WelderBot resumes welding when temperature drops below 70\u00b0C"
+  ],
+  "reference_properties": [
+    "A[] InspectorDrone.Scanning imply WelderBot.Done",
+    "A[] WelderBot.temperature > PAUSE_TEMP imply WelderBot.Paused",
+    "WelderBot.Paused --> (WelderBot.Welding && WelderBot.temperature < RESUME_TEMP)"
+  ],
+  "uppaal_model": "scenario_004.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "InspectorDrone starts scanning only after WelderBot finishes welding",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.4618241786956787,
+            "tokens": 1915,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts after\", \"finishes\"],\n  \"cues\": [\"only after\", \"starts\", \"after\", \"finishes\"],\n  \"trigger_text\": \"WelderBot finishes welding\",\n  \"response_text\": \"InspectorDrone starts scanning\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.1332013607025146,
+            "tokens": 2973,
+            "prompt_chars": 10760,
+            "raw_text": "{\n  \"query\": \"A[] InspectorDrone.Scanning imply WelderBot.Done\",\n  \"explanation\": \"The constraint 'InspectorDrone starts scanning only after WelderBot finishes welding' is a precedence requirement. According to the pattern 'safety_immediate_response', we use the 'imply' operator within 'A[]' to express that whenever InspectorDrone is in the Scanning state, WelderBot must be in the Done state. This ensures that the scanning activity of InspectorDrone only occurs after the welding activity of WelderBot is completed.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] InspectorDrone.Scanning imply WelderBot.Done",
+              "explanation": "The constraint 'InspectorDrone starts scanning only after WelderBot finishes welding' is a precedence requirement. According to the pattern 'safety_immediate_response', we use the 'imply' operator within 'A[]' to express that whenever InspectorDrone is in the Scanning state, WelderBot must be in the Done state. This ensures that the scanning activity of InspectorDrone only occurs after the welding activity of WelderBot is completed.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] InspectorDrone.Scanning imply WelderBot.Done"
+          },
+          "total_time": 3.625760316848755,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "WelderBot pauses welding when temperature exceeds 90\u00b0C",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2361114025115967,
+            "tokens": 1895,
+            "raw_text": "{\n    \"pattern\": \"safety_immediate_response\",\n    \"keywords\": [\"pauses\", \"when\"],\n    \"cues\": [\"pauses\", \"when\"],\n    \"trigger_text/response_text\": \"temperature exceeds 90\u00b0C\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.9263439178466797,
+            "tokens": 2961,
+            "prompt_chars": 10647,
+            "raw_text": "{\n  \"query\": \"A[] WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding\",\n  \"explanation\": \"The constraint specifies that WelderBot must pause welding when the temperature exceeds 90\u00b0C. In the UPPAAL model, PAUSE_TEMP is defined as 90, and the location 'Welding' represents the activity of welding. The query uses the 'safety_immediate_response' pattern to ensure that whenever the temperature exceeds PAUSE_TEMP, WelderBot is not in the 'Welding' location.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding",
+              "explanation": "The constraint specifies that WelderBot must pause welding when the temperature exceeds 90\u00b0C. In the UPPAAL model, PAUSE_TEMP is defined as 90, and the location 'Welding' represents the activity of welding. The query uses the 'safety_immediate_response' pattern to ensure that whenever the temperature exceeds PAUSE_TEMP, WelderBot is not in the 'Welding' location.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding"
+          },
+          "total_time": 3.196897029876709,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "WelderBot resumes welding when temperature drops below 70\u00b0C",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.902738094329834,
+            "tokens": 1906,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"resumes\", \"when\"],\n  \"cues\": [\"resumes\", \"when\", \"below\"],\n  \"trigger_text\": \"temperature drops below 70\u00b0C\",\n  \"response_text\": \"WelderBot resumes welding\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.666797161102295,
+            "tokens": 2542,
+            "prompt_chars": 8914,
+            "raw_text": "{\n  \"query\": \"(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding\",\n  \"explanation\": \"The query follows the 'conditional_response' pattern where the WelderBot resumes welding when the temperature drops below 70\u00b0C. The condition is represented by WelderBot being in the Paused state and the temperature being less than the RESUME_TEMP constant (70\u00b0C). The response is the transition to the Welding state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding",
+              "explanation": "The query follows the 'conditional_response' pattern where the WelderBot resumes welding when the temperature drops below 70\u00b0C. The condition is represented by WelderBot being in the Paused state and the temperature being less than the RESUME_TEMP constant (70\u00b0C). The response is the transition to the Welding state.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding"
+          },
+          "total_time": 2.604043960571289,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "InspectorDrone starts scanning only after WelderBot finishes welding",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1359400749206543,
+            "tokens": 2146,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts\", \"only after\", \"finishes\"],\n  \"cues\": [\"only after\", \"starts\", \"finishes\"],\n  \"trigger_text\": \"WelderBot finishes welding\",\n  \"response_text\": \"InspectorDrone starts scanning\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.318908452987671,
+            "tokens": 3468,
+            "prompt_chars": 10748,
+            "raw_text": "```json\n{\n  \"query\": \"A[] InspectorDrone.Scanning imply WelderBot.Done\",\n  \"explanation\": \"This is a precedence constraint: 'InspectorDrone starts scanning only after WelderBot finishes welding'. The pattern safety_immediate_response with template A[] (condition imply required_state) applies. The left side of the imply is InspectorDrone's working location (Scanning), and the right side is WelderBot's completed location (Done). This ensures that whenever InspectorDrone is in the Scanning state, WelderBot must be in the Done state\u2014i.e., scanning can only occur after welding is finished.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] InspectorDrone.Scanning imply WelderBot.Done",
+              "explanation": "This is a precedence constraint: 'InspectorDrone starts scanning only after WelderBot finishes welding'. The pattern safety_immediate_response with template A[] (condition imply required_state) applies. The left side of the imply is InspectorDrone's working location (Scanning), and the right side is WelderBot's completed location (Done). This ensures that whenever InspectorDrone is in the Scanning state, WelderBot must be in the Done state\u2014i.e., scanning can only occur after welding is finished.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] InspectorDrone.Scanning imply WelderBot.Done"
+          },
+          "total_time": 3.4899802207946777,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "WelderBot pauses welding when temperature exceeds 90\u00b0C",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3326003551483154,
+            "tokens": 2166,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"pauses\",\n    \"when\",\n    \"temperature exceeds\"\n  ],\n  \"cues\": [\n    \"pauses\",\n    \"when\",\n    \"exceeds\"\n  ],\n  \"trigger_text\": \"temperature exceeds 90\u00b0C\",\n  \"response_text\": \"WelderBot pauses welding\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.15671706199646,
+            "tokens": 3514,
+            "prompt_chars": 10721,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)\",\n  \"explanation\": \"This is an immediate stop reaction: when temperature exceeds 90\u00b0C (PAUSE_TEMP), WelderBot must NOT be in its Welding location. The constraint uses the safety_immediate_response pattern with the 'stops/pauses when' form. The condition is WelderBot.temperature > PAUSE_TEMP (temperature exceeds the threshold), and the required state is that WelderBot is NOT actively welding (!WelderBot.Welding means not in the Welding location). The model's Paused location is where WelderBot goes when this condition triggers, satisfying the negation of Welding. A[] ensures this holds in all reachable states.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"negation\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)",
+              "explanation": "This is an immediate stop reaction: when temperature exceeds 90\u00b0C (PAUSE_TEMP), WelderBot must NOT be in its Welding location. The constraint uses the safety_immediate_response pattern with the 'stops/pauses when' form. The condition is WelderBot.temperature > PAUSE_TEMP (temperature exceeds the threshold), and the required state is that WelderBot is NOT actively welding (!WelderBot.Welding means not in the Welding location). The model's Paused location is where WelderBot goes when this condition triggers, satisfying the negation of Welding. A[] ensures this holds in all reachable states.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "negation"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)"
+          },
+          "total_time": 4.520589590072632,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "WelderBot resumes welding when temperature drops below 70\u00b0C",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1844854354858398,
+            "tokens": 2142,
+            "raw_text": "```json\n{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"resumes\", \"temperature\", \"drops below\"],\n  \"cues\": [\"resumes\", \"when\", \"below\"],\n  \"trigger_text\": \"temperature drops below 70\u00b0C\",\n  \"response_text\": \"WelderBot resumes welding\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.7911975383758545,
+            "tokens": 2988,
+            "prompt_chars": 8940,
+            "raw_text": "```json\n{\n  \"query\": \"(WelderBot.Paused && temperature < RESUME_TEMP) --> WelderBot.Welding\",\n  \"explanation\": \"This query captures the conditional_response pattern: when WelderBot is in the Paused state AND temperature drops below the RESUME_TEMP constant (70\u00b0C), WelderBot must eventually resume welding by transitioning to the Welding state. The --> operator is used because 'resumes' indicates a response that takes time and must eventually occur. The condition combines the state (Paused, representing a waiting state from which resumption makes sense) with the temperature threshold (< RESUME_TEMP = 70\u00b0C, matching 'drops below 70\u00b0C'). The response is the Welding location, which represents the resumed welding activity.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}\n```",
+            "uppaal_result": {
+              "query": "(WelderBot.Paused && temperature < RESUME_TEMP) --> WelderBot.Welding",
+              "explanation": "This query captures the conditional_response pattern: when WelderBot is in the Paused state AND temperature drops below the RESUME_TEMP constant (70\u00b0C), WelderBot must eventually resume welding by transitioning to the Welding state. The --> operator is used because 'resumes' indicates a response that takes time and must eventually occur. The condition combines the state (Paused, representing a waiting state from which resumption makes sense) with the temperature threshold (< RESUME_TEMP = 70\u00b0C, matching 'drops below 70\u00b0C'). The response is the Welding location, which represents the resumed welding activity.",
+              "confidence": 0.95,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": false,
+            "error": "Unknown identifier: temperature.",
+            "query": "(WelderBot.Paused && temperature < RESUME_TEMP) --> WelderBot.Welding"
+          },
+          "total_time": 4.010738849639893,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "InspectorDrone starts scanning only after WelderBot finishes welding",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.856508493423462,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"starts\",\"only after\",\"finishes\",\"before\"],\"cues\":[\"starts\",\"only after\",\"after\",\"finishes\"],\"trigger_text\":\"InspectorDrone starts scanning\",\"response_text\":\"WelderBot finishes welding\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.4497711658477783,
+            "tokens": 0,
+            "prompt_chars": 10756,
+            "raw_text": "{\"query\":\"A[] (InspectorDrone.Scanning imply WelderBot.Done)\",\"explanation\":\"The constraint says the InspectorDrone may only be in its scanning phase after the WelderBot has finished welding. In the model, the scanning activity corresponds to the location InspectorDrone.Scanning, and welding completion corresponds to WelderBot.Done (entered after emitting welding_done!). The safety_immediate_response pattern for precedence uses A[] B_working imply A_done, so we write A[] (InspectorDrone.Scanning imply WelderBot.Done), ensuring that whenever the drone is scanning, the welder is already done.\",\"confidence\":0.97,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (InspectorDrone.Scanning imply WelderBot.Done)",
+              "explanation": "The constraint says the InspectorDrone may only be in its scanning phase after the WelderBot has finished welding. In the model, the scanning activity corresponds to the location InspectorDrone.Scanning, and welding completion corresponds to WelderBot.Done (entered after emitting welding_done!). The safety_immediate_response pattern for precedence uses A[] B_working imply A_done, so we write A[] (InspectorDrone.Scanning imply WelderBot.Done), ensuring that whenever the drone is scanning, the welder is already done.",
+              "confidence": 0.97,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (InspectorDrone.Scanning imply WelderBot.Done)"
+          },
+          "total_time": 6.33720588684082,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "WelderBot pauses welding when temperature exceeds 90\u00b0C",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.6382296085357666,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"pauses\",\"when\",\"exceeds\"],\"cues\":[\"when\"],\"trigger_text\":\"temperature exceeds 90\u00b0C\",\"response_text\":\"WelderBot pauses welding (is not welding)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.695584297180176,
+            "tokens": 0,
+            "prompt_chars": 10725,
+            "raw_text": "{\"query\":\"A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)\",\"explanation\":\"The constraint says: whenever WelderBot\u2019s temperature exceeds 90\u00b0C, it must pause welding (i.e., it must not be welding at that same time). In the model, temperature is WelderBot.temperature and the pause threshold constant is PAUSE_TEMP (defined as 90). Welding activity corresponds to location WelderBot.Welding. Following the safety_immediate_response pattern for \u201cX pauses when C\u201d, we encode this as a same-state invariant: always, if the temperature is above the pause threshold, WelderBot cannot be in its Welding location. Hence: A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding).\",\"confidence\":0.84,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"!\"]}",
+            "uppaal_result": {
+              "query": "A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)",
+              "explanation": "The constraint says: whenever WelderBot\u2019s temperature exceeds 90\u00b0C, it must pause welding (i.e., it must not be welding at that same time). In the model, temperature is WelderBot.temperature and the pause threshold constant is PAUSE_TEMP (defined as 90). Welding activity corresponds to location WelderBot.Welding. Following the safety_immediate_response pattern for \u201cX pauses when C\u201d, we encode this as a same-state invariant: always, if the temperature is above the pause threshold, WelderBot cannot be in its Welding location. Hence: A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding).",
+              "confidence": 0.84,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)"
+          },
+          "total_time": 6.365809679031372,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "WelderBot resumes welding when temperature drops below 70\u00b0C",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8227417469024658,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"resumes\",\"when\",\"drops below\"],\"cues\":[\"when\",\"resumes\",\"<\"],\"trigger_text\":\"temperature < 70\u00b0C\",\"response_text\":\"WelderBot resumes welding\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.044010877609253,
+            "tokens": 0,
+            "prompt_chars": 8915,
+            "raw_text": "{\"query\":\"(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding\",\"explanation\":\"The constraint says that WelderBot must resume welding when the temperature drops below 70\u00b0C. In the model, welding corresponds to the location WelderBot.Welding, and being stopped due to high temperature is best represented by WelderBot.Paused. The resume threshold is given by the constant RESUME_TEMP (70), so we use WelderBot.temperature < RESUME_TEMP instead of a numeric literal. Using the conditional_response pattern, we express that whenever WelderBot is paused and the temperature is below the resume threshold, it must eventually return to the Welding location: (condition) --> (response).\",\"confidence\":0.9,\"pattern_used\":\"conditional_response\",\"operator_used\":[\"-->\",\"&&\",\"<\"]}",
+            "uppaal_result": {
+              "query": "(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding",
+              "explanation": "The constraint says that WelderBot must resume welding when the temperature drops below 70\u00b0C. In the model, welding corresponds to the location WelderBot.Welding, and being stopped due to high temperature is best represented by WelderBot.Paused. The resume threshold is given by the constant RESUME_TEMP (70), so we use WelderBot.temperature < RESUME_TEMP instead of a numeric literal. Using the conditional_response pattern, we express that whenever WelderBot is paused and the temperature is below the resume threshold, it must eventually return to the Welding location: (condition) --> (response).",
+              "confidence": 0.9,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->",
+                "&&",
+                "<"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding"
+          },
+          "total_time": 5.901722431182861,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "InspectorDrone starts scanning only after WelderBot finishes welding",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.461188793182373,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts\",\"scanning\",\"finishes\",\"welding\",\"precedence\"],\"cues\":[\"only after\",\"after\"],\"trigger_text\":\"WelderBot finishes welding\",\"response_text\":\"InspectorDrone starts scanning\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.5646822452545166,
+            "tokens": 0,
+            "prompt_chars": 10752,
+            "raw_text": "{\"query\":\"A[] InspectorDrone.Scanning imply WelderBot.Done\",\"explanation\":\"This encodes the precedence constraint that InspectorDrone may be scanning only after WelderBot has finished welding: whenever InspectorDrone is in its Scanning location, WelderBot must be in its completed Done location.\",\"confidence\":0.95,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] InspectorDrone.Scanning imply WelderBot.Done",
+              "explanation": "This encodes the precedence constraint that InspectorDrone may be scanning only after WelderBot has finished welding: whenever InspectorDrone is in its Scanning location, WelderBot must be in its completed Done location.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] InspectorDrone.Scanning imply WelderBot.Done"
+          },
+          "total_time": 4.0568060874938965,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "WelderBot pauses welding when temperature exceeds 90\u00b0C",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.4649097919464111,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"pauses\",\"welding\",\"when\",\"temperature exceeds\",\"stops activity\"],\"cues\":[\"when\",\"pauses\"],\"trigger_text\":\"temperature exceeds 90\u00b0C\",\"response_text\":\"WelderBot pauses welding\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.9507043361663818,
+            "tokens": 0,
+            "prompt_chars": 10739,
+            "raw_text": "{\n  \"query\": \"A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)\",\n  \"explanation\": \"The constraint is an immediate stop reaction: whenever WelderBot's temperature exceeds 90\u00b0C (modelled by the global constant PAUSE_TEMP), WelderBot must not be in its welding activity location. Following the safety_immediate_response pattern rule for 'X pauses <activity> when C', the query is the same-state invariant A[] C imply !WelderBot.Welding, using WelderBot's local variable temperature (written Process.name) and the model's named constant PAUSE_TEMP instead of the literal 90. No particular Paused location is required, since the model has both Paused and Done states.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)",
+              "explanation": "The constraint is an immediate stop reaction: whenever WelderBot's temperature exceeds 90\u00b0C (modelled by the global constant PAUSE_TEMP), WelderBot must not be in its welding activity location. Following the safety_immediate_response pattern rule for 'X pauses <activity> when C', the query is the same-state invariant A[] C imply !WelderBot.Welding, using WelderBot's local variable temperature (written Process.name) and the model's named constant PAUSE_TEMP instead of the literal 90. No particular Paused location is required, since the model has both Paused and Done states.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)"
+          },
+          "total_time": 3.4513449668884277,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "WelderBot resumes welding when temperature drops below 70\u00b0C",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.755506992340088,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"resumes\",\"when\",\"temperature drops below\",\"welding\",\"condition\",\"response\"],\"cues\":[\"when\",\"resumes\",\"below\"],\"trigger_text\":\"temperature drops below 70\u00b0C\",\"response_text\":\"WelderBot resumes welding\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.2722175121307373,
+            "tokens": 0,
+            "prompt_chars": 8977,
+            "raw_text": "{\"query\":\"(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding\",\"explanation\":\"The constraint says WelderBot resumes welding when the temperature drops below 70\u00b0C. In the model, WelderBot is in Paused while waiting to resume, and RESUME_TEMP is the 70\u00b0C threshold. The query uses the conditional-response pattern: from WelderBot.Paused with temperature below RESUME_TEMP, WelderBot must eventually reach Welding.\",\"confidence\":0.95,\"pattern_used\":\"conditional_response\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding",
+              "explanation": "The constraint says WelderBot resumes welding when the temperature drops below 70\u00b0C. In the model, WelderBot is in Paused while waiting to resume, and RESUME_TEMP is the 70\u00b0C threshold. The query uses the conditional-response pattern: from WelderBot.Paused with temperature below RESUME_TEMP, WelderBot must eventually reach Welding.",
+              "confidence": 0.95,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding"
+          },
+          "total_time": 5.061779975891113,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "InspectorDrone starts scanning only after WelderBot finishes welding",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.789557933807373,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts after\", \"finishes\"],\n  \"cues\": [\"only after\", \"after\"],\n  \"trigger_text\": \"WelderBot finishes welding\",\n  \"response_text\": \"InspectorDrone starts scanning\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.5967700481414795,
+            "tokens": 0,
+            "prompt_chars": 10738,
+            "raw_text": "{\n  \"query\": \"A[] InspectorDrone.Scanning imply WelderBot.Done\",\n  \"explanation\": \"Precedence constraint 'B starts only after A finishes' maps directly to A[] B.Scanning imply A.Done per pattern rules and examples (B's working location on left, A's completed location on right).\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] InspectorDrone.Scanning imply WelderBot.Done",
+              "explanation": "Precedence constraint 'B starts only after A finishes' maps directly to A[] B.Scanning imply A.Done per pattern rules and examples (B's working location on left, A's completed location on right).",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] InspectorDrone.Scanning imply WelderBot.Done"
+          },
+          "total_time": 10.421178579330444,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "WelderBot pauses welding when temperature exceeds 90\u00b0C",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.978256940841675,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"pauses\", \"when\"],\n  \"cues\": [\"when\", \"pauses\"],\n  \"trigger_text\": \"temperature exceeds 90\u00b0C\",\n  \"response_text\": \"pauses welding\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.720181941986084,
+            "tokens": 0,
+            "prompt_chars": 10677,
+            "raw_text": "{\n  \"query\": \"A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)\",\n  \"explanation\": \"Matches safety_immediate_response: A[] C imply !X.ActivityLocation enforces that WelderBot cannot be in Welding when temperature exceeds 90\u00b0C (PAUSE_TEMP).\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)",
+              "explanation": "Matches safety_immediate_response: A[] C imply !X.ActivityLocation enforces that WelderBot cannot be in Welding when temperature exceeds 90\u00b0C (PAUSE_TEMP).",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)"
+          },
+          "total_time": 11.726221561431885,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "WelderBot resumes welding when temperature drops below 70\u00b0C",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.786880016326904,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"resumes\", \"when\", \"drops below\"],\n  \"cues\": [\"when\", \"resumes\", \"<\"],\n  \"trigger_text\": \"temperature drops below 70\u00b0C\",\n  \"response_text\": \"resumes welding\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.1779398918151855,
+            "tokens": 0,
+            "prompt_chars": 8915,
+            "raw_text": "{\n  \"query\": \"(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding\",\n  \"explanation\": \"Follows conditional_response pattern exactly as in examples: (Paused && temp < RESUME_TEMP) --> Welding for 'resumes when drops below'\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding",
+              "explanation": "Follows conditional_response pattern exactly as in examples: (Paused && temp < RESUME_TEMP) --> Welding for 'resumes when drops below'",
+              "confidence": 0.9,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding"
+          },
+          "total_time": 11.998954772949219,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "InspectorDrone starts scanning only after WelderBot finishes welding",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.508353233337402,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"starts scanning only after\",\n    \"finishes welding\"\n  ],\n  \"cues\": [\n    \"starts\",\n    \"only after\",\n    \"finishes\"\n  ],\n  \"trigger_text\": \"WelderBot finishes welding\",\n  \"response_text\": \"InspectorDrone starts scanning\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.8784871101379395,
+            "tokens": 0,
+            "prompt_chars": 10746,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (InspectorDrone.Scanning imply WelderBot.Done)\",\n  \"explanation\": \"The constraint 'InspectorDrone starts scanning only after WelderBot finishes welding' is a precedence requirement, falling under the 'safety_immediate_response' pattern. The decision rules state that for 'B starts (only) after A finishes Y', the query should be 'A[] B.DoingX imply A.Done'. Here, 'B' is InspectorDrone and its 'DoingX' state is 'Scanning'. 'A' is WelderBot and its 'Done' state is 'Done'. Therefore, the query asserts that globally (A[]), if InspectorDrone is in its Scanning state, then WelderBot must already be in its Done state.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (InspectorDrone.Scanning imply WelderBot.Done)",
+              "explanation": "The constraint 'InspectorDrone starts scanning only after WelderBot finishes welding' is a precedence requirement, falling under the 'safety_immediate_response' pattern. The decision rules state that for 'B starts (only) after A finishes Y', the query should be 'A[] B.DoingX imply A.Done'. Here, 'B' is InspectorDrone and its 'DoingX' state is 'Scanning'. 'A' is WelderBot and its 'Done' state is 'Done'. Therefore, the query asserts that globally (A[]), if InspectorDrone is in its Scanning state, then WelderBot must already be in its Done state.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (InspectorDrone.Scanning imply WelderBot.Done)"
+          },
+          "total_time": 11.418813228607178,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "WelderBot pauses welding when temperature exceeds 90\u00b0C",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.713446617126465,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"pauses\",\n    \"when\"\n  ],\n  \"cues\": [\n    \"pauses\",\n    \"when\",\n    \">\"\n  ],\n  \"trigger_text\": \"temperature exceeds 90\u00b0C\",\n  \"response_text\": \"WelderBot pauses welding\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.8145201206207275,
+            "tokens": 0,
+            "prompt_chars": 10692,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)\",\n  \"explanation\": \"The constraint 'WelderBot pauses welding when temperature exceeds 90\u00b0C' is an immediate stop reaction, which falls under the `safety_immediate_response` pattern. The rule for such constraints is 'A[] C imply !X.ActivityLocation'. Here, 'X' is WelderBot, the 'ActivityLocation' is WelderBot.Welding, and 'C' is the condition WelderBot.temperature > PAUSE_TEMP (using the model's constant PAUSE_TEMP for 90\u00b0C). Therefore, the query asserts that it is always true that if the WelderBot's temperature exceeds the pause threshold, the WelderBot is not in the Welding state.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"!\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)",
+              "explanation": "The constraint 'WelderBot pauses welding when temperature exceeds 90\u00b0C' is an immediate stop reaction, which falls under the `safety_immediate_response` pattern. The rule for such constraints is 'A[] C imply !X.ActivityLocation'. Here, 'X' is WelderBot, the 'ActivityLocation' is WelderBot.Welding, and 'C' is the condition WelderBot.temperature > PAUSE_TEMP (using the model's constant PAUSE_TEMP for 90\u00b0C). Therefore, the query asserts that it is always true that if the WelderBot's temperature exceeds the pause threshold, the WelderBot is not in the Welding state.",
+              "confidence": 1.0,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)"
+          },
+          "total_time": 9.564296245574951,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "WelderBot resumes welding when temperature drops below 70\u00b0C",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.556347608566284,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\n    \"resumes\",\n    \"when\",\n    \"temperature drops below 70\u00b0C\"\n  ],\n  \"cues\": [\n    \"resumes\",\n    \"when\",\n    \"<\"\n  ],\n  \"trigger_text\": \"temperature drops below 70\u00b0C\",\n  \"response_text\": \"WelderBot resumes welding\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.670297622680664,
+            "tokens": 0,
+            "prompt_chars": 8942,
+            "raw_text": "```json\n{\n  \"query\": \"(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding\",\n  \"explanation\": \"The constraint states that 'WelderBot resumes welding when temperature drops below 70\u00b0C'. This matches the 'conditional_response' pattern for a response that takes time ('resumes'). The `-->` operator is used for such responses. The condition consists of two parts: `WelderBot.Paused` because 'resumes welding' implies the robot was previously paused, and `WelderBot.temperature < RESUME_TEMP` for 'temperature drops below 70\u00b0C' (where `RESUME_TEMP` is 70). The response is `WelderBot.Welding`, representing the act of resuming welding.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}\n```",
+            "uppaal_result": {
+              "query": "(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding",
+              "explanation": "The constraint states that 'WelderBot resumes welding when temperature drops below 70\u00b0C'. This matches the 'conditional_response' pattern for a response that takes time ('resumes'). The `-->` operator is used for such responses. The condition consists of two parts: `WelderBot.Paused` because 'resumes welding' implies the robot was previously paused, and `WelderBot.temperature < RESUME_TEMP` for 'temperature drops below 70\u00b0C' (where `RESUME_TEMP` is 70). The response is `WelderBot.Welding`, representing the act of resuming welding.",
+              "confidence": 1.0,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding"
+          },
+          "total_time": 15.260522365570068,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "InspectorDrone starts scanning only after WelderBot finishes welding",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.119262456893921,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts only after\",\"after\",\"finishes\",\"only when\",\"starts\"],\"cues\":[\"only after\",\"starts\",\"after\",\"finishes\",\"when\",\"only\"],\"trigger_text\":\"InspectorDrone.Scanning\",\"response_text\":\"WelderBot.FinishedWelding\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 14.516245126724243,
+            "tokens": 0,
+            "prompt_chars": 10808,
+            "raw_text": "{\n  \"query\": \"A[] InspectorDrone.Scanning imply WelderBot.Done\",\n  \"explanation\": \"This encodes the precedence 'InspectorDrone starts scanning only after WelderBot finishes welding'. Using the safety_immediate_response pattern, whenever InspectorDrone is in the Scanning location, WelderBot must already be in its Done location (welding finished). Left side is the activity state (InspectorDrone.Scanning); right side is the completion state (WelderBot.Done).\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] InspectorDrone.Scanning imply WelderBot.Done",
+              "explanation": "This encodes the precedence 'InspectorDrone starts scanning only after WelderBot finishes welding'. Using the safety_immediate_response pattern, whenever InspectorDrone is in the Scanning location, WelderBot must already be in its Done location (welding finished). Left side is the activity state (InspectorDrone.Scanning); right side is the completion state (WelderBot.Done).",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] InspectorDrone.Scanning imply WelderBot.Done"
+          },
+          "total_time": 23.674145698547363,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "WelderBot pauses welding when temperature exceeds 90\u00b0C",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.586000680923462,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"pauses\",\"stops\",\"when\",\"exceeds\",\"temperature\",\"pause\"],\"cues\":[\"pauses\",\"when\",\"exceeds\",\"temperature\",\">\",\"90\u00b0C\"],\"trigger_text\":\"temperature > 90\u00b0C\",\"response_text\":\"WelderBot pauses welding (not Welding)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.444878578186035,
+            "tokens": 0,
+            "prompt_chars": 10798,
+            "raw_text": "{\"query\":\"A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)\",\"explanation\":\"This is a safety (immediate-response) property: whenever the WelderBot's local temperature variable exceeds the pause threshold (PAUSE_TEMP = 90), WelderBot must not be in the Welding location. It encodes \\\"WelderBot pauses welding when temperature exceeds 90\u00b0C\\\" by forbidding the Welding state whenever the condition holds, using the model's WelderBot.temperature variable, PAUSE_TEMP constant, and the Welding location.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"not\"]}",
+            "uppaal_result": {
+              "query": "A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)",
+              "explanation": "This is a safety (immediate-response) property: whenever the WelderBot's local temperature variable exceeds the pause threshold (PAUSE_TEMP = 90), WelderBot must not be in the Welding location. It encodes \"WelderBot pauses welding when temperature exceeds 90\u00b0C\" by forbidding the Welding state whenever the condition holds, using the model's WelderBot.temperature variable, PAUSE_TEMP constant, and the Welding location.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)"
+          },
+          "total_time": 18.064896821975708,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "WelderBot resumes welding when temperature drops below 70\u00b0C",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.32753586769104,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\n    \"resumes\",\n    \"when\",\n    \"drops below\",\n    \"temperature\",\n    \"<\"\n  ],\n  \"cues\": [\n    \"when\",\n    \"resumes\",\n    \"drops below\",\n    \"<\",\n    \"temperature < 70\u00b0C\"\n  ],\n  \"trigger_text\": \"temperature drops below 70\u00b0C\",\n  \"response_text\": \"WelderBot resumes welding\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.81070613861084,
+            "tokens": 0,
+            "prompt_chars": 8982,
+            "raw_text": "{\"query\":\"(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding\",\"explanation\":\"The requirement says WelderBot should resume welding when temperature drops below 70\u00b0C. In the model RESUME_TEMP = 70 and the Paused and Welding locations represent the halted and active welding modes. This conditional_response query states that whenever WelderBot is Paused and its temperature is below RESUME_TEMP, it must eventually move to the Welding location (i.e., resume welding).\",\"confidence\":0.85,\"pattern_used\":\"conditional_response\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding",
+              "explanation": "The requirement says WelderBot should resume welding when temperature drops below 70\u00b0C. In the model RESUME_TEMP = 70 and the Paused and Welding locations represent the halted and active welding modes. This conditional_response query states that whenever WelderBot is Paused and its temperature is below RESUME_TEMP, it must eventually move to the Welding location (i.e., resume welding).",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding"
+          },
+          "total_time": 12.168713331222534,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "InspectorDrone starts scanning only after WelderBot finishes welding",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.0832111835479736,
+            "tokens": 2891,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts\", \"only after\", \"finishes\", \"precedence\", \"start precondition\", \"InspectorDrone\", \"WelderBot\", \"scanning\", \"welding\"],\n  \"cues\": [\"only after\", \"starts\", \"finishes\"],\n  \"trigger_text\": \"InspectorDrone starts scanning\",\n  \"response_text\": \"WelderBot finishes welding\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.5429630279541016,
+            "tokens": 4383,
+            "prompt_chars": 10818,
+            "raw_text": "{\n  \"query\": \"A[] InspectorDrone.Scanning imply WelderBot.Done\",\n  \"explanation\": \"This is a precedence constraint: InspectorDrone may be in Scanning (its working location) only if WelderBot has already finished welding, which is the location WelderBot.Done reached after it emits welding_done. The query therefore has the activity location on the left of imply and the completed state of the other robot on the right.\",\n  \"confidence\": 0.93,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] InspectorDrone.Scanning imply WelderBot.Done",
+              "explanation": "This is a precedence constraint: InspectorDrone may be in Scanning (its working location) only if WelderBot has already finished welding, which is the location WelderBot.Done reached after it emits welding_done. The query therefore has the activity location on the left of imply and the completed state of the other robot on the right.",
+              "confidence": 0.93,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] InspectorDrone.Scanning imply WelderBot.Done"
+          },
+          "total_time": 4.659300327301025,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "WelderBot pauses welding when temperature exceeds 90\u00b0C",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.4649827480316162,
+            "tokens": 2889,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"pauses\", \"welding\", \"when\", \"temperature exceeds\", \"90\u00b0C\", \"immediate stop reaction\"],\n  \"cues\": [\"pauses\", \"when\", \">\", \"exceeds\"],\n  \"trigger_text\": \"temperature exceeds 90\u00b0C\",\n  \"response_text\": \"WelderBot pauses welding (is not in the Welding location)\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.7269644737243652,
+            "tokens": 4429,
+            "prompt_chars": 10805,
+            "raw_text": "{\n  \"query\": \"A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)\",\n  \"explanation\": \"This is an immediate stop reaction: whenever WelderBot's temperature exceeds 90\u00b0C, it must not be in the Welding location. The model's constant PAUSE_TEMP = 90 is used instead of the literal, and the template-local variable is written WelderBot.temperature. No particular Paused location is required, as the decision rules say.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)",
+              "explanation": "This is an immediate stop reaction: whenever WelderBot's temperature exceeds 90\u00b0C, it must not be in the Welding location. The model's constant PAUSE_TEMP = 90 is used instead of the literal, and the template-local variable is written WelderBot.temperature. No particular Paused location is required, as the decision rules say.",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)"
+          },
+          "total_time": 3.2291464805603027,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "WelderBot resumes welding when temperature drops below 70\u00b0C",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3102340698242188,
+            "tokens": 2841,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"resumes\",\"welding\",\"temperature\",\"drops below\",\"70\u00b0C\",\"WelderBot\"],\"cues\":[\"resumes\",\"when\",\"<\"],\"trigger_text\":\"temperature drops below 70\u00b0C\",\"response_text\":\"WelderBot resumes welding\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.091675281524658,
+            "tokens": 3788,
+            "prompt_chars": 8968,
+            "raw_text": "{\n  \"query\": \"(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding\",\n  \"explanation\": \"Resuming welding takes time, so the conditional_response pattern applies: p --> q. The response (WelderBot.Welding) only makes sense from the waiting state, so WelderBot.Paused goes in the condition together with the trigger WelderBot.temperature < RESUME_TEMP. RESUME_TEMP is the model's constant for 70\u00b0C, and temperature is a template-local variable written WelderBot.temperature.\",\n  \"confidence\": 0.88,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding",
+              "explanation": "Resuming welding takes time, so the conditional_response pattern applies: p --> q. The response (WelderBot.Welding) only makes sense from the waiting state, so WelderBot.Paused goes in the condition together with the trigger WelderBot.temperature < RESUME_TEMP. RESUME_TEMP is the model's constant for 70\u00b0C, and temperature is a template-local variable written WelderBot.temperature.",
+              "confidence": 0.88,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding"
+          },
+          "total_time": 3.4338796138763428,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "InspectorDrone starts scanning only after WelderBot finishes welding",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.728500604629517,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"starts after\",\n    \"only after\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"InspectorDrone starts scanning\",\n  \"response_text\": \"WelderBot finishes welding\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.505403757095337,
+            "tokens": 0,
+            "prompt_chars": 10704,
+            "raw_text": "```json\n{\n  \"query\": \"A[] InspectorDrone.Scanning imply WelderBot.Done\",\n  \"explanation\": \"The constraint 'InspectorDrone starts scanning only after WelderBot finishes welding' is a safety property that defines a precondition for an activity. It follows the 'safety_immediate_response' pattern template `A[] (condition imply required_state)`. In this case, the condition is that the InspectorDrone is performing its scanning activity (`InspectorDrone.Scanning`), and the required state is that the WelderBot has already completed its welding task (`WelderBot.Done`). The query `A[] InspectorDrone.Scanning imply WelderBot.Done` correctly specifies that for all reachable states, if the `InspectorDrone` is in the `Scanning` location, it must be true that the `WelderBot` is in its `Done` location, thus enforcing the precedence.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] InspectorDrone.Scanning imply WelderBot.Done",
+              "explanation": "The constraint 'InspectorDrone starts scanning only after WelderBot finishes welding' is a safety property that defines a precondition for an activity. It follows the 'safety_immediate_response' pattern template `A[] (condition imply required_state)`. In this case, the condition is that the InspectorDrone is performing its scanning activity (`InspectorDrone.Scanning`), and the required state is that the WelderBot has already completed its welding task (`WelderBot.Done`). The query `A[] InspectorDrone.Scanning imply WelderBot.Done` correctly specifies that for all reachable states, if the `InspectorDrone` is in the `Scanning` location, it must be true that the `WelderBot` is in its `Done` location, thus enforcing the precedence.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] InspectorDrone.Scanning imply WelderBot.Done"
+          },
+          "total_time": 22.26413607597351,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "WelderBot pauses welding when temperature exceeds 90\u00b0C",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.513438940048218,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"pauses\"\n  ],\n  \"cues\": [\n    \"when\",\n    \">\"\n  ],\n  \"trigger_text\": \"temperature exceeds 90\u00b0C\",\n  \"response_text\": \"WelderBot pauses welding\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.337305068969727,
+            "tokens": 0,
+            "prompt_chars": 10690,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)\",\n  \"explanation\": \"The constraint is a safety property specifying an immediate reaction: whenever the temperature exceeds 90\u00b0C, the WelderBot must not be in its 'Welding' state. The query uses `A[]` to express that this must always be true. The trigger condition `WelderBot.temperature > PAUSE_TEMP` directly translates 'temperature exceeds 90\u00b0C' using the model's identifiers. The required response 'pauses welding' is captured by `!WelderBot.Welding`, meaning the process cannot be in that location. The `imply` operator connects the trigger to the response, perfectly matching the `A[] (condition imply required_state)` template for the 'safety_immediate_response' pattern.\",\n  \"confidence\": 0.98,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)",
+              "explanation": "The constraint is a safety property specifying an immediate reaction: whenever the temperature exceeds 90\u00b0C, the WelderBot must not be in its 'Welding' state. The query uses `A[]` to express that this must always be true. The trigger condition `WelderBot.temperature > PAUSE_TEMP` directly translates 'temperature exceeds 90\u00b0C' using the model's identifiers. The required response 'pauses welding' is captured by `!WelderBot.Welding`, meaning the process cannot be in that location. The `imply` operator connects the trigger to the response, perfectly matching the `A[] (condition imply required_state)` template for the 'safety_immediate_response' pattern.",
+              "confidence": 0.98,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)"
+          },
+          "total_time": 20.884526252746582,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "WelderBot resumes welding when temperature drops below 70\u00b0C",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.414987802505493,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\n    \"resumes\",\n    \"when\"\n  ],\n  \"cues\": [\n    \"when\",\n    \"<\"\n  ],\n  \"trigger_text\": \"temperature drops below 70\u00b0C\",\n  \"response_text\": \"WelderBot resumes welding\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 32.71189475059509,
+            "tokens": 0,
+            "prompt_chars": 8899,
+            "raw_text": "```json\n{\n  \"query\": \"(WelderBot.Paused and WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding\",\n  \"explanation\": \"The constraint specifies that a certain response must happen when a condition is met. This maps to the `conditional_response` pattern, which uses the `p --> q` (leads to) operator. The trigger condition 'when temperature drops below 70\u00b0C' applies when the robot is in a state from which it can resume, which is `WelderBot.Paused`. The temperature condition translates to `WelderBot.temperature < RESUME_TEMP`, as `RESUME_TEMP` is the constant for 70\u00b0C. The response 'WelderBot resumes welding' means the system must eventually reach the `WelderBot.Welding` location. Therefore, the query states that whenever the WelderBot is paused with a temperature below the resume threshold, it must eventually transition to the welding state.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\n    \"-->\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "(WelderBot.Paused and WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding",
+              "explanation": "The constraint specifies that a certain response must happen when a condition is met. This maps to the `conditional_response` pattern, which uses the `p --> q` (leads to) operator. The trigger condition 'when temperature drops below 70\u00b0C' applies when the robot is in a state from which it can resume, which is `WelderBot.Paused`. The temperature condition translates to `WelderBot.temperature < RESUME_TEMP`, as `RESUME_TEMP` is the constant for 70\u00b0C. The response 'WelderBot resumes welding' means the system must eventually reach the `WelderBot.Welding` location. Therefore, the query states that whenever the WelderBot is paused with a temperature below the resume threshold, it must eventually transition to the welding state.",
+              "confidence": 0.95,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(WelderBot.Paused and WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding"
+          },
+          "total_time": 44.16203165054321,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "InspectorDrone starts scanning only after WelderBot finishes welding",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.204217910766602,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"after\",\"finishes\",\"starts\",\"eventually\",\"once\",\"then\"],\"cues\":[\"only after\",\"after\",\"finishes\",\"starts\",\"then\",\"eventually\"],\"trigger_text\":\"WelderBot finishes welding\",\"response_text\":\"InspectorDrone starts scanning\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 21.673889875411987,
+            "tokens": 0,
+            "prompt_chars": 8746,
+            "raw_text": "{\"query\":\"WelderBot.Done --> InspectorDrone.Scanning\",\"explanation\":\"This expresses that after WelderBot finishes welding (reaching the WelderBot.Done location), InspectorDrone starts scanning (reaching InspectorDrone.Scanning). It follows the sequential_workflow pattern: once A is completed, B must follow. In the model, WelderBot finishes welding by reaching Done (and emits welding_done!), and InspectorDrone starts scanning upon that event by transitioning to Scanning.\", \"confidence\":0.85, \"pattern_used\":\"sequential_workflow\", \"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "WelderBot.Done --> InspectorDrone.Scanning",
+              "explanation": "This expresses that after WelderBot finishes welding (reaching the WelderBot.Done location), InspectorDrone starts scanning (reaching InspectorDrone.Scanning). It follows the sequential_workflow pattern: once A is completed, B must follow. In the model, WelderBot finishes welding by reaching Done (and emits welding_done!), and InspectorDrone starts scanning upon that event by transitioning to Scanning.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "WelderBot.Done --> InspectorDrone.Scanning"
+          },
+          "total_time": 28.913363456726074,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "WelderBot pauses welding when temperature exceeds 90\u00b0C",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.82926344871521,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"pauses\",\"temperature exceeds\",\"90\u00b0C\"],\"cues\":[\"when\",\"exceeds\",\"temperature\",\"90\u00b0C\",\"pauses\",\"welding\"],\"trigger_text\":\"temperature exceeds 90\u00b0C\",\"response_text\":\"pauses welding\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 16.72704839706421,
+            "tokens": 0,
+            "prompt_chars": 10761,
+            "raw_text": "{\"query\":\"A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)\", \"explanation\":\"Immediate safety reaction: as soon as the temperature exceeds the pause threshold, welding must stop (i.e., WelderBot must not be in the Welding location). The model uses PAUSE_TEMP = 90 and transitions from Welding to Paused when the limit is exceeded, so this property enforces the required state (Paused/not welding) at the same time the condition holds.\", \"confidence\":0.85, \"pattern_used\":\"safety_immediate_response\", \"operator_used\":[\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)",
+              "explanation": "Immediate safety reaction: as soon as the temperature exceeds the pause threshold, welding must stop (i.e., WelderBot must not be in the Welding location). The model uses PAUSE_TEMP = 90 and transitions from Welding to Paused when the limit is exceeded, so this property enforces the required state (Paused/not welding) at the same time the condition holds.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)"
+          },
+          "total_time": 21.596227407455444,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "WelderBot resumes welding when temperature drops below 70\u00b0C",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.945964097976685,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"resumes\"],\"cues\":[\"when\",\"<\"],\"trigger_text\":\"temperature drops below 70\u00b0C\",\"response_text\":\"WelderBot resumes welding\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 24.51436734199524,
+            "tokens": 0,
+            "prompt_chars": 8895,
+            "raw_text": "{\"query\":\"WelderBot.Paused && temperature < RESUME_TEMP --> WelderBot.Welding\",\"explanation\":\"Pattern: conditional_response. The left side asserts WelderBot is in the Paused state and the temperature is below the RESUME_TEMP (70\u00b0C). The right side is the response location WelderBot.Welding, representing resuming welding. This matches 'WelderBot resumes welding when temperature drops below 70\u00b0C' using a top-level p --> q form.\",\"confidence\":0.85,\"pattern_used\":\"conditional_response\",\"operator_used\":[\"&&\",\"<\",\"-->\"]}",
+            "uppaal_result": {
+              "query": "WelderBot.Paused && temperature < RESUME_TEMP --> WelderBot.Welding",
+              "explanation": "Pattern: conditional_response. The left side asserts WelderBot is in the Paused state and the temperature is below the RESUME_TEMP (70\u00b0C). The right side is the response location WelderBot.Welding, representing resuming welding. This matches 'WelderBot resumes welding when temperature drops below 70\u00b0C' using a top-level p --> q form.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "&&",
+                "<",
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": false,
+            "error": "Unknown identifier: temperature.",
+            "query": "WelderBot.Paused && temperature < RESUME_TEMP --> WelderBot.Welding"
+          },
+          "total_time": 33.49828028678894,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "InspectorDrone starts scanning only after WelderBot finishes welding",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.365519046783447,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": \"only after, starts only after, finishes welding\",\n  \"cues\": [\"only after\", \"after\", \"starts\", \"finishes\"],\n  \"trigger_text\": \"InspectorDrone starts scanning\",\n  \"response_text\": \"WelderBot finishes welding\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.653531312942505,
+            "tokens": 0,
+            "prompt_chars": 10752,
+            "raw_text": "{\n  \"query\": \"A[] (InspectorDrone.Scanning imply WelderBot.Done)\",\n  \"explanation\": \"This is a precedence constraint ('InspectorDrone starts scanning only after WelderBot finishes welding'). Per the safety_immediate_response decision rules it becomes A[] B.DoingX imply A.Done with InspectorDrone.Scanning as the B working location on the left and WelderBot.Done (the completed location after emitting welding_done) on the right.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (InspectorDrone.Scanning imply WelderBot.Done)",
+              "explanation": "This is a precedence constraint ('InspectorDrone starts scanning only after WelderBot finishes welding'). Per the safety_immediate_response decision rules it becomes A[] B.DoingX imply A.Done with InspectorDrone.Scanning as the B working location on the left and WelderBot.Done (the completed location after emitting welding_done) on the right.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (InspectorDrone.Scanning imply WelderBot.Done)"
+          },
+          "total_time": 22.056968450546265,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "WelderBot pauses welding when temperature exceeds 90\u00b0C",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.206222772598267,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"pauses\", \"when\"],\n  \"cues\": [\"pauses\", \"when\", \"exceeds\"],\n  \"trigger_text\": \"temperature exceeds 90\u00b0C\",\n  \"response_text\": \"pauses welding\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.622589588165283,
+            "tokens": 0,
+            "prompt_chars": 10688,
+            "raw_text": "{\n  \"query\": \"A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)\",\n  \"explanation\": \"This matches the safety_immediate_response pattern for an immediate stop reaction ('X pauses activity when C'). Per decision rules, it encodes A[] C imply !X.ActivityLocation using the model's PAUSE_TEMP constant, local temperature variable, and Welding location as the active state to avoid; does not reference the Paused location as instructed.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)",
+              "explanation": "This matches the safety_immediate_response pattern for an immediate stop reaction ('X pauses activity when C'). Per decision rules, it encodes A[] C imply !X.ActivityLocation using the model's PAUSE_TEMP constant, local temperature variable, and Welding location as the active state to avoid; does not reference the Paused location as instructed.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)"
+          },
+          "total_time": 17.86642050743103,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "WelderBot resumes welding when temperature drops below 70\u00b0C",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.921371698379517,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"resumes\", \"when\"],\n  \"cues\": [\"when\", \"resumes\", \"below\", \"<\"],\n  \"trigger_text\": \"temperature drops below 70\u00b0C\",\n  \"response_text\": \"resumes welding\",\n  \"confidence\": 80\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.09509563446045,
+            "tokens": 0,
+            "prompt_chars": 8909,
+            "raw_text": "{\n  \"query\": \"(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding\",\n  \"explanation\": \"The NL constraint matches the conditional_response pattern for a time-taking response (resumes welding). Per decision rules and example ex[v2_c1], the waiting state is included on the left of the top-level --> operator to express that being in Paused with the temperature condition must lead to the Welding location.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding",
+              "explanation": "The NL constraint matches the conditional_response pattern for a time-taking response (resumes welding). Per decision rules and example ex[v2_c1], the waiting state is included on the left of the top-level --> operator to express that being in Paused with the temperature condition must lead to the Welding location.",
+              "confidence": 0.8,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding"
+          },
+          "total_time": 22.052253246307373,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "InspectorDrone starts scanning only after WelderBot finishes welding",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 30.628647804260254,
+            "tokens": 2708,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only after\",\n    \"starts\",\n    \"finishes\",\n    \"welding\",\n    \"scanning\"\n  ],\n  \"cues\": [\n    \"only after\",\n    \"starts\",\n    \"finishes\",\n    \"welding\",\n    \"scanning\"\n  ],\n  \"trigger_text\": \"InspectorDrone starts scanning\",\n  \"response_text\": \"WelderBot finishes welding\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 17.989026308059692,
+            "tokens": 3563,
+            "prompt_chars": 10774,
+            "raw_text": "{\n  \"query\": \"A[] InspectorDrone.Scanning imply WelderBot.Done\",\n  \"explanation\": \"The constraint is a precedence/safety requirement: InspectorDrone may be in its scanning activity only when WelderBot has already finished welding. In the model, InspectorDrone.Scanning is the location where scanning is active, and WelderBot.Done is the completed state after welding finishes. Therefore, the invariant A[] InspectorDrone.Scanning imply WelderBot.Done expresses that whenever the drone is scanning, the welder must already be in its done state.\",\n  \"confidence\": 0.98,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] InspectorDrone.Scanning imply WelderBot.Done",
+              "explanation": "The constraint is a precedence/safety requirement: InspectorDrone may be in its scanning activity only when WelderBot has already finished welding. In the model, InspectorDrone.Scanning is the location where scanning is active, and WelderBot.Done is the completed state after welding finishes. Therefore, the invariant A[] InspectorDrone.Scanning imply WelderBot.Done expresses that whenever the drone is scanning, the welder must already be in its done state.",
+              "confidence": 0.98,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] InspectorDrone.Scanning imply WelderBot.Done"
+          },
+          "total_time": 48.65878343582153,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "WelderBot pauses welding when temperature exceeds 90\u00b0C",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 13.67588758468628,
+            "tokens": 2262,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"pauses\", \"welding\", \"temperature\", \"exceeds\", \"90\u00b0C\"],\n  \"cues\": [\"pauses\", \"when\", \"exceeds\", \">\"],\n  \"trigger_text\": \"temperature exceeds 90\u00b0C\",\n  \"response_text\": \"WelderBot pauses welding\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 31.900445222854614,
+            "tokens": 3934,
+            "prompt_chars": 10740,
+            "raw_text": "{\n  \"query\": \"A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)\",\n  \"explanation\": \"The constraint is an immediate safety response: whenever the temperature exceeds the pause threshold, WelderBot must not be actively welding. The model uses PAUSE_TEMP for 90\u00b0C and WelderBot.Welding for the active welding state, so the same-state invariant is expressed as A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding).\",\n  \"confidence\": 0.97,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)",
+              "explanation": "The constraint is an immediate safety response: whenever the temperature exceeds the pause threshold, WelderBot must not be actively welding. The model uses PAUSE_TEMP for 90\u00b0C and WelderBot.Welding for the active welding state, so the same-state invariant is expressed as A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding).",
+              "confidence": 0.97,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (WelderBot.temperature > PAUSE_TEMP imply !WelderBot.Welding)"
+          },
+          "total_time": 45.621193170547485,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "WelderBot resumes welding when temperature drops below 70\u00b0C",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 18.553365230560303,
+            "tokens": 2391,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"resumes\", \"when\", \"temperature\", \"drops\", \"below\", \"70\u00b0C\"],\n  \"cues\": [\"when\", \"resumes\", \"below\", \"<\"],\n  \"trigger_text\": \"temperature drops below 70\u00b0C\",\n  \"response_text\": \"WelderBot resumes welding\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 151.35647130012512,
+            "tokens": 6202,
+            "prompt_chars": 8960,
+            "raw_text": "{\n  \"query\": \"(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding\",\n  \"explanation\": \"The constraint says that when the temperature is below the resume threshold, WelderBot must resume welding. In the model, resuming welding means moving from the Paused location to the Welding location, and the threshold is the named constant RESUME_TEMP. The Paused state is included because resuming only makes sense from that waiting state. The top-level --> operator expresses that the response must eventually follow the condition.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding",
+              "explanation": "The constraint says that when the temperature is below the resume threshold, WelderBot must resume welding. In the model, resuming welding means moving from the Paused location to the Welding location, and the threshold is the named constant RESUME_TEMP. The Paused state is included because resuming only makes sense from that waiting state. The top-level --> operator expresses that the response must eventually follow the condition.",
+              "confidence": 0.92,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(WelderBot.Paused && WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding"
+          },
+          "total_time": 169.95296359062195,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2208 @@
+{
+  "id": "scenario_029",
+  "domain": "construction",
+  "prompt": "Two cranes lift beams, a welder seals them, a drone monitors progress, and two delivery AMRs supply materials. Welding can begin only after both cranes finish lifting. Drone must remain within 50 m radius of cranes. DeliveryAMRs must alternate: while one delivers, the other waits. Eventually, all beams are welded and drone reports completion.",
+  "robots": [
+    "CraneA",
+    "CraneB",
+    "WelderBot",
+    "MonitorDrone",
+    "DeliveryAMR1",
+    "DeliveryAMR2"
+  ],
+  "constraints": [
+    "WelderBot starts only after CraneA and CraneB finish lifting",
+    "MonitorDrone must remain within 50 m radius of both cranes",
+    "DeliveryAMR1 and DeliveryAMR2 alternate deliveries (mutual exclusion)",
+    "Eventually all beams welded and MonitorDrone reports completion"
+  ],
+  "reference_properties": [
+    "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)",
+    "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+    "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+    "A<> (beams_welded == NUM_BEAMS && MonitorDrone.ReportSent)"
+  ],
+  "uppaal_model": "scenario_029.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "WelderBot starts only after CraneA and CraneB finish lifting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0180630683898926,
+            "tokens": 1920,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts after\", \"finishes\"],\n  \"cues\": [\"only after\", \"starts\", \"after\", \"finishes\"],\n  \"trigger_text\": \"CraneA and CraneB finish lifting\",\n  \"response_text\": \"WelderBot starts\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.6374661922454834,
+            "tokens": 3664,
+            "prompt_chars": 12686,
+            "raw_text": "{\n  \"query\": \"A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)\",\n  \"explanation\": \"The constraint specifies that WelderBot starts only after CraneA and CraneB finish lifting. According to the safety_immediate_response pattern, this is a precedence constraint where WelderBot's starting state (Welding) must imply that both CraneA and CraneB are in their completed state (Done). The query ensures that WelderBot can only be in the Welding state if both cranes have finished lifting.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)",
+              "explanation": "The constraint specifies that WelderBot starts only after CraneA and CraneB finish lifting. According to the safety_immediate_response pattern, this is a precedence constraint where WelderBot's starting state (Welding) must imply that both CraneA and CraneB are in their completed state (Done). The query ensures that WelderBot can only be in the Welding state if both cranes have finished lifting.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)"
+          },
+          "total_time": 2.6851861476898193,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "MonitorDrone must remain within 50 m radius of both cranes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0833539962768555,
+            "tokens": 1907,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintains\", \"keeps\", \"while operating\"],\n  \"cues\": [\"must\", \"within\"],\n  \"trigger_text/response_text\": \"MonitorDrone must remain within 50 m radius of both cranes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.7379474639892578,
+            "tokens": 3673,
+            "prompt_chars": 12603,
+            "raw_text": "{\n  \"query\": \"A[] MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)\",\n  \"explanation\": \"The constraint specifies that the MonitorDrone must remain within a 50 m radius of both cranes while operating. In the UPPAAL model, the MonitorDrone is in the 'Monitoring' location when it is operating. The condition that must be maintained is that the distances to both CraneA and CraneB are within the MAX_RADIUS. Therefore, the query checks that whenever the MonitorDrone is in the 'Monitoring' state, the distances to both cranes are within the specified radius.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+              "explanation": "The constraint specifies that the MonitorDrone must remain within a 50 m radius of both cranes while operating. In the UPPAAL model, the MonitorDrone is in the 'Monitoring' location when it is operating. The condition that must be maintained is that the distances to both CraneA and CraneB are within the MAX_RADIUS. Therefore, the query checks that whenever the MonitorDrone is in the 'Monitoring' state, the distances to both cranes are within the specified radius.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)"
+          },
+          "total_time": 2.8613662719726562,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DeliveryAMR1 and DeliveryAMR2 alternate deliveries (mutual exclusion)",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.9918217658996582,
+            "tokens": 1917,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\", \"cannot\", \"must not\", \"prohibited\"],\n  \"cues\": [\"alternate\", \"mutual exclusion\"],\n  \"trigger_text/response_text\": \"DeliveryAMR1 and DeliveryAMR2 must not deliver at the same time\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.2403817176818848,
+            "tokens": 3046,
+            "prompt_chars": 10175,
+            "raw_text": "{\n  \"query\": \"A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)\",\n  \"explanation\": \"The constraint specifies that DeliveryAMR1 and DeliveryAMR2 must alternate deliveries, implying mutual exclusion in their delivering states. The UPPAAL query ensures that both DeliveryAMR1 and DeliveryAMR2 are never in the 'Delivering' location simultaneously, which aligns with the mutual exclusion requirement.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[] not(...)\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+              "explanation": "The constraint specifies that DeliveryAMR1 and DeliveryAMR2 must alternate deliveries, implying mutual exclusion in their delivering states. The UPPAAL query ensures that both DeliveryAMR1 and DeliveryAMR2 are never in the 'Delivering' location simultaneously, which aligns with the mutual exclusion requirement.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[] not(...)"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)"
+          },
+          "total_time": 2.270528793334961,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all beams welded and MonitorDrone reports completion",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0521650314331055,
+            "tokens": 1898,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"must complete\", \"finish\"],\n  \"cues\": [\"eventually\", \"completion\"],\n  \"trigger_text/response_text\": \"all beams welded and MonitorDrone reports completion\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.6331861019134521,
+            "tokens": 2966,
+            "prompt_chars": 9943,
+            "raw_text": "{\n  \"query\": \"A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)\",\n  \"explanation\": \"The query checks that the system will eventually reach a state where all beams are welded by the WelderBot and the MonitorDrone has reported the completion. This matches the constraint that 'Eventually all beams welded and MonitorDrone reports completion'. The 'eventual_completion' pattern is used here to ensure that these states are eventually reached.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+              "explanation": "The query checks that the system will eventually reach a state where all beams are welded by the WelderBot and the MonitorDrone has reported the completion. This matches the constraint that 'Eventually all beams welded and MonitorDrone reports completion'. The 'eventual_completion' pattern is used here to ensure that these states are eventually reached.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)"
+          },
+          "total_time": 2.725764513015747,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "WelderBot starts only after CraneA and CraneB finish lifting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.842909574508667,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"starts only after\",\"only after\",\"starts\",\"finish\"],\"cues\":[\"only after\",\"after\"],\"trigger_text\":\"WelderBot starts\",\"response_text\":\"CraneA and CraneB finish lifting\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.0592541694641113,
+            "tokens": 0,
+            "prompt_chars": 12680,
+            "raw_text": "{\"query\":\"A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)\",\"explanation\":\"\\\"WelderBot starts only after CraneA and CraneB finish lifting\\\" is a precedence constraint: whenever WelderBot is in its working state, both cranes must already have finished. In the model, WelderBot\u2019s working state is location `Welding`, and the cranes\u2019 finished states are their `Done` locations. Using the safety_immediate_response pattern, we express this as a same-state invariant: at all times, if WelderBot is welding, then CraneA and CraneB are both in Done.\",\"confidence\":0.97,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)",
+              "explanation": "\"WelderBot starts only after CraneA and CraneB finish lifting\" is a precedence constraint: whenever WelderBot is in its working state, both cranes must already have finished. In the model, WelderBot\u2019s working state is location `Welding`, and the cranes\u2019 finished states are their `Done` locations. Using the safety_immediate_response pattern, we express this as a same-state invariant: at all times, if WelderBot is welding, then CraneA and CraneB are both in Done.",
+              "confidence": 0.97,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)"
+          },
+          "total_time": 4.941583156585693,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "MonitorDrone must remain within 50 m radius of both cranes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.5720031261444092,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"must remain\",\"within 50 m radius\",\"keeps\",\"maintains\"],\"cues\":[],\"trigger_text\":null,\"response_text\":\"MonitorDrone is always within 50 m radius of both cranes\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.683274745941162,
+            "tokens": 0,
+            "prompt_chars": 12657,
+            "raw_text": "{\"query\":\"A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)\",\"explanation\":\"The constraint states that MonitorDrone must always remain within a 50 m radius of both cranes. In the model, this is represented by the variables dist_to_crane_a and dist_to_crane_b, and the constant MAX_RADIUS = 50. Using the safety_immediate_response pattern, we encode this as an invariant over all states (A[]) requiring that both distances never exceed MAX_RADIUS. This matches the intended meaning that at all times the drone is within 50 m of each crane.\",\"confidence\":0.9,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"&&\",\"<=\"]}",
+            "uppaal_result": {
+              "query": "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+              "explanation": "The constraint states that MonitorDrone must always remain within a 50 m radius of both cranes. In the model, this is represented by the variables dist_to_crane_a and dist_to_crane_b, and the constant MAX_RADIUS = 50. Using the safety_immediate_response pattern, we encode this as an invariant over all states (A[]) requiring that both distances never exceed MAX_RADIUS. This matches the intended meaning that at all times the drone is within 50 m of each crane.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "&&",
+                "<="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)"
+          },
+          "total_time": 5.293040752410889,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DeliveryAMR1 and DeliveryAMR2 alternate deliveries (mutual exclusion)",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.7420728206634521,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"alternate\",\"mutual exclusion\",\"never together\",\"cannot simultaneously\"],\"cues\":[],\"trigger_text\":\"DeliveryAMR1 and DeliveryAMR2\",\"response_text\":\"not delivering at the same time (mutual exclusion)\"}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.9219202995300293,
+            "tokens": 0,
+            "prompt_chars": 10246,
+            "raw_text": "{\"query\":\"A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)\",\"explanation\":\"The constraint says DeliveryAMR1 and DeliveryAMR2 must not deliver at the same time (mutual exclusion). In the model, concurrent delivery corresponds to both processes being in their Delivering locations simultaneously. Using the forbidden_state pattern, we state that it is always the case that they are not both in Delivering: A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering).\",\"confidence\":0.93,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+              "explanation": "The constraint says DeliveryAMR1 and DeliveryAMR2 must not deliver at the same time (mutual exclusion). In the model, concurrent delivery corresponds to both processes being in their Delivering locations simultaneously. Using the forbidden_state pattern, we state that it is always the case that they are not both in Delivering: A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering).",
+              "confidence": 0.93,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)"
+          },
+          "total_time": 4.704510450363159,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all beams welded and MonitorDrone reports completion",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.684206485748291,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"Eventually\",\"reports completion\",\"all beams welded\"],\"cues\":[\"Eventually\"],\"trigger_text\":null,\"response_text\":\"all beams welded and MonitorDrone reports completion\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.3445966243743896,
+            "tokens": 0,
+            "prompt_chars": 9992,
+            "raw_text": "{\"query\":\"A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)\",\"explanation\":\"The constraint says that eventually all beams are welded and the MonitorDrone reports completion. In the model, all beams being welded corresponds to WelderBot reaching its final location AllBeamsWelded, which is entered exactly when all beams are welded and the all_beams_welded broadcast is sent. The MonitorDrone having reported completion corresponds to it being in location ReportSent, reached via the all_beams_welded? transition. Using the eventual-completion liveness pattern, A<> over the conjunction of these two locations asserts that on all paths the system will eventually reach a state where both conditions hold simultaneously.\",\"confidence\":0.9,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+              "explanation": "The constraint says that eventually all beams are welded and the MonitorDrone reports completion. In the model, all beams being welded corresponds to WelderBot reaching its final location AllBeamsWelded, which is entered exactly when all beams are welded and the all_beams_welded broadcast is sent. The MonitorDrone having reported completion corresponds to it being in location ReportSent, reached via the all_beams_welded? transition. Using the eventual-completion liveness pattern, A<> over the conjunction of these two locations asserts that on all paths the system will eventually reach a state where both conditions hold simultaneously.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)"
+          },
+          "total_time": 5.062959671020508,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "WelderBot starts only after CraneA and CraneB finish lifting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0885670185089111,
+            "tokens": 2144,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\", \"finish\"],\n  \"cues\": [\"only after\", \"starts\", \"finish\"],\n  \"trigger_text\": \"CraneA and CraneB finish lifting\",\n  \"response_text\": \"WelderBot starts\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.5109193325042725,
+            "tokens": 4278,
+            "prompt_chars": 12670,
+            "raw_text": "```json\n{\n  \"query\": \"A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)\",\n  \"explanation\": \"This is a precedence constraint: WelderBot starts (enters Welding state) only after both CraneA and CraneB finish lifting (reach Done state). The pattern safety_immediate_response with operator 'imply' inside A[] enforces that whenever WelderBot is in its active working location (Welding), both cranes must simultaneously be in their completed state (Done). The left side is WelderBot's working location, the right side is both cranes' completion states, matching the decision rule for precedence.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)",
+              "explanation": "This is a precedence constraint: WelderBot starts (enters Welding state) only after both CraneA and CraneB finish lifting (reach Done state). The pattern safety_immediate_response with operator 'imply' inside A[] enforces that whenever WelderBot is in its active working location (Welding), both cranes must simultaneously be in their completed state (Done). The left side is WelderBot's working location, the right side is both cranes' completion states, matching the decision rule for precedence.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)"
+          },
+          "total_time": 3.639946460723877,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "MonitorDrone must remain within 50 m radius of both cranes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3559050559997559,
+            "tokens": 2154,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"remains\", \"within\", \"radius\", \"maintains\"],\n  \"cues\": [\"must\", \"maintain\", \"while\"],\n  \"trigger_text\": \"MonitorDrone is operating\",\n  \"response_text\": \"distance to crane1 <= 50m AND distance to crane2 <= 50m\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.715359687805176,
+            "tokens": 4338,
+            "prompt_chars": 12689,
+            "raw_text": "```json\n{\n  \"query\": \"A[] MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)\",\n  \"explanation\": \"The constraint 'MonitorDrone must remain within 50 m radius of both cranes' is a 'maintains while operating' requirement. MonitorDrone operates in its Monitoring location, and while in that state, it must maintain the invariant that both distances to CraneA and CraneB are <= 50m (MAX_RADIUS). The model's MonitorDrone.Monitoring location is where the drone is actively operating, and the distances are tracked by dist_to_crane_a and dist_to_crane_b variables. The query uses A[] (immediate requirement) with imply to enforce that whenever MonitorDrone is in Monitoring state, both distance constraints must hold simultaneously.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+              "explanation": "The constraint 'MonitorDrone must remain within 50 m radius of both cranes' is a 'maintains while operating' requirement. MonitorDrone operates in its Monitoring location, and while in that state, it must maintain the invariant that both distances to CraneA and CraneB are <= 50m (MAX_RADIUS). The model's MonitorDrone.Monitoring location is where the drone is actively operating, and the distances are tracked by dist_to_crane_a and dist_to_crane_b variables. The query uses A[] (immediate requirement) with imply to enforce that whenever MonitorDrone is in Monitoring state, both distance constraints must hold simultaneously.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)"
+          },
+          "total_time": 4.112699747085571,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DeliveryAMR1 and DeliveryAMR2 alternate deliveries (mutual exclusion)",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1684441566467285,
+            "tokens": 2148,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"alternate\", \"mutual exclusion\"],\n  \"cues\": [\"never\"],\n  \"trigger_text\": \"DeliveryAMR1 and DeliveryAMR2 delivering simultaneously\",\n  \"response_text\": \"must not occur\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.4573028087615967,
+            "tokens": 3576,
+            "prompt_chars": 10200,
+            "raw_text": "```json\n{\n  \"query\": \"A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)\",\n  \"explanation\": \"The constraint requires mutual exclusion: DeliveryAMR1 and DeliveryAMR2 must never deliver simultaneously. This is a forbidden state property. The query uses A[] not (...) to assert that it is never the case that both robots are in their Delivering locations at the same time. The model's delivery_turn variable enforces alternation by design, and this query verifies the safety invariant that the two delivery robots are never both actively delivering.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+              "explanation": "The constraint requires mutual exclusion: DeliveryAMR1 and DeliveryAMR2 must never deliver simultaneously. This is a forbidden state property. The query uses A[] not (...) to assert that it is never the case that both robots are in their Delivering locations at the same time. The model's delivery_turn variable enforces alternation by design, and this query verifies the safety invariant that the two delivery robots are never both actively delivering.",
+              "confidence": 0.95,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)"
+          },
+          "total_time": 3.6618518829345703,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all beams welded and MonitorDrone reports completion",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.308701753616333,
+            "tokens": 2141,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"all beams welded\", \"reports completion\", \"must complete\"],\n  \"cues\": [\"eventually\", \"all\", \"completion\"],\n  \"trigger_text\": \"all beams welded\",\n  \"response_text\": \"MonitorDrone reports completion\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.524505853652954,
+            "tokens": 3510,
+            "prompt_chars": 10021,
+            "raw_text": "```json\n{\n  \"query\": \"A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)\",\n  \"explanation\": \"The constraint requires that eventually (1) all beams are welded AND (2) MonitorDrone reports completion. The pattern is eventual_completion with operator A<> (must eventually happen). WelderBot reaches AllBeamsWelded after welding all NUM_BEAMS beams and broadcasting all_beams_welded. MonitorDrone reaches ReportSent by receiving the all_beams_welded signal. The conjunction of both final states captures the complete requirement that both conditions must eventually be satisfied together.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+              "explanation": "The constraint requires that eventually (1) all beams are welded AND (2) MonitorDrone reports completion. The pattern is eventual_completion with operator A<> (must eventually happen). WelderBot reaches AllBeamsWelded after welding all NUM_BEAMS beams and broadcasting all_beams_welded. MonitorDrone reaches ReportSent by receiving the all_beams_welded signal. The conjunction of both final states captures the complete requirement that both conditions must eventually be satisfied together.",
+              "confidence": 0.92,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)"
+          },
+          "total_time": 3.8736793994903564,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "WelderBot starts only after CraneA and CraneB finish lifting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.244420051574707,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"safety_immediate_response\", \"keywords\": [\"only after\", \"starts only after\", \"precedence\", \"start precondition\", \"finish lifting\", \"invariant\"], \"cues\": [\"only after\", \"starts\", \"after\"], \"trigger_text\": \"CraneA.Done && CraneB.Done\", \"response_text\": \"WelderBot.Welding\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.366546154022217,
+            "tokens": 0,
+            "prompt_chars": 12716,
+            "raw_text": "{\"query\":\"A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)\",\"explanation\":\"This encodes the precedence constraint that WelderBot may be in its Welding activity only when both cranes have already completed lifting. It uses a same-state safety invariant: whenever WelderBot.Welding holds, CraneA.Done and CraneB.Done must hold simultaneously.\",\"confidence\":0.97,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)",
+              "explanation": "This encodes the precedence constraint that WelderBot may be in its Welding activity only when both cranes have already completed lifting. It uses a same-state safety invariant: whenever WelderBot.Welding holds, CraneA.Done and CraneB.Done must hold simultaneously.",
+              "confidence": 0.97,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)"
+          },
+          "total_time": 4.6438093185424805,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "MonitorDrone must remain within 50 m radius of both cranes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8635978698730469,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"safety_immediate_response\", \"keywords\": [\"must remain\", \"within\", \"radius\", \"distance\", \"keeps\", \"maintains\", \"invariant\", \"at all times\"], \"cues\": [\"must\", \"remain\", \"within\", \"<=\"], \"trigger_text\": \"MonitorDrone is operating\", \"response_text\": \"distance(MonitorDrone, crane) <= 50 for both cranes (maintained invariant while operating)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.3225696086883545,
+            "tokens": 0,
+            "prompt_chars": 12783,
+            "raw_text": "{\"query\": \"A[] MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)\", \"explanation\": \"The constraint says MonitorDrone keeps a distance of at most 50 m from both cranes while it is operating. The drone's operating location is MonitorDrone.Monitoring, and its distances to the two cranes are tracked by the template-local variables dist_to_crane_a and dist_to_crane_b (accessible as MonitorDrone.dist_to_crane_a / MonitorDrone.dist_to_crane_b). The 50 m bound is the model constant MAX_RADIUS. Following the safety_immediate_response pattern for 'maintains/keeps <condition> while operating', the query asserts that in every reachable state where the drone is in Monitoring, both distances are within MAX_RADIUS.\", \"confidence\": 0.88, \"pattern_used\": \"safety_immediate_response\", \"operator_used\": [\"A[]\", \"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+              "explanation": "The constraint says MonitorDrone keeps a distance of at most 50 m from both cranes while it is operating. The drone's operating location is MonitorDrone.Monitoring, and its distances to the two cranes are tracked by the template-local variables dist_to_crane_a and dist_to_crane_b (accessible as MonitorDrone.dist_to_crane_a / MonitorDrone.dist_to_crane_b). The 50 m bound is the model constant MAX_RADIUS. Following the safety_immediate_response pattern for 'maintains/keeps <condition> while operating', the query asserts that in every reachable state where the drone is in Monitoring, both distances are within MAX_RADIUS.",
+              "confidence": 0.88,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)"
+          },
+          "total_time": 5.228787899017334,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DeliveryAMR1 and DeliveryAMR2 alternate deliveries (mutual exclusion)",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.5525596141815186,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\n    \"mutual exclusion\",\n    \"alternate\",\n    \"never both\",\n    \"not simultaneously\",\n    \"DeliveryAMR1\",\n    \"DeliveryAMR2\"\n  ],\n  \"cues\": [\n    \"never\",\n    \"mutual exclusion\",\n    \"alternate\",\n    \"not\",\n    \"both\"\n  ],\n  \"trigger_text\": \"DeliveryAMR1 and DeliveryAMR2 delivering at the same time\",\n  \"response_text\": \"\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.2701585292816162,
+            "tokens": 0,
+            "prompt_chars": 10304,
+            "raw_text": "{\"query\":\"A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)\",\"explanation\":\"The constraint forbids DeliveryAMR1 and DeliveryAMR2 from delivering at the same time (mutual exclusion / alternation). In the model, each AMR is in its Delivering location while carrying out a delivery, so the forbidden state is both being in Delivering simultaneously. The A[] not (...) template asserts this bad state is never reachable in any execution.\",\"confidence\":0.9,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\"]}",
+            "uppaal_result": {
+              "query": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+              "explanation": "The constraint forbids DeliveryAMR1 and DeliveryAMR2 from delivering at the same time (mutual exclusion / alternation). In the model, each AMR is in its Delivering location while carrying out a delivery, so the forbidden state is both being in Delivering simultaneously. The A[] not (...) template asserts this bad state is never reachable in any execution.",
+              "confidence": 0.9,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)"
+          },
+          "total_time": 2.8636248111724854,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all beams welded and MonitorDrone reports completion",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.617401123046875,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"all beams welded\",\"MonitorDrone\",\"reports completion\",\"final state\"],\"cues\":[\"eventually\",\"reports completion\"],\"trigger_text\":\"all beams welded\",\"response_text\":\"MonitorDrone reports completion\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.4992265701293945,
+            "tokens": 0,
+            "prompt_chars": 10036,
+            "raw_text": "{\n  \"query\": \"A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)\",\n  \"explanation\": \"The constraint requires that eventually all beams are welded and the monitor drone has reported completion. The liveness pattern A<> expresses that along all execution paths, the system eventually reaches a state satisfying the conjunction. WelderBot.AllBeamsWelded and MonitorDrone.ReportSent are the model locations representing the completion of welding and reporting, respectively.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+              "explanation": "The constraint requires that eventually all beams are welded and the monitor drone has reported completion. The liveness pattern A<> expresses that along all execution paths, the system eventually reaches a state satisfying the conjunction. WelderBot.AllBeamsWelded and MonitorDrone.ReportSent are the model locations representing the completion of welding and reporting, respectively.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)"
+          },
+          "total_time": 6.156439781188965,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "WelderBot starts only after CraneA and CraneB finish lifting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8184351921081543,
+            "tokens": 2898,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\", \"finish\", \"precedence\", \"start precondition\", \"WelderBot\", \"CraneA\", \"CraneB\", \"lifting\"],\n  \"cues\": [\"only after\", \"starts\", \"finish\"],\n  \"trigger_text\": \"WelderBot starts (is welding)\",\n  \"response_text\": \"CraneA and CraneB have finished lifting (both in their Done location)\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.8298935890197754,
+            "tokens": 5471,
+            "prompt_chars": 12793,
+            "raw_text": "{\n  \"query\": \"A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)\",\n  \"explanation\": \"This is a precedence constraint, so it restricts WelderBot rather than obliging it. WelderBot performs its activity in the Welding location; WaitingForCranes is its waiting state, so it is not used. Whenever WelderBot is in Welding, both CraneA and CraneB must already be in their Done locations (finished lifting). The model's guard cranes_done == 2 on the WelderBot transition into Welding supports this.\",\n  \"confidence\": 0.93,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)",
+              "explanation": "This is a precedence constraint, so it restricts WelderBot rather than obliging it. WelderBot performs its activity in the Welding location; WaitingForCranes is its waiting state, so it is not used. Whenever WelderBot is in Welding, both CraneA and CraneB must already be in their Done locations (finished lifting). The model's guard cranes_done == 2 on the WelderBot transition into Welding supports this.",
+              "confidence": 0.93,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)"
+          },
+          "total_time": 3.6828622817993164,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "MonitorDrone must remain within 50 m radius of both cranes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.4009268283843994,
+            "tokens": 2861,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"must remain\",\"within 50 m radius\",\"MonitorDrone\",\"both cranes\",\"maintains condition\",\"distance invariant\"],\"cues\":[\"must\",\"remain\",\"within\",\"<\"],\"trigger_text\":\"MonitorDrone is operating\",\"response_text\":\"distance to both cranes is within 50 m\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.7647929191589355,
+            "tokens": 5752,
+            "prompt_chars": 12745,
+            "raw_text": "I read \"MonitorDrone must remain within 50 m radius of both cranes\" as a \"maintains while operating\" constraint. The drone's operating location is Monitoring, and its distance variables are MonitorDrone.dist_to_crane_a and MonitorDrone.dist_to_crane_b.\n\nThe model has a named constant MAX_RADIUS = 50, which I use in place of the literal 50.\n\nThe trigger text \"MonitorDrone is operating\" covers the location Monitoring. ReportSent is a post-completion state, so I did not treat it as operating. The pattern says to list the operating locations on the left of the implication, so only Monitoring appears there.\n\nThe query is:\n\nA[] MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)\n\n```json\n{\n  \"query\": \"A[] MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)\",\n  \"explanation\": \"Safety same-state invariant: while MonitorDrone is operating (location Monitoring), its distances to both CraneA and CraneB must be within the 50 m radius (MAX_RADIUS). The distances are the template-local variables dist_to_crane_a and dist_to_crane_b.\",\n  \"confidence\": 0.88,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+              "explanation": "Safety same-state invariant: while MonitorDrone is operating (location Monitoring), its distances to both CraneA and CraneB must be within the 50 m radius (MAX_RADIUS). The distances are the template-local variables dist_to_crane_a and dist_to_crane_b.",
+              "confidence": 0.88,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)"
+          },
+          "total_time": 5.2026965618133545,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DeliveryAMR1 and DeliveryAMR2 alternate deliveries (mutual exclusion)",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.2426209449768066,
+            "tokens": 3089,
+            "raw_text": "The constraint says two robots alternate deliveries under mutual exclusion, so they can never deliver at the same time. This is best modeled as A[] not (AMR1.Delivering && AMR2.Delivering). That is a forbidden_state, because the dangerous state is both robots delivering together. It could be read as safety_immediate_response, since the exclusion could be written as an implication that one robot delivering requires the other not to be. The \"mutual exclusion\" wording and the 'never A and B together' rule point more directly to forbidden_state.\n\n```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"mutual exclusion\", \"alternate\", \"deliveries\", \"DeliveryAMR1\", \"DeliveryAMR2\", \"never together\"],\n  \"cues\": [\"mutual exclusion\", \"alternate\"],\n  \"trigger_text\": \"DeliveryAMR1 delivering\",\n  \"response_text\": \"DeliveryAMR2 must not be delivering at the same time\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.6642072200775146,
+            "tokens": 4597,
+            "prompt_chars": 10294,
+            "raw_text": "{\n  \"query\": \"A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)\",\n  \"explanation\": \"The constraint asks for mutual exclusion between the two delivery robots, so this is a forbidden_state property. The bad state is both robots being in their Delivering location at once, and the query states this never happens. Both locations exist in the model (DeliveryAMR1.Delivering and DeliveryAMR2.Delivering). I added no extra conjuncts, and the turn-taking mechanism (delivery_turn) is not mentioned in the query.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\", \"not\", \"&&\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+              "explanation": "The constraint asks for mutual exclusion between the two delivery robots, so this is a forbidden_state property. The bad state is both robots being in their Delivering location at once, and the query states this never happens. Both locations exist in the model (DeliveryAMR1.Delivering and DeliveryAMR2.Delivering). I added no extra conjuncts, and the turn-taking mechanism (delivery_turn) is not mentioned in the query.",
+              "confidence": 0.9,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)"
+          },
+          "total_time": 5.945034503936768,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all beams welded and MonitorDrone reports completion",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2238810062408447,
+            "tokens": 2837,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"all beams welded\",\"MonitorDrone\",\"reports completion\",\"liveness\"],\"cues\":[\"eventually\"],\"trigger_text\":\"\",\"response_text\":\"all beams welded and MonitorDrone reports completion\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.0115439891815186,
+            "tokens": 4422,
+            "prompt_chars": 10016,
+            "raw_text": "{\n  \"query\": \"A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)\",\n  \"explanation\": \"The constraint is a liveness property, so A<> is used. 'All beams welded' maps to WelderBot.AllBeamsWelded, which is entered when beams_welded reaches NUM_BEAMS and all_beams_welded is broadcast. 'MonitorDrone reports completion' maps to MonitorDrone.ReportSent, which is entered on receiving that broadcast. Both locations are persistent, so they hold together once reached.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+              "explanation": "The constraint is a liveness property, so A<> is used. 'All beams welded' maps to WelderBot.AllBeamsWelded, which is entered when beams_welded reaches NUM_BEAMS and all_beams_welded is broadcast. 'MonitorDrone reports completion' maps to MonitorDrone.ReportSent, which is entered on receiving that broadcast. Both locations are persistent, so they hold together once reached.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)"
+          },
+          "total_time": 3.275512933731079,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "WelderBot starts only after CraneA and CraneB finish lifting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.667118072509766,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\", \"only after\"],\n  \"cues\": [\"only after\", \"starts after\", \"after\"],\n  \"trigger_text\": \"CraneA and CraneB finish lifting\",\n  \"response_text\": \"WelderBot starts\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.805091381072998,
+            "tokens": 0,
+            "prompt_chars": 12660,
+            "raw_text": "{\n  \"query\": \"A[] (WelderBot.Welding imply (CraneA.Done && CraneB.Done))\",\n  \"explanation\": \"Precedence 'WelderBot starts only after CraneA and CraneB finish lifting' maps to A[] B.Working imply A.Done (and B.Done) using the safety_immediate_response template; WelderBot.Welding is the activity location and Crane*.Done are the completed states.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (WelderBot.Welding imply (CraneA.Done && CraneB.Done))",
+              "explanation": "Precedence 'WelderBot starts only after CraneA and CraneB finish lifting' maps to A[] B.Working imply A.Done (and B.Done) using the safety_immediate_response template; WelderBot.Welding is the activity location and Crane*.Done are the completed states.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (WelderBot.Welding imply (CraneA.Done && CraneB.Done))"
+          },
+          "total_time": 11.519323348999023,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "MonitorDrone must remain within 50 m radius of both cranes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.073779106140137,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"remain\", \"within\", \"radius\", \"must\"],\n  \"cues\": [\"must\", \"within\"],\n  \"trigger_text\": null,\n  \"response_text\": null\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.653305768966675,
+            "tokens": 0,
+            "prompt_chars": 12621,
+            "raw_text": "{\n  \"query\": \"A[] (MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS))\",\n  \"explanation\": \"Matches 'X maintains <condition>' (remain within radius) while operating: A[] (operating location imply condition) using the MonitorDrone.Monitoring location and the model's dist variables + MAX_RADIUS constant.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS))",
+              "explanation": "Matches 'X maintains <condition>' (remain within radius) while operating: A[] (operating location imply condition) using the MonitorDrone.Monitoring location and the model's dist variables + MAX_RADIUS constant.",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS))"
+          },
+          "total_time": 11.767278671264648,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DeliveryAMR1 and DeliveryAMR2 alternate deliveries (mutual exclusion)",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.572737455368042,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"alternate\", \"mutual exclusion\"],\n  \"cues\": [\"never\", \"alternate\"],\n  \"trigger_text\": \"DeliveryAMR1 and DeliveryAMR2 alternate deliveries (mutual exclusion)\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.3954219818115234,
+            "tokens": 0,
+            "prompt_chars": 10217,
+            "raw_text": "{\n  \"query\": \"A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)\",\n  \"explanation\": \"forbidden_state pattern directly encodes mutual exclusion on simultaneous delivery: both processes must never occupy their Delivering locations at once, matching the 'alternate deliveries (mutual exclusion)' constraint\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[] not\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+              "explanation": "forbidden_state pattern directly encodes mutual exclusion on simultaneous delivery: both processes must never occupy their Delivering locations at once, matching the 'alternate deliveries (mutual exclusion)' constraint",
+              "confidence": 0.9,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[] not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)"
+          },
+          "total_time": 8.007566690444946,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all beams welded and MonitorDrone reports completion",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.243893146514893,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"reports completion\", \"must complete\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": null,\n  \"response_text\": \"all beams welded and MonitorDrone reports completion\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.187846422195435,
+            "tokens": 0,
+            "prompt_chars": 9989,
+            "raw_text": "{\n  \"query\": \"A<> MonitorDrone.ReportSent\",\n  \"explanation\": \"The eventual_completion pattern uses A<> to assert the system must reach the MonitorDrone.ReportSent location, which is entered exactly when all_beams_welded is received after beams_welded == NUM_BEAMS.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> MonitorDrone.ReportSent",
+              "explanation": "The eventual_completion pattern uses A<> to assert the system must reach the MonitorDrone.ReportSent location, which is entered exactly when all_beams_welded is received after beams_welded == NUM_BEAMS.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> MonitorDrone.ReportSent"
+          },
+          "total_time": 8.471647262573242,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "WelderBot starts only after CraneA and CraneB finish lifting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.1833295822143555,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"starts only after\"\n  ],\n  \"cues\": [\n    \"starts\",\n    \"only after\",\n    \"and\"\n  ],\n  \"trigger_text\": \"WelderBot starts\",\n  \"response_text\": \"CraneA and CraneB finish lifting\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.035887956619263,
+            "tokens": 0,
+            "prompt_chars": 12638,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (WelderBot.Welding imply cranes_done == 2)\",\n  \"explanation\": \"The constraint states that 'WelderBot starts only after CraneA and CraneB finish lifting'. This is a precedence requirement, which falls under the `safety_immediate_response` pattern. Following the rule 'A[] B.DoingX imply A.Done', where B is the constrained actor (WelderBot) and A are the enabling actors (CraneA and CraneB):\\n- 'B.DoingX' is represented by `WelderBot.Welding`, the location where WelderBot performs its restricted activity.\\n- 'A.Done' (the completion of CraneA and CraneB lifting) is represented by the global variable `cranes_done == 2`, which is incremented when each crane completes its lifting task and is used as a guard for WelderBot's transition to Welding. The query ensures that WelderBot can only be in the Welding state if `cranes_done` is 2, effectively enforcing that it starts only after the cranes are done.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (WelderBot.Welding imply cranes_done == 2)",
+              "explanation": "The constraint states that 'WelderBot starts only after CraneA and CraneB finish lifting'. This is a precedence requirement, which falls under the `safety_immediate_response` pattern. Following the rule 'A[] B.DoingX imply A.Done', where B is the constrained actor (WelderBot) and A are the enabling actors (CraneA and CraneB):\n- 'B.DoingX' is represented by `WelderBot.Welding`, the location where WelderBot performs its restricted activity.\n- 'A.Done' (the completion of CraneA and CraneB lifting) is represented by the global variable `cranes_done == 2`, which is incremented when each crane completes its lifting task and is used as a guard for WelderBot's transition to Welding. The query ensures that WelderBot can only be in the Welding state if `cranes_done` is 2, effectively enforcing that it starts only after the cranes are done.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (WelderBot.Welding imply cranes_done == 2)"
+          },
+          "total_time": 11.266006231307983,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "MonitorDrone must remain within 50 m radius of both cranes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 14.697739839553833,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"must remain within\"\n  ],\n  \"cues\": [\n    \"must\",\n    \"within\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.314146518707275,
+            "tokens": 0,
+            "prompt_chars": 12584,
+            "raw_text": "```json\n{\n  \"query\": \"A[] MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)\",\n  \"explanation\": \"The constraint states that the MonitorDrone 'must remain within' a certain radius of both cranes. This corresponds to the 'X maintains / keeps <condition>' rule of the safety_immediate_response pattern. The operating location of the MonitorDrone is `MonitorDrone.Monitoring`. The condition to be maintained is that its distance to CraneA (`MonitorDrone.dist_to_crane_a`) and its distance to CraneB (`MonitorDrone.dist_to_crane_b`) must both be less than or equal to the defined `MAX_RADIUS` (50m). The `A[]` operator ensures this property holds universally, and `imply` expresses the immediate, same-state requirement.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"&&\", \"<=\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+              "explanation": "The constraint states that the MonitorDrone 'must remain within' a certain radius of both cranes. This corresponds to the 'X maintains / keeps <condition>' rule of the safety_immediate_response pattern. The operating location of the MonitorDrone is `MonitorDrone.Monitoring`. The condition to be maintained is that its distance to CraneA (`MonitorDrone.dist_to_crane_a`) and its distance to CraneB (`MonitorDrone.dist_to_crane_b`) must both be less than or equal to the defined `MAX_RADIUS` (50m). The `A[]` operator ensures this property holds universally, and `imply` expresses the immediate, same-state requirement.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "&&",
+                "<="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)"
+          },
+          "total_time": 24.052831649780273,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DeliveryAMR1 and DeliveryAMR2 alternate deliveries (mutual exclusion)",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.5895912647247314,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\n    \"mutual exclusion\"\n  ],\n  \"cues\": [],\n  \"trigger_text\": \"DeliveryAMR1 and DeliveryAMR2 alternate deliveries (mutual exclusion)\",\n  \"response_text\": null\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.50063419342041,
+            "tokens": 0,
+            "prompt_chars": 10184,
+            "raw_text": "```json\n{\n  \"query\": \"A[] not (DeliveryAMR1.Delivering and DeliveryAMR2.Delivering)\",\n  \"explanation\": \"The constraint states that DeliveryAMR1 and DeliveryAMR2 must 'alternate deliveries', which implies 'mutual exclusion' meaning they should not be delivering at the same time. The 'Delivering' location in each AMR template represents their active delivery state. Therefore, the bad state to be avoided is when both DeliveryAMR1 and DeliveryAMR2 are in their respective 'Delivering' locations simultaneously. The `A[] not (...)` operator is used to assert that this forbidden state never occurs.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\", \"not\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not (DeliveryAMR1.Delivering and DeliveryAMR2.Delivering)",
+              "explanation": "The constraint states that DeliveryAMR1 and DeliveryAMR2 must 'alternate deliveries', which implies 'mutual exclusion' meaning they should not be delivering at the same time. The 'Delivering' location in each AMR template represents their active delivery state. Therefore, the bad state to be avoided is when both DeliveryAMR1 and DeliveryAMR2 are in their respective 'Delivering' locations simultaneously. The `A[] not (...)` operator is used to assert that this forbidden state never occurs.",
+              "confidence": 0.95,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (DeliveryAMR1.Delivering and DeliveryAMR2.Delivering)"
+          },
+          "total_time": 10.129256248474121,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all beams welded and MonitorDrone reports completion",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.830665826797485,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"Eventually\",\n    \"all beams welded\",\n    \"MonitorDrone reports completion\"\n  ],\n  \"cues\": [\n    \"Eventually\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.72318434715271,
+            "tokens": 0,
+            "prompt_chars": 9957,
+            "raw_text": "```json\n{\n  \"query\": \"A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)\",\n  \"explanation\": \"The keyword 'Eventually' directly maps to the 'A<>' (eventual completion) operator, indicating that the system must eventually reach a state where the condition is true. 'all beams welded' is represented by the WelderBot entering its 'AllBeamsWelded' location, which occurs after all beams have been welded (transition id11). 'MonitorDrone reports completion' is represented by the MonitorDrone entering its 'ReportSent' location, which it does upon receiving the 'all_beams_welded' synchronization (transition id15) from the WelderBot.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+              "explanation": "The keyword 'Eventually' directly maps to the 'A<>' (eventual completion) operator, indicating that the system must eventually reach a state where the condition is true. 'all beams welded' is represented by the WelderBot entering its 'AllBeamsWelded' location, which occurs after all beams have been welded (transition id11). 'MonitorDrone reports completion' is represented by the MonitorDrone entering its 'ReportSent' location, which it does upon receiving the 'all_beams_welded' synchronization (transition id15) from the WelderBot.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)"
+          },
+          "total_time": 12.592028379440308,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "WelderBot starts only after CraneA and CraneB finish lifting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.299569606781006,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts only after\",\"after\",\"only when\",\"starts\"],\"cues\":[\"only after\",\"starts\",\"after\",\"finish\",\"finish lifting\",\"when\"],\"trigger_text\":\"WelderBot.Starting\",\"response_text\":\"CraneA.FinishedLifting && CraneB.FinishedLifting\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.637603759765625,
+            "tokens": 0,
+            "prompt_chars": 12756,
+            "raw_text": "{\"query\":\"A[] (WelderBot.Welding imply (CraneA.Done && CraneB.Done))\",\"explanation\":\"The requirement is a precedence/safety constraint: WelderBot must not be in its active welding location unless both cranes have finished lifting. In the model WelderBot's active welding location is WelderBot.Welding, and CraneA.Done and CraneB.Done are the cranes' finished locations. The property states that whenever WelderBot is welding, both CraneA and CraneB must already be in Done.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (WelderBot.Welding imply (CraneA.Done && CraneB.Done))",
+              "explanation": "The requirement is a precedence/safety constraint: WelderBot must not be in its active welding location unless both cranes have finished lifting. In the model WelderBot's active welding location is WelderBot.Welding, and CraneA.Done and CraneB.Done are the cranes' finished locations. The property states that whenever WelderBot is welding, both CraneA and CraneB must already be in Done.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (WelderBot.Welding imply (CraneA.Done && CraneB.Done))"
+          },
+          "total_time": 17.973276376724243,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "MonitorDrone must remain within 50 m radius of both cranes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.534477472305298,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"must remain\",\"within\",\"radius\",\"distance\",\"both\",\"must\"],\"cues\":[\"must\",\"remain\",\"within\",\"radius\",\"both\",\"<=50\",\"distance\"],\"trigger_text\":\"MonitorDrone must remain within 50 m radius of both cranes\",\"response_text\":\"MonitorDrone.distanceTo(Crane1) <= 50 && MonitorDrone.distanceTo(Crane2) <= 50\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.350624799728394,
+            "tokens": 0,
+            "prompt_chars": 12825,
+            "raw_text": "{\"query\":\"A[] (MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS))\",\"explanation\":\"This encodes the safety requirement that whenever the MonitorDrone is in its active monitoring location it must remain within 50 m of both cranes. The MonitorDrone template exposes dist_to_crane_a and dist_to_crane_b and the model defines MAX_RADIUS = 50, so the property enforces the distance bounds at all times while MonitorDrone.Monitoring is active.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"&&\",\"<=\"]}",
+            "uppaal_result": {
+              "query": "A[] (MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS))",
+              "explanation": "This encodes the safety requirement that whenever the MonitorDrone is in its active monitoring location it must remain within 50 m of both cranes. The MonitorDrone template exposes dist_to_crane_a and dist_to_crane_b and the model defines MAX_RADIUS = 50, so the property enforces the distance bounds at all times while MonitorDrone.Monitoring is active.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "&&",
+                "<="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS))"
+          },
+          "total_time": 21.924118280410767,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DeliveryAMR1 and DeliveryAMR2 alternate deliveries (mutual exclusion)",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.594486713409424,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"alternate\",\"mutual exclusion\",\"mutually exclusive\",\"never\",\"not simultaneously\",\"only one\",\"must not\",\"alternation\"],\"cues\":[\"alternate\",\"mutual exclusion\",\"never\",\"not simultaneously\",\"only one\",\"and\"],\"trigger_text\":\"DeliveryAMR1.Delivering && DeliveryAMR2.Delivering\",\"response_text\":\"both delivering must never occur\"}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.019352197647095,
+            "tokens": 0,
+            "prompt_chars": 10401,
+            "raw_text": "{\"query\":\"A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)\",\"explanation\":\"This enforces mutual exclusion: at all times it must not be the case that both DeliveryAMR1 and DeliveryAMR2 are in their Delivering locations simultaneously. The query uses the model locations DeliveryAMR1.Delivering and DeliveryAMR2.Delivering to precisely capture the forbidden state.\",\"confidence\":0.85,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+              "explanation": "This enforces mutual exclusion: at all times it must not be the case that both DeliveryAMR1 and DeliveryAMR2 are in their Delivering locations simultaneously. The query uses the model locations DeliveryAMR1.Delivering and DeliveryAMR2.Delivering to precisely capture the forbidden state.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)"
+          },
+          "total_time": 16.65647268295288,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all beams welded and MonitorDrone reports completion",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.65395450592041,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"completion\",\"welded\",\"reports\",\"all\",\"MonitorDrone\"],\"cues\":[\"eventually\",\"all\",\"and\",\"reports\",\"completion\",\"welded\"],\"trigger_text\":null,\"response_text\":\"AllBeams.Welded && MonitorDrone.CompletionReported\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.029643297195435,
+            "tokens": 0,
+            "prompt_chars": 10055,
+            "raw_text": "{\"query\":\"A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)\",\"explanation\":\"The property requires that eventually all beams are welded and the drone reports completion. In the model WelderBot.AllBeamsWelded is the location reached when beams_welded == NUM_BEAMS (and the all_beams_welded! sync is emitted), and MonitorDrone.ReportSent is the location reached when it receives that all_beams_welded? synchronization. The query therefore asserts that a state where both locations hold will inevitably be reached.\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+              "explanation": "The property requires that eventually all beams are welded and the drone reports completion. In the model WelderBot.AllBeamsWelded is the location reached when beams_welded == NUM_BEAMS (and the all_beams_welded! sync is emitted), and MonitorDrone.ReportSent is the location reached when it receives that all_beams_welded? synchronization. The query therefore asserts that a state where both locations hold will inevitably be reached.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)"
+          },
+          "total_time": 14.72378921508789,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "WelderBot starts only after CraneA and CraneB finish lifting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 16.121997594833374,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts after\",\"finish\",\"lifting\",\"cranes finish lifting\",\"must not start until\"],\"cues\":[\"only after\",\"after\",\"finishing\",\"finish\",\"lifting\",\"starts\",\"start\",\"until\",\"must\"],\"trigger_text\":\"WelderBot starts only after CraneA and CraneB finish lifting\",\"response_text\":\"WelderBot.Start\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 19.122787475585938,
+            "tokens": 0,
+            "prompt_chars": 12818,
+            "raw_text": "{\"query\":\"A[] WelderBot.Welding imply cranes_done == 2\",\"explanation\":\"The constraint states WelderBot starts only after CraneA and CraneB finish lifting. In the model, cranes_done is incremented when each crane finishes lifting, so cranes_done == 2 precisely means both cranes have finished. WelderBot transitions to the Welding location only when cranes_done == 2. The query enforces that whenever WelderBot is welding, cranes_done must be 2, i.e., WelderBot cannot start welding until both cranes have finished lifting.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] WelderBot.Welding imply cranes_done == 2",
+              "explanation": "The constraint states WelderBot starts only after CraneA and CraneB finish lifting. In the model, cranes_done is incremented when each crane finishes lifting, so cranes_done == 2 precisely means both cranes have finished. WelderBot transitions to the Welding location only when cranes_done == 2. The query enforces that whenever WelderBot is welding, cranes_done must be 2, i.e., WelderBot cannot start welding until both cranes have finished lifting.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] WelderBot.Welding imply cranes_done == 2"
+          },
+          "total_time": 35.280452728271484,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "MonitorDrone must remain within 50 m radius of both cranes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.749692678451538,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"safety_immediate_response\", \"keywords\": [\"safety_immediate_response\", \"maintains\", \"keeps\", \"within_radius_of_cranes\"], \"cues\": [\"maintains\", \"keeps\", \"within\", \"radius\", \"of\", \"cranes\"], \"trigger_text\": null, \"response_text\": null}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 20.842448472976685,
+            "tokens": 0,
+            "prompt_chars": 12680,
+            "raw_text": "{\"query\":\"A[] MonitorDrone.Monitoring imply MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS\",\"explanation\":\"The constraint requires MonitorDrone to stay within 50 m of both cranes at all times. In the model, the MonitorDrone\u2019s movement is represented by the Monitoring location, where dist_to_crane_a and dist_to_crane_b are updated, and MAX_RADIUS is the 50 m bound. The query enforces that whenever MonitorDrone is in the Monitoring location, both distances stay within MAX_RADIUS, implementing the 'maintains within 50 m of both cranes' requirement as an invariant during monitoring.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] MonitorDrone.Monitoring imply MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS",
+              "explanation": "The constraint requires MonitorDrone to stay within 50 m of both cranes at all times. In the model, the MonitorDrone\u2019s movement is represented by the Monitoring location, where dist_to_crane_a and dist_to_crane_b are updated, and MAX_RADIUS is the 50 m bound. The query enforces that whenever MonitorDrone is in the Monitoring location, both distances stay within MAX_RADIUS, implementing the 'maintains within 50 m of both cranes' requirement as an invariant during monitoring.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] MonitorDrone.Monitoring imply MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS"
+          },
+          "total_time": 30.631094455718994,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DeliveryAMR1 and DeliveryAMR2 alternate deliveries (mutual exclusion)",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.797089338302612,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"never\",\"cannot\",\"must not\",\"prohibited\",\"alternate\",\"mutual exclusion\",\"deliveries\"],\"cues\":[\"never\",\"cannot\",\"must not\",\"prohibited\",\"alternate\",\"mutual exclusion\",\"deliveries\"],\"trigger_text\":\"DeliveryAMR1 and DeliveryAMR2 alternate deliveries (mutual exclusion)\",\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.25275444984436,
+            "tokens": 0,
+            "prompt_chars": 10346,
+            "raw_text": "{\"query\":\"A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)\",\"explanation\":\"The constraint requires DeliveryAMR1 and DeliveryAMR2 to alternate deliveries, i.e., they must never deliver simultaneously. In the UPPAAL model, a dangerous state is when both templates are in their Delivering locations at the same time. The query forbids that state: A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering). This captures the mutual-exclusion requirement as a safety (forbidden) property.\",\"confidence\":0.85,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+              "explanation": "The constraint requires DeliveryAMR1 and DeliveryAMR2 to alternate deliveries, i.e., they must never deliver simultaneously. In the UPPAAL model, a dangerous state is when both templates are in their Delivering locations at the same time. The query forbids that state: A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering). This captures the mutual-exclusion requirement as a safety (forbidden) property.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)"
+          },
+          "total_time": 17.097491025924683,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all beams welded and MonitorDrone reports completion",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.934912443161011,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"will\",\"must complete\",\"finish\"],\"cues\":[\"eventually\",\"beams\",\"welded\",\"MonitorDrone\",\"reports\",\"completion\",\"must\",\"complete\"],\"trigger_text\":null,\"response_text\":\"Beams welded and MonitorDrone reports completion\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.086772918701172,
+            "tokens": 0,
+            "prompt_chars": 10113,
+            "raw_text": "{\"query\":\"A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)\",\"explanation\":\"The constraint requires that both beams are welded and the MonitorDrone reports completion at some point in the execution. In the model, beams welded corresponds to WelderBot being in the AllBeamsWelded location, and completion reporting corresponds to MonitorDrone being in the ReportSent location. The combined eventual state ensures both conditions hold simultaneously in some reachable global state, capturing the stated requirement.\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+              "explanation": "The constraint requires that both beams are welded and the MonitorDrone reports completion at some point in the execution. In the model, beams welded corresponds to WelderBot being in the AllBeamsWelded location, and completion reporting corresponds to MonitorDrone being in the ReportSent location. The combined eventual state ensures both conditions hold simultaneously in some reachable global state, capturing the stated requirement.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)"
+          },
+          "total_time": 16.06173062324524,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "WelderBot starts only after CraneA and CraneB finish lifting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.089942216873169,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"starts\",\n    \"only after\",\n    \"finish\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 14.42756462097168,
+            "tokens": 0,
+            "prompt_chars": 12610,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (WelderBot.Welding imply (CraneA.Done and CraneB.Done))\",\n  \"explanation\": \"This query specifies a safety property that must hold in all states (`A[]`). It uses implication (`imply`) to express that whenever the `WelderBot` process is in its `Welding` location (the left side of the implication), it must be true that both the `CraneA` and `CraneB` processes are in their respective `Done` locations (the right side). This directly translates the precedence constraint that welding can only happen after both cranes have finished.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (WelderBot.Welding imply (CraneA.Done and CraneB.Done))",
+              "explanation": "This query specifies a safety property that must hold in all states (`A[]`). It uses implication (`imply`) to express that whenever the `WelderBot` process is in its `Welding` location (the left side of the implication), it must be true that both the `CraneA` and `CraneB` processes are in their respective `Done` locations (the right side). This directly translates the precedence constraint that welding can only happen after both cranes have finished.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (WelderBot.Welding imply (CraneA.Done and CraneB.Done))"
+          },
+          "total_time": 24.56000804901123,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "MonitorDrone must remain within 50 m radius of both cranes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 22.077622890472412,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"must\",\n    \"remain within\"\n  ],\n  \"cues\": [\n    \"must\"\n  ],\n  \"trigger_text\": \"MonitorDrone is operating\",\n  \"response_text\": \"within 50 m radius of both cranes\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.770727634429932,
+            "tokens": 0,
+            "prompt_chars": 12648,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (MonitorDrone.Monitoring imply MonitorDrone.dist_to_crane_a <= MAX_RADIUS and MonitorDrone.dist_to_crane_b <= MAX_RADIUS)\",\n  \"explanation\": \"The constraint requires that the MonitorDrone maintains a certain condition (staying within a radius) while it is operating. This is a classic safety property that fits the 'maintains while operating' variant of the `safety_immediate_response` pattern: `A[] (operating_state imply condition)`. The operating state for the drone is its `Monitoring` location. The condition is that its distance to both cranes (`dist_to_crane_a` and `dist_to_crane_b`) must be less than or equal to the specified radius, which is defined in the model as the constant `MAX_RADIUS` (50).\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (MonitorDrone.Monitoring imply MonitorDrone.dist_to_crane_a <= MAX_RADIUS and MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+              "explanation": "The constraint requires that the MonitorDrone maintains a certain condition (staying within a radius) while it is operating. This is a classic safety property that fits the 'maintains while operating' variant of the `safety_immediate_response` pattern: `A[] (operating_state imply condition)`. The operating state for the drone is its `Monitoring` location. The condition is that its distance to both cranes (`dist_to_crane_a` and `dist_to_crane_b`) must be less than or equal to the specified radius, which is defined in the model as the constant `MAX_RADIUS` (50).",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (MonitorDrone.Monitoring imply MonitorDrone.dist_to_crane_a <= MAX_RADIUS and MonitorDrone.dist_to_crane_b <= MAX_RADIUS)"
+          },
+          "total_time": 33.89604997634888,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DeliveryAMR1 and DeliveryAMR2 alternate deliveries (mutual exclusion)",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.5254600048065186,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\n    \"alternate\",\n    \"mutual exclusion\"\n  ],\n  \"cues\": [],\n  \"trigger_text/response_text\": null\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.13027548789978,
+            "tokens": 0,
+            "prompt_chars": 10132,
+            "raw_text": "```json\n{\n  \"query\": \"A[] not (DeliveryAMR1.Delivering and DeliveryAMR2.Delivering)\",\n  \"explanation\": \"The constraint requires that DeliveryAMR1 and DeliveryAMR2 never deliver at the same time (mutual exclusion). This is a safety property that forbids a specific state. The 'forbidden_state' pattern `A[] not (bad_state)` is used. The 'bad state' is when both DeliveryAMR1 is in its 'Delivering' location and DeliveryAMR2 is in its 'Delivering' location simultaneously. The query thus asserts that this combined state is never reachable.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\n    \"A[]\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not (DeliveryAMR1.Delivering and DeliveryAMR2.Delivering)",
+              "explanation": "The constraint requires that DeliveryAMR1 and DeliveryAMR2 never deliver at the same time (mutual exclusion). This is a safety property that forbids a specific state. The 'forbidden_state' pattern `A[] not (bad_state)` is used. The 'bad state' is when both DeliveryAMR1 is in its 'Delivering' location and DeliveryAMR2 is in its 'Delivering' location simultaneously. The query thus asserts that this combined state is never reachable.",
+              "confidence": 0.95,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (DeliveryAMR1.Delivering and DeliveryAMR2.Delivering)"
+          },
+          "total_time": 17.69498872756958,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all beams welded and MonitorDrone reports completion",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.660600185394287,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\",\n    \"completion\"\n  ],\n  \"cues\": [\n    \"eventually\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.644416809082031,
+            "tokens": 0,
+            "prompt_chars": 9916,
+            "raw_text": "```json\n{\n  \"query\": \"A<> (WelderBot.AllBeamsWelded and MonitorDrone.ReportSent)\",\n  \"explanation\": \"The constraint is a liveness property requiring the system to 'eventually' reach a specific state. This maps directly to the UPPAAL `A<>` operator. The target state is a conjunction of two conditions: 'all beams welded', which corresponds to the `WelderBot` process being in its `AllBeamsWelded` location, and 'MonitorDrone reports completion', which corresponds to the `MonitorDrone` process being in its `ReportSent` location.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> (WelderBot.AllBeamsWelded and MonitorDrone.ReportSent)",
+              "explanation": "The constraint is a liveness property requiring the system to 'eventually' reach a specific state. This maps directly to the UPPAAL `A<>` operator. The target state is a conjunction of two conditions: 'all beams welded', which corresponds to the `WelderBot` process being in its `AllBeamsWelded` location, and 'MonitorDrone reports completion', which corresponds to the `MonitorDrone` process being in its `ReportSent` location.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (WelderBot.AllBeamsWelded and MonitorDrone.ReportSent)"
+          },
+          "total_time": 19.352378368377686,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "WelderBot starts only after CraneA and CraneB finish lifting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.694409608840942,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\", \"finish\"],\n  \"cues\": [\"only after\", \"after\", \"starts\", \"finish\"],\n  \"trigger_text\": \"WelderBot starts\",\n  \"response_text\": \"CraneA and CraneB finish lifting\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.879983186721802,
+            "tokens": 0,
+            "prompt_chars": 12679,
+            "raw_text": "{\n  \"query\": \"A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)\",\n  \"explanation\": \"The constraint is a precedence requiring WelderBot to start welding only after both cranes finish lifting. Per the safety_immediate_response pattern, this is encoded as A[] (B's working location imply A's completed locations), using WelderBot.Welding on the left and the Done locations of both cranes on the right.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)",
+              "explanation": "The constraint is a precedence requiring WelderBot to start welding only after both cranes finish lifting. Per the safety_immediate_response pattern, this is encoded as A[] (B's working location imply A's completed locations), using WelderBot.Welding on the left and the Done locations of both cranes on the right.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)"
+          },
+          "total_time": 13.61512017250061,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "MonitorDrone must remain within 50 m radius of both cranes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.386635065078735,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintains\", \"keeps\", \"remain within\"],\n  \"cues\": [\"must\", \"within\"],\n  \"trigger_text\": null,\n  \"response_text\": null\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 20.409251928329468,
+            "tokens": 0,
+            "prompt_chars": 12601,
+            "raw_text": "{\n  \"query\": \"A[] (MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS))\",\n  \"explanation\": \"This uses the safety_immediate_response pattern for a maintains/remain-within constraint. It encodes that the distance condition to both cranes must hold at the same time as the drone's operating location (Monitoring), matching the decision rule A[] (X's operating locations) imply condition without adding extraneous elements.\",\n  \"confidence\": 0.75,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS))",
+              "explanation": "This uses the safety_immediate_response pattern for a maintains/remain-within constraint. It encodes that the distance condition to both cranes must hold at the same time as the drone's operating location (Monitoring), matching the decision rule A[] (X's operating locations) imply condition without adding extraneous elements.",
+              "confidence": 0.75,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS))"
+          },
+          "total_time": 31.835644006729126,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DeliveryAMR1 and DeliveryAMR2 alternate deliveries (mutual exclusion)",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 16.95589017868042,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\", \"must not\", \"prohibited\", \"mutual exclusion\"],\n  \"cues\": [\"and\", \"alternate\", \"mutual exclusion\"]\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.343040466308594,
+            "tokens": 0,
+            "prompt_chars": 10214,
+            "raw_text": "{\n  \"query\": \"A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)\",\n  \"explanation\": \"The constraint requires mutual exclusion (never both delivering simultaneously) as a forbidden_state. This directly matches the template A[] not (bad_state) using the model's Delivering locations for each AMR without adding extra conjuncts.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\", \"not\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+              "explanation": "The constraint requires mutual exclusion (never both delivering simultaneously) as a forbidden_state. This directly matches the template A[] not (bad_state) using the model's Delivering locations for each AMR without adding extra conjuncts.",
+              "confidence": 0.8,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)"
+          },
+          "total_time": 25.340962409973145,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all beams welded and MonitorDrone reports completion",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.12105131149292,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"complete\"],\n  \"cues\": [\"Eventually\"],\n  \"trigger_text\": null,\n  \"response_text\": null\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.676945447921753,
+            "tokens": 0,
+            "prompt_chars": 9966,
+            "raw_text": "{\n  \"query\": \"A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)\",\n  \"explanation\": \"The eventual_completion pattern maps directly to A<> final_state for the liveness requirement that all beams are welded (WelderBot.AllBeamsWelded) and the drone has reported (MonitorDrone.ReportSent). This uses only model locations and the A<> operator without added conjuncts.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+              "explanation": "The eventual_completion pattern maps directly to A<> final_state for the liveness requirement that all beams are welded (WelderBot.AllBeamsWelded) and the drone has reported (MonitorDrone.ReportSent). This uses only model locations and the A<> operator without added conjuncts.",
+              "confidence": 0.8,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)"
+          },
+          "total_time": 16.83631992340088,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "WelderBot starts only after CraneA and CraneB finish lifting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 28.435977458953857,
+            "tokens": 2566,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts\", \"finish lifting\"],\n  \"cues\": [\"only after\", \"starts\", \"finish\", \"and\"],\n  \"trigger_text\": \"CraneA and CraneB finish lifting\",\n  \"response_text\": \"WelderBot starts\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 28.375972032546997,
+            "tokens": 4489,
+            "prompt_chars": 12685,
+            "raw_text": "{\n  \"query\": \"A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)\",\n  \"explanation\": \"The constraint is a precedence/safety requirement: WelderBot may be in its active welding state only when both cranes have already finished lifting. In the model, WelderBot.Welding is the state where it has started, and CraneA.Done and CraneB.Done are the states where the cranes have finished lifting. Therefore, the invariant checks that whenever WelderBot is Welding, both cranes are Done.\",\n  \"confidence\": 0.98,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)",
+              "explanation": "The constraint is a precedence/safety requirement: WelderBot may be in its active welding state only when both cranes have already finished lifting. In the model, WelderBot.Welding is the state where it has started, and CraneA.Done and CraneB.Done are the states where the cranes have finished lifting. Therefore, the invariant checks that whenever WelderBot is Welding, both cranes are Done.",
+              "confidence": 0.98,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)"
+          },
+          "total_time": 56.85588622093201,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "MonitorDrone must remain within 50 m radius of both cranes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 44.803001403808594,
+            "tokens": 2950,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"must\", \"remain\", \"within\", \"radius\", \"distance\"],\n  \"cues\": [\"must\", \"remain\", \"within\", \"<\"],\n  \"response_text\": \"MonitorDrone within 50 m radius of both cranes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 128.78900575637817,
+            "tokens": 6821,
+            "prompt_chars": 12690,
+            "raw_text": "{\n  \"query\": \"A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)\",\n  \"explanation\": \"The constraint requires the MonitorDrone to always be within 50 m of both cranes. In the model, the distances are stored in MonitorDrone.dist_to_crane_a and MonitorDrone.dist_to_crane_b, and the 50 m limit is the global constant MAX_RADIUS. Therefore, the safety invariant asserts that in every reachable state both distance variables are at most MAX_RADIUS.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+              "explanation": "The constraint requires the MonitorDrone to always be within 50 m of both cranes. In the model, the distances are stored in MonitorDrone.dist_to_crane_a and MonitorDrone.dist_to_crane_b, and the 50 m limit is the global constant MAX_RADIUS. Therefore, the safety invariant asserts that in every reachable state both distance variables are at most MAX_RADIUS.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)"
+          },
+          "total_time": 173.6403501033783,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DeliveryAMR1 and DeliveryAMR2 alternate deliveries (mutual exclusion)",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 21.971115589141846,
+            "tokens": 2413,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\n    \"mutual exclusion\",\n    \"alternate\",\n    \"not both\",\n    \"simultaneous\"\n  ],\n  \"cues\": [\n    \"mutual exclusion\",\n    \"alternate\",\n    \"never\",\n    \"not both\"\n  ]\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 31.58010697364807,
+            "tokens": 3979,
+            "prompt_chars": 10212,
+            "raw_text": "{\n  \"query\": \"A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)\",\n  \"explanation\": \"The constraint requires mutual exclusion between the two delivery AMRs, i.e., they must never be delivering at the same time. The query forbids any reachable state in which both DeliveryAMR1 and DeliveryAMR2 are in their Delivering locations.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\n    \"A[]\",\n    \"not\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+              "explanation": "The constraint requires mutual exclusion between the two delivery AMRs, i.e., they must never be delivering at the same time. The query forbids any reachable state in which both DeliveryAMR1 and DeliveryAMR2 are in their Delivering locations.",
+              "confidence": 0.95,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)"
+          },
+          "total_time": 53.59908318519592,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all beams welded and MonitorDrone reports completion",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 14.34431505203247,
+            "tokens": 2232,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"all beams welded\", \"reports completion\"],\n  \"cues\": [\"eventually\", \"reports\", \"completion\"],\n  \"response_text\": \"all beams welded and MonitorDrone reports completion\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 66.452068567276,
+            "tokens": 4465,
+            "prompt_chars": 10017,
+            "raw_text": "{\n  \"query\": \"A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)\",\n  \"explanation\": \"The constraint requires that the system eventually reaches a state where all beams have been welded and the MonitorDrone has reported completion. In the model, WelderBot.AllBeamsWelded represents all beams welded, and MonitorDrone.ReportSent represents the completion report. The A<> operator expresses that this combined final state must eventually be reachable in all executions.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+              "explanation": "The constraint requires that the system eventually reaches a state where all beams have been welded and the MonitorDrone has reported completion. In the model, WelderBot.AllBeamsWelded represents all beams welded, and MonitorDrone.ReportSent represents the completion report. The A<> operator expresses that this combined final state must eventually be reachable in all executions.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)"
+          },
+          "total_time": 80.8424460887909,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

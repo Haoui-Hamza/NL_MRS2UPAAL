@@ -1,0 +1,143 @@
+{
+  "id": "scenario_017",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A<> AgriDrone.Done",
+        "A[] (SoilRover.Sampling imply zones_inspected > SoilRover.zone)",
+        "A[] (comm_lost imply (AgriDrone.Halted or AgriDrone.Done) and (SoilRover.Halted or SoilRover.Done))"
+      ],
+      "timing": 2.7235991954803467,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "A<> AgriDrone.Done",
+        "A[] (SoilRover.Sampling imply AgriDrone.ZoneFinished)",
+        "comm_lost --> (AgriDrone.Halted imply A<> AgriDrone.Halted)",
+        "comm_lost --> (SoilRover.Halted imply A<> SoilRover.Halted)"
+      ],
+      "timing": 1.4133214950561523,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A<> (zones_inspected == NUM_ZONES)",
+        "A[] (SoilRover.Sampling imply SoilRover.zone < zones_inspected)",
+        "A[] (comm_lost imply (AgriDrone.Halted and SoilRover.Halted))"
+      ],
+      "timing": 1.7973017692565918,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "A<> AgriDrone.Done",
+        "A[] (SoilRover.Sampling imply SoilRover.zone < zones_inspected)",
+        "comm_lost --> (AgriDrone.Halted && SoilRover.Halted)"
+      ],
+      "timing": 13.481953144073486,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "A<> AgriDrone.Done",
+        "A[] (SoilRover.Sampling imply AgriDrone.ZoneFinished)",
+        "comm_lost --> (AgriDrone.Halted && SoilRover.Halted)"
+      ],
+      "timing": 57.50282621383667,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "A<> AgriDrone.Done",
+        "A[] (SoilRover.Sampling imply AgriDrone.ZoneFinished)",
+        "A[] (comm_lost imply (AgriDrone.Halted and SoilRover.Halted))"
+      ],
+      "timing": 1.2688145637512207,
+      "tokens": 2621
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "A<> (zones_inspected == NUM_ZONES)",
+        "A[] (SoilRover.Sampling imply (zones_inspected > SoilRover.zone))",
+        "A[] (comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling))"
+      ],
+      "timing": 80.31649041175842,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "A<> AgriDrone.Done",
+        "A[] (SoilRover.Sampling imply SoilRover.zone < zones_inspected)",
+        "comm_lost --> (AgriDrone.Halted && SoilRover.Halted)"
+      ],
+      "timing": 15.598279237747192,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "A<> AgriDrone.Done",
+        "A[] (SoilRover.Sampling imply SoilRover.zone < zones_inspected)",
+        "A[] (comm_lost imply (AgriDrone.Halted && SoilRover.Halted))"
+      ],
+      "timing": 17.488033771514893,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "A<> AgriDrone.Done",
+        "A[] (SoilRover.Sampling imply zones_inspected > 0)",
+        "comm_lost --> AgriDrone.Halted && SoilRover.Halted"
+      ],
+      "timing": 2.4890410900115967,
+      "tokens": 2902
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "A<> (zones_inspected == NUM_ZONES)",
+        "A[] (SoilRover.Sampling imply SoilRover.zone < zones_inspected)",
+        "comm_lost == true --> (AgriDrone.Halted and SoilRover.Halted)"
+      ],
+      "timing": 8.178089141845703,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "A<> AgriDrone.Done",
+        "A[] (SoilRover.Sampling imply SoilRover.zone < zones_inspected)",
+        "A[] (comm_lost imply (not AgriDrone.Surveying and not SoilRover.Sampling))"
+      ],
+      "timing": 31.017063856124878,
+      "tokens": 0
+    }
+  ]
+}

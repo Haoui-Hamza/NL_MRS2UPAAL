@@ -1,0 +1,1047 @@
+{
+  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
+  "evaluation_date": "2026-11-26T09:14:41+00:00",
+  "scenario_id": "scenario_027",
+  "constraints": [
+    "AGV1 and AGV2 wait until CraneBot signals unloading complete",
+    "Forklift starts only after at least one AGV reaches transfer zone",
+    "DroneSupervisor maintains at least 20 m distance from CraneBot",
+    "Eventually all containers reach storage area"
+  ],
+  "gold_properties": [
+    {
+      "index": 0,
+      "text": "A[] (AGV1.Transporting || AGV2.Transporting) imply unloading_complete"
+    },
+    {
+      "index": 1,
+      "text": "A[] Forklift.Transporting imply transfer_reached"
+    },
+    {
+      "index": 2,
+      "text": "A[] drone_crane_distance >= MIN_DRONE_DISTANCE"
+    },
+    {
+      "index": 3,
+      "text": "A<> containers_in_storage == TOTAL_CONTAINERS"
+    }
+  ],
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (AGV1.Transporting imply unloading_complete)",
+          "syntax_status": "valid",
+          "relations": [
+            "weaker",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property covers only AGV1, whereas gold [0] requires both AGV1.Transporting and AGV2.Transporting to imply unloading_complete. Because it omits AGV2, the generated property is weaker than gold [0]."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (AGV2.Transporting imply unloading_complete)",
+          "syntax_status": "valid",
+          "relations": [
+            "weaker",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property only checks AGV2. Gold [0] requires the condition for both AGV1 and AGV2, so the generated property is weaker and only a partial version of it."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (Forklift.Transporting imply transfer_reached)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 3,
+          "text": "A[] (drone_crane_distance >= MIN_DRONE_DISTANCE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 4,
+          "text": "A<> (containers_in_storage == TOTAL_CONTAINERS)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        }
+      ],
+      "gold_covered": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "AGV1.Loaded imply unloading_complete --> AGV1.Transporting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (-->) liveness property, which does not match gold [0]. Gold [0] is an A[] safety invariant requiring unloading_complete whenever either AGV is Transporting, and it also covers AGV2."
+          }
+        },
+        {
+          "index": 1,
+          "text": "AGV2.Loaded imply unloading_complete --> AGV2.Transporting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (liveness) property about AGV2 moving from Loaded to Transporting. Gold [0] is an invariant (A[]) saying that transporting implies unloading is complete, so the operator and the meaning both differ."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (Forklift.Transporting imply transfer_reached)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 3,
+          "text": "A[] (drone_crane_distance >= MIN_DRONE_DISTANCE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 4,
+          "text": "A<> (containers_in_storage == TOTAL_CONTAINERS)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        }
+      ],
+      "gold_covered": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] ((AGV1.Transporting or AGV2.Transporting) imply unloading_complete)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (Forklift.Transporting imply transfer_reached)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (drone_crane_distance &gt;= MIN_DRONE_DISTANCE)",
+          "syntax_status": "syntax",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        },
+        {
+          "index": 3,
+          "text": "A<> (containers_in_storage == TOTAL_CONTAINERS)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] ((AGV1.Transporting imply CraneBot.SignalComplete) && (AGV2.Transporting imply CraneBot.SignalComplete))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property requires CraneBot to be in the committed SignalComplete location whenever an AGV is Transporting. The AGVs only start transporting after CraneBot has moved on to Done, so the property is false, whereas gold [0] only requires the unloading_complete flag to be true."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (Forklift.Transporting imply transfer_reached)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (drone_crane_distance >= MIN_DRONE_DISTANCE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> (containers_in_storage == TOTAL_CONTAINERS)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        }
+      ],
+      "gold_covered": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] ((AGV1.Loaded imply unloading_complete) && (AGV2.Loaded imply unloading_complete))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is about the Loaded locations, not Transporting, and it is actually false: AGV1 is Loaded before unloading_complete is set. Gold [0] constrains the Transporting locations, so the two express different requirements."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (Forklift.Transporting imply AGV1.AtTransferZone || AGV2.AtTransferZone)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 1,
+            "confidence": "high",
+            "reason": "transfer_reached is set exactly when an AGV enters AtTransferZone, and AtTransferZone has no outgoing edges, so transfer_reached is equivalent to (AGV1.AtTransferZone || AGV2.AtTransferZone). Because imply binds more loosely than ||, the generated formula expresses the same invariant as gold [1]."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (drone_crane_distance >= MIN_DRONE_DISTANCE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> (containers_in_storage == TOTAL_CONTAINERS)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        }
+      ],
+      "gold_covered": [
+        2,
+        3
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (AGV1.Transporting imply CraneBot.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "CraneBot.Done does correspond to unloading_complete. However, the generated property only constrains AGV1, whereas gold [0] requires the condition whenever either AGV1 or AGV2 is Transporting, so the generated property is weaker."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (AGV2.Transporting imply CraneBot.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property constrains only AGV2, while gold [0] covers both AGV1 and AGV2, so it is weaker than gold [0]. Even though CraneBot.Done coincides with unloading_complete, the missing AGV1 condition makes it not equivalent."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (Forklift.Transporting imply transfer_reached)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 3,
+          "text": "A[] (drone_crane_distance >= MIN_DRONE_DISTANCE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 4,
+          "text": "A<> (containers_in_storage == TOTAL_CONTAINERS)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        }
+      ],
+      "gold_covered": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] ((AGV1.Transporting || AGV2.Transporting) imply unloading_complete)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (Forklift.Transporting imply transfer_reached)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (drone_crane_distance >= MIN_DRONE_DISTANCE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> (containers_in_storage == TOTAL_CONTAINERS)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] ((AGV1.Transporting || AGV1.AtTransferZone || AGV2.Transporting || AGV2.AtTransferZone) imply unloading_complete)",
+          "syntax_status": "valid",
+          "relations": [
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 0,
+            "confidence": "low",
+            "reason": "The generated property adds AtTransferZone to the antecedent. In this model AtTransferZone is only reachable through Transporting, and unloading_complete is never reset, so it holds exactly when gold [0] holds. It is syntactically stronger, though, which is why confidence is low."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (Forklift.Transporting imply transfer_reached)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (drone_crane_distance >= MIN_DRONE_DISTANCE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> containers_in_storage == TOTAL_CONTAINERS",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        }
+      ],
+      "gold_covered": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (AGV1.Transporting imply unloading_complete)",
+          "syntax_status": "valid",
+          "relations": [
+            "weaker",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property covers only AGV1, whereas gold [0] requires both AGV1.Transporting and AGV2.Transporting to imply unloading_complete. Because it omits AGV2, the generated property is weaker than gold [0]."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (AGV2.Transporting imply unloading_complete)",
+          "syntax_status": "valid",
+          "relations": [
+            "weaker",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property only checks AGV2. Gold [0] requires the condition for both AGV1 and AGV2, so the generated property is weaker and only a partial version of it."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (Forklift.Transporting imply transfer_reached)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 3,
+          "text": "A[] (drone_crane_distance >= MIN_DRONE_DISTANCE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 4,
+          "text": "A<> (containers_in_storage == TOTAL_CONTAINERS)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        }
+      ],
+      "gold_covered": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (AGV1.Transporting imply unloading_complete)",
+          "syntax_status": "valid",
+          "relations": [
+            "weaker",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property covers only AGV1, whereas gold [0] requires both AGV1.Transporting and AGV2.Transporting to imply unloading_complete. Because it omits AGV2, the generated property is weaker than gold [0]."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (AGV2.Transporting imply unloading_complete)",
+          "syntax_status": "valid",
+          "relations": [
+            "weaker",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property only checks AGV2. Gold [0] requires the condition for both AGV1 and AGV2, so the generated property is weaker and only a partial version of it."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (Forklift.Transporting imply transfer_reached)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 3,
+          "text": "A[] (drone_crane_distance >= MIN_DRONE_DISTANCE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 4,
+          "text": "A<> (containers_in_storage == TOTAL_CONTAINERS)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        }
+      ],
+      "gold_covered": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (AGV1.Transporting imply unloading_complete)",
+          "syntax_status": "valid",
+          "relations": [
+            "weaker",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property covers only AGV1, whereas gold [0] requires both AGV1.Transporting and AGV2.Transporting to imply unloading_complete. Because it omits AGV2, the generated property is weaker than gold [0]."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (AGV2.Transporting imply unloading_complete)",
+          "syntax_status": "valid",
+          "relations": [
+            "weaker",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property only checks AGV2. Gold [0] requires the condition for both AGV1 and AGV2, so the generated property is weaker and only a partial version of it."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (Forklift.Transporting imply transfer_reached)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 3,
+          "text": "A[] (drone_crane_distance >= MIN_DRONE_DISTANCE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 4,
+          "text": "A<> (containers_in_storage == TOTAL_CONTAINERS)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        }
+      ],
+      "gold_covered": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] ((AGV1.Transporting or AGV2.Transporting) imply unloading_complete)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (Forklift.Transporting imply transfer_reached)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (drone_crane_distance >= MIN_DRONE_DISTANCE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A<> (containers_in_storage == TOTAL_CONTAINERS)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "scenario_017",
+  "domain": "agriculture",
+  "prompt": "A drone surveys crop zones while a rover collects soil samples. Every zone must be inspected at least once. The rover begins sampling only after the drone finishes the zone. If communication is lost, both must halt.",
+  "robots": ["AgriDrone", "SoilRover"],
+  "constraints": [
+    "Drone inspects all zones eventually",
+    "Rover samples only after drone finishes scanning zone",
+    "AgriDrone and SoilRover halt if communication lost"
+  ],
+  "reference_properties": [
+    "A<> zones_inspected == NUM_ZONES",
+    "A[] SoilRover.Sampling imply SoilRover.zone < zones_inspected",
+    "A[] comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling)"
+  ],
+  "llm_output_properties": [],
+  "metadata": {
+    "annotator": "hamza_haoui",
+    "creation_date": "2025-11-10",
+    "validation_status": "validated"
+  },
+  "uppaal_model": "scenario_017.xml"
+}

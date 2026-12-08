@@ -1,0 +1,514 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: minutes
+const int DISINFECT_PERIOD = 15;
+const int NUM_DELIVERIES = 2;
+const int BUSY_TIME = 2;
+const int ALARM_DURATION = 2;
+const int MAX_ALARMS = 1;
+
+bool elevator_busy = false;
+bool robot_in_elevator = false;
+bool emergency_alarm = false;
+bool comm_lost = false;
+bool deliveries_complete = false;
+
+broadcast chan elevator_free, alarm_on, comm_down, comm_up;
+// urgent broadcast with no receivers: makes an edge fire as soon as its data guard holds
+urgent broadcast chan asap;</declaration>
+	<template>
+		<name>MediRover</name>
+		<declaration>clock x, tray_timer;
+int deliveries_done = 0;
+bool elevator_checked = false;
+bool pending_stored = false;   // pending deliveries kept in local storage
+int mode = 0;   // activity to resume after an alarm</declaration>
+		<location id="id0" x="0" y="-267">
+			<name x="-10" y="-301">Disinfecting</name>
+			<label kind="invariant" x="-10" y="-250">x &lt;= 1</label>
+		</location>
+		<location id="id1" x="134" y="-232">
+			<name x="124" y="-266">Loading</name>
+			<label kind="invariant" x="124" y="-215">x &lt;= 1</label>
+		</location>
+		<location id="id2" x="232" y="-134">
+			<name x="222" y="-168">TravelingToElevator</name>
+			<label kind="invariant" x="222" y="-117">x &lt;= 2</label>
+		</location>
+		<location id="id3" x="267" y="0">
+			<name x="257" y="-34">CheckingElevator</name>
+			<committed/>
+		</location>
+		<location id="id4" x="232" y="134">
+			<name x="222" y="100">WaitingForElevator</name>
+		</location>
+		<location id="id5" x="134" y="232">
+			<name x="124" y="198">InElevator</name>
+			<label kind="invariant" x="124" y="249">x &lt;= 1</label>
+		</location>
+		<location id="id6" x="0" y="267">
+			<name x="-10" y="233">DeliveringToWard</name>
+			<label kind="invariant" x="-10" y="284">x &lt;= 1</label>
+		</location>
+		<location id="id7" x="-134" y="232">
+			<name x="-144" y="198">ReturningToPharmacy</name>
+			<label kind="invariant" x="-144" y="249">x &lt;= 2</label>
+		</location>
+		<location id="id8" x="-232" y="134">
+			<name x="-242" y="100">Stopped</name>
+			<label kind="invariant" x="-242" y="151">x &lt;= 0</label>
+		</location>
+		<location id="id9" x="-267" y="0">
+			<name x="-277" y="-34">MovingToSafeCorridor</name>
+			<label kind="invariant" x="-277" y="17">x &lt;= 1</label>
+		</location>
+		<location id="id10" x="-232" y="-134">
+			<name x="-242" y="-168">InSafeCorridor</name>
+		</location>
+		<location id="id11" x="-134" y="-232">
+			<name x="-144" y="-266">AllDeliveriesDone</name>
+		</location>
+		<init ref="id0"/>
+		<transition id="id12">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="guard" x="73" y="-250">x &gt;= 1</label>
+			<label kind="assignment" x="73" y="-233">tray_timer = 0, x = 0</label>
+		</transition>
+		<transition id="id13">
+			<source ref="id1"/>
+			<target ref="id2"/>
+			<label kind="guard" x="189" y="-183">x &gt;= 1</label>
+			<label kind="assignment" x="189" y="-166">x = 0</label>
+		</transition>
+		<transition id="id14">
+			<source ref="id2"/>
+			<target ref="id3"/>
+			<label kind="guard" x="255" y="-67">x &gt;= 1</label>
+			<label kind="assignment" x="255" y="-50">elevator_checked = true</label>
+		</transition>
+		<transition id="id15">
+			<source ref="id3"/>
+			<target ref="id5"/>
+			<label kind="guard" x="206" y="116">!elevator_busy</label>
+			<label kind="assignment" x="206" y="133">robot_in_elevator = true, x = 0</label>
+		</transition>
+		<transition id="id16">
+			<source ref="id3"/>
+			<target ref="id4"/>
+			<label kind="guard" x="255" y="67">elevator_busy</label>
+		</transition>
+		<transition id="id17">
+			<source ref="id4"/>
+			<target ref="id5"/>
+			<label kind="synchronisation" x="189" y="183">elevator_free?</label>
+			<label kind="assignment" x="189" y="200">robot_in_elevator = true, x = 0</label>
+		</transition>
+		<transition id="id18">
+			<source ref="id5"/>
+			<target ref="id6"/>
+			<label kind="guard" x="73" y="249">x &gt;= 1</label>
+			<label kind="assignment" x="73" y="266">robot_in_elevator = false, elevator_checked = false, x = 0</label>
+		</transition>
+		<transition id="id19">
+			<source ref="id6"/>
+			<target ref="id7"/>
+			<label kind="guard" x="-61" y="249">x &gt;= 1</label>
+			<label kind="assignment" x="-61" y="266">deliveries_done++, x = 0</label>
+		</transition>
+		<transition id="id20">
+			<source ref="id7"/>
+			<target ref="id0"/>
+			<label kind="guard" x="-61" y="-18">x &gt;= 1 &amp;&amp; deliveries_done &lt; NUM_DELIVERIES</label>
+			<label kind="assignment" x="-61" y="-1">x = 0</label>
+		</transition>
+		<transition id="id21">
+			<source ref="id7"/>
+			<target ref="id11"/>
+			<label kind="guard" x="-128" y="0">x &gt;= 1 &amp;&amp; deliveries_done == NUM_DELIVERIES</label>
+			<label kind="assignment" x="-128" y="17">deliveries_complete = true</label>
+		</transition>
+		<transition id="id22">
+			<source ref="id8"/>
+			<target ref="id9"/>
+			<label kind="assignment" x="-244" y="67">x = 0</label>
+		</transition>
+		<transition id="id23">
+			<source ref="id9"/>
+			<target ref="id10"/>
+		</transition>
+		<transition id="id24">
+			<source ref="id0"/>
+			<target ref="id8"/>
+			<label kind="synchronisation" x="-110" y="-67">alarm_on?</label>
+			<label kind="assignment" x="-110" y="-50">mode = 0, x = 0</label>
+		</transition>
+		<transition id="id25">
+			<source ref="id10"/>
+			<target ref="id0"/>
+			<label kind="guard" x="-110" y="-201">!emergency_alarm &amp;&amp; mode == 0</label>
+			<label kind="synchronisation" x="-110" y="-184">asap!</label>
+			<label kind="assignment" x="-110" y="-167">x = 0</label>
+		</transition>
+		<transition id="id26">
+			<source ref="id1"/>
+			<target ref="id8"/>
+			<label kind="synchronisation" x="-43" y="-49">alarm_on?</label>
+			<label kind="assignment" x="-43" y="-32">mode = 1, x = 0</label>
+		</transition>
+		<transition id="id27">
+			<source ref="id10"/>
+			<target ref="id1"/>
+			<label kind="guard" x="-43" y="-183">!emergency_alarm &amp;&amp; mode == 1</label>
+			<label kind="synchronisation" x="-43" y="-166">asap!</label>
+			<label kind="assignment" x="-43" y="-149">x = 0</label>
+		</transition>
+		<transition id="id28">
+			<source ref="id2"/>
+			<target ref="id8"/>
+			<label kind="synchronisation" x="6" y="0">alarm_on?</label>
+			<label kind="assignment" x="6" y="17">mode = 2, x = 0</label>
+		</transition>
+		<transition id="id29">
+			<source ref="id10"/>
+			<target ref="id2"/>
+			<label kind="guard" x="6" y="-134">!emergency_alarm &amp;&amp; mode == 2</label>
+			<label kind="synchronisation" x="6" y="-117">asap!</label>
+			<label kind="assignment" x="6" y="-100">x = 0</label>
+		</transition>
+		<transition id="id30">
+			<source ref="id4"/>
+			<target ref="id8"/>
+			<label kind="synchronisation" x="6" y="134">alarm_on?</label>
+			<label kind="assignment" x="6" y="151">mode = 3, x = 0</label>
+		</transition>
+		<transition id="id31">
+			<source ref="id10"/>
+			<target ref="id3"/>
+			<label kind="guard" x="23" y="-67">!emergency_alarm &amp;&amp; mode == 3</label>
+			<label kind="synchronisation" x="23" y="-50">asap!</label>
+			<label kind="assignment" x="23" y="-33">x = 0</label>
+		</transition>
+		<transition id="id32">
+			<source ref="id5"/>
+			<target ref="id8"/>
+			<label kind="synchronisation" x="-43" y="183">alarm_on?</label>
+			<label kind="assignment" x="-43" y="200">mode = 4, x = 0</label>
+		</transition>
+		<transition id="id33">
+			<source ref="id10"/>
+			<target ref="id5"/>
+			<label kind="guard" x="-43" y="49">!emergency_alarm &amp;&amp; mode == 4</label>
+			<label kind="synchronisation" x="-43" y="66">asap!</label>
+			<label kind="assignment" x="-43" y="83">x = 0</label>
+		</transition>
+		<transition id="id34">
+			<source ref="id6"/>
+			<target ref="id8"/>
+			<label kind="synchronisation" x="-110" y="200">alarm_on?</label>
+			<label kind="assignment" x="-110" y="217">mode = 5, x = 0</label>
+		</transition>
+		<transition id="id35">
+			<source ref="id10"/>
+			<target ref="id6"/>
+			<label kind="guard" x="-110" y="66">!emergency_alarm &amp;&amp; mode == 5</label>
+			<label kind="synchronisation" x="-110" y="83">asap!</label>
+			<label kind="assignment" x="-110" y="100">x = 0</label>
+		</transition>
+		<transition id="id36">
+			<source ref="id7"/>
+			<target ref="id8"/>
+			<label kind="synchronisation" x="-177" y="183">alarm_on?</label>
+			<label kind="assignment" x="-177" y="200">mode = 6, x = 0</label>
+		</transition>
+		<transition id="id37">
+			<source ref="id10"/>
+			<target ref="id7"/>
+			<label kind="guard" x="-177" y="49">!emergency_alarm &amp;&amp; mode == 6</label>
+			<label kind="synchronisation" x="-177" y="66">asap!</label>
+			<label kind="assignment" x="-177" y="83">x = 0</label>
+		</transition>
+		<transition id="id38">
+			<source ref="id0"/>
+			<target ref="id0"/>
+			<label kind="synchronisation" x="3" y="-327">comm_down?</label>
+			<label kind="assignment" x="3" y="-310">pending_stored = true</label>
+			<nail x="-36" y="-315"/>
+			<nail x="3" y="-327"/>
+		</transition>
+		<transition id="id39">
+			<source ref="id0"/>
+			<target ref="id0"/>
+			<label kind="synchronisation" x="51" y="-335">comm_up?</label>
+			<label kind="assignment" x="51" y="-318">pending_stored = false</label>
+			<nail x="-4" y="-352"/>
+			<nail x="51" y="-335"/>
+		</transition>
+		<transition id="id40">
+			<source ref="id1"/>
+			<target ref="id1"/>
+			<label kind="synchronisation" x="167" y="-282">comm_down?</label>
+			<label kind="assignment" x="167" y="-265">pending_stored = true</label>
+			<nail x="126" y="-292"/>
+			<nail x="167" y="-282"/>
+		</transition>
+		<transition id="id41">
+			<source ref="id1"/>
+			<target ref="id1"/>
+			<label kind="synchronisation" x="212" y="-265">comm_up?</label>
+			<label kind="assignment" x="212" y="-248">pending_stored = false</label>
+			<nail x="173" y="-308"/>
+			<nail x="212" y="-265"/>
+		</transition>
+		<transition id="id42">
+			<source ref="id2"/>
+			<target ref="id2"/>
+			<label kind="synchronisation" x="285" y="-161">comm_down?</label>
+			<label kind="assignment" x="285" y="-144">pending_stored = true</label>
+			<nail x="255" y="-189"/>
+			<nail x="285" y="-161"/>
+		</transition>
+		<transition id="id43">
+			<source ref="id2"/>
+			<target ref="id2"/>
+			<label kind="synchronisation" x="316" y="-123">comm_up?</label>
+			<label kind="assignment" x="316" y="-106">pending_stored = false</label>
+			<nail x="303" y="-180"/>
+			<nail x="316" y="-123"/>
+		</transition>
+		<transition id="id44">
+			<source ref="id4"/>
+			<target ref="id4"/>
+			<label kind="synchronisation" x="282" y="167">comm_down?</label>
+			<label kind="assignment" x="282" y="184">pending_stored = true</label>
+			<nail x="292" y="126"/>
+			<nail x="282" y="167"/>
+		</transition>
+		<transition id="id45">
+			<source ref="id4"/>
+			<target ref="id4"/>
+			<label kind="synchronisation" x="265" y="212">comm_up?</label>
+			<label kind="assignment" x="265" y="229">pending_stored = false</label>
+			<nail x="308" y="173"/>
+			<nail x="265" y="212"/>
+		</transition>
+		<transition id="id46">
+			<source ref="id5"/>
+			<target ref="id5"/>
+			<label kind="synchronisation" x="161" y="285">comm_down?</label>
+			<label kind="assignment" x="161" y="302">pending_stored = true</label>
+			<nail x="189" y="255"/>
+			<nail x="161" y="285"/>
+		</transition>
+		<transition id="id47">
+			<source ref="id5"/>
+			<target ref="id5"/>
+			<label kind="synchronisation" x="123" y="316">comm_up?</label>
+			<label kind="assignment" x="123" y="333">pending_stored = false</label>
+			<nail x="180" y="303"/>
+			<nail x="123" y="316"/>
+		</transition>
+		<transition id="id48">
+			<source ref="id6"/>
+			<target ref="id6"/>
+			<label kind="synchronisation" x="-3" y="327">comm_down?</label>
+			<label kind="assignment" x="-3" y="344">pending_stored = true</label>
+			<nail x="36" y="315"/>
+			<nail x="-3" y="327"/>
+		</transition>
+		<transition id="id49">
+			<source ref="id6"/>
+			<target ref="id6"/>
+			<label kind="synchronisation" x="-51" y="335">comm_up?</label>
+			<label kind="assignment" x="-51" y="352">pending_stored = false</label>
+			<nail x="4" y="352"/>
+			<nail x="-51" y="335"/>
+		</transition>
+		<transition id="id50">
+			<source ref="id7"/>
+			<target ref="id7"/>
+			<label kind="synchronisation" x="-167" y="282">comm_down?</label>
+			<label kind="assignment" x="-167" y="299">pending_stored = true</label>
+			<nail x="-126" y="292"/>
+			<nail x="-167" y="282"/>
+		</transition>
+		<transition id="id51">
+			<source ref="id7"/>
+			<target ref="id7"/>
+			<label kind="synchronisation" x="-212" y="265">comm_up?</label>
+			<label kind="assignment" x="-212" y="282">pending_stored = false</label>
+			<nail x="-173" y="308"/>
+			<nail x="-212" y="265"/>
+		</transition>
+		<transition id="id52">
+			<source ref="id8"/>
+			<target ref="id8"/>
+			<label kind="synchronisation" x="-285" y="161">comm_down?</label>
+			<label kind="assignment" x="-285" y="178">pending_stored = true</label>
+			<nail x="-255" y="189"/>
+			<nail x="-285" y="161"/>
+		</transition>
+		<transition id="id53">
+			<source ref="id8"/>
+			<target ref="id8"/>
+			<label kind="synchronisation" x="-316" y="123">comm_up?</label>
+			<label kind="assignment" x="-316" y="140">pending_stored = false</label>
+			<nail x="-303" y="180"/>
+			<nail x="-316" y="123"/>
+		</transition>
+		<transition id="id54">
+			<source ref="id9"/>
+			<target ref="id9"/>
+			<label kind="synchronisation" x="-327" y="-3">comm_down?</label>
+			<label kind="assignment" x="-327" y="14">pending_stored = true</label>
+			<nail x="-315" y="36"/>
+			<nail x="-327" y="-3"/>
+		</transition>
+		<transition id="id55">
+			<source ref="id9"/>
+			<target ref="id9"/>
+			<label kind="synchronisation" x="-335" y="-51">comm_up?</label>
+			<label kind="assignment" x="-335" y="-34">pending_stored = false</label>
+			<nail x="-352" y="4"/>
+			<nail x="-335" y="-51"/>
+		</transition>
+		<transition id="id56">
+			<source ref="id10"/>
+			<target ref="id10"/>
+			<label kind="synchronisation" x="-282" y="-167">comm_down?</label>
+			<label kind="assignment" x="-282" y="-150">pending_stored = true</label>
+			<nail x="-292" y="-126"/>
+			<nail x="-282" y="-167"/>
+		</transition>
+		<transition id="id57">
+			<source ref="id10"/>
+			<target ref="id10"/>
+			<label kind="synchronisation" x="-265" y="-212">comm_up?</label>
+			<label kind="assignment" x="-265" y="-195">pending_stored = false</label>
+			<nail x="-308" y="-173"/>
+			<nail x="-265" y="-212"/>
+		</transition>
+		<transition id="id58">
+			<source ref="id11"/>
+			<target ref="id11"/>
+			<label kind="synchronisation" x="-161" y="-285">comm_down?</label>
+			<label kind="assignment" x="-161" y="-268">pending_stored = true</label>
+			<nail x="-189" y="-255"/>
+			<nail x="-161" y="-285"/>
+		</transition>
+		<transition id="id59">
+			<source ref="id11"/>
+			<target ref="id11"/>
+			<label kind="synchronisation" x="-123" y="-316">comm_up?</label>
+			<label kind="assignment" x="-123" y="-299">pending_stored = false</label>
+			<nail x="-180" y="-303"/>
+			<nail x="-123" y="-316"/>
+		</transition>
+	</template>
+	<template>
+		<name>Elevator</name>
+		<declaration>clock t;</declaration>
+		<location id="id60" x="0" y="-120">
+			<name x="-10" y="-154">Free</name>
+		</location>
+		<location id="id61" x="0" y="120">
+			<name x="-10" y="86">BusyOther</name>
+			<label kind="invariant" x="-10" y="137">t &lt;= BUSY_TIME</label>
+		</location>
+		<init ref="id60"/>
+		<transition id="id62">
+			<source ref="id60"/>
+			<target ref="id61"/>
+			<label kind="guard" x="6" y="0">!robot_in_elevator</label>
+			<label kind="assignment" x="6" y="17">elevator_busy = true, t = 0</label>
+		</transition>
+		<transition id="id63">
+			<source ref="id61"/>
+			<target ref="id60"/>
+			<label kind="guard" x="6" y="0">t &gt;= 1</label>
+			<label kind="synchronisation" x="6" y="17">elevator_free!</label>
+			<label kind="assignment" x="6" y="34">elevator_busy = false</label>
+		</transition>
+	</template>
+	<template>
+		<name>AlarmSystem</name>
+		<declaration>clock t;
+int alarms = 0;</declaration>
+		<location id="id64" x="0" y="-120">
+			<name x="-10" y="-154">Clear</name>
+		</location>
+		<location id="id65" x="0" y="120">
+			<name x="-10" y="86">Alarm</name>
+			<label kind="invariant" x="-10" y="137">t &lt;= ALARM_DURATION</label>
+		</location>
+		<init ref="id64"/>
+		<transition id="id66">
+			<source ref="id64"/>
+			<target ref="id65"/>
+			<label kind="guard" x="6" y="0">t &gt;= 1 &amp;&amp; alarms &lt; MAX_ALARMS &amp;&amp; !deliveries_complete</label>
+			<label kind="synchronisation" x="6" y="17">alarm_on!</label>
+			<label kind="assignment" x="6" y="34">emergency_alarm = true, alarms++, t = 0</label>
+		</transition>
+		<transition id="id67">
+			<source ref="id65"/>
+			<target ref="id64"/>
+			<label kind="guard" x="6" y="0">t &gt;= 1</label>
+			<label kind="assignment" x="6" y="17">emergency_alarm = false</label>
+		</transition>
+	</template>
+	<template>
+		<name>ControlLink</name>
+		<declaration>clock t;</declaration>
+		<location id="id68" x="0" y="-120">
+			<name x="-10" y="-154">Connected</name>
+		</location>
+		<location id="id69" x="0" y="120">
+			<name x="-10" y="86">Lost</name>
+			<label kind="invariant" x="-10" y="137">t &lt;= 5</label>
+		</location>
+		<init ref="id68"/>
+		<transition id="id70">
+			<source ref="id68"/>
+			<target ref="id69"/>
+			<label kind="guard" x="6" y="0">t &gt;= 1</label>
+			<label kind="synchronisation" x="6" y="17">comm_down!</label>
+			<label kind="assignment" x="6" y="34">comm_lost = true, t = 0</label>
+		</transition>
+		<transition id="id71">
+			<source ref="id69"/>
+			<target ref="id68"/>
+			<label kind="guard" x="6" y="0">t &gt;= 1</label>
+			<label kind="synchronisation" x="6" y="17">comm_up!</label>
+			<label kind="assignment" x="6" y="34">comm_lost = false, t = 0</label>
+		</transition>
+	</template>
+	<system>system MediRover, Elevator, AlarmSystem, ControlLink;</system>
+	<queries>
+		<option key="--diagnostic" value="0"/>
+		<query>
+			<formula>A[] MediRover.InElevator imply MediRover.elevator_checked</formula>
+			<comment>MediRover checks elevator availability before entering</comment>
+		</query>
+		<query>
+			<formula>A[] !MediRover.AllDeliveriesDone imply MediRover.tray_timer &lt;= DISINFECT_PERIOD</formula>
+			<comment>MediRover disinfects tray every 15 minutes</comment>
+		</query>
+		<query>
+			<formula>A[] emergency_alarm imply (MediRover.Stopped || MediRover.MovingToSafeCorridor || MediRover.InSafeCorridor)</formula>
+			<comment>MediRover stops  when emergency alarm active</comment>
+		</query>
+		<query>
+			<formula>(MediRover.Stopped &amp;&amp; emergency_alarm) --&gt; MediRover.MovingToSafeCorridor</formula>
+			<comment>MediRover is stopped and emergency alarm is active, MediRover has to move to safe corridor </comment>
+		</query>
+		<query>
+			<formula>A[] comm_lost imply MediRover.pending_stored</formula>
+			<comment>MediRover stores pending deliveries locally if comm lost</comment>
+		</query>
+		<query>
+			<formula>A&lt;&gt; MediRover.AllDeliveriesDone</formula>
+			<comment>Eventually all deliveries completed</comment>
+		</query>
+	</queries>
+</nta>

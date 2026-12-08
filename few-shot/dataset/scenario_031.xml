@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: gas in %, battery in %, time in seconds
+const int GAS_ALARM = 3;
+const int GAS_CLEAR = 1;
+const int LOW_BATTERY = 25;
+const int NUM_ZONES = 3;
+const int MOVE_COST = 40;
+const int INSPECT_TIME = 20;
+const int RECORD_TIME = 3;
+const int MOVE_TIME = 10;
+const int DOCK_TIME = 10;
+const int CHARGE_TIME = 15;
+const int UPLOAD_TIME = 5;
+const int MAX_GAS_EVENTS = 1;
+
+int gas_level = 0;
+bool mission_active = true;
+
+broadcast chan gas_alarm;
+// urgent broadcast with no receivers: makes an edge fire as soon as its data guard holds
+urgent broadcast chan asap;</declaration>
+	<template>
+		<name>MaintenanceRover</name>
+		<declaration>clock x, y;
+int zone = 0;
+int battery = 100;
+bool zone_inspected = false;
+bool anomaly_found = false;
+bool anomaly_pending = false;
+int mode = 0;   // activity to resume after ventilation</declaration>
+		<location id="id0" x="0" y="-201">
+			<name x="-10" y="-235">Inspecting</name>
+			<label kind="invariant" x="-10" y="-184">x &lt;= INSPECT_TIME</label>
+		</location>
+		<location id="id1" x="129" y="-154">
+			<name x="119" y="-188">RecordingAnomaly</name>
+			<label kind="invariant" x="119" y="-137">y &lt;= RECORD_TIME</label>
+		</location>
+		<location id="id2" x="197" y="-35">
+			<name x="187" y="-69">MovingToNextZone</name>
+			<label kind="invariant" x="187" y="-18">x &lt;= MOVE_TIME</label>
+		</location>
+		<location id="id3" x="174" y="100">
+			<name x="164" y="66">ReturningToDock</name>
+			<label kind="invariant" x="164" y="117">x &lt;= DOCK_TIME</label>
+		</location>
+		<location id="id4" x="69" y="188">
+			<name x="59" y="154">Charging</name>
+			<label kind="invariant" x="59" y="205">x &lt;= CHARGE_TIME</label>
+		</location>
+		<location id="id5" x="-69" y="188">
+			<name x="-79" y="154">ReturningToZone</name>
+			<label kind="invariant" x="-79" y="205">x &lt;= DOCK_TIME</label>
+		</location>
+		<location id="id6" x="-174" y="100">
+			<name x="-184" y="66">UploadingReports</name>
+			<label kind="invariant" x="-184" y="117">x &lt;= UPLOAD_TIME</label>
+		</location>
+		<location id="id7" x="-197" y="-35">
+			<name x="-207" y="-69">VentilationMode</name>
+		</location>
+		<location id="id8" x="-129" y="-154">
+			<name x="-139" y="-188">ReportsUploaded</name>
+		</location>
+		<init ref="id0"/>
+		<transition id="id9">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="guard" x="70" y="-178">!anomaly_found &amp;&amp; x &lt;= INSPECT_TIME - RECORD_TIME</label>
+			<label kind="assignment" x="70" y="-161">anomaly_found = true, anomaly_pending = true, y = 0</label>
+		</transition>
+		<transition id="id10">
+			<source ref="id1"/>
+			<target ref="id0"/>
+			<label kind="guard" x="70" y="-178">y &gt;= 1</label>
+			<label kind="assignment" x="70" y="-161">anomaly_pending = false</label>
+		</transition>
+		<transition id="id11">
+			<source ref="id0"/>
+			<target ref="id2"/>
+			<label kind="guard" x="104" y="-118">x &gt;= 10 &amp;&amp; !anomaly_pending &amp;&amp; zone &lt; NUM_ZONES - 1</label>
+			<label kind="assignment" x="104" y="-101">zone_inspected = true, x = 0</label>
+		</transition>
+		<transition id="id12">
+			<source ref="id0"/>
+			<target ref="id6"/>
+			<label kind="guard" x="-81" y="-51">x &gt;= 10 &amp;&amp; !anomaly_pending &amp;&amp; zone == NUM_ZONES - 1</label>
+			<label kind="assignment" x="-81" y="-34">zone_inspected = true, x = 0</label>
+		</transition>
+		<transition id="id13">
+			<source ref="id2"/>
+			<target ref="id0"/>
+			<label kind="guard" x="104" y="-118">x &gt;= 5 &amp;&amp; battery - MOVE_COST &gt;= LOW_BATTERY</label>
+			<label kind="assignment" x="104" y="-101">battery = battery - MOVE_COST, zone++, zone_inspected = false, anomaly_found = false, x = 0</label>
+		</transition>
+		<transition id="id14">
+			<source ref="id2"/>
+			<target ref="id3"/>
+			<label kind="guard" x="191" y="32">x &gt;= 5 &amp;&amp; battery - MOVE_COST &lt; LOW_BATTERY</label>
+			<label kind="assignment" x="191" y="49">battery = battery - MOVE_COST, x = 0</label>
+		</transition>
+		<transition id="id15">
+			<source ref="id3"/>
+			<target ref="id4"/>
+			<label kind="guard" x="127" y="144">x &gt;= 5</label>
+			<label kind="assignment" x="127" y="161">x = 0</label>
+		</transition>
+		<transition id="id16">
+			<source ref="id4"/>
+			<target ref="id5"/>
+			<label kind="guard" x="6" y="188">x &gt;= 10</label>
+			<label kind="assignment" x="6" y="205">battery = 100, x = 0</label>
+		</transition>
+		<transition id="id17">
+			<source ref="id5"/>
+			<target ref="id0"/>
+			<label kind="guard" x="-29" y="-7">x &gt;= 5</label>
+			<label kind="assignment" x="-29" y="10">zone++, zone_inspected = false, anomaly_found = false, x = 0</label>
+		</transition>
+		<transition id="id18">
+			<source ref="id6"/>
+			<target ref="id8"/>
+			<label kind="guard" x="-146" y="-27">x &gt;= 2</label>
+			<label kind="assignment" x="-146" y="-10">mission_active = false</label>
+		</transition>
+		<transition id="id19">
+			<source ref="id0"/>
+			<target ref="id7"/>
+			<label kind="synchronisation" x="-93" y="-118">gas_alarm?</label>
+			<label kind="assignment" x="-93" y="-101">mode = 0, x = 0</label>
+		</transition>
+		<transition id="id20">
+			<source ref="id7"/>
+			<target ref="id0"/>
+			<label kind="guard" x="-93" y="-118">gas_level &lt; GAS_CLEAR &amp;&amp; mode == 0</label>
+			<label kind="synchronisation" x="-93" y="-101">asap!</label>
+			<label kind="assignment" x="-93" y="-84">x = 0</label>
+		</transition>
+		<transition id="id21">
+			<source ref="id1"/>
+			<target ref="id7"/>
+			<label kind="synchronisation" x="-28" y="-95">gas_alarm?</label>
+			<label kind="assignment" x="-28" y="-78">mode = 1, x = 0</label>
+		</transition>
+		<transition id="id22">
+			<source ref="id7"/>
+			<target ref="id1"/>
+			<label kind="guard" x="-28" y="-95">gas_level &lt; GAS_CLEAR &amp;&amp; mode == 1</label>
+			<label kind="synchronisation" x="-28" y="-78">asap!</label>
+			<label kind="assignment" x="-28" y="-61">x = 0, y = 0</label>
+		</transition>
+		<transition id="id23">
+			<source ref="id2"/>
+			<target ref="id7"/>
+			<label kind="synchronisation" x="6" y="-35">gas_alarm?</label>
+			<label kind="assignment" x="6" y="-18">mode = 2, x = 0</label>
+		</transition>
+		<transition id="id24">
+			<source ref="id7"/>
+			<target ref="id2"/>
+			<label kind="guard" x="6" y="-35">gas_level &lt; GAS_CLEAR &amp;&amp; mode == 2</label>
+			<label kind="synchronisation" x="6" y="-18">asap!</label>
+			<label kind="assignment" x="6" y="-1">x = 0</label>
+		</transition>
+		<transition id="id25">
+			<source ref="id3"/>
+			<target ref="id7"/>
+			<label kind="synchronisation" x="-6" y="32">gas_alarm?</label>
+			<label kind="assignment" x="-6" y="49">mode = 3, x = 0</label>
+		</transition>
+		<transition id="id26">
+			<source ref="id7"/>
+			<target ref="id3"/>
+			<label kind="guard" x="-6" y="32">gas_level &lt; GAS_CLEAR &amp;&amp; mode == 3</label>
+			<label kind="synchronisation" x="-6" y="49">asap!</label>
+			<label kind="assignment" x="-6" y="66">x = 0</label>
+		</transition>
+		<transition id="id27">
+			<source ref="id4"/>
+			<target ref="id7"/>
+			<label kind="synchronisation" x="-58" y="76">gas_alarm?</label>
+			<label kind="assignment" x="-58" y="93">mode = 4, x = 0</label>
+		</transition>
+		<transition id="id28">
+			<source ref="id7"/>
+			<target ref="id4"/>
+			<label kind="guard" x="-58" y="76">gas_level &lt; GAS_CLEAR &amp;&amp; mode == 4</label>
+			<label kind="synchronisation" x="-58" y="93">asap!</label>
+			<label kind="assignment" x="-58" y="110">x = 0</label>
+		</transition>
+		<transition id="id29">
+			<source ref="id5"/>
+			<target ref="id7"/>
+			<label kind="synchronisation" x="-127" y="76">gas_alarm?</label>
+			<label kind="assignment" x="-127" y="93">mode = 5, x = 0</label>
+		</transition>
+		<transition id="id30">
+			<source ref="id7"/>
+			<target ref="id5"/>
+			<label kind="guard" x="-127" y="76">gas_level &lt; GAS_CLEAR &amp;&amp; mode == 5</label>
+			<label kind="synchronisation" x="-127" y="93">asap!</label>
+			<label kind="assignment" x="-127" y="110">x = 0</label>
+		</transition>
+		<transition id="id31">
+			<source ref="id6"/>
+			<target ref="id7"/>
+			<label kind="synchronisation" x="-180" y="32">gas_alarm?</label>
+			<label kind="assignment" x="-180" y="49">mode = 6, x = 0</label>
+		</transition>
+		<transition id="id32">
+			<source ref="id7"/>
+			<target ref="id6"/>
+			<label kind="guard" x="-180" y="32">gas_level &lt; GAS_CLEAR &amp;&amp; mode == 6</label>
+			<label kind="synchronisation" x="-180" y="49">asap!</label>
+			<label kind="assignment" x="-180" y="66">x = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>GasSensor</name>
+		<declaration>clock t;
+int events = 0;</declaration>
+		<location id="id33" x="0" y="-120">
+			<name x="-10" y="-154">Normal</name>
+		</location>
+		<location id="id34" x="104" y="60">
+			<name x="94" y="26">High</name>
+			<label kind="invariant" x="94" y="77">t &lt;= 10</label>
+		</location>
+		<location id="id35" x="-104" y="60">
+			<name x="-114" y="26">Decaying</name>
+			<label kind="invariant" x="-114" y="77">t &lt;= 10</label>
+		</location>
+		<init ref="id33"/>
+		<transition id="id36">
+			<source ref="id33"/>
+			<target ref="id34"/>
+			<label kind="select" x="58" y="-30">v : int[4, 6]</label>
+			<label kind="guard" x="58" y="-13">t &gt;= 1 &amp;&amp; events &lt; MAX_GAS_EVENTS &amp;&amp; mission_active</label>
+			<label kind="synchronisation" x="58" y="4">gas_alarm!</label>
+			<label kind="assignment" x="58" y="21">gas_level = v, events++, t = 0</label>
+		</transition>
+		<transition id="id37">
+			<source ref="id34"/>
+			<target ref="id35"/>
+			<label kind="guard" x="6" y="60">t &gt;= 3</label>
+			<label kind="assignment" x="6" y="77">gas_level = 2, t = 0</label>
+		</transition>
+		<transition id="id38">
+			<source ref="id35"/>
+			<target ref="id33"/>
+			<label kind="guard" x="-46" y="-30">t &gt;= 3</label>
+			<label kind="assignment" x="-46" y="-13">gas_level = 0, t = 0</label>
+		</transition>
+	</template>
+	<system>system MaintenanceRover, GasSensor;</system>
+	<queries>
+		<option key="--diagnostic" value="0"/>
+		<query>
+			<formula>A[] MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected</formula>
+			<comment>MaintenanceRover completes zone inspection before moving to the next</comment>
+		</query>
+		<query>
+			<formula>A[] gas_level &gt; GAS_ALARM imply MaintenanceRover.VentilationMode</formula>
+			<comment>MaintenanceRover halts and activates ventilation when gas concentration &gt; 3%</comment>
+		</query>
+		<query>
+			<formula>(MaintenanceRover.VentilationMode &amp;&amp; gas_level &lt; GAS_CLEAR) --&gt; !MaintenanceRover.VentilationMode</formula>
+			<comment>MaintenanceRover resumes when gas concentration &lt; 1%</comment>
+		</query>
+		<query>
+			<formula>A[] MaintenanceRover.battery &lt; LOW_BATTERY imply (MaintenanceRover.ReturningToDock || MaintenanceRover.Charging || MaintenanceRover.VentilationMode)</formula>
+			<comment>MaintenanceRover heads to charging when battery &lt; 25%</comment>
+		</query>
+		<query>
+			<formula>A[] (MaintenanceRover.MovingToNextZone || MaintenanceRover.UploadingReports) imply !MaintenanceRover.anomaly_pending</formula>
+			<comment>MaintenanceRover records every anomaly before proceeding</comment>
+		</query>
+		<query>
+			<formula>A&lt;&gt; MaintenanceRover.ReportsUploaded</formula>
+			<comment>All inspection reports eventually uploaded</comment>
+		</query>
+	</queries>
+</nta>

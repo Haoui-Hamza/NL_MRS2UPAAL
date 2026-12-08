@@ -1,0 +1,751 @@
+{
+  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
+  "evaluation_date": "2026-11-26T09:14:36+00:00",
+  "scenario_id": "scenario_004",
+  "constraints": [
+    "InspectorDrone starts scanning only after WelderBot finishes welding",
+    "WelderBot pauses welding when temperature exceeds 90°C",
+    "WelderBot resumes welding when temperature drops below 70°C"
+  ],
+  "gold_properties": [
+    {
+      "index": 0,
+      "text": "A[] InspectorDrone.Scanning imply WelderBot.Done"
+    },
+    {
+      "index": 1,
+      "text": "A[] WelderBot.temperature > PAUSE_TEMP imply WelderBot.Paused"
+    },
+    {
+      "index": 2,
+      "text": "WelderBot.Paused --> (WelderBot.Welding && WelderBot.temperature < RESUME_TEMP)"
+    }
+  ],
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectorDrone.Scanning imply WelderBot.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (WelderBot.temperature > PAUSE_TEMP imply WelderBot.Paused)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "WelderBot.Paused and WelderBot.temperature < RESUME_TEMP --> WelderBot.Welding",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "weaker"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [2] requires that from Paused the system eventually reaches Welding with temperature below RESUME_TEMP. The generated property moves the temperature condition into the premise (Paused with temp < 70 leads to Welding), which is a different requirement and is vacuous in this model because Paused never has temp < 70."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectorDrone.Scanning imply WelderBot.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (WelderBot.temperature > PAUSE_TEMP imply WelderBot.Paused)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (WelderBot.Paused imply WelderBot.temperature < RESUME_TEMP --> WelderBot.Welding)",
+          "syntax_status": "syntax",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectorDrone.Scanning imply WelderBot.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (WelderBot.Welding imply WelderBot.temperature + 10 <= PAUSE_TEMP)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property says that whenever WelderBot is Welding its temperature is at most 80. Gold [1] instead says a temperature above 90 implies Paused, so the two express different requirements; the generated one is also likely false, since temperature can be 90 while Welding."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (WelderBot.Welding imply WelderBot.temperature < RESUME_TEMP)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a safety invariant claiming the temperature is always below 70 while welding. Gold [2] is a leads-to property (Paused --> Welding with temperature < RESUME_TEMP), and gold [1] relates high temperature to Paused, so neither expresses the same requirement."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectorDrone.Scanning imply WelderBot.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (WelderBot.temperature > PAUSE_TEMP imply WelderBot.Paused)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "WelderBot.temperature < RESUME_TEMP --> WelderBot.Welding",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [2] says that from Paused the system always eventually reaches Welding with temperature < RESUME_TEMP. The generated property instead starts from 'temperature < RESUME_TEMP' and requires reaching Welding, so its premise and conclusion differ from the gold and it is a different requirement."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "WelderBot.Done --> InspectorDrone.Scanning",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated leads-to property says that once WelderBot is Done, InspectorDrone eventually scans, which is a liveness requirement. Gold [0] is a safety invariant: whenever InspectorDrone is Scanning, WelderBot must already be Done. These express different requirements and use different operators."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (WelderBot.Paused imply WelderBot.temperature > PAUSE_TEMP)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is the converse of gold [1]: it says being Paused implies temperature > PAUSE_TEMP, while gold [1] says temperature > PAUSE_TEMP implies Paused. It is also false in the model, because Paused can be reached at temperature 80 after cooling."
+          }
+        },
+        {
+          "index": 2,
+          "text": "WelderBot.temperature < RESUME_TEMP --> WelderBot.Welding",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [2] says that from Paused the system always eventually reaches Welding with temperature < RESUME_TEMP. The generated property instead starts from 'temperature < RESUME_TEMP' and requires reaching Welding, so its premise and conclusion differ from the gold and it is a different requirement."
+          }
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectorDrone.Scanning imply WelderBot.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (WelderBot.Welding imply WelderBot.temperature <= PAUSE_TEMP)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "weaker",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [1] says temperature > PAUSE_TEMP implies Paused. Its contrapositive is that any location other than Paused implies temperature <= PAUSE_TEMP, which covers Idle, Welding and Done. The generated property only constrains Welding, so it is weaker."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (WelderBot.Welding imply WelderBot.temperature < RESUME_TEMP)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a safety invariant claiming the temperature is always below 70 while welding. Gold [2] is a leads-to property (Paused --> Welding with temperature < RESUME_TEMP), and gold [1] relates high temperature to Paused, so neither expresses the same requirement."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectorDrone.Scanning imply WelderBot.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (WelderBot.Welding imply WelderBot.temperature <= PAUSE_TEMP)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "weaker",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [1] says temperature > PAUSE_TEMP implies Paused. Its contrapositive is that any location other than Paused implies temperature <= PAUSE_TEMP, which covers Idle, Welding and Done. The generated property only constrains Welding, so it is weaker."
+          }
+        },
+        {
+          "index": 2,
+          "text": "(WelderBot.Paused && WelderBot.temperature <= RESUME_TEMP) --> WelderBot.Welding",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "weaker"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [2] says that from any Paused state the system eventually reaches Welding with temperature < RESUME_TEMP. The generated property adds the premise temperature <= RESUME_TEMP and drops the temperature condition from the conclusion, so it expresses a different requirement."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectorDrone.Scanning imply WelderBot.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "WelderBot.temperature > PAUSE_TEMP --> WelderBot.Paused",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [1] is an invariant (A[]) requiring that whenever the temperature exceeds 90 the bot is already in Paused. The generated leads-to (-->) only requires that Paused is eventually reached, which is a different temporal operator and a weaker requirement."
+          }
+        },
+        {
+          "index": 2,
+          "text": "WelderBot.temperature < RESUME_TEMP --> WelderBot.Welding",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [2] says that from Paused the system always eventually reaches Welding with temperature < RESUME_TEMP. The generated property instead starts from 'temperature < RESUME_TEMP' and requires reaching Welding, so its premise and conclusion differ from the gold and it is a different requirement."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectorDrone.Scanning imply WelderBot.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (WelderBot.temperature > PAUSE_TEMP imply WelderBot.Paused)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (WelderBot.Paused imply WelderBot.temperature >= RESUME_TEMP)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is an A[] safety invariant saying the temperature stays at or above RESUME_TEMP while Paused. Gold [1] goes the other direction (temperature > PAUSE_TEMP implies Paused), and gold [2] is a leads-to liveness property, so neither matches."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectorDrone.Scanning imply WelderBot.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "WelderBot.temperature > PAUSE_TEMP --> WelderBot.Paused",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [1] is an invariant (A[]) requiring that whenever the temperature exceeds 90 the bot is already in Paused. The generated leads-to (-->) only requires that Paused is eventually reached, which is a different temporal operator and a weaker requirement."
+          }
+        },
+        {
+          "index": 2,
+          "text": "WelderBot.temperature < RESUME_TEMP --> WelderBot.Welding",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [2] says that from Paused the system always eventually reaches Welding with temperature < RESUME_TEMP. The generated property instead starts from 'temperature < RESUME_TEMP' and requires reaching Welding, so its premise and conclusion differ from the gold and it is a different requirement."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectorDrone.Scanning imply WelderBot.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (WelderBot.temperature > PAUSE_TEMP imply WelderBot.Paused)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "(WelderBot.Paused && (WelderBot.temperature - 10 < RESUME_TEMP)) --> WelderBot.Welding",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "weaker"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [2] requires that every Paused state eventually leads to Welding with temperature < RESUME_TEMP. The generated property only covers Paused states where temperature - 10 < RESUME_TEMP (a stronger premise) and drops the temperature condition from the conclusion (a weaker conclusion), so it expresses a different requirement."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectorDrone.Scanning imply WelderBot.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "WelderBot.temperature > PAUSE_TEMP --> WelderBot.Paused",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [1] is an invariant (A[]) requiring that whenever the temperature exceeds 90 the bot is already in Paused. The generated leads-to (-->) only requires that Paused is eventually reached, which is a different temporal operator and a weaker requirement."
+          }
+        },
+        {
+          "index": 2,
+          "text": "(WelderBot.Paused and WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "weaker"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [2] says that from Paused the system eventually reaches Welding with temperature below RESUME_TEMP. The generated property has a different premise (Paused with temperature < RESUME_TEMP) and a weaker conclusion (just Welding), so it expresses a different leads-to requirement."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    }
+  ]
+}

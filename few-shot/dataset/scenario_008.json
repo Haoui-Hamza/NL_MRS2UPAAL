@@ -1,0 +1,20 @@
+{
+  "id": "scenario_008",
+  "domain": "harbor",
+  "prompt": "An unmanned crane unloads containers onto automated trucks. Trucks can move only after the crane signals unloading complete. If wind gusts exceed 40 km/h, unloading must be paused for safety.",
+  "robots": ["CraneBot", "TruckAMR"],
+  "constraints": [
+    "TruckAMR starts moving only after CraneBot finishes unloading",
+    "CraneBot pauses unloading when wind gusts exceed 40 km/h"
+  ],
+  "reference_properties": [
+    "A[] TruckAMR.Moving imply CraneBot.Done",
+    "A[] wind_speed > MAX_WIND imply !CraneBot.Unloading"
+  ],
+  "llm_output_properties": [],
+  "metadata": {
+    "annotator": "hamza_haoui",
+    "creation_date": "2025-11-10"
+  },
+  "uppaal_model": "scenario_008.xml"
+}

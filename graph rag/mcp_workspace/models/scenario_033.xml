@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: °C, seconds
+const int NUM_SECTIONS = 4;
+const int MAX_SECTION_TIME = 120;
+const int MIN_INSPECT_TIME = 60;
+const int MAP_TIME = 20;
+const int MAX_TEMP = 60;
+const int AMBIENT_TEMP = 25;
+const int TRANSIT_TIME = 15;
+const int LAND_TIME = 10;
+const int UPLOAD_TIME = 10;</declaration>
+	<template>
+		<name>InspectDrone</name>
+		<declaration>clock section_time, x;
+int temperature = AMBIENT_TEMP;
+int sections_done = 0;
+bool localization_lost = false;
+bool loc_loss_used = false;</declaration>
+		<location id="id0" x="0" y="-156">
+			<name x="-10" y="-190">Transit</name>
+			<label kind="invariant" x="-10" y="-139">x &lt;= TRANSIT_TIME</label>
+		</location>
+		<location id="id1" x="122" y="-97">
+			<name x="112" y="-131">Inspecting</name>
+			<label kind="invariant" x="112" y="-80">section_time &lt;= MAX_SECTION_TIME</label>
+		</location>
+		<location id="id2" x="152" y="35">
+			<name x="142" y="1">Mapping</name>
+			<label kind="invariant" x="142" y="52">x &lt;= MAP_TIME</label>
+		</location>
+		<location id="id3" x="68" y="141">
+			<name x="58" y="107">ThermalProtection</name>
+			<label kind="invariant" x="58" y="158">x &lt;= 5</label>
+		</location>
+		<location id="id4" x="-68" y="141">
+			<name x="-78" y="107">Landing</name>
+			<label kind="invariant" x="-78" y="158">x &lt;= LAND_TIME</label>
+		</location>
+		<location id="id5" x="-152" y="35">
+			<name x="-162" y="1">LandedAtDock</name>
+			<label kind="invariant" x="-162" y="52">x &lt;= UPLOAD_TIME</label>
+		</location>
+		<location id="id6" x="-122" y="-97">
+			<name x="-132" y="-131">LogsUploaded</name>
+		</location>
+		<init ref="id0" />
+		<transition id="id7">
+			<source ref="id0" />
+			<target ref="id1" />
+			<label kind="select" x="67" y="-127">t : int[5, 7]</label>
+			<label kind="guard" x="67" y="-110">x &gt;= 5 &amp;&amp; t * 10 &lt;= MAX_TEMP</label>
+			<label kind="assignment" x="67" y="-93">temperature = t * 10, section_time = 0, loc_loss_used = false</label>
+		</transition>
+		<transition id="id8">
+			<source ref="id0" />
+			<target ref="id3" />
+			<label kind="select" x="40" y="-8">t : int[5, 7]</label>
+			<label kind="guard" x="40" y="9">x &gt;= 5 &amp;&amp; t * 10 &gt; MAX_TEMP</label>
+			<label kind="assignment" x="40" y="26">temperature = t * 10, x = 0</label>
+		</transition>
+		<transition id="id9">
+			<source ref="id3" />
+			<target ref="id0" />
+			<label kind="guard" x="40" y="-8">x &gt;= 1 &amp;&amp; sections_done + 1 &lt; NUM_SECTIONS</label>
+			<label kind="assignment" x="40" y="9">sections_done++, temperature = AMBIENT_TEMP, x = 0</label>
+		</transition>
+		<transition id="id10">
+			<source ref="id3" />
+			<target ref="id4" />
+			<label kind="guard" x="6" y="141">x &gt;= 1 &amp;&amp; sections_done + 1 == NUM_SECTIONS</label>
+			<label kind="assignment" x="6" y="158">sections_done++, temperature = AMBIENT_TEMP, x = 0</label>
+		</transition>
+		<transition id="id11">
+			<source ref="id1" />
+			<target ref="id2" />
+			<label kind="guard" x="143" y="-31">section_time &lt;= MAX_SECTION_TIME - MAP_TIME &amp;&amp; !loc_loss_used</label>
+			<label kind="assignment" x="143" y="-14">localization_lost = true, loc_loss_used = true, x = 0</label>
+		</transition>
+		<transition id="id12">
+			<source ref="id2" />
+			<target ref="id1" />
+			<label kind="guard" x="143" y="-31">x &gt;= 5</label>
+			<label kind="assignment" x="143" y="-14">localization_lost = false</label>
+		</transition>
+		<transition id="id13">
+			<source ref="id1" />
+			<target ref="id0" />
+			<label kind="guard" x="67" y="-127">section_time &gt;= MIN_INSPECT_TIME &amp;&amp; sections_done + 1 &lt; NUM_SECTIONS</label>
+			<label kind="assignment" x="67" y="-110">sections_done++, temperature = AMBIENT_TEMP, x = 0</label>
+		</transition>
+		<transition id="id14">
+			<source ref="id1" />
+			<target ref="id4" />
+			<label kind="guard" x="33" y="22">section_time &gt;= MIN_INSPECT_TIME &amp;&amp; sections_done + 1 == NUM_SECTIONS</label>
+			<label kind="assignment" x="33" y="39">sections_done++, temperature = AMBIENT_TEMP, x = 0</label>
+		</transition>
+		<transition id="id15">
+			<source ref="id4" />
+			<target ref="id5" />
+			<label kind="guard" x="-104" y="88">x &gt;= 3</label>
+			<label kind="assignment" x="-104" y="105">x = 0</label>
+		</transition>
+		<transition id="id16">
+			<source ref="id5" />
+			<target ref="id6" />
+			<label kind="guard" x="-131" y="-31">x &gt;= 2</label>
+		</transition>
+	</template>
+	<system>system InspectDrone;</system>
+	</nta>

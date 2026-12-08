@@ -1,0 +1,778 @@
+{
+  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
+  "evaluation_date": "2026-11-26T09:14:38+00:00",
+  "scenario_id": "scenario_014",
+  "constraints": [
+    "RepairBot starts after InspectionDrone finishes inspection",
+    "InspectionDrone stop when vibration exceeds 5 g",
+    "RepairBot stop when vibration exceeds 5 g"
+  ],
+  "gold_properties": [
+    {
+      "index": 0,
+      "text": "A[] RepairBot.Repairing imply InspectionDrone.Done"
+    },
+    {
+      "index": 1,
+      "text": "A[] vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting"
+    },
+    {
+      "index": 2,
+      "text": "A[] vibration > MAX_VIBRATION imply !RepairBot.Repairing"
+    }
+  ],
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (RepairBot.Repairing imply InspectionDrone.Done or InspectionDrone.Stopped)",
+          "syntax_status": "valid",
+          "relations": [
+            "weaker",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property also accepts InspectionDrone.Stopped while RepairBot is repairing, so it is weaker than gold [0], which requires InspectionDrone.Done. Even if the two have the same truth value in this model (the drone may never reach Stopped while the bot repairs), they state different requirements."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (vibration > MAX_VIBRATION imply (not InspectionDrone.Inspecting or InspectionDrone.Stopped))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (vibration > MAX_VIBRATION imply (not RepairBot.Repairing or RepairBot.Stopped))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        1,
+        2
+      ]
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "InspectionDrone.Inspecting --> InspectionDrone.Done",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to liveness property, saying inspection eventually finishes. None of the gold properties expresses this; they are all A[] safety invariants about start ordering and stopping under high vibration."
+          }
+        },
+        {
+          "index": 1,
+          "text": "RepairBot.WaitingForInspection --> RepairBot.Repairing",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to liveness claim: every time RepairBot waits for inspection, it eventually starts repairing. Gold [0] is a safety invariant saying repairing implies the drone is Done, so the operator and meaning differ."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (InspectionDrone.Stopped imply vibration > MAX_VIBRATION)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property says that being Stopped implies high vibration, which is the converse direction of gold [1] (high vibration implies not Inspecting). It expresses a different requirement, and it is in fact false because vibration can drop while the drone is still Stopped."
+          }
+        },
+        {
+          "index": 3,
+          "text": "A[] (RepairBot.Stopped imply vibration > MAX_VIBRATION)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property states that RepairBot.Stopped implies high vibration. That is the converse direction of gold [2], which says high vibration implies RepairBot is not Repairing, so it expresses a different requirement."
+          }
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (RepairBot.Repairing imply InspectionDrone.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (InspectionDrone.Stopped imply vibration &gt; MAX_VIBRATION)",
+          "syntax_status": "syntax",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (RepairBot.Stopped imply vibration &gt; MAX_VIBRATION)",
+          "syntax_status": "syntax",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (RepairBot.Repairing imply InspectionDrone.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "vibration > MAX_VIBRATION --> InspectionDrone.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (-->), a liveness claim that high vibration is eventually followed by the drone being Stopped. Gold [1] is a safety invariant (A[]) saying the drone is never Inspecting while vibration is high, so the operator and the meaning differ."
+          }
+        },
+        {
+          "index": 2,
+          "text": "vibration > MAX_VIBRATION --> RepairBot.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator, a liveness claim that RepairBot eventually reaches Stopped, which is false if RepairBot is in WaitingForInspection or Done. Gold [2] is an invariant stating that RepairBot is not Repairing while vibration is high."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (Repairing imply InspectionDrone.Done)",
+          "syntax_status": "grounding",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        },
+        {
+          "index": 1,
+          "text": "vibration > MAX_VIBRATION --> InspectionDrone.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (-->), a liveness claim that high vibration is eventually followed by the drone being Stopped. Gold [1] is a safety invariant (A[]) saying the drone is never Inspecting while vibration is high, so the operator and the meaning differ."
+          }
+        },
+        {
+          "index": 2,
+          "text": "vibration > MAX_VIBRATION --> RepairBot.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator, a liveness claim that RepairBot eventually reaches Stopped, which is false if RepairBot is in WaitingForInspection or Done. Gold [2] is an invariant stating that RepairBot is not Repairing while vibration is high."
+          }
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "RepairBot.WaitingForInspection --> InspectionDrone.Done",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (liveness) claim that waiting eventually leads to the drone being Done. Gold [0] is a safety invariant (A[]) that Repairing implies InspectionDrone.Done, which is a different operator and a different requirement."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (InspectionDrone.Stopped imply vibration >= MAX_VIBRATION)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property claims that whenever the drone is Stopped, vibration is at least the maximum. That is a different implication from gold [1], which says high vibration implies the drone is not Inspecting. It also uses >= rather than >, and it matches no other gold property."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (RepairBot.Stopped imply vibration >= MAX_VIBRATION)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property states that RepairBot.Stopped implies vibration >= MAX_VIBRATION, which is a different requirement from gold [2] (high vibration implies RepairBot is not Repairing). It does not correspond to any of the gold properties."
+          }
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (RepairBot.Repairing imply InspectionDrone.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (vibration > MAX_VIBRATION imply InspectionDrone.Stopped)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property requires the drone to be in Stopped whenever vibration is high, while gold [1] only requires it not to be Inspecting. The drone can be in Done during high vibration, which gold allows but the generated property does not, so the generated property is strictly stronger."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (vibration > MAX_VIBRATION imply RepairBot.Stopped)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "stronger"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [2] only requires that RepairBot is not in Repairing when vibration is high. The generated property requires RepairBot to be in Stopped, which is stronger: it fails whenever RepairBot is in WaitingForInspection or Done during high vibration."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (RepairBot.Repairing imply InspectionDrone.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "vibration > MAX_VIBRATION --> InspectionDrone.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (-->), a liveness claim that high vibration is eventually followed by the drone being Stopped. Gold [1] is a safety invariant (A[]) saying the drone is never Inspecting while vibration is high, so the operator and the meaning differ."
+          }
+        },
+        {
+          "index": 2,
+          "text": "vibration > MAX_VIBRATION --> RepairBot.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator, a liveness claim that RepairBot eventually reaches Stopped, which is false if RepairBot is in WaitingForInspection or Done. Gold [2] is an invariant stating that RepairBot is not Repairing while vibration is high."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (RepairBot.Repairing imply InspectionDrone.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (vibration > MAX_VIBRATION imply InspectionDrone.Stopped)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property requires the drone to be in Stopped whenever vibration is high, while gold [1] only requires it not to be Inspecting. The drone can be in Done during high vibration, which gold allows but the generated property does not, so the generated property is strictly stronger."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (vibration > MAX_VIBRATION imply RepairBot.Stopped)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "stronger"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [2] only requires that RepairBot is not in Repairing when vibration is high. The generated property requires RepairBot to be in Stopped, which is stronger: it fails whenever RepairBot is in WaitingForInspection or Done during high vibration."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (RepairBot.Repairing imply InspectionDrone.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "InspectionDrone.Inspecting --> InspectionDrone.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to liveness claim that Inspecting is eventually followed by Stopped. None of the gold properties says this; gold [1] is a safety invariant that the drone is not Inspecting while vibration exceeds the limit."
+          }
+        },
+        {
+          "index": 2,
+          "text": "RepairBot.Repairing --> RepairBot.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to liveness claim that repairing eventually leads to the Stopped location. None of the gold properties is a leads-to property; they are all A[] safety implications about vibration or inspection completion."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (RepairBot.Repairing imply InspectionDrone.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "vibration > MAX_VIBRATION --> InspectionDrone.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (-->), a liveness claim that high vibration is eventually followed by the drone being Stopped. Gold [1] is a safety invariant (A[]) saying the drone is never Inspecting while vibration is high, so the operator and the meaning differ."
+          }
+        },
+        {
+          "index": 2,
+          "text": "vibration > MAX_VIBRATION --> RepairBot.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator, a liveness claim that RepairBot eventually reaches Stopped, which is false if RepairBot is in WaitingForInspection or Done. Gold [2] is an invariant stating that RepairBot is not Repairing while vibration is high."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (RepairBot.Repairing imply InspectionDrone.Done)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "(vibration > MAX_VIBRATION) --> InspectionDrone.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (liveness) statement that high vibration eventually brings the drone to Stopped. Gold [1] is an invariant (A[]) that the drone is never Inspecting while vibration is high. The operators and the state conditions both differ (Stopped vs not Inspecting, which also allows Done)."
+          }
+        },
+        {
+          "index": 2,
+          "text": "(vibration > MAX_VIBRATION) --> RepairBot.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator: high vibration must eventually be followed by RepairBot.Stopped. Gold [2] is an invariant (A[]) saying RepairBot is never Repairing while vibration is high, which is a different requirement."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    }
+  ]
+}

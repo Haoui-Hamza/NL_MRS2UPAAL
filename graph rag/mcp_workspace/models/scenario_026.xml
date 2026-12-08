@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: seconds
+const int WORK_TIME = 15;
+
+bool assembly_complete = false;
+bool welding_complete = false;
+bool painting_complete = false;
+
+chan assembly_done, welding_done, painting_done;</declaration>
+	<template>
+		<name>AssemblerBot</name>
+		<declaration>clock x;</declaration>
+		<location id="id0" x="0" y="-120">
+			<name x="-10" y="-154">Ready</name>
+			<label kind="invariant" x="-10" y="-103">x &lt;= 1</label>
+		</location>
+		<location id="id1" x="104" y="60">
+			<name x="94" y="26">Assembling</name>
+			<label kind="invariant" x="94" y="77">x &lt;= WORK_TIME</label>
+		</location>
+		<location id="id2" x="-104" y="60">
+			<name x="-114" y="26">Idle</name>
+		</location>
+		<init ref="id0" />
+		<transition id="id3">
+			<source ref="id0" />
+			<target ref="id1" />
+			<label kind="guard" x="58" y="-30">x &gt;= 1</label>
+			<label kind="assignment" x="58" y="-13">x = 0</label>
+		</transition>
+		<transition id="id4">
+			<source ref="id1" />
+			<target ref="id2" />
+			<label kind="guard" x="6" y="60">x &gt;= 5</label>
+			<label kind="synchronisation" x="6" y="77">assembly_done!</label>
+			<label kind="assignment" x="6" y="94">assembly_complete = true</label>
+		</transition>
+	</template>
+	<template>
+		<name>WelderBot</name>
+		<declaration>clock x;</declaration>
+		<location id="id5" x="0" y="-120">
+			<name x="-10" y="-154">WaitingForAssembly</name>
+		</location>
+		<location id="id6" x="104" y="60">
+			<name x="94" y="26">Welding</name>
+			<label kind="invariant" x="94" y="77">x &lt;= WORK_TIME</label>
+		</location>
+		<location id="id7" x="-104" y="60">
+			<name x="-114" y="26">Idle</name>
+		</location>
+		<init ref="id5" />
+		<transition id="id8">
+			<source ref="id5" />
+			<target ref="id6" />
+			<label kind="synchronisation" x="58" y="-30">assembly_done?</label>
+			<label kind="assignment" x="58" y="-13">x = 0</label>
+		</transition>
+		<transition id="id9">
+			<source ref="id6" />
+			<target ref="id7" />
+			<label kind="guard" x="6" y="60">x &gt;= 5</label>
+			<label kind="synchronisation" x="6" y="77">welding_done!</label>
+			<label kind="assignment" x="6" y="94">welding_complete = true</label>
+		</transition>
+	</template>
+	<template>
+		<name>PainterBot</name>
+		<declaration>clock x;</declaration>
+		<location id="id10" x="0" y="-120">
+			<name x="-10" y="-154">WaitingForWelding</name>
+		</location>
+		<location id="id11" x="104" y="60">
+			<name x="94" y="26">Painting</name>
+			<label kind="invariant" x="94" y="77">x &lt;= WORK_TIME</label>
+		</location>
+		<location id="id12" x="-104" y="60">
+			<name x="-114" y="26">Idle</name>
+		</location>
+		<init ref="id10" />
+		<transition id="id13">
+			<source ref="id10" />
+			<target ref="id11" />
+			<label kind="synchronisation" x="58" y="-30">welding_done?</label>
+			<label kind="assignment" x="58" y="-13">x = 0</label>
+		</transition>
+		<transition id="id14">
+			<source ref="id11" />
+			<target ref="id12" />
+			<label kind="guard" x="6" y="60">x &gt;= 5</label>
+			<label kind="synchronisation" x="6" y="77">painting_done!</label>
+			<label kind="assignment" x="6" y="94">painting_complete = true</label>
+		</transition>
+	</template>
+	<template>
+		<name>InspectorBot</name>
+		<declaration>clock x;</declaration>
+		<location id="id15" x="0" y="-120">
+			<name x="-10" y="-154">WaitingForPainting</name>
+		</location>
+		<location id="id16" x="104" y="60">
+			<name x="94" y="26">Inspecting</name>
+			<label kind="invariant" x="94" y="77">x &lt;= WORK_TIME</label>
+		</location>
+		<location id="id17" x="-104" y="60">
+			<name x="-114" y="26">Idle</name>
+		</location>
+		<init ref="id15" />
+		<transition id="id18">
+			<source ref="id15" />
+			<target ref="id16" />
+			<label kind="synchronisation" x="58" y="-30">painting_done?</label>
+			<label kind="assignment" x="58" y="-13">x = 0</label>
+		</transition>
+		<transition id="id19">
+			<source ref="id16" />
+			<target ref="id17" />
+			<label kind="guard" x="6" y="60">x &gt;= 5</label>
+		</transition>
+	</template>
+	<system>system AssemblerBot, WelderBot, PainterBot, InspectorBot;</system>
+	</nta>

@@ -1,0 +1,404 @@
+{
+  "evaluation": "syntax (verifyta type-check against the scenario model)",
+  "evaluation_date": "2026-11-26T09:09:06+00:00",
+  "scenario_id": "scenario_006",
+  "uppaal_model": "scenario_006.xml",
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SprayDrone.Spraying imply wind_speed <= MAX_WIND)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.t <= REPORT_PERIOD imply SoilRover.t >= 0) and A<> (SoilRover.t == REPORT_PERIOD)",
+          "syntax_status": "syntax",
+          "syntax_error": "syntax error: unexpected T_AF."
+        },
+        {
+          "index": 2,
+          "text": "A[] (SprayDrone.Spraying imply humidity >= MIN_HUMIDITY)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 2,
+        "syntax": 1,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "wind_high --> A[] (SprayDrone.Spraying imply false)",
+          "syntax_status": "syntax",
+          "syntax_error": "syntax error: unexpected T_AG."
+        },
+        {
+          "index": 1,
+          "text": "A<> SoilRover.Monitoring",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "humidity_low --> A[] (SprayDrone.Spraying imply false)",
+          "syntax_status": "syntax",
+          "syntax_error": "syntax error: unexpected T_AG."
+        }
+      ],
+      "syntax_summary": {
+        "valid": 1,
+        "syntax": 2,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (Environment.Windy imply SprayDrone.Paused)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] ((humidity < MIN_HUMIDITY and SprayDrone.Spraying) imply false)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "(SprayDrone.Spraying && wind_speed > MAX_WIND) --> SprayDrone.Paused",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A<> (SoilRover.t == 0)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "(SprayDrone.Spraying && humidity < MIN_HUMIDITY) --> SprayDrone.Paused",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SprayDrone.Spraying imply wind_speed <= MAX_WIND)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.Monitoring imply t <= REPORT_PERIOD)",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: t."
+        },
+        {
+          "index": 2,
+          "text": "(SprayDrone.Spraying && humidity < MIN_HUMIDITY) --> SprayDrone.Paused",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 2,
+        "syntax": 0,
+        "grounding": 1,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SprayDrone.Spraying imply wind_speed <= MAX_WIND)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (SprayDrone.Spraying imply humidity >= MIN_HUMIDITY)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SprayDrone.Spraying imply wind_speed <= MAX_WIND)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "SoilRover.t >= REPORT_PERIOD --> SoilRover.t == 0",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (SprayDrone.Spraying imply humidity >= MIN_HUMIDITY)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SprayDrone.Spraying imply wind_speed <= MAX_WIND)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.t <= REPORT_PERIOD)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (SprayDrone.Spraying imply humidity >= MIN_HUMIDITY)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (SprayDrone.Spraying imply wind_speed <= MAX_WIND)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (SprayDrone.Spraying imply humidity >= MIN_HUMIDITY)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (Environment.Windy imply not SprayDrone.Spraying)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (humidity < MIN_HUMIDITY imply not SprayDrone.Spraying)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "wind_speed > MAX_WIND --> SprayDrone.Paused",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "SoilRover.Monitoring and SoilRover.t == REPORT_PERIOD --> SoilRover.t == 0",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "humidity < MIN_HUMIDITY --> SprayDrone.Paused",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (wind_speed > MAX_WIND imply not SprayDrone.Spraying)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "SoilRover.t >= REPORT_PERIOD --> SoilRover.t == 0",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (SprayDrone.Spraying imply humidity >= MIN_HUMIDITY)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    }
+  ]
+}

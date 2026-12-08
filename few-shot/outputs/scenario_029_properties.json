@@ -1,0 +1,155 @@
+{
+  "id": "scenario_029",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A[] (WelderBot.Welding imply (CraneA.Done and CraneB.Done))",
+        "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS and MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+        "A[] (not (DeliveryAMR1.Delivering and DeliveryAMR2.Delivering))",
+        "A<> (WelderBot.AllBeamsWelded and MonitorDrone.ReportSent)"
+      ],
+      "timing": 2.6919796466827393,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "A[] (WelderBot.Welding imply (CraneA.Done && CraneB.Done))",
+        "A[] (MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS))",
+        "A[] ((DeliveryAMR1.Delivering && DeliveryAMR2.Delivering) imply false)",
+        "(beams_welded == NUM_BEAMS && MonitorDrone.ReportSent) --> false"
+      ],
+      "timing": 1.805565357208252,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A[] (WelderBot.Welding imply (CraneA.Done && CraneB.Done))",
+        "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+        "A[] ! (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+        "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)"
+      ],
+      "timing": 2.1281750202178955,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "A[] (WelderBot.Welding imply CraneA.Done && CraneB.Done)",
+        "A[] (MonitorDrone.Monitoring imply MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+        "A[] (!(DeliveryAMR1.Delivering && DeliveryAMR2.Delivering))",
+        "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)"
+      ],
+      "timing": 9.06443977355957,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "A[] (WelderBot.Welding imply cranes_done == 2)",
+        "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+        "A[] !(DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+        "A<> MonitorDrone.ReportSent"
+      ],
+      "timing": 52.32121229171753,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "A[] (WelderBot.Welding imply CraneA.Done && CraneB.Done)",
+        "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+        "A[] (DeliveryAMR1.Delivering imply DeliveryAMR2.WaitingTurn)",
+        "A[] (DeliveryAMR2.Delivering imply DeliveryAMR1.WaitingTurn)",
+        "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)"
+      ],
+      "timing": 1.9883267879486084,
+      "tokens": 3633
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "A[] (WelderBot.Welding imply (CraneA.Done && CraneB.Done))",
+        "A[] ((MonitorDrone.dist_to_crane_a <= MAX_RADIUS) && (MonitorDrone.dist_to_crane_b <= MAX_RADIUS))",
+        "A[] !(DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+        "A<> (beams_welded == NUM_BEAMS && MonitorDrone.ReportSent)"
+      ],
+      "timing": 18.331604480743408,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "A[] (WelderBot.Welding imply CraneA.Done && CraneB.Done)",
+        "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+        "A[] !(DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+        "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)"
+      ],
+      "timing": 6.076758623123169,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (WelderBot.Welding imply cranes_done == 2)",
+        "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+        "A[] !(DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)",
+        "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)"
+      ],
+      "timing": 9.324430227279663,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "A[] (WelderBot.Welding imply cranes_done == 2)",
+        "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+        "A[] (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering == false)",
+        "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)"
+      ],
+      "timing": 4.8995537757873535,
+      "tokens": 4029
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (WelderBot.Welding imply CraneA.Done and CraneB.Done)",
+        "A[] (MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS and MonitorDrone.dist_to_crane_b <= MAX_RADIUS))",
+        "A[] not (DeliveryAMR1.Delivering and DeliveryAMR2.Delivering)",
+        "A<> (WelderBot.AllBeamsWelded and MonitorDrone.ReportSent)"
+      ],
+      "timing": 7.334595203399658,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (WelderBot.Welding imply (CraneA.Done and CraneB.Done))",
+        "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS and MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+        "A[] not (DeliveryAMR1.Delivering and DeliveryAMR2.Delivering)",
+        "A<> (WelderBot.AllBeamsWelded and MonitorDrone.ReportSent)"
+      ],
+      "timing": 14.983302593231201,
+      "tokens": 0
+    }
+  ]
+}

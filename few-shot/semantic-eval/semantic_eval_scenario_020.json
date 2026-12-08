@@ -1,0 +1,516 @@
+{
+  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
+  "evaluation_date": "2026-11-26T09:14:39+00:00",
+  "scenario_id": "scenario_020",
+  "constraints": [
+    "At some point RepairDrone have to reach a safe shutdown state",
+    "If misalignment persists for 60 seconds,InspectBot apply emergency stop triggers"
+  ],
+  "gold_properties": [
+    {
+      "index": 0,
+      "text": "A<> RepairDrone.SafeShutdown"
+    },
+    {
+      "index": 1,
+      "text": "A[] InspectBot.MisalignmentDetected imply InspectBot.misalign_time <= MISALIGN_LIMIT"
+    }
+  ],
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> RepairDrone.SafeShutdown",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "InspectBot.MisalignmentDetected and InspectBot.misalign_time >= 60 --> InspectBot.EmergencyStop",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (-->) liveness claim that reaching misalign_time >= 60 in MisalignmentDetected leads to EmergencyStop. Gold [1] is an A[] invariant bounding misalign_time <= MISALIGN_LIMIT while in MisalignmentDetected, so the operator and the requirement both differ."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> RepairDrone.SafeShutdown",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "InspectBot.MisalignmentDetected --> InspectBot.EmergencyStop",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated leads-to property requires that EmergencyStop is eventually reached whenever MisalignmentDetected holds. Gold [1] is an A[] invariant bounding misalign_time by MISALIGN_LIMIT, so the two differ in both operator and meaning (the realigned path also avoids EmergencyStop)."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> RepairDrone.SafeShutdown",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (InspectBot.misalign_time &gt;= MISALIGN_LIMIT imply InspectBot.EmergencyStop)",
+          "syntax_status": "syntax",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> RepairDrone.SafeShutdown",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "(InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT) --> InspectBot.EmergencyStop",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (-->) liveness property saying that reaching the limit eventually triggers the emergency stop. Gold [1] is an A[] safety invariant bounding misalign_time while in MisalignmentDetected, so the operators and the requirements differ."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> RepairDrone.SafeShutdown",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "InspectBot.misalign_time >= MISALIGN_LIMIT --> InspectBot.EmergencyStop",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (-->) liveness property, which is a different operator from gold [1]'s A[] invariant bounding misalign_time in MisalignmentDetected. It also states a different requirement, and it can fail: misalign_time keeps growing in other locations such as Idle, so EmergencyStop is not guaranteed to be reached."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> RepairDrone.SafeShutdown",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (InspectBot.misalign_time >= MISALIGN_LIMIT imply InspectBot.EmergencyStop)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [1] only bounds misalign_time while InspectBot is in MisalignmentDetected. The generated property requires EmergencyStop whenever the clock reaches 60, a different requirement. It fails in states such as Idle after long delays, or MisalignmentDetected at exactly 60 before the stop transition fires."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> RepairDrone.SafeShutdown",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "(InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT) --> InspectBot.EmergencyStop",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (-->) liveness property saying that reaching the limit eventually triggers the emergency stop. Gold [1] is an A[] safety invariant bounding misalign_time while in MisalignmentDetected, so the operators and the requirements differ."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> RepairDrone.SafeShutdown",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT --> InspectBot.EmergencyStop",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (-->) liveness property, while gold [1] is an A[] safety invariant bounding misalign_time in MisalignmentDetected. The operators differ, so the two express different requirements."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> RepairDrone.SafeShutdown",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT --> InspectBot.EmergencyStop",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (-->) liveness property, while gold [1] is an A[] safety invariant bounding misalign_time in MisalignmentDetected. The operators differ, so the two express different requirements."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> RepairDrone.SafeShutdown",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "InspectBot.misalign_time >= MISALIGN_LIMIT --> InspectBot.EmergencyStop",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (-->) liveness property, which is a different operator from gold [1]'s A[] invariant bounding misalign_time in MisalignmentDetected. It also states a different requirement, and it can fail: misalign_time keeps growing in other locations such as Idle, so EmergencyStop is not guaranteed to be reached."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> RepairDrone.SafeShutdown",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT --> InspectBot.EmergencyStop",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (-->) liveness property, while gold [1] is an A[] safety invariant bounding misalign_time in MisalignmentDetected. The operators differ, so the two express different requirements."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A<> RepairDrone.SafeShutdown",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "(InspectBot.MisalignmentDetected and InspectBot.misalign_time >= MISALIGN_LIMIT) --> InspectBot.EmergencyStop",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (-->) liveness claim: once the misalignment time reaches the limit, EmergencyStop must eventually be reached. Gold [1] is an A[] safety invariant bounding misalign_time while in MisalignmentDetected, so the temporal operator and the requirement both differ."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    }
+  ]
+}

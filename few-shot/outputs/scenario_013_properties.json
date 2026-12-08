@@ -1,0 +1,142 @@
+{
+  "id": "scenario_013",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))",
+        "(visibility < MIN_VISIBILITY) --> SurveillanceDrone.Landed",
+        "SurveillanceDrone.Landing --> PatrolAGV.Stopped"
+      ],
+      "timing": 2.4227540493011475,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))",
+        "visibility < MIN_VISIBILITY --> SurveillanceDrone.Landed",
+        "SurveillanceDrone.Landing imply PatrolAGV.Stopped"
+      ],
+      "timing": 1.4091756343841553,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude &gt;= MIN_ALTITUDE && SurveillanceDrone.altitude &lt;= MAX_ALTITUDE))",
+        "A[] (visibility &lt; MIN_VISIBILITY imply (SurveillanceDrone.Landing || SurveillanceDrone.Landed || SurveillanceDrone.LandingRequested))",
+        "A[] (PatrolAGV.Stopped imply (SurveillanceDrone.Landing || SurveillanceDrone.LandingRequested))"
+      ],
+      "timing": 1.8772180080413818,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))",
+        "(visibility < MIN_VISIBILITY) --> SurveillanceDrone.Landing",
+        "SurveillanceDrone.Landing --> PatrolAGV.Stopped"
+      ],
+      "timing": 11.361201763153076,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "A[] (SurveillanceDrone.Flying imply SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)",
+        "visibility < MIN_VISIBILITY --> SurveillanceDrone.Landed",
+        "SurveillanceDrone.Landing --> PatrolAGV.Stopped"
+      ],
+      "timing": 45.93015718460083,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "A[] (SurveillanceDrone.Flying imply SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)",
+        "A[] (visibility < MIN_VISIBILITY imply SurveillanceDrone.LandingRequested || SurveillanceDrone.Landing || SurveillanceDrone.Landed)",
+        "A[] (PatrolAGV.Moving imply !SurveillanceDrone.Landing)"
+      ],
+      "timing": 1.4920263290405273,
+      "tokens": 2380
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))",
+        "(visibility < MIN_VISIBILITY) --> SurveillanceDrone.Landed",
+        "A[] (SurveillanceDrone.Landing imply PatrolAGV.Stopped)"
+      ],
+      "timing": 40.11874270439148,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))",
+        "visibility < MIN_VISIBILITY --> SurveillanceDrone.Landed",
+        "SurveillanceDrone.Landing --> PatrolAGV.Stopped"
+      ],
+      "timing": 23.475579023361206,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))",
+        "visibility < MIN_VISIBILITY --> SurveillanceDrone.Landed",
+        "A[] (SurveillanceDrone.Landing imply PatrolAGV.Stopped)"
+      ],
+      "timing": 13.361304998397827,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "A[] (SurveillanceDrone.Flying imply altitude >= MIN_ALTITUDE && altitude <= MAX_ALTITUDE)",
+        "visibility < MIN_VISIBILITY --> SurveillanceDrone.Landing || SurveillanceDrone.Landed",
+        "SurveillanceDrone.Landing --> PatrolAGV.Stopped"
+      ],
+      "timing": 2.968169689178467,
+      "tokens": 2621
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))",
+        "visibility < MIN_VISIBILITY --> SurveillanceDrone.Landing",
+        "SurveillanceDrone.Landing --> PatrolAGV.Stopped"
+      ],
+      "timing": 5.5728161334991455,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (SurveillanceDrone.Flying imply SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)",
+        "(visibility < MIN_VISIBILITY) --> SurveillanceDrone.Landed",
+        "A[] (SurveillanceDrone.Landing imply PatrolAGV.Stopped)"
+      ],
+      "timing": 23.5811710357666,
+      "tokens": 0
+    }
+  ]
+}

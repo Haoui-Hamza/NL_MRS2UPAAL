@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Global declarations
+const int SAFE_DISTANCE = 2;   // meters
+const int LOW_BATTERY = 20;    // percent
+const int REROUTE_LIMIT = 30;  // seconds
+
+// Shared environment state
+int distance_to_human = 10;
+int distance_to_robot = 10;
+
+// Synchronization channels
+broadcast chan start_mission, hazard, hazard_cleared, path_blocked;
+chan scan_done, mission_complete;
+
+bool mission_success = false;
+</declaration>
+	<template>
+		<name>Controller</name>
+		<declaration></declaration>
+		<location id="id0" x="-300" y="0">
+			<name x="-310" y="-34">Start</name>
+		</location>
+		<location id="id1" x="149" y="-173">
+			<name x="139" y="-207">Running</name>
+		</location>
+		<location id="id2" x="150" y="173">
+			<name x="140" y="139">Complete</name>
+		</location>
+		<init ref="id0"/>
+		<transition id="id3">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="synchronisation" x="-76" y="-87">start_mission!</label>
+		</transition>
+		<transition id="id4">
+			<source ref="id1"/>
+			<target ref="id2"/>
+			<label kind="synchronisation" x="149" y="0">mission_complete?</label>
+			<label kind="assignment" x="149" y="17">mission_success = true</label>
+		</transition>
+	</template>
+	<template>
+		<name>InspectorBot</name>
+		<declaration>clock scan_time, drain_time, work_time, reroute_timer;
+int battery_level = 100;</declaration>
+		<location id="id5" x="-300" y="0">
+			<name x="-310" y="-34">Idle</name>
+		</location>
+		<location id="id6" x="-187" y="-156">
+			<name x="-197" y="-190">Scanning</name>
+			<label kind="invariant" x="-197" y="-139">drain_time &lt;= 5</label>
+		</location>
+		<location id="id7" x="66" y="-194">
+			<name x="56" y="-228">Stopped</name>
+		</location>
+		<location id="id8" x="270" y="-86">
+			<name x="260" y="-120">Rerouting</name>
+			<label kind="invariant" x="260" y="-69">reroute_timer &lt;= REROUTE_LIMIT</label>
+		</location>
+		<location id="id9" x="270" y="86">
+			<name x="260" y="52">Returning</name>
+			<label kind="invariant" x="260" y="103">work_time &lt;= 10</label>
+		</location>
+		<location id="id10" x="66" y="194">
+			<name x="56" y="160">Charging</name>
+		</location>
+		<location id="id11" x="-187" y="156">
+			<name x="-197" y="122">Done</name>
+		</location>
+		<init ref="id5"/>
+		<transition id="id12">
+			<source ref="id5"/>
+			<target ref="id6"/>
+			<label kind="synchronisation" x="-244" y="-78">start_mission?</label>
+			<label kind="assignment" x="-244" y="-61">scan_time = 0, drain_time = 0</label>
+		</transition>
+		<transition id="id13">
+			<source ref="id6"/>
+			<target ref="id6"/>
+			<label kind="guard" x="-187" y="-216">drain_time &gt;= 5 &amp;&amp; battery_level - 10 &gt;= LOW_BATTERY</label>
+			<label kind="assignment" x="-187" y="-199">battery_level = battery_level - 10, drain_time = 0</label>
+			<nail x="-217" y="-206"/>
+			<nail x="-157" y="-206"/>
+		</transition>
+		<transition id="id14">
+			<source ref="id6"/>
+			<target ref="id9"/>
+			<label kind="guard" x="41" y="-35">drain_time &gt;= 5 &amp;&amp; battery_level - 10 &lt; LOW_BATTERY</label>
+			<label kind="assignment" x="41" y="-18">battery_level = battery_level - 10, work_time = 0</label>
+		</transition>
+		<transition id="id15">
+			<source ref="id9"/>
+			<target ref="id10"/>
+			<label kind="guard" x="168" y="140">work_time &gt;= 2</label>
+			<label kind="assignment" x="168" y="157">work_time = 0</label>
+		</transition>
+		<transition id="id16">
+			<source ref="id10"/>
+			<target ref="id6"/>
+			<label kind="guard" x="-61" y="19">work_time &gt;= 5 &amp;&amp; distance_to_human &gt;= SAFE_DISTANCE &amp;&amp; distance_to_robot &gt;= SAFE_DISTANCE</label>
+			<label kind="assignment" x="-61" y="36">battery_level = 100, drain_time = 0</label>
+		</transition>
+		<transition id="id17">
+			<source ref="id6"/>
+			<target ref="id7"/>
+			<label kind="synchronisation" x="-61" y="-175">hazard?</label>
+		</transition>
+		<transition id="id18">
+			<source ref="id8"/>
+			<target ref="id7"/>
+			<label kind="synchronisation" x="168" y="-140">hazard?</label>
+		</transition>
+		<transition id="id19">
+			<source ref="id7"/>
+			<target ref="id6"/>
+			<label kind="synchronisation" x="-61" y="-175">hazard_cleared?</label>
+			<label kind="assignment" x="-61" y="-158">drain_time = 0</label>
+		</transition>
+		<transition id="id20">
+			<source ref="id6"/>
+			<target ref="id8"/>
+			<label kind="synchronisation" x="41" y="-121">path_blocked?</label>
+			<label kind="assignment" x="41" y="-104">reroute_timer = 0</label>
+		</transition>
+		<transition id="id21">
+			<source ref="id8"/>
+			<target ref="id6"/>
+			<label kind="guard" x="41" y="-121">reroute_timer &gt;= 5 &amp;&amp; distance_to_human &gt;= SAFE_DISTANCE &amp;&amp; distance_to_robot &gt;= SAFE_DISTANCE</label>
+			<label kind="assignment" x="41" y="-104">drain_time = 0</label>
+		</transition>
+		<transition id="id22">
+			<source ref="id6"/>
+			<target ref="id11"/>
+			<label kind="guard" x="-187" y="0">scan_time &gt;= 20</label>
+			<label kind="synchronisation" x="-187" y="17">scan_done!</label>
+		</transition>
+	</template>
+	<template>
+		<name>CollectorAMR</name>
+		<declaration>clock work_time, reroute_timer;</declaration>
+		<location id="id23" x="-300" y="0">
+			<name x="-310" y="-34">Idle</name>
+		</location>
+		<location id="id24" x="-150" y="-173">
+			<name x="-160" y="-207">WaitingForScan</name>
+		</location>
+		<location id="id25" x="149" y="-173">
+			<name x="139" y="-207">Collecting</name>
+			<label kind="invariant" x="139" y="-156">work_time &lt;= 20</label>
+		</location>
+		<location id="id26" x="300" y="0">
+			<name x="290" y="-34">Stopped</name>
+		</location>
+		<location id="id27" x="150" y="173">
+			<name x="140" y="139">Rerouting</name>
+			<label kind="invariant" x="140" y="190">reroute_timer &lt;= REROUTE_LIMIT</label>
+		</location>
+		<location id="id28" x="-150" y="173">
+			<name x="-160" y="139">Done</name>
+		</location>
+		<init ref="id23"/>
+		<transition id="id29">
+			<source ref="id23"/>
+			<target ref="id24"/>
+			<label kind="synchronisation" x="-225" y="-87">start_mission?</label>
+		</transition>
+		<transition id="id30">
+			<source ref="id24"/>
+			<target ref="id25"/>
+			<label kind="synchronisation" x="-1" y="-173">scan_done?</label>
+			<label kind="assignment" x="-1" y="-156">work_time = 0</label>
+		</transition>
+		<transition id="id31">
+			<source ref="id25"/>
+			<target ref="id26"/>
+			<label kind="synchronisation" x="224" y="-87">hazard?</label>
+		</transition>
+		<transition id="id32">
+			<source ref="id27"/>
+			<target ref="id26"/>
+			<label kind="synchronisation" x="225" y="86">hazard?</label>
+		</transition>
+		<transition id="id33">
+			<source ref="id26"/>
+			<target ref="id25"/>
+			<label kind="synchronisation" x="224" y="-87">hazard_cleared?</label>
+			<label kind="assignment" x="224" y="-70">work_time = 0</label>
+		</transition>
+		<transition id="id34">
+			<source ref="id25"/>
+			<target ref="id27"/>
+			<label kind="synchronisation" x="149" y="0">path_blocked?</label>
+			<label kind="assignment" x="149" y="17">reroute_timer = 0</label>
+		</transition>
+		<transition id="id35">
+			<source ref="id27"/>
+			<target ref="id25"/>
+			<label kind="guard" x="149" y="0">reroute_timer &gt;= 5 &amp;&amp; distance_to_human &gt;= SAFE_DISTANCE &amp;&amp; distance_to_robot &gt;= SAFE_DISTANCE</label>
+			<label kind="assignment" x="149" y="17">work_time = 0</label>
+		</transition>
+		<transition id="id36">
+			<source ref="id25"/>
+			<target ref="id28"/>
+			<label kind="guard" x="-1" y="0">work_time &gt;= 10</label>
+			<label kind="synchronisation" x="-1" y="17">mission_complete!</label>
+		</transition>
+	</template>
+	<template>
+		<name>Environment</name>
+		<declaration>clock t;
+int who;</declaration>
+		<location id="id37" x="-300" y="0">
+			<name x="-310" y="-34">Monitoring</name>
+		</location>
+		<location id="id38" x="300" y="0">
+			<name x="290" y="-34">HazardActive</name>
+			<label kind="invariant" x="290" y="17">t &lt;= 5</label>
+		</location>
+		<init ref="id37"/>
+		<transition id="id39">
+			<source ref="id37"/>
+			<target ref="id38"/>
+			<label kind="select" x="0" y="0">w : int[0, 1]</label>
+			<label kind="guard" x="0" y="17">t &gt;= 1</label>
+			<label kind="synchronisation" x="0" y="34">hazard!</label>
+			<label kind="assignment" x="0" y="51">who = w, distance_to_human = (w == 0 ? 1 : 10), distance_to_robot = (w == 1 ? 1 : 10), t = 0</label>
+		</transition>
+		<transition id="id40">
+			<source ref="id38"/>
+			<target ref="id37"/>
+			<label kind="guard" x="0" y="0">t &gt;= 1</label>
+			<label kind="synchronisation" x="0" y="17">hazard_cleared!</label>
+			<label kind="assignment" x="0" y="34">distance_to_human = 10, distance_to_robot = 10, t = 0</label>
+		</transition>
+		<transition id="id41">
+			<source ref="id37"/>
+			<target ref="id37"/>
+			<label kind="guard" x="-300" y="-60">t &gt;= 1</label>
+			<label kind="synchronisation" x="-300" y="-43">path_blocked!</label>
+			<label kind="assignment" x="-300" y="-26">t = 0</label>
+			<nail x="-330" y="-50"/>
+			<nail x="-270" y="-50"/>
+		</transition>
+	</template>
+	<system>system Controller, InspectorBot, CollectorAMR, Environment;
+</system>
+	<queries>
+		<query>
+			<formula>InspectorBot.battery_level &lt; LOW_BATTERY --&gt; InspectorBot.Returning</formula>
+			<comment/>
+		</query>
+		<query>
+			<formula>A[] CollectorAMR.Collecting imply InspectorBot.Done</formula>
+			<comment/>
+		</query>
+		<query>
+			<formula>A[] (InspectorBot.Scanning || InspectorBot.Rerouting) imply distance_to_human &gt;= SAFE_DISTANCE</formula>
+			<comment/>
+		</query>
+		<query>
+			<formula>A[] (InspectorBot.Scanning || InspectorBot.Rerouting) imply distance_to_robot &gt;= SAFE_DISTANCE</formula>
+			<comment/>
+		</query>
+		<query>
+			<formula>A[] (CollectorAMR.Collecting || CollectorAMR.Rerouting) imply distance_to_human &gt;= SAFE_DISTANCE</formula>
+			<comment/>
+		</query>
+		<query>
+			<formula>A[] (CollectorAMR.Collecting || CollectorAMR.Rerouting) imply distance_to_robot &gt;= SAFE_DISTANCE</formula>
+			<comment/>
+		</query>
+		<query>
+			<formula>A[] InspectorBot.Rerouting imply InspectorBot.reroute_timer &lt;= REROUTE_LIMIT</formula>
+			<comment/>
+		</query>
+		<query>
+			<formula>A[] CollectorAMR.Rerouting imply CollectorAMR.reroute_timer &lt;= REROUTE_LIMIT</formula>
+			<comment/>
+		</query>
+	</queries>
+</nta>

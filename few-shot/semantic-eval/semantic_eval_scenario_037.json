@@ -1,0 +1,1278 @@
+{
+  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
+  "evaluation_date": "2026-11-26T09:14:47+00:00",
+  "scenario_id": "scenario_037",
+  "constraints": [
+    "HarborDrone altitude between 8–20 m",
+    "HarborDrone avoids restricted corridors",
+    "HarborDrone ascends above 25 m when magnetic interference detected",
+    "HarborDrone uploads footage before moving to next section",
+    "Always returns to base at end of patrol"
+  ],
+  "gold_properties": [
+    {
+      "index": 0,
+      "text": "A[] (HarborDrone.Filming || HarborDrone.Uploading || HarborDrone.TransitToNextSection) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)"
+    },
+    {
+      "index": 1,
+      "text": "A[] not (HarborDrone.TransitToNextSection && HarborDrone.via_corridor && corridor_restricted)"
+    },
+    {
+      "index": 2,
+      "text": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE"
+    },
+    {
+      "index": 3,
+      "text": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded"
+    },
+    {
+      "index": 4,
+      "text": "A<> HarborDrone.AtBase"
+    }
+  ],
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (HarborDrone.on_patrol imply (HarborDrone.altitude >= MIN_ALTITUDE and HarborDrone.altitude <= MAX_ALTITUDE) or HarborDrone.altitude >= INTERFERENCE_ALTITUDE)",
+          "syntax_status": "grounding",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (HarborDrone.via_corridor imply not corridor_restricted)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property drops the TransitToNextSection condition, so it is strictly stronger than gold [1]. via_corridor can remain true outside Transit, e.g. in Ascending and HoldingHighAltitude after an interference during transit, so it is not equivalent to being in Transit."
+          }
+        },
+        {
+          "index": 2,
+          "text": "magnetic_interference --> (HarborDrone.altitude >= INTERFERENCE_ALTITUDE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "weaker",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 2,
+            "confidence": "low",
+            "reason": "The generated property uses >= 25 where gold [2] uses > 25, but altitude in this model only ever takes the values 0, 12, 8–20 or 30, never 25. The two leads-to properties therefore hold in exactly the same states, though the operator difference is formally stricter than the model alone shows."
+          }
+        },
+        {
+          "index": 3,
+          "text": "A[] (HarborDrone.section > 0 imply HarborDrone.footage_uploaded)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property ties footage_uploaded to section > 0, whereas gold [3] ties it to being in TransitToNextSection. These differ in the model: section++ resets footage_uploaded to false when entering Filming, so the generated property fails where gold [3] holds."
+          }
+        },
+        {
+          "index": 4,
+          "text": "HarborDrone.on_patrol --> HarborDrone.AtBase",
+          "syntax_status": "grounding",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE || HarborDrone.altitude >= INTERFERENCE_ALTITUDE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is an unconditional invariant on altitude, and it also allows altitude >= 25. Gold [0] restricts altitude to 8–20 only while the drone is in Filming/Uploading/Transit, so the two express different requirements; the generated one would even fail in PreFlight and AtBase, where altitude is 0."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (HarborDrone.via_corridor imply !corridor_restricted)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "low",
+            "reason": "The generated property drops the TransitToNextSection condition, so it is stronger than gold [1]. In this model via_corridor stays true in Ascending and HoldingHighAltitude after interference during transit, so it constrains states the gold property does not. Both properties happen to hold here, which is why confidence is low."
+          }
+        },
+        {
+          "index": 2,
+          "text": "magnetic_interference --> HarborDrone.altitude >= INTERFERENCE_ALTITUDE",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "weaker",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses >= INTERFERENCE_ALTITUDE, but gold [2] uses the strict >. These are different bounds and the generated one is weaker as a formula, even though the model only ever sets the altitude to 30."
+          }
+        },
+        {
+          "index": 3,
+          "text": "A[] (HarborDrone.section > 0 imply HarborDrone.footage_uploaded)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property ties footage_uploaded to section > 0, whereas gold [3] ties it to being in TransitToNextSection. These differ in the model: section++ resets footage_uploaded to false when entering Filming, so the generated property fails where gold [3] holds."
+          }
+        },
+        {
+          "index": 4,
+          "text": "A<> HarborDrone.AtBase",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
+          "syntax_status": "valid",
+          "relations": [
+            "stronger",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property demands the 8–20 m altitude band in every state, but gold [0] demands it only while Filming, Uploading or TransitToNextSection. The generated version is stronger and is in fact violated, since altitude is 0 in PreFlight and AtBase and 30 in HoldingHighAltitude."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (!HarborDrone.via_corridor || !corridor_restricted)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "low",
+            "reason": "The generated property drops gold [1]'s TransitToNextSection condition, so it is a stronger invariant. via_corridor stays true in Ascending and HoldingHighAltitude after an interference during transit, so the two state conditions do not coincide in this model. Both formulas happen to hold, which is why confidence is low."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (magnetic_interference imply (HarborDrone.altitude >= INTERFERENCE_ALTITUDE))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is an A[] safety invariant requiring the altitude to be at least 25 m in every state where interference is active. Gold [2] instead uses the leads-to operator, so it only requires the altitude eventually to exceed 25 m, and it uses strict >. The operators and the bound both differ, and the invariant actually fails during the Ascending phase."
+          }
+        },
+        {
+          "index": 3,
+          "text": "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A<> HarborDrone.AtBase",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        3,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
+          "syntax_status": "valid",
+          "relations": [
+            "stronger",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property demands the 8–20 m altitude band in every state, but gold [0] demands it only while Filming, Uploading or TransitToNextSection. The generated version is stronger and is in fact violated, since altitude is 0 in PreFlight and AtBase and 30 in HoldingHighAltitude."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (HarborDrone.via_corridor imply !corridor_restricted)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "low",
+            "reason": "The generated property drops the TransitToNextSection condition, so it is stronger than gold [1]. In this model via_corridor stays true in Ascending and HoldingHighAltitude after interference during transit, so it constrains states the gold property does not. Both properties happen to hold here, which is why confidence is low."
+          }
+        },
+        {
+          "index": 2,
+          "text": "magnetic_interference --> HarborDrone.HoldingHighAltitude",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 2,
+            "confidence": "high",
+            "reason": "In this model altitude is set to HIGH_ALTITUDE (30) only on entering HoldingHighAltitude and is reset to PATROL_ALTITUDE (12) on every exit from it. Elsewhere altitude is 0, 12 or 8–20, so 'altitude > 25' holds exactly when the drone is in HoldingHighAltitude, making the two leads-to properties equivalent."
+          }
+        },
+        {
+          "index": 3,
+          "text": "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "on_patrol == false --> HarborDrone.AtBase",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "low",
+            "reason": "The generated property uses leads-to (on_patrol == false --> AtBase), while gold [4] is A<> HarborDrone.AtBase, and the instructions treat these operators as not interchangeable. In this model on_patrol is false initially, so the two may coincide, which is why confidence is low."
+          }
+        }
+      ],
+      "gold_covered": [
+        3
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
+          "syntax_status": "valid",
+          "relations": [
+            "stronger",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property demands the 8–20 m altitude band in every state, but gold [0] demands it only while Filming, Uploading or TransitToNextSection. The generated version is stronger and is in fact violated, since altitude is 0 in PreFlight and AtBase and 30 in HoldingHighAltitude."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (HarborDrone.corridor_restricted imply !HarborDrone.via_corridor)",
+          "syntax_status": "grounding",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (HarborDrone.magnetic_interference imply HarborDrone.altitude > INTERFERENCE_ALTITUDE)",
+          "syntax_status": "grounding",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A<> HarborDrone.AtBase",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        3,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
+          "syntax_status": "valid",
+          "relations": [
+            "stronger",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property demands the 8–20 m altitude band in every state, but gold [0] demands it only while Filming, Uploading or TransitToNextSection. The generated version is stronger and is in fact violated, since altitude is 0 in PreFlight and AtBase and 30 in HoldingHighAltitude."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (!HarborDrone.via_corridor)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property says via_corridor is never true. Gold [1] only forbids being in transit via the corridor while it is restricted. The model allows via_corridor to become true when the corridor is unrestricted, so the generated property is strictly stronger and expresses a different requirement."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (magnetic_interference imply HarborDrone.altitude > INTERFERENCE_ALTITUDE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The gold property uses the leads-to operator (eventually after interference the altitude exceeds 25), whereas the generated one is a safety invariant requiring the altitude to exceed 25 at every moment interference is active. That is strictly stronger and fails in this model, since the drone needs time to ascend."
+          }
+        },
+        {
+          "index": 3,
+          "text": "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A[] (HarborDrone.AtBase imply !on_patrol)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a safety invariant saying the drone is never on patrol while at base. Gold [4] is the liveness property A<> HarborDrone.AtBase, which requires that the drone eventually reaches base, and the generated property does not express that."
+          }
+        }
+      ],
+      "gold_covered": [
+        3
+      ]
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (on_patrol && !magnetic_interference imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property conditions on on_patrol && !magnetic_interference rather than on being in Filming, Uploading or TransitToNextSection. It therefore also covers Ascending and HoldingHighAltitude. Right after interference ends, the drone is briefly in HoldingHighAltitude at altitude 30, so this is a different (and violated) requirement from gold [0]."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (HarborDrone.via_corridor imply !corridor_restricted)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "low",
+            "reason": "The generated property drops the TransitToNextSection condition, so it is stronger than gold [1]. In this model via_corridor stays true in Ascending and HoldingHighAltitude after interference during transit, so it constrains states the gold property does not. Both properties happen to hold here, which is why confidence is low."
+          }
+        },
+        {
+          "index": 2,
+          "text": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "HarborDrone.ReturningToBase --> HarborDrone.AtBase",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to that only applies once ReturningToBase is reached, so it is weaker than gold [4] A<> HarborDrone.AtBase. Gold [4] requires that every path eventually reaches AtBase."
+          }
+        }
+      ],
+      "gold_covered": [
+        2,
+        3
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] ((HarborDrone.Filming || HarborDrone.Uploading || HarborDrone.TransitToNextSection || HarborDrone.ReturningToBase) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE))",
+          "syntax_status": "valid",
+          "relations": [
+            "stronger",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property adds ReturningToBase to the set of locations where the altitude bound must hold. That makes it a stronger requirement than gold [0], even if it happens to hold in this model."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (HarborDrone.via_corridor imply !corridor_restricted)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "low",
+            "reason": "The generated property drops the TransitToNextSection condition, so it is stronger than gold [1]. In this model via_corridor stays true in Ascending and HoldingHighAltitude after interference during transit, so it constrains states the gold property does not. Both properties happen to hold here, which is why confidence is low."
+          }
+        },
+        {
+          "index": 2,
+          "text": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A<> HarborDrone.AtBase",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
+          "syntax_status": "valid",
+          "relations": [
+            "stronger",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property demands the 8–20 m altitude band in every state, but gold [0] demands it only while Filming, Uploading or TransitToNextSection. The generated version is stronger and is in fact violated, since altitude is 0 in PreFlight and AtBase and 30 in HoldingHighAltitude."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] !HarborDrone.via_corridor",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property forbids via_corridor ever being true, but the model sets it legitimately when the corridor is not restricted. It is therefore much stronger than gold [1], which only forbids using the corridor in transit while it is restricted."
+          }
+        },
+        {
+          "index": 2,
+          "text": "magnetic_interference --> HarborDrone.altitude >= INTERFERENCE_ALTITUDE",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "weaker",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses >= INTERFERENCE_ALTITUDE, but gold [2] uses the strict >. These are different bounds and the generated one is weaker as a formula, even though the model only ever sets the altitude to 30."
+          }
+        },
+        {
+          "index": 3,
+          "text": "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A<> HarborDrone.AtBase",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        3,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
+          "syntax_status": "valid",
+          "relations": [
+            "stronger",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property demands the 8–20 m altitude band in every state, but gold [0] demands it only while Filming, Uploading or TransitToNextSection. The generated version is stronger and is in fact violated, since altitude is 0 in PreFlight and AtBase and 30 in HoldingHighAltitude."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (HarborDrone.via_corridor imply !corridor_restricted)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "low",
+            "reason": "The generated property drops the TransitToNextSection condition, so it is stronger than gold [1]. In this model via_corridor stays true in Ascending and HoldingHighAltitude after interference during transit, so it constrains states the gold property does not. Both properties happen to hold here, which is why confidence is low."
+          }
+        },
+        {
+          "index": 2,
+          "text": "magnetic_interference --> (HarborDrone.HoldingHighAltitude || HarborDrone.Ascending)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The gold property requires eventually reaching altitude > 25, which is only true in HoldingHighAltitude (altitude 30). The generated property also accepts Ascending, where altitude is still the patrol altitude, so it is a weaker condition."
+          }
+        },
+        {
+          "index": 3,
+          "text": "HarborDrone.Filming --> HarborDrone.footage_uploaded",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (liveness) requirement saying Filming eventually leads to footage being uploaded. Gold [3] is an A[] safety invariant saying TransitToNextSection implies footage_uploaded; the operator and the meaning both differ."
+          }
+        },
+        {
+          "index": 4,
+          "text": "on_patrol --> HarborDrone.AtBase",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 4,
+            "confidence": "low",
+            "reason": "In this model every run leaves PreFlight and sets on_patrol to true, and AtBase is absorbing. So 'on_patrol --> AtBase' holds exactly when every path eventually reaches AtBase, which is gold [4] (A<> AtBase). The formulas differ in form, so this equivalence depends on that reading of the model."
+          }
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] ((HarborDrone.Filming or HarborDrone.Uploading or HarborDrone.TransitToNextSection) imply (HarborDrone.altitude >= MIN_ALTITUDE and HarborDrone.altitude <= MAX_ALTITUDE))",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (HarborDrone.via_corridor imply !corridor_restricted)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "low",
+            "reason": "The generated property drops the TransitToNextSection condition, so it is stronger than gold [1]. In this model via_corridor stays true in Ascending and HoldingHighAltitude after interference during transit, so it constrains states the gold property does not. Both properties happen to hold here, which is why confidence is low."
+          }
+        },
+        {
+          "index": 2,
+          "text": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "(HarborDrone.Uploading and HarborDrone.section == NUM_SECTIONS - 1) --> HarborDrone.AtBase",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to from Uploading in the last section to AtBase. Gold [4] instead requires that AtBase is eventually reached on all paths from the initial state (A<>), which is a different requirement."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (on_patrol and not magnetic_interference imply HarborDrone.altitude >= MIN_ALTITUDE and HarborDrone.altitude <= MAX_ALTITUDE)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The gold property constrains altitude only in the Filming, Uploading and TransitToNextSection locations. The generated one instead conditions on on_patrol and no interference, which also covers Ascending and HoldingHighAltitude after interference ends, where altitude can still be 30 for an instant. So it states a different requirement."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (corridor_restricted imply not HarborDrone.via_corridor)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "low",
+            "reason": "The generated property drops the HarborDrone.TransitToNextSection condition, so it is formally stronger than gold [1]. In this model via_corridor stays true in Ascending and HoldingHighAltitude after an interference during transit, so the two state conditions are not identical. Both properties likely hold, because corridor_restricted is fixed at take-off."
+          }
+        },
+        {
+          "index": 2,
+          "text": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A<> HarborDrone.AtBase",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        2,
+        3,
+        4
+      ]
+    }
+  ]
+}

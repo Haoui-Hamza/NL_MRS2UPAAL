@@ -1,0 +1,2199 @@
+{
+  "id": "scenario_002",
+  "domain": "warehouse",
+  "prompt": "A camera scans pallet barcodes. After scanning, an Agv moves to pick the pallet. Once the AGV is loaded, the conveyor moves then the robot arm places the pallet onto a shelf.",
+  "robots": [
+    "Camera",
+    "Agv",
+    "Conveyor",
+    "RobotArm"
+  ],
+  "constraints": [
+    "Agv starts only after Camera finishes scanning",
+    "Conveyor moves only after Agv is loaded",
+    "RobotArm places only after Conveyor arrives",
+    "mission eventually completes"
+  ],
+  "reference_properties": [
+    "A[] Agv.Moving imply Camera.Scanned",
+    "A[] Conveyor.Moving imply Agv.Loaded",
+    "A[] RobotArm.Moving imply Conveyor.Arrived",
+    "A<> Controller.Complete"
+  ],
+  "uppaal_model": "scenario_002.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "Agv starts only after Camera finishes scanning",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.431882381439209,
+            "tokens": 1906,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts after\", \"finishes\"],\n  \"cues\": [\"only after\", \"starts\", \"finishes\"],\n  \"trigger_text\": \"Camera finishes scanning\",\n  \"response_text\": \"Agv starts\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.4357104301452637,
+            "tokens": 3345,
+            "prompt_chars": 12142,
+            "raw_text": "{\n  \"query\": \"A[] Agv.Moving imply Camera.Scanned\",\n  \"explanation\": \"The constraint 'Agv starts only after Camera finishes scanning' is a precedence requirement. According to the pattern, we use the 'safety_immediate_response' template where the left side of the implication is the location where Agv performs the restricted activity (Moving), and the right side is the Camera's completed location (Scanned). This ensures that the Agv can only start moving after the Camera has finished scanning.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] Agv.Moving imply Camera.Scanned",
+              "explanation": "The constraint 'Agv starts only after Camera finishes scanning' is a precedence requirement. According to the pattern, we use the 'safety_immediate_response' template where the left side of the implication is the location where Agv performs the restricted activity (Moving), and the right side is the Camera's completed location (Scanned). This ensures that the Agv can only start moving after the Camera has finished scanning.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Agv.Moving imply Camera.Scanned"
+          },
+          "total_time": 2.9034528732299805,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Conveyor moves only after Agv is loaded",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1301147937774658,
+            "tokens": 1904,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\"],\n  \"cues\": [\"only after\"],\n  \"trigger_text/response_text\": {\n    \"trigger_text\": \"Agv is loaded\",\n    \"response_text\": \"Conveyor moves\"\n  }\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.7535943984985352,
+            "tokens": 3330,
+            "prompt_chars": 12046,
+            "raw_text": "{\n  \"query\": \"A[] Conveyor.Moving imply Agv.Loaded\",\n  \"explanation\": \"The constraint 'Conveyor moves only after Agv is loaded' is a precedence requirement. According to the pattern, we use the 'imply' operator within an 'A[]' to express that whenever the Conveyor is in the 'Moving' state, the Agv must be in the 'Loaded' state. This ensures that the Conveyor can only move if the Agv has already been loaded, matching the constraint's requirement.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] Conveyor.Moving imply Agv.Loaded",
+              "explanation": "The constraint 'Conveyor moves only after Agv is loaded' is a precedence requirement. According to the pattern, we use the 'imply' operator within an 'A[]' to express that whenever the Conveyor is in the 'Moving' state, the Agv must be in the 'Loaded' state. This ensures that the Conveyor can only move if the Agv has already been loaded, matching the constraint's requirement.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Conveyor.Moving imply Agv.Loaded"
+          },
+          "total_time": 2.918625593185425,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "RobotArm places only after Conveyor arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.9337441921234131,
+            "tokens": 1913,
+            "raw_text": "{\n    \"pattern\": \"safety_immediate_response\",\n    \"keywords\": [\"only after\", \"before\", \"when\", \"after\"],\n    \"cues\": [\"only after\", \"after\"],\n    \"trigger_text/response_text\": {\n        \"trigger_text\": \"Conveyor arrives\",\n        \"response_text\": \"RobotArm places\"\n    }\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.675086498260498,
+            "tokens": 3336,
+            "prompt_chars": 12070,
+            "raw_text": "{\n  \"query\": \"A[] RobotArm.Placing imply Conveyor.Arrived\",\n  \"explanation\": \"The constraint 'RobotArm places only after Conveyor arrives' is a precedence requirement. According to the pattern, we need to ensure that the RobotArm can only be in the 'Placing' state if the Conveyor has reached the 'Arrived' state. This is expressed using the 'imply' operator within the 'A[]' operator, which ensures that whenever the RobotArm is placing, the Conveyor must have already arrived.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] RobotArm.Placing imply Conveyor.Arrived",
+              "explanation": "The constraint 'RobotArm places only after Conveyor arrives' is a precedence requirement. According to the pattern, we need to ensure that the RobotArm can only be in the 'Placing' state if the Conveyor has reached the 'Arrived' state. This is expressed using the 'imply' operator within the 'A[]' operator, which ensures that whenever the RobotArm is placing, the Conveyor must have already arrived.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] RobotArm.Placing imply Conveyor.Arrived"
+          },
+          "total_time": 2.6407532691955566,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "mission eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.7907781600952148,
+            "tokens": 1887,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"will\", \"must complete\", \"finish\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text/response_text\": \"mission eventually completes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.7173166275024414,
+            "tokens": 2674,
+            "prompt_chars": 9447,
+            "raw_text": "{\n  \"query\": \"A<> Controller.Complete\",\n  \"explanation\": \"The constraint 'mission eventually completes' aligns with the 'eventual_completion' pattern, which requires that a certain state must eventually be reached. In the UPPAAL model, the 'Complete' location in the 'Controller' template represents the completion of the mission. Therefore, the query 'A<> Controller.Complete' ensures that the system will eventually reach the 'Complete' state, satisfying the constraint.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> Controller.Complete",
+              "explanation": "The constraint 'mission eventually completes' aligns with the 'eventual_completion' pattern, which requires that a certain state must eventually be reached. In the UPPAAL model, the 'Complete' location in the 'Controller' template represents the completion of the mission. Therefore, the query 'A<> Controller.Complete' ensures that the system will eventually reach the 'Complete' state, satisfying the constraint.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> Controller.Complete"
+          },
+          "total_time": 2.542306661605835,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "Agv starts only after Camera finishes scanning",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1412262916564941,
+            "tokens": 2130,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\", \"finishes\"],\n  \"cues\": [\"only after\", \"starts\", \"finishes\"],\n  \"trigger_text\": \"Camera finishes scanning\",\n  \"response_text\": \"Agv starts\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.2919797897338867,
+            "tokens": 3886,
+            "prompt_chars": 12133,
+            "raw_text": "```json\n{\n  \"query\": \"A[] Agv.Moving imply Camera.Scanned\",\n  \"explanation\": \"The constraint 'Agv starts only after Camera finishes scanning' is a precedence requirement (safety_immediate_response pattern). It specifies that Agv must not begin its main activity (Moving) until Camera has completed scanning (Scanned state). The query uses A[] with imply to enforce this same-state invariant: whenever Agv is in its Moving location (where it actively starts after waiting), Camera must be in its Scanned location (the state it enters after emitting scan_complete). This prevents Agv from moving before Camera has finished scanning.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] Agv.Moving imply Camera.Scanned",
+              "explanation": "The constraint 'Agv starts only after Camera finishes scanning' is a precedence requirement (safety_immediate_response pattern). It specifies that Agv must not begin its main activity (Moving) until Camera has completed scanning (Scanned state). The query uses A[] with imply to enforce this same-state invariant: whenever Agv is in its Moving location (where it actively starts after waiting), Camera must be in its Scanned location (the state it enters after emitting scan_complete). This prevents Agv from moving before Camera has finished scanning.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Agv.Moving imply Camera.Scanned"
+          },
+          "total_time": 3.464465618133545,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Conveyor moves only after Agv is loaded",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0897667407989502,
+            "tokens": 2130,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"precedence\", \"start precondition\"],\n  \"cues\": [\"only after\"],\n  \"trigger_text\": \"Agv is loaded\",\n  \"response_text\": \"Conveyor moves\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.256194591522217,
+            "tokens": 3894,
+            "prompt_chars": 12101,
+            "raw_text": "```json\n{\n  \"query\": \"A[] Conveyor.Moving imply Agv.Loaded\",\n  \"explanation\": \"The constraint 'Conveyor moves only after Agv is loaded' is a precedence requirement where the Conveyor's Moving activity is restricted to occur only when the Agv has reached its Loaded state. This follows the safety_immediate_response pattern for precedence: the left side of the implication is Conveyor's active working location (Moving), and the right side is Agv's completed state (Loaded). The query enforces that whenever the Conveyor is in its Moving location, the Agv must simultaneously be in its Loaded location, ensuring the precedence constraint is satisfied.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] Conveyor.Moving imply Agv.Loaded",
+              "explanation": "The constraint 'Conveyor moves only after Agv is loaded' is a precedence requirement where the Conveyor's Moving activity is restricted to occur only when the Agv has reached its Loaded state. This follows the safety_immediate_response pattern for precedence: the left side of the implication is Conveyor's active working location (Moving), and the right side is Agv's completed state (Loaded). The query enforces that whenever the Conveyor is in its Moving location, the Agv must simultaneously be in its Loaded location, ensuring the precedence constraint is satisfied.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Conveyor.Moving imply Agv.Loaded"
+          },
+          "total_time": 3.384603261947632,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "RobotArm places only after Conveyor arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.8394272327423096,
+            "tokens": 2128,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"places\", \"arrives\"],\n  \"cues\": [\"only after\"],\n  \"trigger_text\": \"Conveyor arrives\",\n  \"response_text\": \"RobotArm places\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.5109667778015137,
+            "tokens": 3893,
+            "prompt_chars": 12094,
+            "raw_text": "```json\n{\n  \"query\": \"A[] RobotArm.Placing imply Conveyor.Arrived\",\n  \"explanation\": \"The constraint 'RobotArm places only after Conveyor arrives' is a precedence requirement: the RobotArm's placing activity (location Placing) must only occur when the Conveyor has already reached its Arrived state. This is a same-state invariant where the left side is RobotArm's active working location (Placing) and the right side is Conveyor's completed state (Arrived). The query enforces that whenever RobotArm is in the Placing location, Conveyor must be in the Arrived location at that same moment.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] RobotArm.Placing imply Conveyor.Arrived",
+              "explanation": "The constraint 'RobotArm places only after Conveyor arrives' is a precedence requirement: the RobotArm's placing activity (location Placing) must only occur when the Conveyor has already reached its Arrived state. This is a same-state invariant where the left side is RobotArm's active working location (Placing) and the right side is Conveyor's completed state (Arrived). The query enforces that whenever RobotArm is in the Placing location, Conveyor must be in the Arrived location at that same moment.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] RobotArm.Placing imply Conveyor.Arrived"
+          },
+          "total_time": 3.3868277072906494,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "mission eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0371968746185303,
+            "tokens": 2110,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\"],\n  \"cues\": [\"eventually\", \"must\"],\n  \"trigger_text\": null,\n  \"response_text\": \"mission completes\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.3992507457733154,
+            "tokens": 3093,
+            "prompt_chars": 9394,
+            "raw_text": "```json\n{\n  \"query\": \"A<> Controller.Complete\",\n  \"explanation\": \"The constraint 'mission eventually completes' is a liveness property requiring that the mission must eventually reach its completion state. The pattern template for eventual_completion is A<> final_state. In the model, the Controller process manages mission completion and transitions to the 'Complete' location (id2) when placement_complete is received and mission_complete is set to true. This location represents the final completion state of the mission. Therefore, A<> Controller.Complete expresses that the system must eventually reach this completion state.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> Controller.Complete",
+              "explanation": "The constraint 'mission eventually completes' is a liveness property requiring that the mission must eventually reach its completion state. The pattern template for eventual_completion is A<> final_state. In the model, the Controller process manages mission completion and transitions to the 'Complete' location (id2) when placement_complete is received and mission_complete is set to true. This location represents the final completion state of the mission. Therefore, A<> Controller.Complete expresses that the system must eventually reach this completion state.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> Controller.Complete"
+          },
+          "total_time": 3.462947368621826,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "Agv starts only after Camera finishes scanning",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.394921064376831,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts only after\",\"precedence\",\"finishes\"],\"cues\":[\"only after\",\"after\"],\"trigger_text\":\"Camera finishes scanning\",\"response_text\":\"Agv starts\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.582969903945923,
+            "tokens": 0,
+            "prompt_chars": 12148,
+            "raw_text": "{\n  \"query\": \"A[] Agv.Moving imply Camera.Scanned\",\n  \"explanation\": \"The constraint is a precedence requirement: the AGV may start its activity (moving) only after the Camera has finished scanning. Per the safety_immediate_response pattern, this is encoded as a same-state invariant A[] (B_doing imply A_done): the left side is Agv.Moving \u2014 the location where the AGV actually performs the restricted activity (not its Idle/WaitingForScan location) \u2014 and the right side is Camera.Scanned, the Camera's completed location reached after emitting scan_complete, which is exactly the signal that enables the AGV's transition out of WaitingForScan. This forbids any execution in which the AGV is moving while the Camera has not finished scanning, without obliging the AGV to ever move.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] Agv.Moving imply Camera.Scanned",
+              "explanation": "The constraint is a precedence requirement: the AGV may start its activity (moving) only after the Camera has finished scanning. Per the safety_immediate_response pattern, this is encoded as a same-state invariant A[] (B_doing imply A_done): the left side is Agv.Moving \u2014 the location where the AGV actually performs the restricted activity (not its Idle/WaitingForScan location) \u2014 and the right side is Camera.Scanned, the Camera's completed location reached after emitting scan_complete, which is exactly the signal that enables the AGV's transition out of WaitingForScan. This forbids any execution in which the AGV is moving while the Camera has not finished scanning, without obliging the AGV to ever move.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Agv.Moving imply Camera.Scanned"
+          },
+          "total_time": 6.009755611419678,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Conveyor moves only after Agv is loaded",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8606915473937988,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"safety_immediate_response\", \"keywords\": [\"only after\", \"precedence\", \"start precondition\", \"loaded\", \"moves\"], \"cues\": [\"only after\"], \"trigger_text\": \"Agv is loaded (Agv.Loaded)\", \"response_text\": \"Conveyor moves (Conveyor.Moving)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.9292151927947998,
+            "tokens": 0,
+            "prompt_chars": 12151,
+            "raw_text": "{\"query\":\"A[] Conveyor.Moving imply Agv.Loaded\",\"explanation\":\"The constraint is a precedence requirement: the conveyor may be in its moving state only if the AGV is already loaded. In UPPAAL this is a safety invariant expressed as A[] Conveyor.Moving imply Agv.Loaded, using the Conveyor's active Moving location on the left and the AGV's completed Loaded location on the right.\",\"confidence\":0.95,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] Conveyor.Moving imply Agv.Loaded",
+              "explanation": "The constraint is a precedence requirement: the conveyor may be in its moving state only if the AGV is already loaded. In UPPAAL this is a safety invariant expressed as A[] Conveyor.Moving imply Agv.Loaded, using the Conveyor's active Moving location on the left and the AGV's completed Loaded location on the right.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Conveyor.Moving imply Agv.Loaded"
+          },
+          "total_time": 3.8196656703948975,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "RobotArm places only after Conveyor arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.6350996494293213,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"places\",\"arrives\",\"precedence\",\"start precondition\"],\"cues\":[\"only after\",\"after\"],\"trigger_text\":\"Conveyor arrives\",\"response_text\":\"RobotArm places\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.527686834335327,
+            "tokens": 0,
+            "prompt_chars": 12139,
+            "raw_text": "{\"query\": \"A[] RobotArm.Placing imply Conveyor.Arrived\", \"explanation\": \"The constraint is a precedence requirement: the RobotArm may be in the placing activity only when the Conveyor has already arrived. Following the safety_immediate_response pattern, the left-hand side of the implication is the location where the restricted activity is actually performed (RobotArm.Placing), and the right-hand side is the completed state of the prerequisite process (Conveyor.Arrived \u2014 the state the Conveyor is in after emitting tapis_arrived!, which the RobotArm waits for before moving/placing). This asserts the same-state invariant that Placing never occurs unless the Conveyor has arrived.\", \"confidence\": 0.95, \"pattern_used\": \"safety_immediate_response\", \"operator_used\": [\"A[]\", \"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] RobotArm.Placing imply Conveyor.Arrived",
+              "explanation": "The constraint is a precedence requirement: the RobotArm may be in the placing activity only when the Conveyor has already arrived. Following the safety_immediate_response pattern, the left-hand side of the implication is the location where the restricted activity is actually performed (RobotArm.Placing), and the right-hand side is the completed state of the prerequisite process (Conveyor.Arrived \u2014 the state the Conveyor is in after emitting tapis_arrived!, which the RobotArm waits for before moving/placing). This asserts the same-state invariant that Placing never occurs unless the Conveyor has arrived.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] RobotArm.Placing imply Conveyor.Arrived"
+          },
+          "total_time": 5.196310997009277,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "mission eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.5431287288665771,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"eventual_completion\", \"keywords\": [\"eventually\", \"completes\", \"mission\", \"must eventually\", \"final state\"], \"cues\": [\"eventually\"], \"response_text\": \"mission completes (final_state)\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.619356632232666,
+            "tokens": 0,
+            "prompt_chars": 9445,
+            "raw_text": "{\n  \"query\": \"A<> Controller.Complete\",\n  \"explanation\": \"The constraint states that the mission must eventually complete. In the model, the Controller transitions to the 'Complete' location (and simultaneously sets mission_complete = true) after receiving placement_complete. Using the liveness pattern A<> final_state asserts that on all execution paths the system eventually reaches Controller.Complete, which exactly captures 'mission eventually completes'.\",\n  \"confidence\": 0.97,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> Controller.Complete",
+              "explanation": "The constraint states that the mission must eventually complete. In the model, the Controller transitions to the 'Complete' location (and simultaneously sets mission_complete = true) after receiving placement_complete. Using the liveness pattern A<> final_state asserts that on all execution paths the system eventually reaches Controller.Complete, which exactly captures 'mission eventually completes'.",
+              "confidence": 0.97,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> Controller.Complete"
+          },
+          "total_time": 4.198095321655273,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "Agv starts only after Camera finishes scanning",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.5274734497070312,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"starts\",\"only after\",\"finishes\"],\"cues\":[\"only after\"],\"trigger_text\":\"Agv starts\",\"response_text\":\"Camera finishes scanning\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.0287749767303467,
+            "tokens": 0,
+            "prompt_chars": 12117,
+            "raw_text": "{\"query\":\"A[] Agv.Moving imply Camera.Scanned\",\"explanation\":\"The constraint \\\"Agv starts only after Camera finishes scanning\\\" is a precedence / start precondition. According to the safety_immediate_response pattern, we must state that whenever the restricted activity of B (here, the Agv moving) is active, A (the Camera) must already be in its finished state. In the model, the Agv\u2019s actual motion begins in location `Agv.Moving`, and the Camera is finished scanning in `Camera.Scanned` (entered after emitting `scan_complete!`). Therefore, the invariant `A[] Agv.Moving imply Camera.Scanned` enforces that every time the Agv is in its Moving state, the Camera must already have completed scanning, matching \\\"Agv starts only after Camera finishes scanning\\\".\",\"confidence\":0.9,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] Agv.Moving imply Camera.Scanned",
+              "explanation": "The constraint \"Agv starts only after Camera finishes scanning\" is a precedence / start precondition. According to the safety_immediate_response pattern, we must state that whenever the restricted activity of B (here, the Agv moving) is active, A (the Camera) must already be in its finished state. In the model, the Agv\u2019s actual motion begins in location `Agv.Moving`, and the Camera is finished scanning in `Camera.Scanned` (entered after emitting `scan_complete!`). Therefore, the invariant `A[] Agv.Moving imply Camera.Scanned` enforces that every time the Agv is in its Moving state, the Camera must already have completed scanning, matching \"Agv starts only after Camera finishes scanning\".",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Agv.Moving imply Camera.Scanned"
+          },
+          "total_time": 4.5891618728637695,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Conveyor moves only after Agv is loaded",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.4327950477600098,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"moves\",\"loaded\"],\"cues\":[\"only after\"],\"trigger_text\":\"Conveyor moves\",\"response_text\":\"Agv is loaded\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.8185665607452393,
+            "tokens": 0,
+            "prompt_chars": 12084,
+            "raw_text": "{\"query\":\"A[] Conveyor.Moving imply Agv.Loaded\",\"explanation\":\"The constraint says the Conveyor may move only after the Agv is loaded. In the model, the Conveyor is actively moving in location `Conveyor.Moving`, and the Agv is loaded in location `Agv.Loaded` (reached after emitting `agv_loaded!`). Using the safety_immediate_response pattern, we require that whenever the Conveyor is in its Moving state, the Agv must already be in its Loaded state: `A[] Conveyor.Moving imply Agv.Loaded`. This forbids any state where the Conveyor is moving while the Agv is not yet loaded, matching the \\\"only after\\\" requirement.\",\"confidence\":0.9,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] Conveyor.Moving imply Agv.Loaded",
+              "explanation": "The constraint says the Conveyor may move only after the Agv is loaded. In the model, the Conveyor is actively moving in location `Conveyor.Moving`, and the Agv is loaded in location `Agv.Loaded` (reached after emitting `agv_loaded!`). Using the safety_immediate_response pattern, we require that whenever the Conveyor is in its Moving state, the Agv must already be in its Loaded state: `A[] Conveyor.Moving imply Agv.Loaded`. This forbids any state where the Conveyor is moving while the Agv is not yet loaded, matching the \"only after\" requirement.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Conveyor.Moving imply Agv.Loaded"
+          },
+          "total_time": 5.2866973876953125,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "RobotArm places only after Conveyor arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.5464982986450195,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"places\",\"arrives\"],\"cues\":[\"only after\"],\"trigger_text\":\"RobotArm.places\",\"response_text\":\"Conveyor.arrives\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.4108657836914062,
+            "tokens": 0,
+            "prompt_chars": 12094,
+            "raw_text": "{\"query\":\"A[] RobotArm.Placing imply Conveyor.Arrived\",\"explanation\":\"The constraint says the RobotArm may perform the placing action only after the Conveyor has arrived. In the model, placing corresponds to the RobotArm being in location `Placing`, and arrival corresponds to the Conveyor being in location `Arrived`. Using the safety-immediate-response pattern for precedence, we require that whenever the restricted activity is active (RobotArm.Placing), the prerequisite completion state (Conveyor.Arrived) must already hold. This is expressed as the invariant `A[] RobotArm.Placing imply Conveyor.Arrived`.\",\"confidence\":0.93,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] RobotArm.Placing imply Conveyor.Arrived",
+              "explanation": "The constraint says the RobotArm may perform the placing action only after the Conveyor has arrived. In the model, placing corresponds to the RobotArm being in location `Placing`, and arrival corresponds to the Conveyor being in location `Arrived`. Using the safety-immediate-response pattern for precedence, we require that whenever the restricted activity is active (RobotArm.Placing), the prerequisite completion state (Conveyor.Arrived) must already hold. This is expressed as the invariant `A[] RobotArm.Placing imply Conveyor.Arrived`.",
+              "confidence": 0.93,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] RobotArm.Placing imply Conveyor.Arrived"
+          },
+          "total_time": 3.989358425140381,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "mission eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.4734604358673096,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"completes\",\"mission\"],\"cues\":[\"eventually\",\"must\"],\"trigger_text\":null,\"response_text\":\"mission completes\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.865025043487549,
+            "tokens": 0,
+            "prompt_chars": 9405,
+            "raw_text": "{\"query\":\"A<> mission_complete\",\"explanation\":\"The constraint says that the mission must eventually complete. In the model, mission completion is represented by the global boolean variable mission_complete, which is set to true when the Controller reaches its Complete state (on placement_complete?). Using the eventual-completion pattern, we express that on all paths, at some point in the future, mission_complete becomes true: A<> mission_complete.\",\"confidence\":0.9,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> mission_complete",
+              "explanation": "The constraint says that the mission must eventually complete. In the model, mission completion is represented by the global boolean variable mission_complete, which is set to true when the Controller reaches its Complete state (on placement_complete?). Using the eventual-completion pattern, we express that on all paths, at some point in the future, mission_complete becomes true: A<> mission_complete.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> mission_complete"
+          },
+          "total_time": 4.369696378707886,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "Agv starts only after Camera finishes scanning",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.359513998031616,
+            "tokens": 2861,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\", \"finishes scanning\", \"precedence\", \"start precondition\", \"Agv\", \"Camera\"],\n  \"cues\": [\"only after\", \"starts\", \"finishes\"],\n  \"trigger_text\": \"Agv starts\",\n  \"response_text\": \"Camera finishes scanning\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.9705567359924316,
+            "tokens": 4971,
+            "prompt_chars": 12182,
+            "raw_text": "{\n  \"query\": \"A[] (Agv.Moving || Agv.PickingUp || Agv.Loaded) imply Camera.Scanned\",\n  \"explanation\": \"This is a precedence constraint, so it uses the same-state invariant form. Agv starts its activity only after Camera finishes scanning. Camera's completed location is Scanned, which it enters after emitting scan_complete. Agv leaves WaitingForScan for Moving only on scan_complete?, so Moving is where Agv actually starts working. PickingUp and Loaded come after Moving and are included because they are also post-start states. Whenever Agv is in any of these, Camera must already be in Scanned. Camera has no transition out of Scanned, so the requirement holds from that point on. Agv's Idle and WaitingForScan are not constrained, since they are not the restricted activity.\",\n  \"confidence\": 0.86,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (Agv.Moving || Agv.PickingUp || Agv.Loaded) imply Camera.Scanned",
+              "explanation": "This is a precedence constraint, so it uses the same-state invariant form. Agv starts its activity only after Camera finishes scanning. Camera's completed location is Scanned, which it enters after emitting scan_complete. Agv leaves WaitingForScan for Moving only on scan_complete?, so Moving is where Agv actually starts working. PickingUp and Loaded come after Moving and are included because they are also post-start states. Whenever Agv is in any of these, Camera must already be in Scanned. Camera has no transition out of Scanned, so the requirement holds from that point on. Agv's Idle and WaitingForScan are not constrained, since they are not the restricted activity.",
+              "confidence": 0.86,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Agv.Moving || Agv.PickingUp || Agv.Loaded) imply Camera.Scanned"
+          },
+          "total_time": 5.357590436935425,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Conveyor moves only after Agv is loaded",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.7087371349334717,
+            "tokens": 2853,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"moves\", \"only after\", \"loaded\", \"precedence\", \"start precondition\", \"Conveyor\", \"Agv\"],\n  \"cues\": [\"only after\"],\n  \"trigger_text\": \"Conveyor moves\",\n  \"response_text\": \"Agv is loaded\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.478283643722534,
+            "tokens": 4882,
+            "prompt_chars": 12139,
+            "raw_text": "{\n  \"query\": \"A[] Conveyor.Moving imply Agv.Loaded\",\n  \"explanation\": \"This is a precedence constraint: the Conveyor may be in its working location (Moving) only if the Agv has already reached its completed state (Loaded). Conveyor.Moving is entered via agv_loaded?, which Agv emits on the transition into Agv.Loaded. Agv has no outgoing transition from Loaded, so it stays there, and the invariant holds. The left side is Conveyor's activity location, not Idle or WaitingForAGV, and the right side is Agv's completion location.\",\n  \"confidence\": 0.93,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] Conveyor.Moving imply Agv.Loaded",
+              "explanation": "This is a precedence constraint: the Conveyor may be in its working location (Moving) only if the Agv has already reached its completed state (Loaded). Conveyor.Moving is entered via agv_loaded?, which Agv emits on the transition into Agv.Loaded. Agv has no outgoing transition from Loaded, so it stays there, and the invariant holds. The left side is Conveyor's activity location, not Idle or WaitingForAGV, and the right side is Agv's completion location.",
+              "confidence": 0.93,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Conveyor.Moving imply Agv.Loaded"
+          },
+          "total_time": 4.220590591430664,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "RobotArm places only after Conveyor arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.37361741065979,
+            "tokens": 2854,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"places\", \"only after\", \"arrives\", \"precedence\", \"start precondition\", \"RobotArm\", \"Conveyor\"],\n  \"cues\": [\"only after\"],\n  \"trigger_text\": \"RobotArm places\",\n  \"response_text\": \"Conveyor arrives\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.7983083724975586,
+            "tokens": 4853,
+            "prompt_chars": 12154,
+            "raw_text": "{\n  \"query\": \"A[] RobotArm.Placing imply Conveyor.Arrived\",\n  \"explanation\": \"This is a precedence constraint: RobotArm may place only after Conveyor has arrived. RobotArm performs the restricted activity in Placing, not in Idle or WaitingForConveyor. Conveyor's completed state is Arrived, which it enters after emitting tapis_arrived. Conveyor never leaves Arrived, so the implication holds whenever RobotArm is in Placing.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] RobotArm.Placing imply Conveyor.Arrived",
+              "explanation": "This is a precedence constraint: RobotArm may place only after Conveyor has arrived. RobotArm performs the restricted activity in Placing, not in Idle or WaitingForConveyor. Conveyor's completed state is Arrived, which it enters after emitting tapis_arrived. Conveyor never leaves Arrived, so the implication holds whenever RobotArm is in Placing.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] RobotArm.Placing imply Conveyor.Arrived"
+          },
+          "total_time": 4.203972339630127,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "mission eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2831110954284668,
+            "tokens": 2824,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"mission\", \"eventually\", \"completes\", \"liveness\", \"A<> mission completed\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": null,\n  \"response_text\": \"mission completes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.0787441730499268,
+            "tokens": 3770,
+            "prompt_chars": 9434,
+            "raw_text": "{\n  \"query\": \"A<> mission_complete == true\",\n  \"explanation\": \"The constraint says the mission must eventually complete, which is a liveness property, so it uses A<>. The model sets the global flag mission_complete to true when Controller moves from Running to Complete on placement_complete. Controller.Complete would also work, but the flag is the model's own marker for mission completion.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> mission_complete == true",
+              "explanation": "The constraint says the mission must eventually complete, which is a liveness property, so it uses A<>. The model sets the global flag mission_complete to true when Controller moves from Running to Complete on placement_complete. Controller.Complete would also work, but the flag is the model's own marker for mission completion.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> mission_complete == true"
+          },
+          "total_time": 3.3896918296813965,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "Agv starts only after Camera finishes scanning",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.400203466415405,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only after\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"Camera finishes scanning\",\n  \"response_text\": \"Agv starts\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.794548273086548,
+            "tokens": 0,
+            "prompt_chars": 12079,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (Agv.Moving imply Camera.Scanned)\",\n  \"explanation\": \"The constraint \\\"Agv starts only after Camera finishes scanning\\\" is a precedence condition falling under the `safety_immediate_response` pattern. The rule for such constraints is `A[] B.DoingX imply A.Done`. Here, 'B' is Agv and its 'DoingX' state (when it starts moving) is represented by `Agv.Moving`. 'A' is Camera and its 'Done' state (after finishing scanning) is represented by `Camera.Scanned`. The query states that at any point in time, if the Agv is in its Moving state, it must imply that the Camera is already in its Scanned state, thereby ensuring the Agv starts its movement only after the Camera has finished scanning.\",\n  \"confidence\": 0.98,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (Agv.Moving imply Camera.Scanned)",
+              "explanation": "The constraint \"Agv starts only after Camera finishes scanning\" is a precedence condition falling under the `safety_immediate_response` pattern. The rule for such constraints is `A[] B.DoingX imply A.Done`. Here, 'B' is Agv and its 'DoingX' state (when it starts moving) is represented by `Agv.Moving`. 'A' is Camera and its 'Done' state (after finishing scanning) is represented by `Camera.Scanned`. The query states that at any point in time, if the Agv is in its Moving state, it must imply that the Camera is already in its Scanned state, thereby ensuring the Agv starts its movement only after the Camera has finished scanning.",
+              "confidence": 0.98,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Agv.Moving imply Camera.Scanned)"
+          },
+          "total_time": 10.234610557556152,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Conveyor moves only after Agv is loaded",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.669984579086304,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only after\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"Conveyor moves\",\n  \"response_text\": \"Agv is loaded\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.117717266082764,
+            "tokens": 0,
+            "prompt_chars": 12065,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (Conveyor.Moving imply Agv.Loaded)\",\n  \"explanation\": \"The constraint 'Conveyor moves only after Agv is loaded' is a precedence requirement, meaning the 'Conveyor moving' activity is restricted by the 'Agv loaded' state. Following the 'safety_immediate_response' pattern for precedence, the query takes the form A[] (B.DoingX imply A.Done). Here, B is 'Conveyor' and its active state is 'Moving' (Conveyor.Moving). A is 'Agv' and its completed state is 'Loaded' (Agv.Loaded). Thus, the query states that it must always be true that if the Conveyor is in its Moving state, then the Agv must already be in its Loaded state.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (Conveyor.Moving imply Agv.Loaded)",
+              "explanation": "The constraint 'Conveyor moves only after Agv is loaded' is a precedence requirement, meaning the 'Conveyor moving' activity is restricted by the 'Agv loaded' state. Following the 'safety_immediate_response' pattern for precedence, the query takes the form A[] (B.DoingX imply A.Done). Here, B is 'Conveyor' and its active state is 'Moving' (Conveyor.Moving). A is 'Agv' and its completed state is 'Loaded' (Agv.Loaded). Thus, the query states that it must always be true that if the Conveyor is in its Moving state, then the Agv must already be in its Loaded state.",
+              "confidence": 1.0,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Conveyor.Moving imply Agv.Loaded)"
+          },
+          "total_time": 8.91853642463684,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "RobotArm places only after Conveyor arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 16.857656955718994,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only after\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"Conveyor arrives\",\n  \"response_text\": \"RobotArm places\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.845859527587891,
+            "tokens": 0,
+            "prompt_chars": 12073,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (RobotArm.Placing imply Conveyor.Arrived)\",\n  \"explanation\": \"The constraint 'RobotArm places only after Conveyor arrives' is a precedence condition, meaning that the RobotArm's 'placing' activity is restricted by the Conveyor's 'arrived' state. Following the 'safety_immediate_response' pattern's template for precedence (A[] B_doing_state imply A_done_state), the query states that it must ALWAYS be true that if the 'RobotArm' is in its 'Placing' location, then the 'Conveyor' must already be in its 'Arrived' location. This ensures the RobotArm only places after the Conveyor has arrived.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (RobotArm.Placing imply Conveyor.Arrived)",
+              "explanation": "The constraint 'RobotArm places only after Conveyor arrives' is a precedence condition, meaning that the RobotArm's 'placing' activity is restricted by the Conveyor's 'arrived' state. Following the 'safety_immediate_response' pattern's template for precedence (A[] B_doing_state imply A_done_state), the query states that it must ALWAYS be true that if the 'RobotArm' is in its 'Placing' location, then the 'Conveyor' must already be in its 'Arrived' location. This ensures the RobotArm only places after the Conveyor has arrived.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (RobotArm.Placing imply Conveyor.Arrived)"
+          },
+          "total_time": 23.736494541168213,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "mission eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.8681468963623047,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\",\n    \"completes\"\n  ],\n  \"cues\": [\n    \"eventually\"\n  ],\n  \"trigger_text\": null,\n  \"response_text\": null\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.1854214668273926,
+            "tokens": 0,
+            "prompt_chars": 9373,
+            "raw_text": "```json\n{\n  \"query\": \"A<> mission_complete\",\n  \"explanation\": \"The natural language constraint 'mission eventually completes' directly maps to the 'eventual_completion' pattern. The UPPAAL model explicitly defines a global boolean flag `mission_complete` which is set to `true` when the mission is complete (specifically, when the `placement_complete` synchronization occurs, leading the Controller to its 'Complete' state and setting the flag). The 'A<>' temporal operator is used for liveness properties, ensuring that the condition `mission_complete` will eventually become true in all possible execution paths.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> mission_complete",
+              "explanation": "The natural language constraint 'mission eventually completes' directly maps to the 'eventual_completion' pattern. The UPPAAL model explicitly defines a global boolean flag `mission_complete` which is set to `true` when the mission is complete (specifically, when the `placement_complete` synchronization occurs, leading the Controller to its 'Complete' state and setting the flag). The 'A<>' temporal operator is used for liveness properties, ensuring that the condition `mission_complete` will eventually become true in all possible execution paths.",
+              "confidence": 1.0,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> mission_complete"
+          },
+          "total_time": 7.086456060409546,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "Agv starts only after Camera finishes scanning",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.629071235656738,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts only after\"],\n  \"cues\": [\"only after\", \"after\"],\n  \"trigger_text\": \"Camera finishes scanning\",\n  \"response_text\": \"Agv starts\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.599744081497192,
+            "tokens": 0,
+            "prompt_chars": 12109,
+            "raw_text": "{\n  \"query\": \"A[] Agv.Moving imply Camera.Scanned\",\n  \"explanation\": \"Precedence constraint 'Agv starts only after Camera finishes scanning' maps to A[] B.Moving imply A.Scanned (B's working location on left, A's completed location on right) per safety_immediate_response rules.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] Agv.Moving imply Camera.Scanned",
+              "explanation": "Precedence constraint 'Agv starts only after Camera finishes scanning' maps to A[] B.Moving imply A.Scanned (B's working location on left, A's completed location on right) per safety_immediate_response rules.",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Agv.Moving imply Camera.Scanned"
+          },
+          "total_time": 10.255875825881958,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Conveyor moves only after Agv is loaded",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.4230523109436035,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\"],\n  \"cues\": [\"only after\", \"after\"],\n  \"trigger_text\": \"Agv is loaded\",\n  \"response_text\": \"Conveyor moves\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.386110544204712,
+            "tokens": 0,
+            "prompt_chars": 12074,
+            "raw_text": "{\n  \"query\": \"A[] Conveyor.Moving imply Agv.Loaded\",\n  \"explanation\": \"Precedence constraint 'Conveyor moves only after Agv is loaded' maps to A[] B.Moving imply A.Loaded using the safety_immediate_response template (B's working location on left, A's completed state on right).\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] Conveyor.Moving imply Agv.Loaded",
+              "explanation": "Precedence constraint 'Conveyor moves only after Agv is loaded' maps to A[] B.Moving imply A.Loaded using the safety_immediate_response template (B's working location on left, A's completed state on right).",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Conveyor.Moving imply Agv.Loaded"
+          },
+          "total_time": 8.837842464447021,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "RobotArm places only after Conveyor arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.708773612976074,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\"],\n  \"cues\": [\"only after\", \"after\"],\n  \"trigger_text\": \"Conveyor arrives\",\n  \"response_text\": \"RobotArm places\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.290368556976318,
+            "tokens": 0,
+            "prompt_chars": 12082,
+            "raw_text": "{\n  \"query\": \"A[] RobotArm.Placing imply Conveyor.Arrived\",\n  \"explanation\": \"Precedence constraint 'RobotArm places only after Conveyor arrives' maps to A[] B.DoingX imply A.Done with B=RobotArm.Placing (the activity location) and A=Conveyor.Arrived (completed state after emitting tapis_arrived). Matches safety_immediate_response template and decision rules for 'only after' precedence.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] RobotArm.Placing imply Conveyor.Arrived",
+              "explanation": "Precedence constraint 'RobotArm places only after Conveyor arrives' maps to A[] B.DoingX imply A.Done with B=RobotArm.Placing (the activity location) and A=Conveyor.Arrived (completed state after emitting tapis_arrived). Matches safety_immediate_response template and decision rules for 'only after' precedence.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] RobotArm.Placing imply Conveyor.Arrived"
+          },
+          "total_time": 16.046568870544434,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "mission eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.6335344314575195,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\", \"must complete\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"mission eventually completes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.763315677642822,
+            "tokens": 0,
+            "prompt_chars": 9414,
+            "raw_text": "{\n  \"query\": \"A<> mission_complete\",\n  \"explanation\": \"Matches eventual_completion pattern using A<> operator on the mission_complete flag set upon reaching Controller.Complete, directly encoding 'mission eventually completes'.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> mission_complete",
+              "explanation": "Matches eventual_completion pattern using A<> operator on the mission_complete flag set upon reaching Controller.Complete, directly encoding 'mission eventually completes'.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> mission_complete"
+          },
+          "total_time": 15.432108640670776,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "Agv starts only after Camera finishes scanning",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.589718103408813,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts\",\"finishes\",\"after\",\"only\",\"when\",\"starts only after\"],\"cues\":[\"only after\",\"starts\",\"after\",\"finishes\",\"only\",\"when\"],\"trigger_text\":\"Agv starts\",\"response_text\":\"Camera finishes scanning\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.819561719894409,
+            "tokens": 0,
+            "prompt_chars": 12190,
+            "raw_text": "{\"query\":\"A[] Agv.Moving imply Camera.Scanned\",\"explanation\":\"This is a precedence/safety constraint: whenever the AGV is in its active 'Moving' location (i.e. it has started), the Camera must already be in its completed 'Scanned' location. It uses the safety_immediate_response template A[] (condition imply required_state). Agv.Moving is the AGV's start/working location in the model and Camera.Scanned is the Camera's finished state, matching the natural-language requirement 'Agv starts only after Camera finishes scanning'.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] Agv.Moving imply Camera.Scanned",
+              "explanation": "This is a precedence/safety constraint: whenever the AGV is in its active 'Moving' location (i.e. it has started), the Camera must already be in its completed 'Scanned' location. It uses the safety_immediate_response template A[] (condition imply required_state). Agv.Moving is the AGV's start/working location in the model and Camera.Scanned is the Camera's finished state, matching the natural-language requirement 'Agv starts only after Camera finishes scanning'.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Agv.Moving imply Camera.Scanned"
+          },
+          "total_time": 16.44036364555359,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Conveyor moves only after Agv is loaded",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.306295394897461,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"after\",\"only when\",\"only if\"],\"cues\":[\"only after\",\"after\",\"when\",\"only if\"],\"trigger_text\":\"Conveyor.Moving\",\"response_text\":\"Agv.Loaded\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.44690203666687,
+            "tokens": 0,
+            "prompt_chars": 12140,
+            "raw_text": "{\"query\":\"A[] (Conveyor.Moving imply Agv.Loaded)\",\"explanation\":\"The constraint 'Conveyor moves only after Agv is loaded' is a same-state/precedence requirement: whenever the Conveyor is in its Moving location, the AGV must already be in its Loaded location. The query encodes this with a safety invariant. This matches the model where the Conveyor enters Moving via agv_loaded? and the Agv emits agv_loaded! when it reaches Loaded, so the property enforces the intended 'only after' ordering.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (Conveyor.Moving imply Agv.Loaded)",
+              "explanation": "The constraint 'Conveyor moves only after Agv is loaded' is a same-state/precedence requirement: whenever the Conveyor is in its Moving location, the AGV must already be in its Loaded location. The query encodes this with a safety invariant. This matches the model where the Conveyor enters Moving via agv_loaded? and the Agv emits agv_loaded! when it reaches Loaded, so the property enforces the intended 'only after' ordering.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Conveyor.Moving imply Agv.Loaded)"
+          },
+          "total_time": 13.787882566452026,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "RobotArm places only after Conveyor arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.432363271713257,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"only\",\"after\",\"starts after\",\"precedence\",\"arrives\",\"places\"],\"cues\":[\"only after\",\"after\",\"only\",\"when\",\"arrives\",\"places\"],\"trigger_text\":\"Conveyor arrives\",\"response_text\":\"RobotArm places\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.226616382598877,
+            "tokens": 0,
+            "prompt_chars": 12183,
+            "raw_text": "{\"query\":\"A[] (RobotArm.Placing imply Conveyor.Arrived)\",\"explanation\":\"The constraint is a precedence/safety requirement: RobotArm may be in its Placing location only if the Conveyor is already in its Arrived location. RobotArm.Placing is the activity state where it performs placement; Conveyor.Arrived is the completion/arrived state. The A[] ... imply formulation enforces that at all times whenever the RobotArm is placing, the Conveyor is (already) arrived, matching \u2018only after\u2019.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (RobotArm.Placing imply Conveyor.Arrived)",
+              "explanation": "The constraint is a precedence/safety requirement: RobotArm may be in its Placing location only if the Conveyor is already in its Arrived location. RobotArm.Placing is the activity state where it performs placement; Conveyor.Arrived is the completion/arrived state. The A[] ... imply formulation enforces that at all times whenever the RobotArm is placing, the Conveyor is (already) arrived, matching \u2018only after\u2019.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (RobotArm.Placing imply Conveyor.Arrived)"
+          },
+          "total_time": 14.687883138656616,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "mission eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.81148624420166,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"must\",\"completes\",\"finish\",\"mission\"],\"cues\":[\"eventually\",\"completes\",\"mission\",\"must\",\"finish\"],\"trigger_text\":null,\"response_text\":\"mission completed\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.986536502838135,
+            "tokens": 0,
+            "prompt_chars": 9457,
+            "raw_text": "{\"query\":\"A<> Controller.Complete\",\"explanation\":\"This liveness property requires that in all executions the Controller eventually reaches its 'Complete' location. The model sets mission_complete = true on the transition into Controller.Complete, so reaching this location corresponds to the mission being completed. This matches the 'eventual_completion' pattern (something must eventually finish).\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> Controller.Complete",
+              "explanation": "This liveness property requires that in all executions the Controller eventually reaches its 'Complete' location. The model sets mission_complete = true on the transition into Controller.Complete, so reaching this location corresponds to the mission being completed. This matches the 'eventual_completion' pattern (something must eventually finish).",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> Controller.Complete"
+          },
+          "total_time": 10.827841520309448,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "Agv starts only after Camera finishes scanning",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.206878900527954,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\", \"finishes\"],\n  \"cues\": [\"only after\", \"after\"],\n  \"trigger_text\": \"Agv starts\",\n  \"response_text\": \"Camera finishes scanning\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 14.569308519363403,
+            "tokens": 0,
+            "prompt_chars": 12120,
+            "raw_text": "{\n  \"query\": \"A[] (Agv.Moving imply Camera.Scanned)\",\n  \"explanation\": \"This precedence constraint ('Agv starts only after Camera finishes scanning') maps to A[] B.DoingX imply A.Done per the pattern rules: Agv.Moving is the working/performing location (not WaitingForScan or Idle), and Camera.Scanned is the completed state after finishing scanning.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (Agv.Moving imply Camera.Scanned)",
+              "explanation": "This precedence constraint ('Agv starts only after Camera finishes scanning') maps to A[] B.DoingX imply A.Done per the pattern rules: Agv.Moving is the working/performing location (not WaitingForScan or Idle), and Camera.Scanned is the completed state after finishing scanning.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Agv.Moving imply Camera.Scanned)"
+          },
+          "total_time": 20.806508779525757,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Conveyor moves only after Agv is loaded",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 14.639019250869751,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\"],\n  \"cues\": [\"only after\", \"after\"],\n  \"trigger_text\": \"Conveyor moves\",\n  \"response_text\": \"Agv is loaded\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.036665916442871,
+            "tokens": 0,
+            "prompt_chars": 12074,
+            "raw_text": "{\n  \"query\": \"A[] Conveyor.Moving imply Agv.Loaded\",\n  \"explanation\": \"This is a precedence constraint (Conveyor moves only after Agv is loaded). Per the safety_immediate_response pattern and decision rules, it maps to A[] B.DoingX imply A.Done using Conveyor's working location on the left and Agv's completed location on the right.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] Conveyor.Moving imply Agv.Loaded",
+              "explanation": "This is a precedence constraint (Conveyor moves only after Agv is loaded). Per the safety_immediate_response pattern and decision rules, it maps to A[] B.DoingX imply A.Done using Conveyor's working location on the left and Agv's completed location on the right.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Conveyor.Moving imply Agv.Loaded"
+          },
+          "total_time": 26.715019941329956,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "RobotArm places only after Conveyor arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.792229413986206,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\"],\n  \"cues\": [\"only after\", \"after\"],\n  \"trigger_text\": \"RobotArm places\",\n  \"response_text\": \"Conveyor arrives\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.9410741329193115,
+            "tokens": 0,
+            "prompt_chars": 12082,
+            "raw_text": "{\n  \"query\": \"A[] (RobotArm.Placing imply Conveyor.Arrived)\",\n  \"explanation\": \"This is a precedence constraint (RobotArm places only after Conveyor arrives). Per the safety_immediate_response decision rules, it maps to A[] B.DoingX imply A.Done using RobotArm's working location (Placing) on the left and Conveyor's completed arrival location (Arrived) on the right.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (RobotArm.Placing imply Conveyor.Arrived)",
+              "explanation": "This is a precedence constraint (RobotArm places only after Conveyor arrives). Per the safety_immediate_response decision rules, it maps to A[] B.DoingX imply A.Done using RobotArm's working location (Placing) on the left and Conveyor's completed arrival location (Arrived) on the right.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (RobotArm.Placing imply Conveyor.Arrived)"
+          },
+          "total_time": 15.766916513442993,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "mission eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.776389360427856,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\"],\n  \"cues\": [\"eventually\"]\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 16.921869039535522,
+            "tokens": 0,
+            "prompt_chars": 9373,
+            "raw_text": "{\n  \"query\": \"A<> mission_complete\",\n  \"explanation\": \"The eventual_completion pattern for the liveness property 'mission eventually completes' maps directly to the A<> operator with the final_state represented by the model's verification flag mission_complete (set to true exactly when the Controller reaches the Complete location after placement_complete). This matches the provided template A<> final_state, decision rules for 'eventually' cues, and similar examples using A<> for a completion flag or state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> mission_complete",
+              "explanation": "The eventual_completion pattern for the liveness property 'mission eventually completes' maps directly to the A<> operator with the final_state represented by the model's verification flag mission_complete (set to true exactly when the Controller reaches the Complete location after placement_complete). This matches the provided template A<> final_state, decision rules for 'eventually' cues, and similar examples using A<> for a completion flag or state.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> mission_complete"
+          },
+          "total_time": 28.7305850982666,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "Agv starts only after Camera finishes scanning",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.942840337753296,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"starts\",\n    \"only after\",\n    \"finishes\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"Agv starts\",\n  \"response_text\": \"Camera finishes scanning\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 24.54427146911621,
+            "tokens": 0,
+            "prompt_chars": 12117,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (Agv.Moving imply Camera.Scanned)\",\n  \"explanation\": \"The constraint 'Agv starts only after Camera finishes scanning' is a safety property establishing a precedence order. This is captured by the 'safety_immediate_response' pattern using the template A[] (condition imply required_state). The query A[] (Agv.Moving imply Camera.Scanned) asserts that it must always be true (A[]) that if the Agv is in its 'Moving' state (which is the first state after it is supposed to 'start'), then the Camera must be in its 'Scanned' state (which signifies it has 'finished scanning').\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (Agv.Moving imply Camera.Scanned)",
+              "explanation": "The constraint 'Agv starts only after Camera finishes scanning' is a safety property establishing a precedence order. This is captured by the 'safety_immediate_response' pattern using the template A[] (condition imply required_state). The query A[] (Agv.Moving imply Camera.Scanned) asserts that it must always be true (A[]) that if the Agv is in its 'Moving' state (which is the first state after it is supposed to 'start'), then the Camera must be in its 'Scanned' state (which signifies it has 'finished scanning').",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Agv.Moving imply Camera.Scanned)"
+          },
+          "total_time": 34.52650594711304,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Conveyor moves only after Agv is loaded",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.205401420593262,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only after\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"Conveyor moves\",\n  \"response_text\": \"Agv is loaded\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.270558595657349,
+            "tokens": 0,
+            "prompt_chars": 12065,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (Conveyor.Moving imply Agv.Loaded)\",\n  \"explanation\": \"The constraint \\\"Conveyor moves only after Agv is loaded\\\" is a safety property that specifies a precedence condition. It requires that the Conveyor's action of moving is only permitted when the Agv has completed its loading process. This directly maps to the `safety_immediate_response` pattern `A[] (B_doing_state imply A_done_state)`. Here, the restricted activity `B_doing_state` is `Conveyor.Moving`, and the prerequisite `A_done_state` is `Agv.Loaded`. The query `A[] (Conveyor.Moving imply Agv.Loaded)` asserts that it must always be true that if the Conveyor is in its `Moving` location, the Agv must be in its `Loaded` location.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (Conveyor.Moving imply Agv.Loaded)",
+              "explanation": "The constraint \"Conveyor moves only after Agv is loaded\" is a safety property that specifies a precedence condition. It requires that the Conveyor's action of moving is only permitted when the Agv has completed its loading process. This directly maps to the `safety_immediate_response` pattern `A[] (B_doing_state imply A_done_state)`. Here, the restricted activity `B_doing_state` is `Conveyor.Moving`, and the prerequisite `A_done_state` is `Agv.Loaded`. The query `A[] (Conveyor.Moving imply Agv.Loaded)` asserts that it must always be true that if the Conveyor is in its `Moving` location, the Agv must be in its `Loaded` location.",
+              "confidence": 1.0,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Conveyor.Moving imply Agv.Loaded)"
+          },
+          "total_time": 21.60878324508667,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "RobotArm places only after Conveyor arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 12.142734050750732,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only after\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"RobotArm places\",\n  \"response_text\": \"Conveyor arrives\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.03123426437378,
+            "tokens": 0,
+            "prompt_chars": 12073,
+            "raw_text": "```json\n{\n  \"query\": \"A[] RobotArm.Placing imply Conveyor.Arrived\",\n  \"explanation\": \"The constraint \\\"RobotArm places only after Conveyor arrives\\\" is a safety property establishing a precedence relationship. It means that whenever the RobotArm is performing the 'placing' action, the Conveyor must have already completed its 'arriving' action. This is modeled using the `A[] (condition imply required_state)` template. The state of `RobotArm` placing is represented by the location `RobotArm.Placing`, and the state of `Conveyor` having arrived is represented by `Conveyor.Arrived`. The query `A[] RobotArm.Placing imply Conveyor.Arrived` thus asserts that it is always true that if the system is in the `RobotArm.Placing` state, it must also be in the `Conveyor.Arrived` state.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] RobotArm.Placing imply Conveyor.Arrived",
+              "explanation": "The constraint \"RobotArm places only after Conveyor arrives\" is a safety property establishing a precedence relationship. It means that whenever the RobotArm is performing the 'placing' action, the Conveyor must have already completed its 'arriving' action. This is modeled using the `A[] (condition imply required_state)` template. The state of `RobotArm` placing is represented by the location `RobotArm.Placing`, and the state of `Conveyor` having arrived is represented by `Conveyor.Arrived`. The query `A[] RobotArm.Placing imply Conveyor.Arrived` thus asserts that it is always true that if the system is in the `RobotArm.Placing` state, it must also be in the `Conveyor.Arrived` state.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] RobotArm.Placing imply Conveyor.Arrived"
+          },
+          "total_time": 24.210361003875732,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "mission eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.040853261947632,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\",\n    \"completes\"\n  ],\n  \"cues\": [\n    \"eventually\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 14.755951166152954,
+            "tokens": 0,
+            "prompt_chars": 9373,
+            "raw_text": "```json\n{\n  \"query\": \"A<> Controller.Complete\",\n  \"explanation\": \"The constraint 'mission eventually completes' is a liveness property, requiring that the system must at some point in the future reach a state where the mission is complete. The model represents this state with the 'Complete' location in the 'Controller' process. The 'A<>' operator checks if this state is eventually reached on all possible paths, directly translating the requirement.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> Controller.Complete",
+              "explanation": "The constraint 'mission eventually completes' is a liveness property, requiring that the system must at some point in the future reach a state where the mission is complete. The model represents this state with the 'Complete' location in the 'Controller' process. The 'A<>' operator checks if this state is eventually reached on all possible paths, directly translating the requirement.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> Controller.Complete"
+          },
+          "total_time": 25.83337926864624,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "Agv starts only after Camera finishes scanning",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.069780349731445,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"safety_immediate_response\",\"only after\",\"after\",\"starts after\"],\"cues\":[\"only after\",\"after\",\"starts after\",\"finishes\",\"scanning\"],\"trigger_text\":\"Agv starts only after Camera finishes scanning\",\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 24.036885023117065,
+            "tokens": 0,
+            "prompt_chars": 12214,
+            "raw_text": "{\"query\":\"A[] Agv.Idle imply Camera.Scanned\",\"explanation\":\"The constraint 'Agv starts only after Camera finishes scanning' is modeled by treating the Agv's start action as occurring when the Agv is in Idle, and requiring that the Camera has already finished scanning (Camera in Scanned) at that moment. This matches the safety-immediate-response pattern: the action B (Agv starting) is allowed only if A (Camera finished scanning) has already occurred/completed.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] Agv.Idle imply Camera.Scanned",
+              "explanation": "The constraint 'Agv starts only after Camera finishes scanning' is modeled by treating the Agv's start action as occurring when the Agv is in Idle, and requiring that the Camera has already finished scanning (Camera in Scanned) at that moment. This matches the safety-immediate-response pattern: the action B (Agv starting) is allowed only if A (Camera finished scanning) has already occurred/completed.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Agv.Idle imply Camera.Scanned"
+          },
+          "total_time": 35.13761520385742,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Conveyor moves only after Agv is loaded",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 12.870343685150146,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts after\",\"A.Done\",\"B.DoingX\",\"only when\"],\"cues\":[\"only after\",\"after\",\"when\",\"starts after\",\"A.Done\",\"B.DoingX\"],\"trigger_text\":\"Conveyor moves\",\"response_text\":\"Agv must be loaded before Conveyor moves\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 41.86522817611694,
+            "tokens": 0,
+            "prompt_chars": 12198,
+            "raw_text": "{\"query\":\"A[] Conveyor.Moving imply Agv.Loaded\",\"explanation\":\"The constraint 'Conveyor moves only after Agv is loaded' is modeled as a safety property: if Conveyor is in the Moving state, then Agv must already be in the Loaded state. This uses the A[] (globally) operator with an implication from the activity (Conveyor.Moving) to the required completion state (Agv.Loaded), matching the safety_immediate_response pattern for immediate precondition/precedence constraints.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] Conveyor.Moving imply Agv.Loaded",
+              "explanation": "The constraint 'Conveyor moves only after Agv is loaded' is modeled as a safety property: if Conveyor is in the Moving state, then Agv must already be in the Loaded state. This uses the A[] (globally) operator with an implication from the activity (Conveyor.Moving) to the required completion state (Agv.Loaded), matching the safety_immediate_response pattern for immediate precondition/precedence constraints.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Conveyor.Moving imply Agv.Loaded"
+          },
+          "total_time": 54.77348232269287,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "RobotArm places only after Conveyor arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 12.273866653442383,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts after\",\"waits until\"],\"cues\":[\"only after\",\"arrives\",\"RobotArm\",\"Conveyor\",\"places\"],\"trigger_text\":\"RobotArm places\",\"response_text\":\"Conveyor arrives\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 15.514884948730469,
+            "tokens": 0,
+            "prompt_chars": 12149,
+            "raw_text": "{\"query\":\"A[] RobotArm.Placing imply Conveyor.Arrived\",\"explanation\":\"Constraint: RobotArm places only after Conveyor arrives. In the model, RobotArm places (Placing) occurs only after Conveyor has arrived (Arrived). Using the safety_immediate_response pattern, we express that whenever RobotArm is in the Placing state, Conveyor must already be in the Arrived state, i.e. RobotArm.Placing implies Conveyor.Arrived.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"imply\",\"A[]\"]}",
+            "uppaal_result": {
+              "query": "A[] RobotArm.Placing imply Conveyor.Arrived",
+              "explanation": "Constraint: RobotArm places only after Conveyor arrives. In the model, RobotArm places (Placing) occurs only after Conveyor has arrived (Arrived). Using the safety_immediate_response pattern, we express that whenever RobotArm is in the Placing state, Conveyor must already be in the Arrived state, i.e. RobotArm.Placing implies Conveyor.Arrived.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "imply",
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] RobotArm.Placing imply Conveyor.Arrived"
+          },
+          "total_time": 27.824676513671875,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "mission eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.6737849712371826,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"will\",\"must complete\",\"finish\"],\"cues\":[\"eventually\",\"will\",\"must complete\",\"finish\"],\"trigger_text\":null,\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.9810309410095215,
+            "tokens": 0,
+            "prompt_chars": 9482,
+            "raw_text": "{\"query\":\"A<> Controller.Complete\",\"explanation\":\"The constraint 'mission eventually completes' is a liveness requirement. In the model, mission completion corresponds to the Controller reaching the Complete location (after placement_complete? and setting mission_complete = true). Therefore, A<> Controller.Complete expresses that the system will eventually reach the completion state, satisfying the constraint.\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> Controller.Complete",
+              "explanation": "The constraint 'mission eventually completes' is a liveness requirement. In the model, mission completion corresponds to the Controller reaching the Complete location (after placement_complete? and setting mission_complete = true). Therefore, A<> Controller.Complete expresses that the system will eventually reach the completion state, satisfying the constraint.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> Controller.Complete"
+          },
+          "total_time": 11.68518590927124,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "Agv starts only after Camera finishes scanning",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 20.29223918914795,
+            "tokens": 2361,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts\", \"finishes\", \"scanning\"],\n  \"cues\": [\"only after\", \"starts\", \"finishes\", \"scanning\", \"after\"],\n  \"trigger_text\": \"Agv starts\",\n  \"response_text\": \"Camera finishes scanning\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 53.59717917442322,
+            "tokens": 4847,
+            "prompt_chars": 12172,
+            "raw_text": "{\n  \"query\": \"A[] Agv.Moving imply Camera.Scanned\",\n  \"explanation\": \"The constraint says the AGV may begin its active work only after the camera has completed scanning. In the model, the AGV's first active working location after waiting is Moving, and the camera's completed scanning state is Scanned. Therefore, whenever Agv is in Moving, Camera must already be in Scanned.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] Agv.Moving imply Camera.Scanned",
+              "explanation": "The constraint says the AGV may begin its active work only after the camera has completed scanning. In the model, the AGV's first active working location after waiting is Moving, and the camera's completed scanning state is Scanned. Therefore, whenever Agv is in Moving, Camera must already be in Scanned.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Agv.Moving imply Camera.Scanned"
+          },
+          "total_time": 73.92268395423889,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Conveyor moves only after Agv is loaded",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 24.176671981811523,
+            "tokens": 2491,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"moves\", \"loaded\", \"precedence\", \"start precondition\"],\n  \"cues\": [\"only after\", \"after\", \"only\", \"moves\", \"loaded\"],\n  \"trigger_text\": \"Conveyor moves\",\n  \"response_text\": \"Agv is loaded\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 30.520416736602783,
+            "tokens": 4315,
+            "prompt_chars": 12156,
+            "raw_text": "{\n  \"query\": \"A[] Conveyor.Moving imply Agv.Loaded\",\n  \"explanation\": \"The constraint says Conveyor may be in its moving state only after Agv has reached the loaded state. In the model, Conveyor.Moving is the active moving location and Agv.Loaded is the completed loaded state, so the safety invariant requires that whenever Conveyor is moving, Agv is simultaneously loaded.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] Conveyor.Moving imply Agv.Loaded",
+              "explanation": "The constraint says Conveyor may be in its moving state only after Agv has reached the loaded state. In the model, Conveyor.Moving is the active moving location and Agv.Loaded is the completed loaded state, so the safety invariant requires that whenever Conveyor is moving, Agv is simultaneously loaded.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Conveyor.Moving imply Agv.Loaded"
+          },
+          "total_time": 54.737255573272705,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "RobotArm places only after Conveyor arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 21.21456241607666,
+            "tokens": 2432,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only after\",\n    \"after\",\n    \"places\",\n    \"arrives\",\n    \"RobotArm\",\n    \"Conveyor\"\n  ],\n  \"cues\": [\n    \"only after\",\n    \"after\",\n    \"places\",\n    \"arrives\"\n  ],\n  \"trigger_text\": \"Conveyor arrives\",\n  \"response_text\": \"RobotArm places\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 33.25084948539734,
+            "tokens": 4343,
+            "prompt_chars": 12173,
+            "raw_text": "{\n  \"query\": \"A[] RobotArm.Placing imply Conveyor.Arrived\",\n  \"explanation\": \"The constraint is a precedence/safety requirement: RobotArm may be in its placing activity only if Conveyor has already arrived. Following the safety_immediate_response pattern, the left side is RobotArm's active placing location (RobotArm.Placing), and the right side is Conveyor's completed arrival state (Conveyor.Arrived). The A[] imply form checks that this same-state condition always holds.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] RobotArm.Placing imply Conveyor.Arrived",
+              "explanation": "The constraint is a precedence/safety requirement: RobotArm may be in its placing activity only if Conveyor has already arrived. Following the safety_immediate_response pattern, the left side is RobotArm's active placing location (RobotArm.Placing), and the right side is Conveyor's completed arrival state (Conveyor.Arrived). The A[] imply form checks that this same-state condition always holds.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] RobotArm.Placing imply Conveyor.Arrived"
+          },
+          "total_time": 54.50691533088684,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "mission eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.489262342453003,
+            "tokens": 2154,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\", \"mission\"],\n  \"cues\": [\"eventually\", \"completes\"],\n  \"trigger_text\": \"mission\",\n  \"response_text\": \"completes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 51.467063665390015,
+            "tokens": 4165,
+            "prompt_chars": 9405,
+            "raw_text": "{\n  \"query\": \"A<> Controller.Complete\",\n  \"explanation\": \"The constraint requires that the mission must eventually complete. In the model, Controller reaches the named location Complete exactly when the mission is finished, so the liveness property is expressed as the inevitable reachability of Controller.Complete.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A<> Controller.Complete",
+              "explanation": "The constraint requires that the mission must eventually complete. In the model, Controller reaches the named location Complete exactly when the mission is finished, so the liveness property is expressed as the inevitable reachability of Controller.Complete.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> Controller.Complete"
+          },
+          "total_time": 61.99713206291199,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

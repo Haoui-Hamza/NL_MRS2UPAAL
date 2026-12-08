@@ -1,0 +1,155 @@
+{
+  "id": "scenario_028",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A[] (SprayerDrone.Spraying imply zones_marked_safe > SprayerDrone.zone)",
+        "A[] (SampleRover1.Sampling && SampleRover2.Sampling imply SampleRover1.zone != SampleRover2.zone)",
+        "A[] (TransportAMR.Transporting imply rovers_done == 2)",
+        "A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)"
+      ],
+      "timing": 2.8154144287109375,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "SprayerDrone.WaitingForSafeZone --> SprayerDrone.Spraying",
+        "A[] (SampleRover1.Sampling imply !SampleRover2.Sampling)",
+        "A[] (SampleRover2.Sampling imply !SampleRover1.Sampling)",
+        "TransportAMR.WaitingForSamples --> TransportAMR.Transporting",
+        "E<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)"
+      ],
+      "timing": 1.4822845458984375,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A[] (SprayerDrone.Spraying imply SprayerDrone.zone < zones_marked_safe)",
+        "A[] !((SampleRover1.Sampling && SampleRover2.Sampling) && SampleRover1.zone == SampleRover2.zone)",
+        "A[] (TransportAMR.Transporting imply rovers_done == 2)",
+        "E<> (SprayerDrone.AllZonesFertilized && samples_collected == NUM_ZONES)"
+      ],
+      "timing": 2.1330180168151855,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "A[] (SprayerDrone.Spraying imply SprayerDrone.zone < zones_marked_safe)",
+        "A[] (SampleRover1.Sampling imply !(SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone))",
+        "A[] (TransportAMR.Transporting imply rovers_done == 2)",
+        "A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)"
+      ],
+      "timing": 16.99279522895813,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "SprayerDrone.Spraying --> zones_marked_safe > 0",
+        "A[] (SampleRover2.Sampling imply SampleRover1.zone != SampleRover2.zone)",
+        "A[] (TransportAMR.Transporting imply rovers_done == 2)",
+        "E<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)"
+      ],
+      "timing": 72.71295070648193,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "A[] (SprayerDrone.Spraying imply SurveyDrone.Done)",
+        "A[] !(SampleRover1.Sampling && SampleRover2.Sampling)",
+        "A[] (TransportAMR.Transporting imply SampleRover1.Done && SampleRover2.Done)",
+        "E<> (SprayerDrone.AllZonesFertilized && SampleRover1.Done && SampleRover2.Done)"
+      ],
+      "timing": 1.381910800933838,
+      "tokens": 3340
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "A[] (SprayerDrone.Spraying imply zones_marked_safe > SprayerDrone.zone)",
+        "A[] !(SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)",
+        "A[] (TransportAMR.Transporting imply rovers_done == 2)",
+        "A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)"
+      ],
+      "timing": 38.77843260765076,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "A[] (SprayerDrone.Spraying imply zones_marked_safe > 0)",
+        "A[] ((SampleRover1.Sampling && SampleRover2.Sampling) imply SampleRover1.zone != SampleRover2.zone)",
+        "A[] (TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done))",
+        "E<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)"
+      ],
+      "timing": 21.62593674659729,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (SprayerDrone.Spraying imply zones_marked_safe > SprayerDrone.zone)",
+        "A[] !(SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)",
+        "A[] (TransportAMR.Transporting imply rovers_done == 2)",
+        "E<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)"
+      ],
+      "timing": 9.37923002243042,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "A[] (SprayerDrone.Spraying imply zones_marked_safe > 0)",
+        "A[] !((SampleRover1.Sampling && SampleRover2.Sampling) && (SampleRover1.zone == SampleRover2.zone))",
+        "A[] (TransportAMR.Transporting imply rovers_done == 2)",
+        "E<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)"
+      ],
+      "timing": 4.701974868774414,
+      "tokens": 3738
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (SprayerDrone.Spraying imply zones_marked_safe > 0)",
+        "A[] not (SampleRover1.Sampling and SampleRover2.Sampling and SampleRover1.zone == SampleRover2.zone)",
+        "A[] (TransportAMR.Transporting imply rovers_done == 2)",
+        "E<> (SprayerDrone.AllZonesFertilized and samples_collected == NUM_ZONES)"
+      ],
+      "timing": 22.207037687301636,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (SprayerDrone.Spraying imply zones_marked_safe > 0)",
+        "A[] ((SampleRover1.Sampling and SampleRover2.Sampling) imply SampleRover1.zone != SampleRover2.zone)",
+        "A[] (TransportAMR.Transporting imply rovers_done == 2)",
+        "E<> (zones_fertilized == NUM_ZONES and samples_collected == NUM_ZONES)"
+      ],
+      "timing": 23.87363052368164,
+      "tokens": 0
+    }
+  ]
+}

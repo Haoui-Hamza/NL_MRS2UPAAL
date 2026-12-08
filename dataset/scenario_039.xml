@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: degrees, radiation in arbitrary flux units, seconds
+const int MAX_ALIGN_ERROR = 2;
+const int RADIATION_THRESHOLD = 100;
+const int NORMAL_RADIATION = 40;
+const int MIN_DIAG_TIME = 120;
+const int DOCKING_LIMIT = 300;
+const int NUM_SATELLITES = 2;
+const int MAX_ALIGN_ATTEMPTS = 3;
+const int MAX_SPIKES = 2;
+
+int radiation = NORMAL_RADIATION;
+bool mission_done = false;
+
+broadcast chan radiation_spike;
+// urgent broadcast with no receivers: makes an edge fire as soon as its data guard holds
+urgent broadcast chan asap;</declaration>
+	<template>
+		<name>OrbitalServicer</name>
+		<declaration>clock x, dock_time, diag_time;
+int alignment_error = 5;
+int serviced = 0;
+int attempts = 0;
+bool maintained = false;</declaration>
+		<location id="id0" x="0" y="-201">
+			<name x="-10" y="-235">Approaching</name>
+			<label kind="invariant" x="-10" y="-184">x &lt;= 60</label>
+		</location>
+		<location id="id1" x="129" y="-154">
+			<name x="119" y="-188">Aligning</name>
+			<label kind="invariant" x="119" y="-137">x &lt;= 30</label>
+		</location>
+		<location id="id2" x="197" y="-35">
+			<name x="187" y="-69">Docking</name>
+			<label kind="invariant" x="187" y="-18">dock_time &lt;= DOCKING_LIMIT</label>
+		</location>
+		<location id="id3" x="174" y="100">
+			<name x="164" y="66">Maintenance</name>
+			<label kind="invariant" x="164" y="117">x &lt;= 200</label>
+		</location>
+		<location id="id4" x="69" y="188">
+			<name x="59" y="154">Diagnostics</name>
+			<label kind="invariant" x="59" y="205">diag_time &lt;= MIN_DIAG_TIME + 30</label>
+		</location>
+		<location id="id5" x="-69" y="188">
+			<name x="-79" y="154">ServiceComplete</name>
+			<committed/>
+		</location>
+		<location id="id6" x="-174" y="100">
+			<name x="-184" y="66">Retreating</name>
+			<label kind="invariant" x="-184" y="117">x &lt;= 20</label>
+		</location>
+		<location id="id7" x="-197" y="-35">
+			<name x="-207" y="-69">InShield</name>
+		</location>
+		<location id="id8" x="-129" y="-154">
+			<name x="-139" y="-188">AllSatellitesServiced</name>
+		</location>
+		<init ref="id0"/>
+		<transition id="id9">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="guard" x="70" y="-178">x &gt;= 10</label>
+			<label kind="assignment" x="70" y="-161">attempts = 0, x = 0</label>
+		</transition>
+		<transition id="id10">
+			<source ref="id1"/>
+			<target ref="id2"/>
+			<label kind="select" x="169" y="-95">e : int[-4, 4]</label>
+			<label kind="guard" x="169" y="-78">x &gt;= 5 &amp;&amp; e &gt;= -MAX_ALIGN_ERROR &amp;&amp; e &lt;= MAX_ALIGN_ERROR</label>
+			<label kind="assignment" x="169" y="-61">alignment_error = e, dock_time = 0</label>
+		</transition>
+		<transition id="id11">
+			<source ref="id1"/>
+			<target ref="id1"/>
+			<label kind="select" x="170" y="-198">e : int[-4, 4]</label>
+			<label kind="guard" x="170" y="-181">x &gt;= 5 &amp;&amp; attempts + 1 &lt; MAX_ALIGN_ATTEMPTS &amp;&amp; (e &lt; -MAX_ALIGN_ERROR || e &gt; MAX_ALIGN_ERROR)</label>
+			<label kind="assignment" x="170" y="-164">alignment_error = e, attempts++, x = 0</label>
+			<nail x="132" y="-214"/>
+			<nail x="170" y="-198"/>
+		</transition>
+		<transition id="id12">
+			<source ref="id2"/>
+			<target ref="id3"/>
+			<label kind="guard" x="191" y="32">dock_time &gt;= 60</label>
+			<label kind="assignment" x="191" y="49">x = 0</label>
+		</transition>
+		<transition id="id13">
+			<source ref="id3"/>
+			<target ref="id4"/>
+			<label kind="guard" x="127" y="144">x &gt;= 60</label>
+			<label kind="assignment" x="127" y="161">maintained = true, diag_time = 0</label>
+		</transition>
+		<transition id="id14">
+			<source ref="id4"/>
+			<target ref="id5"/>
+			<label kind="guard" x="6" y="188">diag_time &gt;= MIN_DIAG_TIME</label>
+		</transition>
+		<transition id="id15">
+			<source ref="id5"/>
+			<target ref="id0"/>
+			<label kind="guard" x="-29" y="-7">serviced + 1 &lt; NUM_SATELLITES</label>
+			<label kind="assignment" x="-29" y="10">serviced++, maintained = false, alignment_error = 5, x = 0</label>
+		</transition>
+		<transition id="id16">
+			<source ref="id5"/>
+			<target ref="id8"/>
+			<label kind="guard" x="-93" y="17">serviced + 1 == NUM_SATELLITES</label>
+			<label kind="assignment" x="-93" y="34">serviced++, mission_done = true</label>
+		</transition>
+		<transition id="id17">
+			<source ref="id6"/>
+			<target ref="id7"/>
+			<label kind="guard" x="-180" y="32">x &gt;= 5</label>
+		</transition>
+		<transition id="id18">
+			<source ref="id7"/>
+			<target ref="id0"/>
+			<label kind="guard" x="-93" y="-118">radiation &lt;= RADIATION_THRESHOLD &amp;&amp; !maintained</label>
+			<label kind="synchronisation" x="-93" y="-101">asap!</label>
+			<label kind="assignment" x="-93" y="-84">alignment_error = 5, x = 0</label>
+		</transition>
+		<transition id="id19">
+			<source ref="id7"/>
+			<target ref="id4"/>
+			<label kind="guard" x="-58" y="76">radiation &lt;= RADIATION_THRESHOLD &amp;&amp; maintained</label>
+			<label kind="synchronisation" x="-58" y="93">asap!</label>
+			<label kind="assignment" x="-58" y="110">diag_time = 0</label>
+		</transition>
+		<transition id="id20">
+			<source ref="id0"/>
+			<target ref="id6"/>
+			<label kind="synchronisation" x="-81" y="-51">radiation_spike?</label>
+			<label kind="assignment" x="-81" y="-34">x = 0</label>
+		</transition>
+		<transition id="id21">
+			<source ref="id1"/>
+			<target ref="id6"/>
+			<label kind="synchronisation" x="-17" y="-27">radiation_spike?</label>
+			<label kind="assignment" x="-17" y="-10">x = 0</label>
+		</transition>
+		<transition id="id22">
+			<source ref="id2"/>
+			<target ref="id6"/>
+			<label kind="synchronisation" x="17" y="32">radiation_spike?</label>
+			<label kind="assignment" x="17" y="49">x = 0</label>
+		</transition>
+		<transition id="id23">
+			<source ref="id3"/>
+			<target ref="id6"/>
+			<label kind="synchronisation" x="6" y="100">radiation_spike?</label>
+			<label kind="assignment" x="6" y="117">x = 0</label>
+		</transition>
+		<transition id="id24">
+			<source ref="id4"/>
+			<target ref="id6"/>
+			<label kind="synchronisation" x="-47" y="144">radiation_spike?</label>
+			<label kind="assignment" x="-47" y="161">x = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>SpaceWeather</name>
+		<declaration>clock t;
+int spikes = 0;</declaration>
+		<location id="id25" x="0" y="-120">
+			<name x="-10" y="-154">Normal</name>
+		</location>
+		<location id="id26" x="0" y="120">
+			<name x="-10" y="86">Spike</name>
+			<label kind="invariant" x="-10" y="137">t &lt;= 100</label>
+		</location>
+		<init ref="id25"/>
+		<transition id="id27">
+			<source ref="id25"/>
+			<target ref="id26"/>
+			<label kind="select" x="6" y="0">v : int[11, 15]</label>
+			<label kind="guard" x="6" y="17">t &gt;= 1 &amp;&amp; spikes &lt; MAX_SPIKES &amp;&amp; !mission_done</label>
+			<label kind="synchronisation" x="6" y="34">radiation_spike!</label>
+			<label kind="assignment" x="6" y="51">radiation = v * 10, spikes++, t = 0</label>
+		</transition>
+		<transition id="id28">
+			<source ref="id26"/>
+			<target ref="id25"/>
+			<label kind="guard" x="6" y="0">t &gt;= 20</label>
+			<label kind="assignment" x="6" y="17">radiation = NORMAL_RADIATION, t = 0</label>
+		</transition>
+	</template>
+	<system>system OrbitalServicer, SpaceWeather;</system>
+	<queries>
+		<option key="--diagnostic" value="0"/>
+		<query>
+			<formula>A[] OrbitalServicer.Docking imply (OrbitalServicer.alignment_error &gt;= -MAX_ALIGN_ERROR &amp;&amp; OrbitalServicer.alignment_error &lt;= MAX_ALIGN_ERROR)</formula>
+			<comment>OrbitalServicer aligns within ±2° before docking</comment>
+		</query>
+		<query>
+			<formula>A[] radiation &gt; RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield)</formula>
+			<comment>OrbitalServicer retreats to shield when radiation above threshold</comment>
+		</query>
+		<query>
+			<formula>A[] OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time &gt;= MIN_DIAG_TIME</formula>
+			<comment>OrbitalServicer performs diagnostics ≥ 120 s after maintenance</comment>
+		</query>
+		<query>
+			<formula>A[] OrbitalServicer.Docking imply OrbitalServicer.dock_time &lt;= DOCKING_LIMIT</formula>
+			<comment>Docking completes within 300 s after alignment</comment>
+		</query>
+		<query>
+			<formula>A&lt;&gt; OrbitalServicer.AllSatellitesServiced</formula>
+			<comment>Eventually all satellites serviced</comment>
+		</query>
+	</queries>
+</nta>

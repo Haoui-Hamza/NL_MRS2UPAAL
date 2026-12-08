@@ -1,0 +1,761 @@
+{
+  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
+  "evaluation_date": "2026-11-26T09:14:38+00:00",
+  "scenario_id": "scenario_012",
+  "constraints": [
+    "VisionBot verifies alignment after each ArmBot assembly step",
+    "ArmBot stops if misalignment exceeds 2 mm",
+    "Assembly resumes after correction confirmation"
+  ],
+  "gold_properties": [
+    {
+      "index": 0,
+      "text": "ArmBot.AssemblyStepDone --> VisionBot.Verifying"
+    },
+    {
+      "index": 1,
+      "text": "A[] misalignment > MAX_MISALIGNMENT imply ArmBot.Halted"
+    },
+    {
+      "index": 2,
+      "text": "VisionBot.CorrectionConfirmed --> (ArmBot.Assembling || ArmBot.Done)"
+    }
+  ],
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (ArmBot.WaitingVerification imply VisionBot.Verifying or VisionBot.Correcting or VisionBot.CorrectionConfirmed)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a safety invariant on ArmBot.WaitingVerification and VisionBot's state. None of the gold properties says this: [0] is a leads-to from AssemblyStepDone to Verifying, and the others concern misalignment halting or resumption after correction."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (misalignment > MAX_MISALIGNMENT imply ArmBot.Halted)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "ArmBot.Halted --> ArmBot.Assembling",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property starts from ArmBot.Halted rather than VisionBot.CorrectionConfirmed, and it requires reaching Assembling only, without the Done alternative. That makes it a different requirement, and it is likely false on the last step, where Halted leads to Done. It does not match gold [2] or any other gold property."
+          }
+        }
+      ],
+      "gold_covered": [
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "ArmBot.step_done --> VisionBot.Verifying",
+          "syntax_status": "grounding",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (ArmBot.Halted imply misalignment > MAX_MISALIGNMENT)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is the converse of gold [1]: it states Halted implies misalignment > MAX, whereas the gold states misalignment > MAX implies Halted. These are different requirements."
+          }
+        },
+        {
+          "index": 2,
+          "text": "ArmBot.Halted --> ArmBot.Assembling",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property starts from ArmBot.Halted rather than VisionBot.CorrectionConfirmed, and it requires reaching Assembling only, without the Done alternative. That makes it a different requirement, and it is likely false on the last step, where Halted leads to Done. It does not match gold [2] or any other gold property."
+          }
+        }
+      ],
+      "gold_covered": []
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (ArmBot.Halted imply misalignment > MAX_MISALIGNMENT)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is the converse of gold [1]: it states Halted implies misalignment > MAX, whereas the gold states misalignment > MAX implies Halted. These are different requirements."
+          }
+        },
+        {
+          "index": 2,
+          "text": "ArmBot.Halted --> ArmBot.Assembling",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property starts from ArmBot.Halted rather than VisionBot.CorrectionConfirmed, and it requires reaching Assembling only, without the Done alternative. That makes it a different requirement, and it is likely false on the last step, where Halted leads to Done. It does not match gold [2] or any other gold property."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "misalignment > MAX_MISALIGNMENT --> ArmBot.Halted",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (-->), which says only that ArmBot eventually reaches Halted after misalignment exceeds the limit. Gold [1] uses A[] ... imply, which requires ArmBot to be in Halted in every state where misalignment exceeds the limit, so the two operators express different requirements."
+          }
+        },
+        {
+          "index": 2,
+          "text": "(VisionBot.CorrectionConfirmed && ArmBot.steps < NUM_STEPS) --> ArmBot.Assembling",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [2] requires that every CorrectionConfirmed state leads to Assembling or Done. The generated property adds the premise ArmBot.steps < NUM_STEPS and drops Done from the conclusion, so it only covers a sub-case and expresses a different requirement."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "misalignment > 2 --> ArmBot.Halted",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (-->), meaning ArmBot eventually reaches Halted. Gold [1] uses A[] ... imply, which requires ArmBot to be Halted in every state where misalignment exceeds 2, so the temporal operators differ."
+          }
+        },
+        {
+          "index": 2,
+          "text": "ArmBot.Halted --> ArmBot.Assembling",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property starts from ArmBot.Halted rather than VisionBot.CorrectionConfirmed, and it requires reaching Assembling only, without the Done alternative. That makes it a different requirement, and it is likely false on the last step, where Halted leads to Done. It does not match gold [2] or any other gold property."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (ArmBot.Halted imply misalignment > MAX_MISALIGNMENT)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is the converse of gold [1]: it states Halted implies misalignment > MAX, whereas the gold states misalignment > MAX implies Halted. These are different requirements."
+          }
+        },
+        {
+          "index": 2,
+          "text": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "stronger"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [2] allows ArmBot to reach either Assembling or Done after correction confirmation. The generated property requires Assembling only, which is stronger and fails when steps == NUM_STEPS, because the Halted->Done transition is then taken."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (misalignment > MAX_MISALIGNMENT imply ArmBot.Halted)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "stronger"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [2] allows ArmBot to reach either Assembling or Done after correction confirmation. The generated property requires Assembling only, which is stronger and fails when steps == NUM_STEPS, because the Halted->Done transition is then taken."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (misalignment > MAX_MISALIGNMENT imply ArmBot.Halted)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "stronger"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [2] allows ArmBot to reach either Assembling or Done after correction confirmation. The generated property requires Assembling only, which is stronger and fails when steps == NUM_STEPS, because the Halted->Done transition is then taken."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "ArmBot.WaitingVerification --> VisionBot.Verifying",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is triggered by ArmBot.WaitingVerification, but gold [0] is triggered by ArmBot.AssemblyStepDone. These are different states, and they behave differently in the model. ArmBot stays in WaitingVerification after VisionBot has already left Verifying for Correcting, so the generated property's leads-to obligation does not express the same requirement."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (misalignment > MAX_MISALIGNMENT imply ArmBot.Halted)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "ArmBot.Halted --> ArmBot.Assembling",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property starts from ArmBot.Halted rather than VisionBot.CorrectionConfirmed, and it requires reaching Assembling only, without the Done alternative. That makes it a different requirement, and it is likely false on the last step, where Halted leads to Done. It does not match gold [2] or any other gold property."
+          }
+        }
+      ],
+      "gold_covered": [
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "VisionBot.Verifying --> ArmBot.Halted",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property says that verification always leads to ArmBot halting, which is a different requirement from every gold property. It is also false in the model, because verification can succeed via the aligned transition and never halt the arm."
+          }
+        },
+        {
+          "index": 2,
+          "text": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "stronger"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [2] allows ArmBot to reach either Assembling or Done after correction confirmation. The generated property requires Assembling only, which is stronger and fails when steps == NUM_STEPS, because the Halted->Done transition is then taken."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (misalignment > MAX_MISALIGNMENT imply ArmBot.Halted)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "stronger"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [2] allows ArmBot to reach either Assembling or Done after correction confirmation. The generated property requires Assembling only, which is stronger and fails when steps == NUM_STEPS, because the Halted->Done transition is then taken."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "ArmBot.WaitingVerification --> VisionBot.Verifying",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is triggered by ArmBot.WaitingVerification, but gold [0] is triggered by ArmBot.AssemblyStepDone. These are different states, and they behave differently in the model. ArmBot stays in WaitingVerification after VisionBot has already left Verifying for Correcting, so the generated property's leads-to obligation does not express the same requirement."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (misalignment > MAX_MISALIGNMENT imply ArmBot.Halted)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "(VisionBot.CorrectionConfirmed and ArmBot.steps < NUM_STEPS) --> ArmBot.Assembling",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [2] requires every CorrectionConfirmed state to lead to Assembling or Done. The generated property only covers the case steps < NUM_STEPS and requires Assembling alone. This leaves out the final-step case where ArmBot goes to Done, so it is a different, partial requirement."
+          }
+        }
+      ],
+      "gold_covered": [
+        1
+      ]
+    }
+  ]
+}

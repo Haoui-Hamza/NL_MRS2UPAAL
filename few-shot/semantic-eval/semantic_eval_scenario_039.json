@@ -1,0 +1,1210 @@
+{
+  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
+  "evaluation_date": "2026-11-26T09:14:47+00:00",
+  "scenario_id": "scenario_039",
+  "constraints": [
+    "OrbitalServicer aligns within ±2° before docking",
+    "OrbitalServicer retreats to shield when radiation above threshold",
+    "OrbitalServicer performs diagnostics ≥ 120 s after maintenance",
+    "Docking completes within 300 s after alignment",
+    "Eventually all satellites serviced"
+  ],
+  "gold_properties": [
+    {
+      "index": 0,
+      "text": "A[] OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)"
+    },
+    {
+      "index": 1,
+      "text": "A[] radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield)"
+    },
+    {
+      "index": 2,
+      "text": "A[] OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME"
+    },
+    {
+      "index": 3,
+      "text": "A[] OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT"
+    },
+    {
+      "index": 4,
+      "text": "A<> OrbitalServicer.AllSatellitesServiced"
+    }
+  ],
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (radiation > RADIATION_THRESHOLD imply (OrbitalServicer.InShield || OrbitalServicer.Retreating))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 1
+        },
+        {
+          "index": 2,
+          "text": "A[] (OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A<> OrbitalServicer.AllSatellitesServiced",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (OrbitalServicer.Docking imply OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "(OrbitalServicer.Approaching || OrbitalServicer.Aligning || OrbitalServicer.Docking || OrbitalServicer.Maintenance) && radiation > RADIATION_THRESHOLD --> OrbitalServicer.Retreating",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (-->) liveness claim that high radiation in certain working locations is eventually followed by Retreating. Gold [1] is an invariant (A[]) requiring that whenever radiation exceeds the threshold the servicer is already in Retreating or InShield, so the operator and the requirement differ."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (OrbitalServicer.Diagnostics imply OrbitalServicer.maintained)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property only checks that the maintained flag is set whenever the servicer is in Diagnostics; it says nothing about diag_time >= MIN_DIAG_TIME when ServiceComplete is reached. It therefore expresses a different requirement from gold [2] and from every other gold property."
+          }
+        },
+        {
+          "index": 3,
+          "text": "OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR --> OrbitalServicer.Docking",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (-->) claiming that a small alignment error eventually leads to Docking. Gold [0] is a safety invariant A[] saying that Docking implies the alignment error is within bounds, so the operator differs and the direction of the implication is reversed."
+          }
+        },
+        {
+          "index": 4,
+          "text": "A<> OrbitalServicer.AllSatellitesServiced",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        0,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (radiation > RADIATION_THRESHOLD imply OrbitalServicer.InShield)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [1] allows either Retreating or InShield when radiation is high, but the generated property requires InShield only. That is strictly stronger and false in the model, since the servicer is in Retreating right after a spike."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (OrbitalServicer.ServiceComplete imply (OrbitalServicer.diag_time >= MIN_DIAG_TIME || SpaceWeather.mission_done))",
+          "syntax_status": "grounding",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A<> OrbitalServicer.AllSatellitesServiced",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        0,
+        3,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "(radiation > RADIATION_THRESHOLD) --> OrbitalServicer.InShield",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (liveness) saying high radiation eventually leads to InShield. Gold [1] is an invariant (A[]) requiring that whenever radiation is high the servicer is already in Retreating or InShield, so the operator and the requirement both differ."
+          }
+        },
+        {
+          "index": 2,
+          "text": "OrbitalServicer.Maintenance --> (OrbitalServicer.ServiceComplete && OrbitalServicer.diag_time >= MIN_DIAG_TIME)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to liveness claim: Maintenance eventually reaches ServiceComplete with diag_time >= MIN_DIAG_TIME. Gold [2] is a safety invariant (A[] ServiceComplete imply diag_time >= MIN_DIAG_TIME), so the two use different operators and express different requirements."
+          }
+        },
+        {
+          "index": 3,
+          "text": "A[] (OrbitalServicer.Maintenance imply OrbitalServicer.dock_time <= DOCKING_LIMIT)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property bounds dock_time in the Maintenance location, whereas gold [3] bounds it in Docking. These are different locations, and dock_time keeps increasing during Maintenance, so it can exceed 300 there."
+          }
+        },
+        {
+          "index": 4,
+          "text": "A<> OrbitalServicer.AllSatellitesServiced",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        0,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (OrbitalServicer.Docking imply alignment_error >= -MAX_ALIGN_ERROR && alignment_error <= MAX_ALIGN_ERROR)",
+          "syntax_status": "grounding",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        },
+        {
+          "index": 1,
+          "text": "radiation > RADIATION_THRESHOLD --> OrbitalServicer.Retreating",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator, so it only requires that Retreating is eventually reached after high radiation. Gold [1] is an invariant (A[]) requiring the servicer to be in Retreating or InShield whenever radiation is above the threshold, which is a different temporal meaning."
+          }
+        },
+        {
+          "index": 2,
+          "text": "OrbitalServicer.Maintenance --> OrbitalServicer.Diagnostics",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to liveness claim from Maintenance to Diagnostics. None of the gold properties express this. The closest, gold [2], is a safety invariant requiring diag_time >= MIN_DIAG_TIME at ServiceComplete, which is a different requirement."
+          }
+        },
+        {
+          "index": 3,
+          "text": "A[] (OrbitalServicer.Docking imply dock_time <= DOCKING_LIMIT)",
+          "syntax_status": "grounding",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        },
+        {
+          "index": 4,
+          "text": "A<> OrbitalServicer.AllSatellitesServiced",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (OrbitalServicer.Docking imply OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (OrbitalServicer.Retreating imply radiation > RADIATION_THRESHOLD)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is the converse of gold [1]: it says Retreating implies high radiation. Gold [1] says high radiation implies Retreating or InShield, which is a different requirement."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (OrbitalServicer.Diagnostics imply OrbitalServicer.maintained)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property only checks that the maintained flag is set whenever the servicer is in Diagnostics; it says nothing about diag_time >= MIN_DIAG_TIME when ServiceComplete is reached. It therefore expresses a different requirement from gold [2] and from every other gold property."
+          }
+        },
+        {
+          "index": 3,
+          "text": "OrbitalServicer.Align --> OrbitalServicer.Docking",
+          "syntax_status": "grounding",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        },
+        {
+          "index": 4,
+          "text": "A<> OrbitalServicer.AllSatellitesServiced",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        0,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "radiation > RADIATION_THRESHOLD --> OrbitalServicer.InShield",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to liveness property, saying high radiation eventually leads to InShield. Gold [1] is an A[] safety invariant requiring the servicer to be in Retreating or InShield whenever radiation is above the threshold, so the operator and meaning differ."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A<> OrbitalServicer.AllSatellitesServiced",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        0,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "radiation > RADIATION_THRESHOLD --> OrbitalServicer.InShield",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to liveness property, saying high radiation eventually leads to InShield. Gold [1] is an A[] safety invariant requiring the servicer to be in Retreating or InShield whenever radiation is above the threshold, so the operator and meaning differ."
+          }
+        },
+        {
+          "index": 2,
+          "text": "OrbitalServicer.Maintenance --> OrbitalServicer.diag_time >= MIN_DIAG_TIME",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to liveness property from Maintenance to diag_time >= MIN_DIAG_TIME. Gold [2] is an invariant (A[]) requiring diag_time >= MIN_DIAG_TIME whenever the servicer is in ServiceComplete, so the operator and the condition both differ."
+          }
+        },
+        {
+          "index": 3,
+          "text": "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A<> OrbitalServicer.AllSatellitesServiced",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        0,
+        3,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (OrbitalServicer.Docking imply OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR && OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (radiation > RADIATION_THRESHOLD imply OrbitalServicer.InShield)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [1] allows either Retreating or InShield when radiation is high, but the generated property requires InShield only. That is strictly stronger and false in the model, since the servicer is in Retreating right after a spike."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A<> OrbitalServicer.AllSatellitesServiced",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        0,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (OrbitalServicer.Docking imply OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)",
+          "syntax_status": "valid",
+          "relations": [
+            "weaker",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property only checks the upper bound (alignment_error <= MAX_ALIGN_ERROR). It drops the lower bound (>= -MAX_ALIGN_ERROR) required by gold [0], so it is a weaker property."
+          }
+        },
+        {
+          "index": 1,
+          "text": "radiation > RADIATION_THRESHOLD --> OrbitalServicer.InShield",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to liveness property, saying high radiation eventually leads to InShield. Gold [1] is an A[] safety invariant requiring the servicer to be in Retreating or InShield whenever radiation is above the threshold, so the operator and meaning differ."
+          }
+        },
+        {
+          "index": 2,
+          "text": "OrbitalServicer.Maintenance --> OrbitalServicer.diag_time >= MIN_DIAG_TIME",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to liveness property from Maintenance to diag_time >= MIN_DIAG_TIME. Gold [2] is an invariant (A[]) requiring diag_time >= MIN_DIAG_TIME whenever the servicer is in ServiceComplete, so the operator and the condition both differ."
+          }
+        },
+        {
+          "index": 3,
+          "text": "OrbitalServicer.Docking --> OrbitalServicer.dock_time <= DOCKING_LIMIT",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator (-->), which only requires that some state with dock_time <= DOCKING_LIMIT is eventually reached. Gold [3] instead uses A[] ... imply, an invariant that must hold in every Docking state, so the two express different temporal requirements."
+          }
+        },
+        {
+          "index": 4,
+          "text": "A<> OrbitalServicer.AllSatellitesServiced",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "SpaceWeather.Spike --> OrbitalServicer.InShield",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses the leads-to operator to say that every spike is eventually followed by the servicer being InShield. Gold [1] is a safety invariant (A[]) requiring the servicer to be Retreating or InShield whenever radiation exceeds the threshold, which is a different operator and a different condition."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "A[] not (OrbitalServicer.Docking and OrbitalServicer.dock_time > DOCKING_LIMIT)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A<> OrbitalServicer.AllSatellitesServiced",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        0,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR and OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "(radiation > RADIATION_THRESHOLD) --> OrbitalServicer.InShield",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to (liveness) saying high radiation eventually leads to InShield. Gold [1] is an invariant (A[]) requiring that whenever radiation is high the servicer is already in Retreating or InShield, so the operator and the requirement both differ."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "OrbitalServicer.Docking --> OrbitalServicer.Maintenance",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated leads-to property (Docking --> Maintenance) has a different operator and expresses a different requirement than any gold property. The closest gold is [3], an A[] invariant bounding dock_time while in Docking."
+          }
+        },
+        {
+          "index": 4,
+          "text": "A<> OrbitalServicer.AllSatellitesServiced",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        }
+      ],
+      "gold_covered": [
+        0,
+        2,
+        4
+      ]
+    }
+  ]
+}

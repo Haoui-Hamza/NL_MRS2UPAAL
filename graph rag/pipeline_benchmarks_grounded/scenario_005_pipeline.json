@@ -1,0 +1,1150 @@
+{
+  "id": "scenario_005",
+  "domain": "logistics",
+  "prompt": "A forklift places boxes on a conveyor belt. The belt starts moving only when the forklift is Done placing. The mobile picker robot retrieves packages from the belt and must not operate if any human worker is within 2 meters.",
+  "robots": [
+    "Forklift",
+    "Conveyor",
+    "PickerBot"
+  ],
+  "constraints": [
+    "Conveyor must start moving only when Forklift is done placing boxes",
+    "PickerBot operates only if no human is within 2 meters"
+  ],
+  "reference_properties": [
+    "A[] Conveyor.Moving imply Forklift.Done",
+    "A[] PickerBot.Picking imply human_distance > SAFE_DISTANCE"
+  ],
+  "uppaal_model": "scenario_005.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "Conveyor must start moving only when Forklift is done placing boxes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.8985307216644287,
+            "tokens": 1911,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only when\", \"starts after\", \"done\"],\n  \"cues\": [\"only when\", \"done\"],\n  \"trigger_text\": \"Forklift is done placing boxes\",\n  \"response_text\": \"Conveyor must start moving\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.844621181488037,
+            "tokens": 3298,
+            "prompt_chars": 11898,
+            "raw_text": "{\n  \"query\": \"A[] Conveyor.Moving imply Forklift.Done\",\n  \"explanation\": \"The constraint specifies that the Conveyor must start moving only when the Forklift is done placing boxes. In the UPPAAL model, the 'Moving' location of the Conveyor represents it starting to move, and the 'Done' location of the Forklift represents it having finished placing boxes. The query uses the 'safety_immediate_response' pattern to ensure that whenever the Conveyor is in the 'Moving' state, the Forklift must be in the 'Done' state, thus enforcing the precedence requirement.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] Conveyor.Moving imply Forklift.Done",
+              "explanation": "The constraint specifies that the Conveyor must start moving only when the Forklift is done placing boxes. In the UPPAAL model, the 'Moving' location of the Conveyor represents it starting to move, and the 'Done' location of the Forklift represents it having finished placing boxes. The query uses the 'safety_immediate_response' pattern to ensure that whenever the Conveyor is in the 'Moving' state, the Forklift must be in the 'Done' state, thus enforcing the precedence requirement.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Conveyor.Moving imply Forklift.Done"
+          },
+          "total_time": 2.773571491241455,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "PickerBot operates only if no human is within 2 meters",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.9122211933135986,
+            "tokens": 1920,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only if\", \"operates\", \"within\"],\n  \"cues\": [\"only if\", \"within\"],\n  \"trigger_text/response_text\": {\n    \"trigger_text\": \"no human is within 2 meters\",\n    \"response_text\": \"PickerBot operates\"\n  }\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.8070921897888184,
+            "tokens": 3295,
+            "prompt_chars": 11833,
+            "raw_text": "{\n  \"query\": \"A[] (PickerBot.Picking || PickerBot.Paused) imply human_distance > SAFE_DISTANCE\",\n  \"explanation\": \"The constraint specifies that the PickerBot operates only if no human is within 2 meters. In the UPPAAL model, the PickerBot is considered to be operating when it is in the Picking or Paused locations. The condition that no human is within 2 meters is represented by the variable 'human_distance' being greater than 'SAFE_DISTANCE'. Therefore, the query checks that whenever the PickerBot is in the Picking or Paused state, the human distance is greater than the safe distance.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (PickerBot.Picking || PickerBot.Paused) imply human_distance > SAFE_DISTANCE",
+              "explanation": "The constraint specifies that the PickerBot operates only if no human is within 2 meters. In the UPPAAL model, the PickerBot is considered to be operating when it is in the Picking or Paused locations. The condition that no human is within 2 meters is represented by the variable 'human_distance' being greater than 'SAFE_DISTANCE'. Therefore, the query checks that whenever the PickerBot is in the Picking or Paused state, the human distance is greater than the safe distance.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (PickerBot.Picking || PickerBot.Paused) imply human_distance > SAFE_DISTANCE"
+          },
+          "total_time": 2.74532151222229,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "Conveyor must start moving only when Forklift is done placing boxes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.082775354385376,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only when\",\"must\",\"done\",\"placing\",\"start moving\"],\"cues\":[\"only when\"],\"trigger_text\":\"Conveyor.start_moving\",\"response_text\":\"Forklift.done_placing_boxes\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.8717703819274902,
+            "tokens": 0,
+            "prompt_chars": 11922,
+            "raw_text": "{\"query\":\"A[] Conveyor.Moving imply Forklift.Done\",\"explanation\":\"The constraint says the Conveyor may start moving only when the Forklift is done placing boxes. In the model, the Conveyor\u2019s moving activity corresponds to location `Conveyor.Moving`, and the Forklift being done placing corresponds to location `Forklift.Done` (reached after emitting `placing_done!`). Using the safety_immediate_response pattern for precedence, we require that whenever the Conveyor is in its Moving location, the Forklift is already in its Done location: `A[] Conveyor.Moving imply Forklift.Done`. This enforces the \\\"only when\\\" condition at all times in all executions.\",\"confidence\":0.93,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] Conveyor.Moving imply Forklift.Done",
+              "explanation": "The constraint says the Conveyor may start moving only when the Forklift is done placing boxes. In the model, the Conveyor\u2019s moving activity corresponds to location `Conveyor.Moving`, and the Forklift being done placing corresponds to location `Forklift.Done` (reached after emitting `placing_done!`). Using the safety_immediate_response pattern for precedence, we require that whenever the Conveyor is in its Moving location, the Forklift is already in its Done location: `A[] Conveyor.Moving imply Forklift.Done`. This enforces the \"only when\" condition at all times in all executions.",
+              "confidence": 0.93,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Conveyor.Moving imply Forklift.Done"
+          },
+          "total_time": 4.984427213668823,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "PickerBot operates only if no human is within 2 meters",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.1530468463897705,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only if\",\"operates only if\",\"no human within 2 meters\",\"distance constraint\"],\"cues\":[\"only if\"],\"trigger_text\":\"PickerBot operates\",\"response_text\":\"no human is within 2 meters\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.258103370666504,
+            "tokens": 0,
+            "prompt_chars": 11909,
+            "raw_text": "{\"query\":\"A[] (PickerBot.Picking imply human_distance > SAFE_DISTANCE)\",\"explanation\":\"\\\"PickerBot operates\\\" is mapped to the active working state PickerBot.Picking. The constraint says it operates only if no human is within 2 meters; in the model this distance condition is represented by human_distance > SAFE_DISTANCE, where SAFE_DISTANCE is 2. Using the safety_immediate_response pattern, we require that whenever PickerBot is in its operating state, the safe-distance condition holds at the same time: A[] (PickerBot.Picking imply human_distance > SAFE_DISTANCE).\",\"confidence\":0.9,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (PickerBot.Picking imply human_distance > SAFE_DISTANCE)",
+              "explanation": "\"PickerBot operates\" is mapped to the active working state PickerBot.Picking. The constraint says it operates only if no human is within 2 meters; in the model this distance condition is represented by human_distance > SAFE_DISTANCE, where SAFE_DISTANCE is 2. Using the safety_immediate_response pattern, we require that whenever PickerBot is in its operating state, the safe-distance condition holds at the same time: A[] (PickerBot.Picking imply human_distance > SAFE_DISTANCE).",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (PickerBot.Picking imply human_distance > SAFE_DISTANCE)"
+          },
+          "total_time": 5.442959308624268,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "Conveyor must start moving only when Forklift is done placing boxes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.5929226875305176,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"safety_immediate_response\", \"keywords\": [\"only when\", \"start moving\", \"only after\", \"done placing\", \"precondition\", \"waits until\"], \"cues\": [\"only when\", \"must\", \"before\", \"done\"], \"trigger_text\": \"Forklift is done placing boxes\", \"response_text\": \"Conveyor.Moving\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.9211840629577637,
+            "tokens": 0,
+            "prompt_chars": 11958,
+            "raw_text": "{\n  \"query\": \"A[] Conveyor.Moving imply Forklift.Done\",\n  \"explanation\": \"The constraint is a precedence requirement: the Conveyor may only be in its Moving state when the Forklift has finished placing boxes. Following the safety_immediate_response pattern for 'B starts only when A is done', the left side of the implication is the Conveyor's activity location (Conveyor.Moving) and the right side is the Forklift's completed location (Forklift.Done), matching exactly the model's Moving and Done locations.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] Conveyor.Moving imply Forklift.Done",
+              "explanation": "The constraint is a precedence requirement: the Conveyor may only be in its Moving state when the Forklift has finished placing boxes. Following the safety_immediate_response pattern for 'B starts only when A is done', the left side of the implication is the Conveyor's activity location (Conveyor.Moving) and the right side is the Forklift's completed location (Forklift.Done), matching exactly the model's Moving and Done locations.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Conveyor.Moving imply Forklift.Done"
+          },
+          "total_time": 3.547274112701416,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "PickerBot operates only if no human is within 2 meters",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.728484630584717,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only if\",\"operates only if\",\"no human within 2 meters\",\"maintains\",\"while operating\"],\"cues\":[\"only if\",\"while\"],\"trigger_text\":\"PickerBot operates\",\"response_text\":\"no human is within 2 meters\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.9779958724975586,
+            "tokens": 0,
+            "prompt_chars": 11927,
+            "raw_text": "{\"query\": \"A[] PickerBot.Picking imply human_distance > SAFE_DISTANCE\", \"explanation\": \"The constraint says PickerBot operates only if no human is within 2 meters. In the model, PickerBot's operating location is Picking, and human_distance with SAFE_DISTANCE = 2 represents the human distance threshold. The query states that whenever PickerBot is Picking, the human_distance must be greater than SAFE_DISTANCE, i.e. no human is within 2 meters at the same time. This matches the safety_immediate_response pattern using A[] and imply.\", \"confidence\": 0.95, \"pattern_used\": \"safety_immediate_response\", \"operator_used\": [\"A[]\", \"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] PickerBot.Picking imply human_distance > SAFE_DISTANCE",
+              "explanation": "The constraint says PickerBot operates only if no human is within 2 meters. In the model, PickerBot's operating location is Picking, and human_distance with SAFE_DISTANCE = 2 represents the human distance threshold. The query states that whenever PickerBot is Picking, the human_distance must be greater than SAFE_DISTANCE, i.e. no human is within 2 meters at the same time. This matches the safety_immediate_response pattern using A[] and imply.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] PickerBot.Picking imply human_distance > SAFE_DISTANCE"
+          },
+          "total_time": 5.738950490951538,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "Conveyor must start moving only when Forklift is done placing boxes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.475178003311157,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only when\", \"done\"],\n  \"cues\": [\"only when\", \"when\"],\n  \"trigger_text\": \"Forklift is done placing boxes\",\n  \"response_text\": \"Conveyor must start moving\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.976805925369263,
+            "tokens": 0,
+            "prompt_chars": 11882,
+            "raw_text": "{\n  \"query\": \"A[] Conveyor.Moving imply Forklift.Done\",\n  \"explanation\": \"Precedence 'Conveyor starts moving only when Forklift done' maps to A[] B.Active imply A.Done with B=Conveyor.Moving and A=Forklift.Done per safety_immediate_response rules for 'only when' constraints.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] Conveyor.Moving imply Forklift.Done",
+              "explanation": "Precedence 'Conveyor starts moving only when Forklift done' maps to A[] B.Active imply A.Done with B=Conveyor.Moving and A=Forklift.Done per safety_immediate_response rules for 'only when' constraints.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Conveyor.Moving imply Forklift.Done"
+          },
+          "total_time": 10.488510131835938,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "PickerBot operates only if no human is within 2 meters",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.698078870773315,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only if\"],\n  \"cues\": [\"only if\"],\n  \"trigger_text\": \"PickerBot operates\",\n  \"response_text\": \"no human is within 2 meters\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.701735734939575,
+            "tokens": 0,
+            "prompt_chars": 11838,
+            "raw_text": "{\n  \"query\": \"A[] PickerBot.Picking imply human_distance > SAFE_DISTANCE\",\n  \"explanation\": \"The constraint 'PickerBot operates only if no human is within 2 meters' is a same-state safety requirement: while PickerBot is operating (in its Picking location), the distance condition must hold. This matches the safety_immediate_response pattern template A[] (operating_locations imply condition) using the model's SAFE_DISTANCE constant and PickerBot.Picking location.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] PickerBot.Picking imply human_distance > SAFE_DISTANCE",
+              "explanation": "The constraint 'PickerBot operates only if no human is within 2 meters' is a same-state safety requirement: while PickerBot is operating (in its Picking location), the distance condition must hold. This matches the safety_immediate_response pattern template A[] (operating_locations imply condition) using the model's SAFE_DISTANCE constant and PickerBot.Picking location.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] PickerBot.Picking imply human_distance > SAFE_DISTANCE"
+          },
+          "total_time": 11.442171096801758,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "Conveyor must start moving only when Forklift is done placing boxes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.1678009033203125,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only when\"\n  ],\n  \"cues\": [\n    \"must\",\n    \"only when\"\n  ],\n  \"trigger_text\": \"Forklift is done placing boxes\",\n  \"response_text\": \"Conveyor must start moving\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.005552768707275,
+            "tokens": 0,
+            "prompt_chars": 11874,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (Conveyor.Moving imply Forklift.Done)\",\n  \"explanation\": \"The constraint 'Conveyor must start moving only when Forklift is done placing boxes' specifies a precedence condition. According to the `safety_immediate_response` pattern, for a 'B starts only after A finishes' type of constraint, the query template is `A[] B.DoingX imply A.Done`. Here, 'B' is `Conveyor` and its activity is 'moving', which corresponds to the `Conveyor.Moving` location. 'A' is `Forklift` and its completed state is 'done placing boxes', which corresponds to the `Forklift.Done` location. Thus, the query ensures that it is always true that if the Conveyor is moving, the Forklift must have completed its task.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (Conveyor.Moving imply Forklift.Done)",
+              "explanation": "The constraint 'Conveyor must start moving only when Forklift is done placing boxes' specifies a precedence condition. According to the `safety_immediate_response` pattern, for a 'B starts only after A finishes' type of constraint, the query template is `A[] B.DoingX imply A.Done`. Here, 'B' is `Conveyor` and its activity is 'moving', which corresponds to the `Conveyor.Moving` location. 'A' is `Forklift` and its completed state is 'done placing boxes', which corresponds to the `Forklift.Done` location. Thus, the query ensures that it is always true that if the Conveyor is moving, the Forklift must have completed its task.",
+              "confidence": 1.0,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Conveyor.Moving imply Forklift.Done)"
+          },
+          "total_time": 11.2101731300354,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "PickerBot operates only if no human is within 2 meters",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.006281614303589,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only if\"\n  ],\n  \"cues\": [\n    \"only if\"\n  ],\n  \"trigger_text\": \"PickerBot operates\",\n  \"response_text\": \"no human is within 2 meters\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.787704944610596,
+            "tokens": 0,
+            "prompt_chars": 11838,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (PickerBot.Picking imply (human_distance > SAFE_DISTANCE))\",\n  \"explanation\": \"The constraint states that 'PickerBot operates only if no human is within 2 meters'. This means that whenever the PickerBot is in its operating state, specifically the 'Picking' location, the condition 'no human is within 2 meters' must simultaneously hold. In the model, 'no human is within 2 meters' is represented by `human_distance > SAFE_DISTANCE`. The query `A[] (PickerBot.Picking imply (human_distance > SAFE_DISTANCE))` asserts that it is 'always' true that if the 'PickerBot' is in the 'Picking' location, then `human_distance` must be greater than `SAFE_DISTANCE`. This matches the 'safety_immediate_response' pattern's use for preconditions and 'maintains while operating' constraints.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (PickerBot.Picking imply (human_distance > SAFE_DISTANCE))",
+              "explanation": "The constraint states that 'PickerBot operates only if no human is within 2 meters'. This means that whenever the PickerBot is in its operating state, specifically the 'Picking' location, the condition 'no human is within 2 meters' must simultaneously hold. In the model, 'no human is within 2 meters' is represented by `human_distance > SAFE_DISTANCE`. The query `A[] (PickerBot.Picking imply (human_distance > SAFE_DISTANCE))` asserts that it is 'always' true that if the 'PickerBot' is in the 'Picking' location, then `human_distance` must be greater than `SAFE_DISTANCE`. This matches the 'safety_immediate_response' pattern's use for preconditions and 'maintains while operating' constraints.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (PickerBot.Picking imply (human_distance > SAFE_DISTANCE))"
+          },
+          "total_time": 18.831990718841553,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "Conveyor must start moving only when Forklift is done placing boxes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1003706455230713,
+            "tokens": 2142,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only when\", \"starts\", \"done\", \"precedence\"],\n  \"cues\": [\"only when\", \"done\"],\n  \"trigger_text\": \"Forklift is done placing boxes\",\n  \"response_text\": \"Conveyor starts moving\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.7639381885528564,
+            "tokens": 3832,
+            "prompt_chars": 11918,
+            "raw_text": "```json\n{\n  \"query\": \"A[] Conveyor.Moving imply Forklift.Done\",\n  \"explanation\": \"This is a precedence constraint: 'Conveyor must start moving only when Forklift is done placing boxes'. The constraint restricts WHEN Conveyor may move\u2014it can only be in its Moving state if Forklift has completed its work and reached the Done state. This follows the safety_immediate_response pattern for precedence: the left side of imply is Conveyor's active working location (Moving), and the right side is Forklift's completed state (Done). The synchronization channel placing_done connects these two automata, and this query enforces that the synchronization respects the precedence requirement.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] Conveyor.Moving imply Forklift.Done",
+              "explanation": "This is a precedence constraint: 'Conveyor must start moving only when Forklift is done placing boxes'. The constraint restricts WHEN Conveyor may move\u2014it can only be in its Moving state if Forklift has completed its work and reached the Done state. This follows the safety_immediate_response pattern for precedence: the left side of imply is Conveyor's active working location (Moving), and the right side is Forklift's completed state (Done). The synchronization channel placing_done connects these two automata, and this query enforces that the synchronization respects the precedence requirement.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Conveyor.Moving imply Forklift.Done"
+          },
+          "total_time": 3.89937162399292,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "PickerBot operates only if no human is within 2 meters",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1697824001312256,
+            "tokens": 2138,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"operates\", \"only if\", \"within distance\"],\n  \"cues\": [\"only if\", \"within\"],\n  \"trigger_text\": \"no human is within 2 meters\",\n  \"response_text\": \"PickerBot operates\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.8838298320770264,
+            "tokens": 3874,
+            "prompt_chars": 11879,
+            "raw_text": "```json\n{\n  \"query\": \"A[] PickerBot.Picking imply human_distance > SAFE_DISTANCE\",\n  \"explanation\": \"The constraint 'PickerBot operates only if no human is within 2 meters' is a same-state safety requirement (immediate response pattern). It says that PickerBot's picking activity (the 'operates' action) may only be active when the condition 'no human is within 2 meters' holds. In UPPAAL model terms: PickerBot.Picking is the working location where PickerBot operates, and 'no human is within 2 meters' means human_distance > SAFE_DISTANCE (where SAFE_DISTANCE = 2). The query enforces that whenever PickerBot is in its Picking state, the distance condition must be true at that same instant. This follows the decision rule: 'X maintains/keeps <condition> while operating' \u2192 A[] (X.Operating locations) imply condition.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] PickerBot.Picking imply human_distance > SAFE_DISTANCE",
+              "explanation": "The constraint 'PickerBot operates only if no human is within 2 meters' is a same-state safety requirement (immediate response pattern). It says that PickerBot's picking activity (the 'operates' action) may only be active when the condition 'no human is within 2 meters' holds. In UPPAAL model terms: PickerBot.Picking is the working location where PickerBot operates, and 'no human is within 2 meters' means human_distance > SAFE_DISTANCE (where SAFE_DISTANCE = 2). The query enforces that whenever PickerBot is in its Picking state, the distance condition must be true at that same instant. This follows the decision rule: 'X maintains/keeps <condition> while operating' \u2192 A[] (X.Operating locations) imply condition.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] PickerBot.Picking imply human_distance > SAFE_DISTANCE"
+          },
+          "total_time": 4.211344003677368,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "Conveyor must start moving only when Forklift is done placing boxes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3524081707000732,
+            "tokens": 2873,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only when\", \"start moving\", \"done placing\", \"precedence\", \"start precondition\", \"Conveyor\", \"Forklift\"],\n  \"cues\": [\"only when\", \"start\", \"done\"],\n  \"trigger_text\": \"Conveyor must start moving\",\n  \"response_text\": \"Forklift is done placing boxes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.8756163120269775,
+            "tokens": 4991,
+            "prompt_chars": 11975,
+            "raw_text": "I read \"Conveyor must start moving only when Forklift is done placing boxes\" as a precedence constraint, so the query puts the Conveyor's moving location on the left of `imply` and the Forklift's completed location on the right.\n\n- **Left side:** `Conveyor.Moving` is where the Conveyor actually performs the restricted activity. `WaitingForForklift` is only a waiting state, so it is not used.\n- **Right side:** `Forklift.Done` is the location the Forklift enters after emitting `placing_done!`, which is the signal the Conveyor waits for.\n- **Model check:** the Conveyor moves from `WaitingForForklift` to `Moving` on `placing_done?`. The Forklift reaches `Done` on the same synchronisation, so the property should hold.\n\n```json\n{\n  \"query\": \"A[] Conveyor.Moving imply Forklift.Done\",\n  \"explanation\": \"Precedence / start precondition: the Conveyor may be in its Moving location only if the Forklift is already in its Done location (it has finished placing boxes). The left side is the Conveyor's activity location, and the right side is the Forklift's completed location.\",\n  \"confidence\": 0.93,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] Conveyor.Moving imply Forklift.Done",
+              "explanation": "Precedence / start precondition: the Conveyor may be in its Moving location only if the Forklift is already in its Done location (it has finished placing boxes). The left side is the Conveyor's activity location, and the right side is the Forklift's completed location.",
+              "confidence": 0.93,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Conveyor.Moving imply Forklift.Done"
+          },
+          "total_time": 5.263325214385986,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "PickerBot operates only if no human is within 2 meters",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3690040111541748,
+            "tokens": 2842,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"operates only if\",\"no human within 2 meters\",\"same-state invariant\",\"start precondition\",\"PickerBot\",\"distance\"],\"cues\":[\"only if\"],\"trigger_text\":\"PickerBot operates\",\"response_text\":\"no human is within 2 meters\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.328962087631226,
+            "tokens": 4981,
+            "prompt_chars": 11966,
+            "raw_text": "{\n  \"query\": \"A[] PickerBot.Picking imply human_distance > SAFE_DISTANCE\",\n  \"explanation\": \"\\\"PickerBot operates only if no human is within 2 meters\\\" is a same-state invariant. Whenever PickerBot is in its working location Picking, the human distance must be greater than SAFE_DISTANCE (2). This matches the model's own start guard human_distance > SAFE_DISTANCE. Paused, Ready and the other locations are not operating, so only Picking appears on the left. The query uses the named constant rather than the literal 2.\",\n  \"confidence\": 0.88,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] PickerBot.Picking imply human_distance > SAFE_DISTANCE",
+              "explanation": "\"PickerBot operates only if no human is within 2 meters\" is a same-state invariant. Whenever PickerBot is in its working location Picking, the human distance must be greater than SAFE_DISTANCE (2). This matches the model's own start guard human_distance > SAFE_DISTANCE. Paused, Ready and the other locations are not operating, so only Picking appears on the left. The query uses the named constant rather than the literal 2.",
+              "confidence": 0.88,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] PickerBot.Picking imply human_distance > SAFE_DISTANCE"
+          },
+          "total_time": 5.734320640563965,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "Conveyor must start moving only when Forklift is done placing boxes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.335388422012329,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only when\",\"only after\",\"starts only after\",\"done\",\"start moving\",\"moving\",\"placing\",\"must\"],\"cues\":[\"only when\",\"only after\",\"when\",\"done\",\"start\",\"moving\",\"must\",\"placing\"],\"trigger_text\":\"Conveyor starts moving\",\"response_text\":\"Forklift is done placing boxes\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.161690950393677,
+            "tokens": 0,
+            "prompt_chars": 12039,
+            "raw_text": "{\"query\":\"A[] (Conveyor.Moving imply Forklift.Done)\",\"explanation\":\"This is a safety (same-state) precedence: it states that whenever the Conveyor is in its Moving location, the Forklift must already be in its Done location. That enforces \u201cConveyor starts moving only when Forklift is done placing boxes.\u201d\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (Conveyor.Moving imply Forklift.Done)",
+              "explanation": "This is a safety (same-state) precedence: it states that whenever the Conveyor is in its Moving location, the Forklift must already be in its Done location. That enforces \u201cConveyor starts moving only when Forklift is done placing boxes.\u201d",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Conveyor.Moving imply Forklift.Done)"
+          },
+          "total_time": 12.534088134765625,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "PickerBot operates only if no human is within 2 meters",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.858270168304443,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only if\",\n    \"only when\",\n    \"operates\",\n    \"no human\",\n    \"within 2 meters\"\n  ],\n  \"cues\": [\n    \"only if\",\n    \"only when\",\n    \"no human\",\n    \"within\",\n    \"2 meters\",\n    \"operates\",\n    \"when\"\n  ],\n  \"trigger_text\": \"PickerBot operates\",\n  \"response_text\": \"no human within 2 meters\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.880318641662598,
+            "tokens": 0,
+            "prompt_chars": 11958,
+            "raw_text": "{\"query\":\"A[] (PickerBot.Picking imply human_distance > SAFE_DISTANCE)\",\"explanation\":\"The constraint forbids PickerBot operating while a human is within 2 meters. In the model the active operating location is PickerBot.Picking and human proximity is given by the global variable human_distance with SAFE_DISTANCE = 2. The safety-immediate-response pattern requires a same-state invariant: whenever PickerBot is in Picking, human_distance must be greater than SAFE_DISTANCE (i.e. no human within 2 meters).\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (PickerBot.Picking imply human_distance > SAFE_DISTANCE)",
+              "explanation": "The constraint forbids PickerBot operating while a human is within 2 meters. In the model the active operating location is PickerBot.Picking and human proximity is given by the global variable human_distance with SAFE_DISTANCE = 2. The safety-immediate-response pattern requires a same-state invariant: whenever PickerBot is in Picking, human_distance must be greater than SAFE_DISTANCE (i.e. no human within 2 meters).",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (PickerBot.Picking imply human_distance > SAFE_DISTANCE)"
+          },
+          "total_time": 18.769541263580322,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "Conveyor must start moving only when Forklift is done placing boxes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.212130069732666,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"start\",\n    \"only when\",\n    \"done\"\n  ],\n  \"cues\": [\n    \"only when\"\n  ],\n  \"trigger_text\": \"Conveyor must start moving\",\n  \"response_text\": \"Forklift is done placing boxes\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 15.583078145980835,
+            "tokens": 0,
+            "prompt_chars": 11883,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (Conveyor.Moving imply Forklift.Done)\",\n  \"explanation\": \"The constraint 'Conveyor must start moving only when Forklift is done placing boxes' is a safety property establishing a precondition for an action. It follows the 'safety_immediate_response' pattern for precedence, which is formulated as 'A[] (B_doing_state imply A_done_state)'. In this case, 'B_doing_state' is the Conveyor moving, which corresponds to the location `Conveyor.Moving`. The precondition 'A_done_state' is the Forklift being done, which corresponds to the location `Forklift.Done`. The query therefore asserts that it is always (`A[]`) true that if the Conveyor is in its `Moving` state, the Forklift must be in its `Done` state.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (Conveyor.Moving imply Forklift.Done)",
+              "explanation": "The constraint 'Conveyor must start moving only when Forklift is done placing boxes' is a safety property establishing a precondition for an action. It follows the 'safety_immediate_response' pattern for precedence, which is formulated as 'A[] (B_doing_state imply A_done_state)'. In this case, 'B_doing_state' is the Conveyor moving, which corresponds to the location `Conveyor.Moving`. The precondition 'A_done_state' is the Forklift being done, which corresponds to the location `Forklift.Done`. The query therefore asserts that it is always (`A[]`) true that if the Conveyor is in its `Moving` state, the Forklift must be in its `Done` state.",
+              "confidence": 1.0,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Conveyor.Moving imply Forklift.Done)"
+          },
+          "total_time": 25.826594591140747,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "PickerBot operates only if no human is within 2 meters",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.459612607955933,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"operates\",\n    \"only if\",\n    \"within\"\n  ],\n  \"cues\": [\n    \"only if\"\n  ],\n  \"trigger_text\": \"PickerBot operates\",\n  \"response_text\": \"no human is within 2 meters\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 14.793562889099121,
+            "tokens": 0,
+            "prompt_chars": 11860,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (PickerBot.Picking imply human_distance > SAFE_DISTANCE)\",\n  \"explanation\": \"The constraint \\\"PickerBot operates only if no human is within 2 meters\\\" is a safety property that must hold at all times. This is modeled using the `A[]` (always) operator. The phrase \\\"only if\\\" translates to a logical implication. The state \\\"PickerBot operates\\\" corresponds to the `PickerBot` template being in its `Picking` location. The condition \\\"no human is within 2 meters\\\" is modeled as `human_distance > SAFE_DISTANCE`, using the model's global variable and constant. The final query asserts that it must always be true that if the PickerBot is in its `Picking` location, then the `human_distance` must be greater than the `SAFE_DISTANCE` of 2.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (PickerBot.Picking imply human_distance > SAFE_DISTANCE)",
+              "explanation": "The constraint \"PickerBot operates only if no human is within 2 meters\" is a safety property that must hold at all times. This is modeled using the `A[]` (always) operator. The phrase \"only if\" translates to a logical implication. The state \"PickerBot operates\" corresponds to the `PickerBot` template being in its `Picking` location. The condition \"no human is within 2 meters\" is modeled as `human_distance > SAFE_DISTANCE`, using the model's global variable and constant. The final query asserts that it must always be true that if the PickerBot is in its `Picking` location, then the `human_distance` must be greater than the `SAFE_DISTANCE` of 2.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (PickerBot.Picking imply human_distance > SAFE_DISTANCE)"
+          },
+          "total_time": 25.29015278816223,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "Conveyor must start moving only when Forklift is done placing boxes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.24462342262268,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only when\",\"starts after\",\"done\",\"placing boxes\"],\"cues\":[\"only after\",\"only when\",\"starts after\",\"done\",\"placing boxes\"],\"trigger_text\":\"Conveyor must start moving only when Forklift is done placing boxes\",\"response_text\":\"Conveyor starts moving\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 14.27669382095337,
+            "tokens": 0,
+            "prompt_chars": 11995,
+            "raw_text": "{\"query\":\"A[] Conveyor.Moving imply Forklift.Done\",\"explanation\":\"The constraint says Conveyor may start moving only after Forklift has finished placing boxes. In the model, Forklift being Done indicates completion of placing boxes. This safety property enforces that whenever Conveyor is in the Moving state, Forklift must be in the Done state.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] Conveyor.Moving imply Forklift.Done",
+              "explanation": "The constraint says Conveyor may start moving only after Forklift has finished placing boxes. In the model, Forklift being Done indicates completion of placing boxes. This safety property enforces that whenever Conveyor is in the Moving state, Forklift must be in the Done state.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Conveyor.Moving imply Forklift.Done"
+          },
+          "total_time": 23.55800151824951,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "PickerBot operates only if no human is within 2 meters",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.161420583724976,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only if\"],\"cues\":[\"only if\"],\"trigger_text\":\"no human is within 2 meters\",\"response_text\":\"PickerBot operates\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.058900833129883,
+            "tokens": 0,
+            "prompt_chars": 11838,
+            "raw_text": "{\"query\":\"A[] PickerBot.Picking imply (human_distance > SAFE_DISTANCE)\", \"explanation\":\"Maps the constraint 'PickerBot operates only if no human is within 2 meters' to a safety property: whenever PickerBot is in its operating (Picking) state, the environment variable human_distance must exceed SAFE_DISTANCE. This uses the model's global SAFE_DISTANCE constant (2 m).\", \"confidence\":0.85, \"pattern_used\":\"safety_immediate_response\", \"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] PickerBot.Picking imply (human_distance > SAFE_DISTANCE)",
+              "explanation": "Maps the constraint 'PickerBot operates only if no human is within 2 meters' to a safety property: whenever PickerBot is in its operating (Picking) state, the environment variable human_distance must exceed SAFE_DISTANCE. This uses the model's global SAFE_DISTANCE constant (2 m).",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] PickerBot.Picking imply (human_distance > SAFE_DISTANCE)"
+          },
+          "total_time": 19.258323431015015,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "Conveyor must start moving only when Forklift is done placing boxes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.970621585845947,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only when\", \"starts only after\", \"before\"],\n  \"cues\": [\"must\", \"start\", \"only when\", \"done\"],\n  \"trigger_text\": \"Conveyor must start moving\",\n  \"response_text\": \"Forklift is done placing boxes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.383957624435425,
+            "tokens": 0,
+            "prompt_chars": 11931,
+            "raw_text": "{\n  \"query\": \"A[] (Conveyor.Moving imply Forklift.Done)\",\n  \"explanation\": \"The constraint is a precedence ('starts only after' / 'only when' / 'before'), mapped to safety_immediate_response per decision rules. B=Conveyor performing the restricted activity in its Moving location; A=Forklift's completed state is the Done location. This yields A[] (B.Doing imply A.Done) ensuring the required state holds at the same time as the condition.\",\n  \"confidence\": 85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (Conveyor.Moving imply Forklift.Done)",
+              "explanation": "The constraint is a precedence ('starts only after' / 'only when' / 'before'), mapped to safety_immediate_response per decision rules. B=Conveyor performing the restricted activity in its Moving location; A=Forklift's completed state is the Done location. This yields A[] (B.Doing imply A.Done) ensuring the required state holds at the same time as the condition.",
+              "confidence": 85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Conveyor.Moving imply Forklift.Done)"
+          },
+          "total_time": 17.3913676738739,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "PickerBot operates only if no human is within 2 meters",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 14.324213981628418,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only if\"],\n  \"cues\": [\"only if\", \"within\"],\n  \"trigger_text\": \"human is within 2 meters\",\n  \"response_text\": \"PickerBot does not operate\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 21.38715434074402,
+            "tokens": 0,
+            "prompt_chars": 11853,
+            "raw_text": "{\n  \"query\": \"A[] (human_distance <= SAFE_DISTANCE imply !PickerBot.Picking)\",\n  \"explanation\": \"The constraint requires that PickerBot must not operate (not be in the Picking activity location) at the same time as the trigger condition human_distance <= SAFE_DISTANCE holds. This matches the safety_immediate_response pattern for 'X halts activity when C' using A[] (condition imply !Activity).\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (human_distance <= SAFE_DISTANCE imply !PickerBot.Picking)",
+              "explanation": "The constraint requires that PickerBot must not operate (not be in the Picking activity location) at the same time as the trigger condition human_distance <= SAFE_DISTANCE holds. This matches the safety_immediate_response pattern for 'X halts activity when C' using A[] (condition imply !Activity).",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (human_distance <= SAFE_DISTANCE imply !PickerBot.Picking)"
+          },
+          "total_time": 35.75017237663269,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "Conveyor must start moving only when Forklift is done placing boxes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 29.03909420967102,
+            "tokens": 2600,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only when\", \"must start moving\", \"done placing boxes\"],\n  \"cues\": [\"only when\", \"must\", \"start\", \"done\"],\n  \"trigger_text\": \"Conveyor starts moving\",\n  \"response_text\": \"Forklift is done placing boxes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 25.13096523284912,
+            "tokens": 4062,
+            "prompt_chars": 11930,
+            "raw_text": "{\n  \"query\": \"A[] Conveyor.Moving imply Forklift.Done\",\n  \"explanation\": \"The constraint is a precedence/same-state safety requirement: Conveyor may be in its moving state only if Forklift has already reached its done-placing state. In the model, Conveyor.Moving is the location where Conveyor is actually moving, and Forklift.Done is the location representing that Forklift is done placing boxes. Therefore, the invariant A[] Conveyor.Moving imply Forklift.Done enforces that whenever Conveyor is moving, Forklift must already be done.\",\n  \"confidence\": 0.97,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] Conveyor.Moving imply Forklift.Done",
+              "explanation": "The constraint is a precedence/same-state safety requirement: Conveyor may be in its moving state only if Forklift has already reached its done-placing state. In the model, Conveyor.Moving is the location where Conveyor is actually moving, and Forklift.Done is the location representing that Forklift is done placing boxes. Therefore, the invariant A[] Conveyor.Moving imply Forklift.Done enforces that whenever Conveyor is moving, Forklift must already be done.",
+              "confidence": 0.97,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Conveyor.Moving imply Forklift.Done"
+          },
+          "total_time": 54.212915658950806,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "PickerBot operates only if no human is within 2 meters",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 23.255143642425537,
+            "tokens": 2460,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"operates\",\n    \"only if\",\n    \"no human\",\n    \"within 2 meters\"\n  ],\n  \"cues\": [\n    \"only if\",\n    \"operates\",\n    \"no human\",\n    \"within\",\n    \"2 meters\"\n  ],\n  \"trigger_text\": \"PickerBot operates\",\n  \"response_text\": \"no human is within 2 meters\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 33.67122673988342,
+            "tokens": 4274,
+            "prompt_chars": 11927,
+            "raw_text": "{\n  \"query\": \"A[] PickerBot.Picking imply human_distance > SAFE_DISTANCE\",\n  \"explanation\": \"The constraint says PickerBot may operate only when no human is within 2 meters. In the model, PickerBot's operating location is Picking, and the human distance condition is human_distance > SAFE_DISTANCE. Therefore, whenever PickerBot is in Picking, the distance must be greater than SAFE_DISTANCE.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] PickerBot.Picking imply human_distance > SAFE_DISTANCE",
+              "explanation": "The constraint says PickerBot may operate only when no human is within 2 meters. In the model, PickerBot's operating location is Picking, and the human distance condition is human_distance > SAFE_DISTANCE. Therefore, whenever PickerBot is in Picking, the distance must be greater than SAFE_DISTANCE.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] PickerBot.Picking imply human_distance > SAFE_DISTANCE"
+          },
+          "total_time": 56.9698269367218,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

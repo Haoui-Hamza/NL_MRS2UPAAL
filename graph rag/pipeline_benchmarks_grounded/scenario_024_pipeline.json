@@ -1,0 +1,1653 @@
+{
+  "id": "scenario_024",
+  "domain": "harbor",
+  "prompt": "Two cranes move heavy parts alternately. It must always be true that only one crane moves at a time. Eventually, both parts reach their target zones.",
+  "robots": [
+    "CraneA",
+    "CraneB"
+  ],
+  "constraints": [
+    "Only one crane moves at a time",
+    "Eventually CraneA reach target zones",
+    "Eventually CraneB reach target zones"
+  ],
+  "reference_properties": [
+    "A[] not (CraneA.Moving && CraneB.Moving)",
+    "A<> CraneA.AtTarget",
+    "A<> CraneB.AtTarget"
+  ],
+  "uppaal_model": "scenario_024.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "Only one crane moves at a time",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.9032595157623291,
+            "tokens": 1899,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\", \"cannot\", \"must not\", \"prohibited\"],\n  \"cues\": [\"only\", \"at a time\"],\n  \"trigger_text/response_text\": \"Only one crane moves at a time\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.3072354793548584,
+            "tokens": 1884,
+            "prompt_chars": 6462,
+            "raw_text": "{\n  \"query\": \"A[] not (CraneA.Moving && CraneB.Moving)\",\n  \"explanation\": \"The query ensures that both CraneA and CraneB are never in the 'Moving' state simultaneously, which aligns with the constraint that only one crane moves at a time. This uses the forbidden_state pattern to prevent the simultaneous occurrence of both cranes being in the 'Moving' state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[] not(...)\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (CraneA.Moving && CraneB.Moving)",
+              "explanation": "The query ensures that both CraneA and CraneB are never in the 'Moving' state simultaneously, which aligns with the constraint that only one crane moves at a time. This uses the forbidden_state pattern to prevent the simultaneous occurrence of both cranes being in the 'Moving' state.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[] not(...)"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (CraneA.Moving && CraneB.Moving)"
+          },
+          "total_time": 2.240626096725464,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually CraneA reach target zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.8150973320007324,
+            "tokens": 1893,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"will\", \"must complete\", \"finish\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text/response_text\": \"CraneA reach target zones\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.40755295753479,
+            "tokens": 1823,
+            "prompt_chars": 6300,
+            "raw_text": "{\n  \"query\": \"A<> CraneA.AtTarget\",\n  \"explanation\": \"The constraint specifies that CraneA must eventually reach its target zones. In the UPPAAL model, the location 'AtTarget' in the CraneA template represents the state where CraneA has reached its target. The query A<> CraneA.AtTarget checks that it is always possible for CraneA to eventually reach this state, fulfilling the eventual completion requirement.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> CraneA.AtTarget",
+              "explanation": "The constraint specifies that CraneA must eventually reach its target zones. In the UPPAAL model, the location 'AtTarget' in the CraneA template represents the state where CraneA has reached its target. The query A<> CraneA.AtTarget checks that it is always possible for CraneA to eventually reach this state, fulfilling the eventual completion requirement.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> CraneA.AtTarget"
+          },
+          "total_time": 2.2490320205688477,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually CraneB reach target zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.8774082660675049,
+            "tokens": 1890,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"reach\", \"must complete\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text/response_text\": \"CraneB reach target zones\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.5833144187927246,
+            "tokens": 1828,
+            "prompt_chars": 6252,
+            "raw_text": "{\n  \"query\": \"A<> CraneB.AtTarget\",\n  \"explanation\": \"The constraint specifies that CraneB must eventually reach its target zones. In the UPPAAL model, the location 'AtTarget' in the CraneB template represents CraneB reaching its target. The 'eventual_completion' pattern is used here, which is appropriate for liveness properties where something must eventually happen. The operator A<> is used to express that it is always possible to eventually reach the specified state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> CraneB.AtTarget",
+              "explanation": "The constraint specifies that CraneB must eventually reach its target zones. In the UPPAAL model, the location 'AtTarget' in the CraneB template represents CraneB reaching its target. The 'eventual_completion' pattern is used here, which is appropriate for liveness properties where something must eventually happen. The operator A<> is used to express that it is always possible to eventually reach the specified state.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> CraneB.AtTarget"
+          },
+          "total_time": 2.4981651306152344,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "Only one crane moves at a time",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.6944971084594727,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"only one\",\"at a time\",\"must not\",\"simultaneous\"],\"cues\":[\"only\",\"at a time\"],\"trigger_text\":null,\"response_text\":\"A[] not (Crane1.Moving && Crane2.Moving)\"}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.872535228729248,
+            "tokens": 0,
+            "prompt_chars": 6506,
+            "raw_text": "{\"query\":\"A[] not (CraneA.Moving && CraneB.Moving)\",\"explanation\":\"The constraint says that only one crane may move at a time, which means the state where both cranes are in their Moving locations simultaneously must never occur. In the given model, movement corresponds to the locations CraneA.Moving and CraneB.Moving. The forbidden-state safety property is therefore expressed as: globally (A[]) it is not the case that CraneA is Moving and CraneB is Moving at the same time.\",\"confidence\":0.97,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A[] not (CraneA.Moving && CraneB.Moving)",
+              "explanation": "The constraint says that only one crane may move at a time, which means the state where both cranes are in their Moving locations simultaneously must never occur. In the given model, movement corresponds to the locations CraneA.Moving and CraneB.Moving. The forbidden-state safety property is therefore expressed as: globally (A[]) it is not the case that CraneA is Moving and CraneB is Moving at the same time.",
+              "confidence": 0.97,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (CraneA.Moving && CraneB.Moving)"
+          },
+          "total_time": 5.596926689147949,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually CraneA reach target zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.0364320278167725,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"reach\",\"target zones\"],\"cues\":[\"eventually\"],\"trigger_text\":null,\"response_text\":\"CraneA reach target zones\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.401992082595825,
+            "tokens": 0,
+            "prompt_chars": 6272,
+            "raw_text": "{\"query\":\"A<> CraneA.AtTarget\",\"explanation\":\"The constraint says that eventually CraneA must reach its target zones. In the model, the location representing CraneA being at its target is `AtTarget` in the `CraneA` template. Using the eventual-completion pattern `A<> final_state`, the corresponding UPPAAL query is `A<> CraneA.AtTarget`, requiring that on all paths CraneA will eventually be in location `AtTarget`.\",\"confidence\":0.93,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> CraneA.AtTarget",
+              "explanation": "The constraint says that eventually CraneA must reach its target zones. In the model, the location representing CraneA being at its target is `AtTarget` in the `CraneA` template. Using the eventual-completion pattern `A<> final_state`, the corresponding UPPAAL query is `A<> CraneA.AtTarget`, requiring that on all paths CraneA will eventually be in location `AtTarget`.",
+              "confidence": 0.93,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> CraneA.AtTarget"
+          },
+          "total_time": 5.466955661773682,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually CraneB reach target zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.7407457828521729,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"reach\",\"target zones\"],\"cues\":[\"eventually\"],\"trigger_text\":null,\"response_text\":\"CraneB reach target zones\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.922032117843628,
+            "tokens": 0,
+            "prompt_chars": 6272,
+            "raw_text": "{\"query\":\"A<> CraneB.AtTarget\",\"explanation\":\"The constraint says that eventually CraneB must reach its target zone. In the model, CraneB being at its target zone corresponds to the location `AtTarget` in the `CraneB` template. The eventual completion pattern uses `A<>` to state that on all paths, at some point, this location is reached, hence `A<> CraneB.AtTarget`.\",\"confidence\":0.93,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> CraneB.AtTarget",
+              "explanation": "The constraint says that eventually CraneB must reach its target zone. In the model, CraneB being at its target zone corresponds to the location `AtTarget` in the `CraneB` template. The eventual completion pattern uses `A<>` to state that on all paths, at some point, this location is reached, hence `A<> CraneB.AtTarget`.",
+              "confidence": 0.93,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> CraneB.AtTarget"
+          },
+          "total_time": 4.695624828338623,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "Only one crane moves at a time",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.3033077716827393,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"only one\",\"at a time\",\"moves\",\"crane\",\"mutual exclusion\",\"simultaneously\"],\"cues\":[\"only one\",\"at a time\"],\"trigger_text\":\"Only one crane moves at a time\",\"response_text\":\"\"}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.090813636779785,
+            "tokens": 0,
+            "prompt_chars": 6524,
+            "raw_text": "{\n  \"query\": \"A[] not (CraneA.Moving && CraneB.Moving)\",\n  \"explanation\": \"The constraint says at most one crane may be moving at any time. In the model, a crane is moving when it is in its Moving location, so the forbidden state is CraneA and CraneB both being in Moving simultaneously. The A[] not(...) query asserts this bad state is never reachable.\",\n  \"confidence\": 0.98,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\", \"not\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (CraneA.Moving && CraneB.Moving)",
+              "explanation": "The constraint says at most one crane may be moving at any time. In the model, a crane is moving when it is in its Moving location, so the forbidden state is CraneA and CraneB both being in Moving simultaneously. The A[] not(...) query asserts this bad state is never reachable.",
+              "confidence": 0.98,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (CraneA.Moving && CraneB.Moving)"
+          },
+          "total_time": 4.425278186798096,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually CraneA reach target zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.4664418697357178,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"reach\",\"target zones\",\"must eventually\",\"completion\"],\"cues\":[\"eventually\"],\"trigger_text\":null,\"response_text\":\"CraneA reaches target zones\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.7785139083862305,
+            "tokens": 0,
+            "prompt_chars": 6307,
+            "raw_text": "{\"query\": \"A<> CraneA.AtTarget\", \"explanation\": \"The constraint is a liveness requirement that CraneA must eventually reach its target zone. In the model, CraneA's target state is the named location AtTarget (id2), reached after completing NUM_MOVES moves. The eventual_completion pattern template A<> final_state expresses exactly that this state must be reached at some point on every run, so the query is A<> CraneA.AtTarget.\", \"confidence\": 0.95, \"pattern_used\": \"eventual_completion\", \"operator_used\": [\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> CraneA.AtTarget",
+              "explanation": "The constraint is a liveness requirement that CraneA must eventually reach its target zone. In the model, CraneA's target state is the named location AtTarget (id2), reached after completing NUM_MOVES moves. The eventual_completion pattern template A<> final_state expresses exactly that this state must be reached at some point on every run, so the query is A<> CraneA.AtTarget.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> CraneA.AtTarget"
+          },
+          "total_time": 3.2786173820495605,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually CraneB reach target zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.6489875316619873,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"eventual_completion\", \"keywords\": [\"eventually\", \"reach\", \"target zones\", \"CraneB\"], \"cues\": [\"eventually\"], \"trigger_text\": \"Eventually\", \"response_text\": \"CraneB reaches target zones\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.8450584411621094,
+            "tokens": 0,
+            "prompt_chars": 6290,
+            "raw_text": "{\"query\": \"A<> CraneB.AtTarget\", \"explanation\": \"The constraint is a liveness requirement that CraneB must eventually arrive at its target zones. In the model, the CraneB template has a location named AtTarget which represents the crane having completed its required moves and reached its target zone, so the eventual_completion pattern A<> is applied to that location: every run eventually reaches CraneB.AtTarget.\", \"confidence\": 0.95, \"pattern_used\": \"eventual_completion\", \"operator_used\": [\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> CraneB.AtTarget",
+              "explanation": "The constraint is a liveness requirement that CraneB must eventually arrive at its target zones. In the model, the CraneB template has a location named AtTarget which represents the crane having completed its required moves and reached its target zone, so the eventual_completion pattern A<> is applied to that location: every run eventually reaches CraneB.AtTarget.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> CraneB.AtTarget"
+          },
+          "total_time": 3.535432815551758,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "Only one crane moves at a time",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1465108394622803,
+            "tokens": 2121,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"only one\", \"at a time\", \"mutual exclusion\"],\n  \"cues\": [\"only\", \"one\", \"at a time\"],\n  \"trigger_text\": null,\n  \"response_text\": null\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.9434454441070557,
+            "tokens": 2186,
+            "prompt_chars": 6469,
+            "raw_text": "```json\n{\n  \"query\": \"A[] not (CraneA.Moving && CraneB.Moving)\",\n  \"explanation\": \"The constraint 'Only one crane moves at a time' is a mutual exclusion requirement: both cranes must never be in the Moving state simultaneously. This is a forbidden state pattern. The query uses A[] (always) with negation to assert that it is never the case that both CraneA and CraneB are in their Moving locations at the same time.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not (CraneA.Moving && CraneB.Moving)",
+              "explanation": "The constraint 'Only one crane moves at a time' is a mutual exclusion requirement: both cranes must never be in the Moving state simultaneously. This is a forbidden state pattern. The query uses A[] (always) with negation to assert that it is never the case that both CraneA and CraneB are in their Moving locations at the same time.",
+              "confidence": 0.95,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (CraneA.Moving && CraneB.Moving)"
+          },
+          "total_time": 3.123110294342041,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually CraneA reach target zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0744774341583252,
+            "tokens": 2120,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"reach\", \"target\"],\n  \"cues\": [\"eventually\", \"reach\"],\n  \"trigger_text\": null,\n  \"response_text\": \"CraneA reach target zones\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.134626865386963,
+            "tokens": 2145,
+            "prompt_chars": 6275,
+            "raw_text": "```json\n{\n  \"query\": \"A<> CraneA.AtTarget\",\n  \"explanation\": \"The constraint 'Eventually CraneA reach target zones' expresses a liveness property where CraneA must eventually reach its target. The keyword 'eventually' and the response 'CraneA reach target zones' directly map to the eventual_completion pattern. The UPPAAL model represents the target state as location 'AtTarget' in the CraneA template. The A<> operator is appropriate here because it asserts that in all executions, CraneA must eventually reach the AtTarget location.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> CraneA.AtTarget",
+              "explanation": "The constraint 'Eventually CraneA reach target zones' expresses a liveness property where CraneA must eventually reach its target. The keyword 'eventually' and the response 'CraneA reach target zones' directly map to the eventual_completion pattern. The UPPAAL model represents the target state as location 'AtTarget' in the CraneA template. The A<> operator is appropriate here because it asserts that in all executions, CraneA must eventually reach the AtTarget location.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> CraneA.AtTarget"
+          },
+          "total_time": 3.247408628463745,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually CraneB reach target zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.9977796077728271,
+            "tokens": 2120,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"reach\", \"target\"],\n  \"cues\": [\"eventually\", \"reach\"],\n  \"trigger_text\": null,\n  \"response_text\": \"CraneB reach target zones\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.393284320831299,
+            "tokens": 2154,
+            "prompt_chars": 6275,
+            "raw_text": "```json\n{\n  \"query\": \"A<> CraneB.AtTarget\",\n  \"explanation\": \"The constraint 'Eventually CraneB reach target zones' expresses a liveness property: CraneB must eventually reach its target. The keyword 'eventually' and the response text 'CraneB reach target zones' indicate that reaching the target is an inevitable requirement. In the UPPAAL model, CraneB's target state is represented by the location 'AtTarget'. The A<> operator is appropriate here because it asserts that along all possible execution paths, the system must eventually reach the state where CraneB is at its target zone.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> CraneB.AtTarget",
+              "explanation": "The constraint 'Eventually CraneB reach target zones' expresses a liveness property: CraneB must eventually reach its target. The keyword 'eventually' and the response text 'CraneB reach target zones' indicate that reaching the target is an inevitable requirement. In the UPPAAL model, CraneB's target state is represented by the location 'AtTarget'. The A<> operator is appropriate here because it asserts that along all possible execution paths, the system must eventually reach the state where CraneB is at its target zone.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> CraneB.AtTarget"
+          },
+          "total_time": 3.4281203746795654,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "Only one crane moves at a time",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.358684539794922,
+            "tokens": 3078,
+            "raw_text": "The constraint is a mutual-exclusion safety property: two cranes must never be moving at the same moment. It can be written as A[] not (Crane1.Moving && Crane2.Moving).\n\nTwo patterns fit this wording:\n- **forbidden_state** fits because the constraint says a combined bad state, both cranes moving together, must never occur. The rules say \"never A and B together\" maps to A[] not (...).\n- **safety_immediate_response** would fit a rewrite such as \"Crane1.Moving imply !Crane2.Moving\", but the constraint states no explicit condition and response.\n\nI chose forbidden_state.\n\n```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"only one\", \"crane\", \"moves\", \"at a time\", \"mutual exclusion\", \"never together\"],\n  \"cues\": [\"only one\", \"at a time\"],\n  \"trigger_text\": \"two or more cranes moving simultaneously\",\n  \"response_text\": \"never occurs: A[] not (Crane1.Moving && Crane2.Moving)\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.6505708694458008,
+            "tokens": 2898,
+            "prompt_chars": 6588,
+            "raw_text": "{\n  \"query\": \"A[] not (CraneA.Moving && CraneB.Moving)\",\n  \"explanation\": \"The constraint 'only one crane moves at a time' is a mutual exclusion, so the forbidden state is both cranes being in their Moving locations at once. The classifier's Crane1/Crane2 names are replaced with the model's processes CraneA and CraneB, whose Moving locations are named 'Moving'. The query follows the forbidden_state template A[] not (bad_state) with no extra conjuncts.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\", \"not\", \"&&\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (CraneA.Moving && CraneB.Moving)",
+              "explanation": "The constraint 'only one crane moves at a time' is a mutual exclusion, so the forbidden state is both cranes being in their Moving locations at once. The classifier's Crane1/Crane2 names are replaced with the model's processes CraneA and CraneB, whose Moving locations are named 'Moving'. The query follows the forbidden_state template A[] not (bad_state) with no extra conjuncts.",
+              "confidence": 0.95,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (CraneA.Moving && CraneB.Moving)"
+          },
+          "total_time": 5.048057556152344,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually CraneA reach target zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1052355766296387,
+            "tokens": 2834,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"CraneA\", \"reach\", \"target zones\", \"liveness\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": null,\n  \"response_text\": \"CraneA reaches target zones\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.7434163093566895,
+            "tokens": 2686,
+            "prompt_chars": 6296,
+            "raw_text": "{\n  \"query\": \"A<> CraneA.AtTarget\",\n  \"explanation\": \"The constraint is a liveness property: CraneA must eventually reach its target zone. In the model, CraneA's completed location is AtTarget, so the eventual_completion template A<> final_state gives A<> CraneA.AtTarget.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> CraneA.AtTarget",
+              "explanation": "The constraint is a liveness property: CraneA must eventually reach its target zone. In the model, CraneA's completed location is AtTarget, so the eventual_completion template A<> final_state gives A<> CraneA.AtTarget.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> CraneA.AtTarget"
+          },
+          "total_time": 2.888866662979126,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually CraneB reach target zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2624459266662598,
+            "tokens": 2834,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"CraneB\", \"reach\", \"target zones\", \"liveness\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": null,\n  \"response_text\": \"CraneB reaches target zones\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.306929111480713,
+            "tokens": 2687,
+            "prompt_chars": 6296,
+            "raw_text": "{\n  \"query\": \"A<> CraneB.AtTarget\",\n  \"explanation\": \"The constraint says CraneB must eventually reach its target zone, which is a liveness property. The model's location for this is CraneB.AtTarget, so the eventual_completion template A<> final_state gives A<> CraneB.AtTarget.\",\n  \"confidence\": 0.93,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> CraneB.AtTarget",
+              "explanation": "The constraint says CraneB must eventually reach its target zone, which is a liveness property. The model's location for this is CraneB.AtTarget, so the eventual_completion template A<> final_state gives A<> CraneB.AtTarget.",
+              "confidence": 0.93,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> CraneB.AtTarget"
+          },
+          "total_time": 2.6028056144714355,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "Only one crane moves at a time",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.910219192504883,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"only one\", \"at a time\"],\n  \"cues\": [\"only\"],\n  \"trigger_text\": null,\n  \"response_text\": null\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.1551918983459473,
+            "tokens": 0,
+            "prompt_chars": 6429,
+            "raw_text": "{\n  \"query\": \"A[] not (CraneA.Moving && CraneB.Moving)\",\n  \"explanation\": \"forbidden_state pattern directly encodes 'only one crane moves at a time' by asserting the simultaneous Moving locations of both cranes can never occur\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\", \"not\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (CraneA.Moving && CraneB.Moving)",
+              "explanation": "forbidden_state pattern directly encodes 'only one crane moves at a time' by asserting the simultaneous Moving locations of both cranes can never occur",
+              "confidence": 0.9,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (CraneA.Moving && CraneB.Moving)"
+          },
+          "total_time": 10.102714538574219,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually CraneA reach target zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.882894039154053,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"reach\", \"target zones\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"Eventually CraneA reach target zones\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.051036596298218,
+            "tokens": 0,
+            "prompt_chars": 6283,
+            "raw_text": "{\n  \"query\": \"A<> CraneA.AtTarget\",\n  \"explanation\": \"Matches eventual_completion pattern using A<> to express that CraneA must eventually reach its AtTarget location as specified by the constraint and model locations.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> CraneA.AtTarget",
+              "explanation": "Matches eventual_completion pattern using A<> to express that CraneA must eventually reach its AtTarget location as specified by the constraint and model locations.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> CraneA.AtTarget"
+          },
+          "total_time": 9.974427461624146,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually CraneB reach target zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.3550503253936768,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"reach\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"Eventually CraneB reach target zones\",\n  \"response_text\": \"CraneB reach target zones\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.1611785888671875,
+            "tokens": 0,
+            "prompt_chars": 6288,
+            "raw_text": "{\n  \"query\": \"A<> CraneB.AtTarget\",\n  \"explanation\": \"The constraint 'Eventually CraneB reach target zones' matches the eventual_completion pattern requiring A<> final_state; CraneB.AtTarget is the model's location representing task completion for CraneB.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> CraneB.AtTarget",
+              "explanation": "The constraint 'Eventually CraneB reach target zones' matches the eventual_completion pattern requiring A<> final_state; CraneB.AtTarget is the model's location representing task completion for CraneB.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> CraneB.AtTarget"
+          },
+          "total_time": 8.551850080490112,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "Only one crane moves at a time",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.776760578155518,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\n    \"only one\",\n    \"at a time\"\n  ],\n  \"cues\": [\n    \"only\",\n    \"one\",\n    \"at a time\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.770284414291382,
+            "tokens": 0,
+            "prompt_chars": 6449,
+            "raw_text": "```json\n{\n  \"query\": \"A[] not (CraneA.Moving && CraneB.Moving)\",\n  \"explanation\": \"The constraint 'Only one crane moves at a time' means that it is never allowed for both cranes to be in a moving state simultaneously. The `forbidden_state` pattern is used for states that must never occur. In this model, `CraneA.Moving` represents CraneA being in motion, and `CraneB.Moving` represents CraneB being in motion. The query `A[] not (CraneA.Moving && CraneB.Moving)` checks that the system never reaches a state where both CraneA and CraneB are simultaneously in their `Moving` locations, thus ensuring only one crane moves at a time.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not (CraneA.Moving && CraneB.Moving)",
+              "explanation": "The constraint 'Only one crane moves at a time' means that it is never allowed for both cranes to be in a moving state simultaneously. The `forbidden_state` pattern is used for states that must never occur. In this model, `CraneA.Moving` represents CraneA being in motion, and `CraneB.Moving` represents CraneB being in motion. The query `A[] not (CraneA.Moving && CraneB.Moving)` checks that the system never reaches a state where both CraneA and CraneB are simultaneously in their `Moving` locations, thus ensuring only one crane moves at a time.",
+              "confidence": 0.95,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (CraneA.Moving && CraneB.Moving)"
+          },
+          "total_time": 14.582683324813843,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually CraneA reach target zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.268598318099976,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"Eventually\"\n  ],\n  \"cues\": [\n    \"Eventually\"\n  ],\n  \"response_text\": \"CraneA reach target zones\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.4763340950012207,
+            "tokens": 0,
+            "prompt_chars": 6234,
+            "raw_text": "```json\n{\n  \"query\": \"A<> CraneA.AtTarget\",\n  \"explanation\": \"The constraint 'Eventually CraneA reach target zones' indicates a liveness property: that CraneA must at some point reach its target. The 'eventual_completion' pattern with the 'A<>' operator is used for such properties. In the model, 'CraneA.AtTarget' is the location that represents CraneA having reached its target zone. Therefore, 'A<> CraneA.AtTarget' correctly expresses that CraneA will eventually be in its target zone.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> CraneA.AtTarget",
+              "explanation": "The constraint 'Eventually CraneA reach target zones' indicates a liveness property: that CraneA must at some point reach its target. The 'eventual_completion' pattern with the 'A<>' operator is used for such properties. In the model, 'CraneA.AtTarget' is the location that represents CraneA having reached its target zone. Therefore, 'A<> CraneA.AtTarget' correctly expresses that CraneA will eventually be in its target zone.",
+              "confidence": 1.0,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> CraneA.AtTarget"
+          },
+          "total_time": 9.781902074813843,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually CraneB reach target zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.188292980194092,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\"\n  ],\n  \"cues\": [\n    \"eventually\"\n  ],\n  \"trigger_text\": null,\n  \"response_text\": \"CraneB reach target zones\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.091664791107178,
+            "tokens": 0,
+            "prompt_chars": 6234,
+            "raw_text": "```json\n{\n  \"query\": \"A<> CraneB.AtTarget\",\n  \"explanation\": \"The constraint 'Eventually CraneB reach target zones' directly matches the 'eventual_completion' pattern, which uses the 'A<>' operator. The 'A<>' operator signifies that in all possible futures, the specified state must eventually be reached. 'CraneB.AtTarget' is the location in the UPPAAL model that represents CraneB having completed all its moves and reached its target zones, as indicated by the transition condition 'movesB + 1 == NUM_MOVES' leading to this location.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> CraneB.AtTarget",
+              "explanation": "The constraint 'Eventually CraneB reach target zones' directly matches the 'eventual_completion' pattern, which uses the 'A<>' operator. The 'A<>' operator signifies that in all possible futures, the specified state must eventually be reached. 'CraneB.AtTarget' is the location in the UPPAAL model that represents CraneB having completed all its moves and reached its target zones, as indicated by the transition condition 'movesB + 1 == NUM_MOVES' leading to this location.",
+              "confidence": 1.0,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> CraneB.AtTarget"
+          },
+          "total_time": 9.319265127182007,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "Only one crane moves at a time",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.233302116394043,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only\",\"only one\",\"at a time\",\"moves\",\"never more than one\"],\"cues\":[\"only one\",\"at a time\",\"moves\",\"only\"],\"trigger_text\":\"two cranes moving simultaneously\",\"response_text\":\"no two cranes may be moving at the same time (at every moment, not (Crane_i.Moving && Crane_j.Moving) for any i != j)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.302790403366089,
+            "tokens": 0,
+            "prompt_chars": 9099,
+            "raw_text": "{\"query\":\"A[] not (CraneA.Moving && CraneB.Moving)\",\"explanation\":\"This safety property states that in all reachable states it is never the case that both CraneA and CraneB are in their Moving locations at the same time, which enforces the requirement that only one crane may move at a time.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"not\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A[] not (CraneA.Moving && CraneB.Moving)",
+              "explanation": "This safety property states that in all reachable states it is never the case that both CraneA and CraneB are in their Moving locations at the same time, which enforces the requirement that only one crane may move at a time.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "not",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (CraneA.Moving && CraneB.Moving)"
+          },
+          "total_time": 21.57127594947815,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually CraneA reach target zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.706943511962891,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"reach\",\"must eventually\",\"will\"],\"cues\":[\"eventually\",\"reach\",\"CraneA\",\"target\",\"zones\"],\"trigger_text\":null,\"response_text\":\"CraneA reaches the target zones (CraneA in TargetZone)\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.546703815460205,
+            "tokens": 0,
+            "prompt_chars": 6389,
+            "raw_text": "{\"query\":\"A<> CraneA.AtTarget\",\"explanation\":\"The constraint requires that CraneA must eventually reach its target zone. Using the liveness pattern eventual_completion, the universal eventuality query A<> CraneA.AtTarget asserts that on all execution paths CraneA will at some point be in its AtTarget location.\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> CraneA.AtTarget",
+              "explanation": "The constraint requires that CraneA must eventually reach its target zone. Using the liveness pattern eventual_completion, the universal eventuality query A<> CraneA.AtTarget asserts that on all execution paths CraneA will at some point be in its AtTarget location.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> CraneA.AtTarget"
+          },
+          "total_time": 10.286784648895264,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually CraneB reach target zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.540539979934692,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"reach\",\"target\",\"zones\",\"CraneB\"],\"cues\":[\"eventually\",\"reach\",\"target\",\"zones\"],\"trigger_text\":null,\"response_text\":\"CraneB reaches the target zone(s) (CraneB.AtTargetZone)\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.04995059967041,
+            "tokens": 0,
+            "prompt_chars": 6343,
+            "raw_text": "{\"query\":\"A<> CraneB.AtTarget\",\"explanation\":\"The requirement states that CraneB must eventually reach its target zone. In the model, the AtTarget location of the CraneB template represents being at the target, so the liveness property 'in all executions CraneB will at some point be in AtTarget' is encoded as A<> CraneB.AtTarget.\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> CraneB.AtTarget",
+              "explanation": "The requirement states that CraneB must eventually reach its target zone. In the model, the AtTarget location of the CraneB template represents being at the target, so the liveness property 'in all executions CraneB will at some point be in AtTarget' is encoded as A<> CraneB.AtTarget.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> CraneB.AtTarget"
+          },
+          "total_time": 11.62831425666809,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "Only one crane moves at a time",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.824608325958252,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"never\",\"cannot\",\"must not\",\"prohibited\",\"two cranes moving simultaneously\",\"one crane moves at a time\"],\"cues\":[\"never\",\"cannot\",\"must not\",\"prohibited\",\"two cranes moving simultaneously\",\"one crane moves at a time\"],\"trigger_text\":\"two cranes moving simultaneously\",\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.490253686904907,
+            "tokens": 0,
+            "prompt_chars": 6644,
+            "raw_text": "{\"query\":\"A[] not (CraneA.state == Moving && CraneB.state == Moving)\",\"explanation\":\"The constraint requires that two cranes do not move at the same time. In the model, CraneA and CraneB are in the Moving location when they are moving. The query forbids both cranes being in Moving simultaneously, i.e., prevents both from moving at once.\",\"confidence\":0.85,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[] not (CraneA.state == Moving && CraneB.state == Moving)\"]}",
+            "uppaal_result": {
+              "query": "A[] not (CraneA.state == Moving && CraneB.state == Moving)",
+              "explanation": "The constraint requires that two cranes do not move at the same time. In the model, CraneA and CraneB are in the Moving location when they are moving. The query forbids both cranes being in Moving simultaneously, i.e., prevents both from moving at once.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[] not (CraneA.state == Moving && CraneB.state == Moving)"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": false,
+            "error": "has no member named state.; Unknown identifier: Moving.; has no member named state.; Unknown identifier: Moving.; Type error.; Type error.",
+            "query": "A[] not (CraneA.state == Moving && CraneB.state == Moving)"
+          },
+          "total_time": 20.353264331817627,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually CraneA reach target zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.23803186416626,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"will\",\"must complete\",\"finish\"],\"cues\":[\"eventually\",\"reach\",\"target zones\",\"CraneA\"],\"trigger_text\":null,\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.457882881164551,
+            "tokens": 0,
+            "prompt_chars": 6335,
+            "raw_text": "{\"query\":\"A<> CraneA.AtTarget\",\"explanation\":\"The constraint states that CraneA must eventually reach its target zone. In UPPAAL, this liveness requirement is expressed with the eventual_completion pattern as a diamond A<> followed by CraneA.AtTarget (the target location of CraneA in the model).\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> CraneA.AtTarget",
+              "explanation": "The constraint states that CraneA must eventually reach its target zone. In UPPAAL, this liveness requirement is expressed with the eventual_completion pattern as a diamond A<> followed by CraneA.AtTarget (the target location of CraneA in the model).",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> CraneA.AtTarget"
+          },
+          "total_time": 10.727884531021118,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually CraneB reach target zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.232295274734497,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"must complete\",\"finish\",\"will\"],\"cues\":[\"eventually\",\"must\",\"complete\",\"finish\",\"will\"],\"trigger_text\":\"CraneB\",\"response_text\":\"target zones\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.767652988433838,
+            "tokens": 0,
+            "prompt_chars": 6348,
+            "raw_text": "{\"query\":\"A<> CraneB.AtTarget\",\"explanation\":\"The constraint says CraneB must eventually reach the target zones. In the model, CraneB.AtTarget denotes reaching its target. The UPPAAL query A<> CraneB.AtTarget expresses that CraneB will inevitably reach that location on all executions, satisfying the eventual completion pattern.\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> CraneB.AtTarget",
+              "explanation": "The constraint says CraneB must eventually reach the target zones. In the model, CraneB.AtTarget denotes reaching its target. The UPPAAL query A<> CraneB.AtTarget expresses that CraneB will inevitably reach that location on all executions, satisfying the eventual completion pattern.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> CraneB.AtTarget"
+          },
+          "total_time": 11.04292345046997,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "Only one crane moves at a time",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.892724990844727,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\n    \"only one\",\n    \"at a time\"\n  ],\n  \"cues\": [\n    \"only\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.749446868896484,
+            "tokens": 0,
+            "prompt_chars": 6429,
+            "raw_text": "```json\n{\n  \"query\": \"A[] not (CraneA.Moving and CraneB.Moving)\",\n  \"explanation\": \"The constraint 'Only one crane moves at a time' specifies a forbidden state where both cranes are moving simultaneously. This is a safety property, expressed with the 'A[] not(...)' pattern. The state where a crane is moving is represented by its 'Moving' location. The query thus asserts that it is always ('A[]') true that the system is not ('not') in a state where both 'CraneA.Moving' and 'CraneB.Moving' are true at the same time.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\n    \"A[]\",\n    \"not\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not (CraneA.Moving and CraneB.Moving)",
+              "explanation": "The constraint 'Only one crane moves at a time' specifies a forbidden state where both cranes are moving simultaneously. This is a safety property, expressed with the 'A[] not(...)' pattern. The state where a crane is moving is represented by its 'Moving' location. The query thus asserts that it is always ('A[]') true that the system is not ('not') in a state where both 'CraneA.Moving' and 'CraneB.Moving' are true at the same time.",
+              "confidence": 0.95,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (CraneA.Moving and CraneB.Moving)"
+          },
+          "total_time": 22.68142867088318,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually CraneA reach target zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.573251247406006,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\",\n    \"reach\"\n  ],\n  \"cues\": [\n    \"eventually\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.548362255096436,
+            "tokens": 0,
+            "prompt_chars": 6235,
+            "raw_text": "```json\n{\n  \"query\": \"A<> CraneA.AtTarget\",\n  \"explanation\": \"The constraint requires that CraneA must eventually reach its target zone. This is a liveness property, stating that a certain state must be reached in the future along all possible paths. The UPPAAL operator 'A<>' (globally, eventually) is used for this purpose. The model defines a process named 'CraneA', which has a location named 'AtTarget' representing the state where the crane has reached its target. Therefore, the query 'A<> CraneA.AtTarget' correctly checks if CraneA will eventually reach its 'AtTarget' location in all possible scenarios.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> CraneA.AtTarget",
+              "explanation": "The constraint requires that CraneA must eventually reach its target zone. This is a liveness property, stating that a certain state must be reached in the future along all possible paths. The UPPAAL operator 'A<>' (globally, eventually) is used for this purpose. The model defines a process named 'CraneA', which has a location named 'AtTarget' representing the state where the crane has reached its target. Therefore, the query 'A<> CraneA.AtTarget' correctly checks if CraneA will eventually reach its 'AtTarget' location in all possible scenarios.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> CraneA.AtTarget"
+          },
+          "total_time": 20.15736198425293,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually CraneB reach target zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.088853597640991,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\",\n    \"reach\"\n  ],\n  \"cues\": [\n    \"eventually\"\n  ],\n  \"response_text\": \"CraneB reach target zones\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.575713872909546,
+            "tokens": 0,
+            "prompt_chars": 6256,
+            "raw_text": "```json\n{\n  \"query\": \"A<> CraneB.AtTarget\",\n  \"explanation\": \"The constraint requires that 'CraneB' must 'eventually' reach its target zone. The UPPAAL liveness operator 'A<>' checks that for all possible paths, the given state is eventually reached. The state 'CraneB.AtTarget' directly corresponds to the CraneB process being in its 'AtTarget' location, which represents reaching the target zone in the provided model.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> CraneB.AtTarget",
+              "explanation": "The constraint requires that 'CraneB' must 'eventually' reach its target zone. The UPPAAL liveness operator 'A<>' checks that for all possible paths, the given state is eventually reached. The state 'CraneB.AtTarget' directly corresponds to the CraneB process being in its 'AtTarget' location, which represents reaching the target zone in the provided model.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> CraneB.AtTarget"
+          },
+          "total_time": 17.701785564422607,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "Only one crane moves at a time",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 16.597472667694092,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"only one\", \"at a time\", \"never ... together\"],\n  \"cues\": [\"only\"],\n  \"trigger_text\": null,\n  \"response_text\": null\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.84577202796936,
+            "tokens": 0,
+            "prompt_chars": 6451,
+            "raw_text": "{\n  \"query\": \"A[] not (CraneA.Moving && CraneB.Moving)\",\n  \"explanation\": \"The constraint specifies a forbidden_state where CraneA and CraneB must never move together (only one at a time). This directly maps to A[] not (bad_state) with the bad_state being both cranes in their Moving locations, matching the pattern decision rules for 'never A and B together' without adding extra conjuncts.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\", \"not\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (CraneA.Moving && CraneB.Moving)",
+              "explanation": "The constraint specifies a forbidden_state where CraneA and CraneB must never move together (only one at a time). This directly maps to A[] not (bad_state) with the bad_state being both cranes in their Moving locations, matching the pattern decision rules for 'never A and B together' without adding extra conjuncts.",
+              "confidence": 0.9,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (CraneA.Moving && CraneB.Moving)"
+          },
+          "total_time": 24.481916904449463,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually CraneA reach target zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 14.82642650604248,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\"],\n  \"cues\": [\"Eventually\", \"reach\"],\n  \"trigger_text\": null,\n  \"response_text\": \"target zones\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.400598049163818,
+            "tokens": 0,
+            "prompt_chars": 6230,
+            "raw_text": "{\n  \"query\": \"A<> CraneA.AtTarget\",\n  \"explanation\": \"The eventual_completion pattern for the NL constraint 'Eventually CraneA reach target zones' maps directly to the A<> operator per the template and decision rules (keywords 'Eventually' and 'reach' indicate a liveness property that must eventually happen). The model's CraneA template has an AtTarget location that represents reaching the target zones, with no extra conjuncts added.\",\n  \"confidence\": 85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> CraneA.AtTarget",
+              "explanation": "The eventual_completion pattern for the NL constraint 'Eventually CraneA reach target zones' maps directly to the A<> operator per the template and decision rules (keywords 'Eventually' and 'reach' indicate a liveness property that must eventually happen). The model's CraneA template has an AtTarget location that represents reaching the target zones, with no extra conjuncts added.",
+              "confidence": 85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> CraneA.AtTarget"
+          },
+          "total_time": 22.264519691467285,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually CraneB reach target zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 13.552666664123535,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"reach\", \"target\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"CraneB reach target zones\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.813823461532593,
+            "tokens": 0,
+            "prompt_chars": 6266,
+            "raw_text": "{\n  \"query\": \"A<> CraneB.AtTarget\",\n  \"explanation\": \"The eventual_completion pattern matches the 'eventually' cue and 'reach target' keywords; A<> CraneB.AtTarget asserts the liveness property that CraneB must eventually reach the AtTarget location representing the target zones, as shown in similar examples like A<> Robot.AtCharger.\",\n  \"confidence\": 85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> CraneB.AtTarget",
+              "explanation": "The eventual_completion pattern matches the 'eventually' cue and 'reach target' keywords; A<> CraneB.AtTarget asserts the liveness property that CraneB must eventually reach the AtTarget location representing the target zones, as shown in similar examples like A<> Robot.AtCharger.",
+              "confidence": 85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> CraneB.AtTarget"
+          },
+          "total_time": 22.40227770805359,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "Only one crane moves at a time",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 21.79632043838501,
+            "tokens": 2400,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"only one\", \"at a time\", \"crane\", \"moves\"],\n  \"cues\": [\"only one\", \"at a time\", \"moves\", \"not\"],\n  \"trigger_text\": \"two or more cranes moving simultaneously\",\n  \"response_text\": \"forbidden\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 16.866145610809326,
+            "tokens": 2350,
+            "prompt_chars": 6521,
+            "raw_text": "{\n  \"query\": \"A[] not (CraneA.Moving && CraneB.Moving)\",\n  \"explanation\": \"The constraint forbids two cranes moving simultaneously. In the model, each crane is moving exactly when it is in its Moving location, so the forbidden state is CraneA.Moving && CraneB.Moving. A[] not(...) checks that this state never occurs.\",\n  \"confidence\": 0.98,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (CraneA.Moving && CraneB.Moving)",
+              "explanation": "The constraint forbids two cranes moving simultaneously. In the model, each crane is moving exactly when it is in its Moving location, so the forbidden state is CraneA.Moving && CraneB.Moving. A[] not(...) checks that this state never occurs.",
+              "confidence": 0.98,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (CraneA.Moving && CraneB.Moving)"
+          },
+          "total_time": 38.708863258361816,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually CraneA reach target zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 13.719917058944702,
+            "tokens": 2212,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"reach\", \"target zones\"],\n  \"cues\": [\"eventually\", \"reach\"],\n  \"trigger_text\": \"Eventually\",\n  \"response_text\": \"CraneA reach target zones\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.31998610496521,
+            "tokens": 2112,
+            "prompt_chars": 6287,
+            "raw_text": "{\n  \"query\": \"A<> CraneA.AtTarget\",\n  \"explanation\": \"The constraint requires that CraneA eventually reaches its target zone. In the model, the location representing CraneA having reached the target is CraneA.AtTarget, so the liveness property is expressed with A<>.\",\n  \"confidence\": 0.98,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> CraneA.AtTarget",
+              "explanation": "The constraint requires that CraneA eventually reaches its target zone. In the model, the location representing CraneA having reached the target is CraneA.AtTarget, so the liveness property is expressed with A<>.",
+              "confidence": 0.98,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> CraneA.AtTarget"
+          },
+          "total_time": 24.080183267593384,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually CraneB reach target zones",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 29.254786729812622,
+            "tokens": 2571,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"reach\", \"target zones\"],\n  \"cues\": [\"eventually\", \"reach\"]\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.843486309051514,
+            "tokens": 2115,
+            "prompt_chars": 6260,
+            "raw_text": "{\n  \"query\": \"A<> CraneB.AtTarget\",\n  \"explanation\": \"The constraint says CraneB must eventually reach its target zone. In the model, CraneB's target-zone state is the named location AtTarget, so the liveness property is expressed as the universal eventual reachability of that location.\",\n  \"confidence\": 0.98,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> CraneB.AtTarget",
+              "explanation": "The constraint says CraneB must eventually reach its target zone. In the model, CraneB's target-zone state is the named location AtTarget, so the liveness property is expressed as the universal eventual reachability of that location.",
+              "confidence": 0.98,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> CraneB.AtTarget"
+          },
+          "total_time": 40.139644622802734,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

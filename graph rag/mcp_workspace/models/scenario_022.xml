@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: seconds
+const int NUM_SECTIONS = 4;
+const int WELD_TIME = 8;
+
+bool claimed[NUM_SECTIONS];   // a section is claimed by exactly one arm
+int claimed_count = 0;</declaration>
+	<template>
+		<name>ArmA</name>
+		<declaration>clock x;
+int section = -1;</declaration>
+		<location id="id0" x="0" y="-120">
+			<name x="-10" y="-154">Start</name>
+			<label kind="invariant" x="-10" y="-103">x &lt;= 1</label>
+		</location>
+		<location id="id1" x="114" y="-37">
+			<name x="104" y="-71">ChoosingSection</name>
+			<urgent />
+		</location>
+		<location id="id2" x="71" y="97">
+			<name x="61" y="63">Welding</name>
+			<label kind="invariant" x="61" y="114">x &lt;= WELD_TIME</label>
+		</location>
+		<location id="id3" x="-71" y="97">
+			<name x="-81" y="63">Completed</name>
+			<label kind="invariant" x="-81" y="114">x &lt;= 2</label>
+		</location>
+		<location id="id4" x="-114" y="-37">
+			<name x="-124" y="-71">Idle</name>
+		</location>
+		<init ref="id0" />
+		<transition id="id5">
+			<source ref="id0" />
+			<target ref="id1" />
+			<label kind="guard" x="63" y="-79">x &gt;= 1</label>
+		</transition>
+		<transition id="id6">
+			<source ref="id1" />
+			<target ref="id2" />
+			<label kind="select" x="98" y="30">s : int[0, NUM_SECTIONS - 1]</label>
+			<label kind="guard" x="98" y="47">!claimed[s]</label>
+			<label kind="assignment" x="98" y="64">claimed[s] = true, claimed_count++, section = s, x = 0</label>
+		</transition>
+		<transition id="id7">
+			<source ref="id1" />
+			<target ref="id3" />
+			<label kind="guard" x="27" y="30">claimed_count == NUM_SECTIONS</label>
+			<label kind="assignment" x="27" y="47">section = -1, x = 0</label>
+		</transition>
+		<transition id="id8">
+			<source ref="id2" />
+			<target ref="id1" />
+			<label kind="guard" x="98" y="30">x &gt;= 4</label>
+		</transition>
+		<transition id="id9">
+			<source ref="id3" />
+			<target ref="id4" />
+			<label kind="guard" x="-87" y="30">x &gt;= 1</label>
+		</transition>
+	</template>
+	<template>
+		<name>ArmB</name>
+		<declaration>clock x;
+int section = -1;</declaration>
+		<location id="id10" x="0" y="-120">
+			<name x="-10" y="-154">Start</name>
+			<label kind="invariant" x="-10" y="-103">x &lt;= 1</label>
+		</location>
+		<location id="id11" x="114" y="-37">
+			<name x="104" y="-71">ChoosingSection</name>
+			<urgent />
+		</location>
+		<location id="id12" x="71" y="97">
+			<name x="61" y="63">Welding</name>
+			<label kind="invariant" x="61" y="114">x &lt;= WELD_TIME</label>
+		</location>
+		<location id="id13" x="-71" y="97">
+			<name x="-81" y="63">Completed</name>
+			<label kind="invariant" x="-81" y="114">x &lt;= 2</label>
+		</location>
+		<location id="id14" x="-114" y="-37">
+			<name x="-124" y="-71">Idle</name>
+		</location>
+		<init ref="id10" />
+		<transition id="id15">
+			<source ref="id10" />
+			<target ref="id11" />
+			<label kind="guard" x="63" y="-79">x &gt;= 1</label>
+		</transition>
+		<transition id="id16">
+			<source ref="id11" />
+			<target ref="id12" />
+			<label kind="select" x="98" y="30">s : int[0, NUM_SECTIONS - 1]</label>
+			<label kind="guard" x="98" y="47">!claimed[s]</label>
+			<label kind="assignment" x="98" y="64">claimed[s] = true, claimed_count++, section = s, x = 0</label>
+		</transition>
+		<transition id="id17">
+			<source ref="id11" />
+			<target ref="id13" />
+			<label kind="guard" x="27" y="30">claimed_count == NUM_SECTIONS</label>
+			<label kind="assignment" x="27" y="47">section = -1, x = 0</label>
+		</transition>
+		<transition id="id18">
+			<source ref="id12" />
+			<target ref="id11" />
+			<label kind="guard" x="98" y="30">x &gt;= 4</label>
+		</transition>
+		<transition id="id19">
+			<source ref="id13" />
+			<target ref="id14" />
+			<label kind="guard" x="-87" y="30">x &gt;= 1</label>
+		</transition>
+	</template>
+	<system>system ArmA, ArmB;</system>
+	</nta>

@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>
+// Global declarations
+const int OBSTACLE_THRESHOLD = 1; // 0.5 meters (scaled to int, represents 0.5m)
+const int SAFE_DISTANCE = 2; // &gt; 0.5 meters
+
+// Shared environment state
+int obstacle_distance = 10; // distance to nearest obstacle (scaled: 10 = 5m, 1 = 0.5m)
+
+// Synchronization channels
+broadcast chan start_mission;
+chan amr_idle_signal;
+chan amr_active_signal;
+chan shelvFound;
+chan obstacle_detected;
+chan mission_complete;
+
+bool mission_success = false;
+
+</declaration>
+	<template>
+		<name>Controller</name>
+		<location id="id0" x="0" y="0">
+			<name x="-10" y="-34">Start</name>
+		</location>
+		<location id="id1" x="323" y="-8">
+			<name x="313" y="-42">Running</name>
+		</location>
+		<location id="id2" x="153" y="161">
+			<name x="187" y="153">Complete</name>
+		</location>
+		<init ref="id0" />
+		<transition id="id3">
+			<source ref="id1" />
+			<target ref="id2" />
+			<label kind="synchronisation" x="272" y="59">mission_complete?</label>
+			<label kind="assignment" x="246" y="76">mission_success = true</label>
+		</transition>
+		<transition id="id4">
+			<source ref="id0" />
+			<target ref="id1" />
+			<label kind="synchronisation" x="93" y="-34">start_mission!</label>
+		</transition>
+	</template>
+	<template>
+		<name x="5" y="5">Amr</name>
+		<declaration>// Place local declarations here.
+clock work_time;
+int shelves_restocked = 0;
+int TOTAL_SHELVES = 3;</declaration>
+		<location id="id5" x="-1751" y="-654">
+			<name x="-1761" y="-688">Idle</name>
+		</location>
+		<location id="id6" x="-1003" y="-654">
+			<name x="-1013" y="-688">MovingToShelf</name>
+			<label kind="invariant" x="-1173" y="-705">work_time &lt;= 10 &amp;&amp; obstacle_distance &gt; OBSTACLE_THRESHOLD</label>
+		</location>
+		<location id="id7" x="-127" y="-671">
+			<name x="-137" y="-705">Restocking</name>
+			<label kind="invariant" x="-187" y="-731">work_time &lt;= 15 &amp;&amp; obstacle_distance &gt; OBSTACLE_THRESHOLD</label>
+		</location>
+		<location id="id8" x="-1258" y="-484">
+			<name x="-1300" y="-518">Stopped</name>
+		</location>
+		<location id="id9" x="-1870" y="-484">
+			<name x="-1845" y="-509">Done</name>
+		</location>
+		<location id="id10" x="-1904" y="-714">
+			<name x="-1914" y="-748">SignalingIdle</name>
+		</location>
+		<location id="id11" x="-1462" y="-875">
+			<name x="-1472" y="-909">ShelvFound</name>
+		</location>
+		<init ref="id5" />
+		<transition id="id12">
+			<source ref="id11" />
+			<target ref="id6" />
+			<label kind="guard" x="-1377" y="-867">shelves_restocked &lt; TOTAL_SHELVES &amp;&amp; obstacle_distance &gt; OBSTACLE_THRESHOLD</label>
+			<label kind="synchronisation" x="-1232" y="-850">amr_active_signal!</label>
+			<label kind="assignment" x="-1215" y="-833">work_time = 0</label>
+		</transition>
+		<transition id="id13">
+			<source ref="id5" />
+			<target ref="id11" />
+			<label kind="synchronisation" x="-1691" y="-816">shelvFound?</label>
+		</transition>
+		<transition id="id14">
+			<source ref="id10" />
+			<target ref="id5" />
+			<label kind="synchronisation" x="-1938" y="-637">amr_idle_signal!</label>
+			<nail x="-1912" y="-663" />
+			<nail x="-1836" y="-637" />
+		</transition>
+		<transition id="id15">
+			<source ref="id5" />
+			<target ref="id10" />
+			<label kind="synchronisation" x="-1870" y="-722">start_mission?</label>
+		</transition>
+		<transition id="id16">
+			<source ref="id5" />
+			<target ref="id9" />
+			<label kind="guard" x="-1827" y="-535">shelves_restocked &gt;= TOTAL_SHELVES</label>
+			<label kind="synchronisation" x="-1793" y="-518">mission_complete!</label>
+		</transition>
+		<transition id="id17">
+			<source ref="id8" />
+			<target ref="id5" />
+			<label kind="guard" x="-1581" y="-476">obstacle_distance &gt; OBSTACLE_THRESHOLD</label>
+			<label kind="synchronisation" x="-1479" y="-450">amr_idle_signal!</label>
+			<nail x="-1334" y="-484" />
+		</transition>
+		<transition id="id18">
+			<source ref="id7" />
+			<target ref="id8" />
+			<label kind="guard" x="-629" y="-586">obstacle_distance &lt;= OBSTACLE_THRESHOLD</label>
+			<label kind="synchronisation" x="-569" y="-569">obstacle_detected!</label>
+		</transition>
+		<transition id="id19">
+			<source ref="id6" />
+			<target ref="id8" />
+			<label kind="guard" x="-1402" y="-637">obstacle_distance &lt;= OBSTACLE_THRESHOLD</label>
+			<label kind="synchronisation" x="-1309" y="-612">obstacle_detected!</label>
+		</transition>
+		<transition id="id20">
+			<source ref="id7" />
+			<target ref="id5" />
+			<label kind="guard" x="-612" y="-1087">work_time &gt;= 10</label>
+			<label kind="synchronisation" x="-620" y="-1070">amr_idle_signal!</label>
+			<label kind="assignment" x="-714" y="-1053">shelves_restocked = shelves_restocked + 1, work_time = 0</label>
+			<nail x="-340" y="-1028" />
+			<nail x="-1326" y="-1020" />
+			<nail x="-1649" y="-1002" />
+			<nail x="-1751" y="-985" />
+		</transition>
+		<transition id="id21">
+			<source ref="id6" />
+			<target ref="id7" />
+			<label kind="guard" x="-671" y="-722">work_time &gt;= 5 &amp;&amp; obstacle_distance &gt; OBSTACLE_THRESHOLD</label>
+			<label kind="assignment" x="-552" y="-697">work_time = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>Drone</name>
+		<declaration>clock work_time;
+int shelves_verified = 0;
+int TOTAL_SHELVES = 3;
+bool amr_is_idle = false;
+    </declaration>
+		<location id="id22" x="-646" y="-255">
+			<name x="-656" y="-289">Idle</name>
+		</location>
+		<location id="id23" x="-229" y="-255">
+			<name x="-374" y="-297">WaitingForAMRIdle</name>
+		</location>
+		<location id="id24" x="340" y="-255">
+			<name x="330" y="-289">Scanning</name>
+			<label kind="invariant" x="357" y="-246">work_time &lt;= 8 &amp;&amp; obstacle_distance &gt; OBSTACLE_THRESHOLD &amp;&amp; amr_is_idle</label>
+		</location>
+		<location id="id25" x="-170" y="-76">
+			<name x="-180" y="-110">Stopped</name>
+		</location>
+		<location id="id26" x="-663" y="-93">
+			<name x="-673" y="-127">Done</name>
+		</location>
+		<init ref="id22" />
+		<transition id="id27">
+			<source ref="id23" />
+			<target ref="id23" />
+			<label kind="synchronisation" x="-382" y="-416">amr_active_signal?</label>
+			<label kind="assignment" x="-476" y="-399">amr_is_idle = false</label>
+			<nail x="-238" y="-382" />
+			<nail x="-340" y="-374" />
+		</transition>
+		<transition id="id28">
+			<source ref="id22" />
+			<target ref="id26" />
+			<label kind="guard" x="-994" y="-195">shelves_verified &gt;= TOTAL_SHELVES</label>
+			<nail x="-705" y="-238" />
+			<nail x="-705" y="-127" />
+		</transition>
+		<transition id="id29">
+			<source ref="id24" />
+			<target ref="id23" />
+			<label kind="synchronisation" x="-17" y="-518">amr_active_signal?</label>
+			<label kind="assignment" x="-76" y="-493">amr_is_idle = false, work_time = 0</label>
+			<nail x="263" y="-467" />
+			<nail x="-161" y="-459" />
+		</transition>
+		<transition id="id30">
+			<source ref="id23" />
+			<target ref="id26" />
+			<label kind="guard" x="-688" y="-204">shelves_verified &gt;= TOTAL_SHELVES</label>
+			<nail x="-263" y="-246" />
+		</transition>
+		<transition id="id31">
+			<source ref="id25" />
+			<target ref="id23" />
+			<label kind="guard" x="-535" y="-76">obstacle_distance &gt; OBSTACLE_THRESHOLD</label>
+			<label kind="assignment" x="-425" y="-51">amr_is_idle = false</label>
+			<nail x="-221" y="-76" />
+		</transition>
+		<transition id="id32">
+			<source ref="id24" />
+			<target ref="id25" />
+			<label kind="guard" x="68" y="-59">obstacle_distance &lt;= OBSTACLE_THRESHOLD</label>
+			<label kind="synchronisation" x="127" y="-34">obstacle_detected!</label>
+			<nail x="323" y="-76" />
+		</transition>
+		<transition id="id33">
+			<source ref="id24" />
+			<target ref="id23" />
+			<label kind="synchronisation" x="-76" y="-374">shelvFound!</label>
+			<label kind="assignment" x="-76" y="-348">shelves_verified = shelves_verified + 1, 
+work_time = 0,
+ amr_is_idle = false</label>
+			<nail x="255" y="-280" />
+			<nail x="-127" y="-280" />
+		</transition>
+		<transition id="id34">
+			<source ref="id23" />
+			<target ref="id24" />
+			<label kind="guard" x="-136" y="-212">obstacle_distance &gt; OBSTACLE_THRESHOLD &amp;&amp; shelves_verified &gt;= TOTAL_SHELVES</label>
+			<label kind="synchronisation" x="-51" y="-195">amr_idle_signal?</label>
+			<label kind="assignment" x="-110" y="-178">amr_is_idle = true, work_time = 0</label>
+			<nail x="-119" y="-221" />
+			<nail x="272" y="-229" />
+		</transition>
+		<transition id="id35">
+			<source ref="id22" />
+			<target ref="id23" />
+			<label kind="synchronisation" x="-578" y="-289">start_mission?</label>
+		</transition>
+	</template>
+	<template>
+		<name>Environment</name>
+		<declaration>clock update_timer;
+ int new_dist;
+
+</declaration>
+		<location id="id36" x="-969" y="-289">
+			<name x="-1096" y="-306">Monitoring</name>
+		</location>
+		<location id="id37" x="-391" y="-289">
+			<name x="-401" y="-323">UpdateDistance</name>
+		</location>
+		<init ref="id36" />
+		<transition id="id38">
+			<source ref="id37" />
+			<target ref="id36" />
+			<label kind="assignment" x="-867" y="-85">update_timer = 0</label>
+			<nail x="-391" y="-85" />
+			<nail x="-960" y="-85" />
+		</transition>
+		<transition id="id39">
+			<source ref="id36" />
+			<target ref="id37" />
+			<label kind="select" x="-875" y="-340">new_dist : int[1, 1]</label>
+			<label kind="guard" x="-875" y="-323">update_timer &gt;= 1</label>
+			<label kind="assignment" x="-892" y="-306">obstacle_distance = new_dist</label>
+		</transition>
+		<transition id="id40">
+			<source ref="id36" />
+			<target ref="id37" />
+			<label kind="select" x="-892" y="-510">new_dist : int[2, 20]</label>
+			<label kind="guard" x="-875" y="-484">update_timer &gt;= 1</label>
+			<label kind="assignment" x="-901" y="-459">obstacle_distance = new_dist</label>
+			<nail x="-884" y="-425" />
+			<nail x="-739" y="-425" />
+		</transition>
+	</template>
+	<system>// Place template instantiations here.
+
+// List one or more processes to be composed into a system.
+system Controller,Amr,Drone;
+</system>
+	</nta>

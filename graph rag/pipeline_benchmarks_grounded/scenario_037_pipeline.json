@@ -1,0 +1,2722 @@
+{
+  "id": "scenario_037",
+  "domain": "harbor",
+  "prompt": "A harbor inspection drone flies along dock sections capturing video of hulls and cranes. It must maintain altitude between 8 and 20 meters and avoid restricted air corridors. If strong magnetic interference is detected, it must ascend above 25 meters until interference clears. The drone uploads each section\u2019s footage before starting the next and must always return to base at the end of its patrol.",
+  "robots": [
+    "HarborDrone"
+  ],
+  "constraints": [
+    "HarborDrone altitude between 8\u201320 m",
+    "HarborDrone avoids restricted corridors",
+    "HarborDrone ascends above 25 m when magnetic interference detected",
+    "HarborDrone uploads footage before moving to next section",
+    "Always returns to base at end of patrol"
+  ],
+  "reference_properties": [
+    "A[] (HarborDrone.Filming || HarborDrone.Uploading || HarborDrone.TransitToNextSection) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
+    "A[] not (HarborDrone.TransitToNextSection && HarborDrone.via_corridor && corridor_restricted)",
+    "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE",
+    "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded",
+    "A<> HarborDrone.AtBase"
+  ],
+  "uppaal_model": "scenario_037.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "HarborDrone altitude between 8\u201320 m",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.8675577640533447,
+            "tokens": 1905,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintains\", \"keeps\", \"altitude\"],\n  \"cues\": [\"between\", \"altitude\"],\n  \"trigger_text/response_text\": \"HarborDrone maintains altitude between 8\u201320 m\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.6060993671417236,
+            "tokens": 3717,
+            "prompt_chars": 13016,
+            "raw_text": "{\n  \"query\": \"A[] (HarborDrone.Filming || HarborDrone.Uploading || HarborDrone.TransitToNextSection) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)\",\n  \"explanation\": \"The query ensures that whenever the HarborDrone is in any of its operating states (Filming, Uploading, or TransitToNextSection), its altitude is maintained between the specified minimum and maximum values (8 and 20 meters, respectively). This matches the constraint that the drone's altitude must be between 8 and 20 meters while it is operating.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (HarborDrone.Filming || HarborDrone.Uploading || HarborDrone.TransitToNextSection) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
+              "explanation": "The query ensures that whenever the HarborDrone is in any of its operating states (Filming, Uploading, or TransitToNextSection), its altitude is maintained between the specified minimum and maximum values (8 and 20 meters, respectively). This matches the constraint that the drone's altitude must be between 8 and 20 meters while it is operating.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (HarborDrone.Filming || HarborDrone.Uploading || HarborDrone.TransitToNextSection) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)"
+          },
+          "total_time": 2.5067896842956543,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone avoids restricted corridors",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.9286453723907471,
+            "tokens": 1896,
+            "raw_text": "{\n    \"pattern\": \"forbidden_state\",\n    \"keywords\": [\"never\", \"cannot\", \"must not\", \"prohibited\"],\n    \"cues\": [\"avoids\", \"restricted\"],\n    \"trigger_text/response_text\": \"HarborDrone avoids restricted corridors\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.8273932933807373,
+            "tokens": 3093,
+            "prompt_chars": 10574,
+            "raw_text": "{\n  \"query\": \"A[] not (HarborDrone.via_corridor && corridor_restricted)\",\n  \"explanation\": \"The constraint states that the HarborDrone must avoid restricted corridors. In the UPPAAL model, the variable 'via_corridor' indicates whether the drone is using the corridor, and 'corridor_restricted' indicates if the corridor is restricted. The query ensures that the drone never uses the corridor when it is restricted.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[] not(...)\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (HarborDrone.via_corridor && corridor_restricted)",
+              "explanation": "The constraint states that the HarborDrone must avoid restricted corridors. In the UPPAAL model, the variable 'via_corridor' indicates whether the drone is using the corridor, and 'corridor_restricted' indicates if the corridor is restricted. The query ensures that the drone never uses the corridor when it is restricted.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[] not(...)"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (HarborDrone.via_corridor && corridor_restricted)"
+          },
+          "total_time": 2.793701648712158,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone ascends above 25 m when magnetic interference detected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.033341646194458,
+            "tokens": 1917,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"ascends\", \"when\"],\n  \"cues\": [\"ascends\", \"when\"],\n  \"trigger_text/response_text\": {\n    \"trigger_text\": \"magnetic interference detected\",\n    \"response_text\": \"HarborDrone ascends above 25 m\"\n  }\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.01920747756958,
+            "tokens": 3309,
+            "prompt_chars": 11247,
+            "raw_text": "{\n  \"query\": \"MagneticField.Interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE\",\n  \"explanation\": \"The constraint specifies that the HarborDrone should ascend above 25 meters when magnetic interference is detected. In the UPPAAL model, the 'Interference' location in the 'MagneticField' template represents the state where magnetic interference is active. The 'INTERFERENCE_ALTITUDE' constant is set to 25 meters, which matches the constraint's requirement. Therefore, the query uses the conditional_response pattern to express that when the system is in the 'Interference' state, the HarborDrone's altitude should eventually exceed 25 meters.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "MagneticField.Interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE",
+              "explanation": "The constraint specifies that the HarborDrone should ascend above 25 meters when magnetic interference is detected. In the UPPAAL model, the 'Interference' location in the 'MagneticField' template represents the state where magnetic interference is active. The 'INTERFERENCE_ALTITUDE' constant is set to 25 meters, which matches the constraint's requirement. Therefore, the query uses the conditional_response pattern to express that when the system is in the 'Interference' state, the HarborDrone's altitude should eventually exceed 25 meters.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "MagneticField.Interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE"
+          },
+          "total_time": 3.091733694076538,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone uploads footage before moving to next section",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0257294178009033,
+            "tokens": 1888,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"before\"],\n  \"cues\": [\"before\"],\n  \"trigger_text/response_text\": \"uploads footage before moving to next section\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.4956998825073242,
+            "tokens": 3698,
+            "prompt_chars": 13010,
+            "raw_text": "{\n  \"query\": \"A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded\",\n  \"explanation\": \"The constraint specifies that the HarborDrone must upload footage before moving to the next section. In the UPPAAL model, 'TransitingToNextSection' represents the activity of moving to the next section, and 'footage_uploaded' is a flag indicating that the footage has been uploaded. The query ensures that whenever the HarborDrone is in the 'TransitToNextSection' location, the 'footage_uploaded' flag must be true, satisfying the 'before' condition.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded",
+              "explanation": "The constraint specifies that the HarborDrone must upload footage before moving to the next section. In the UPPAAL model, 'TransitingToNextSection' represents the activity of moving to the next section, and 'footage_uploaded' is a flag indicating that the footage has been uploaded. The query ensures that whenever the HarborDrone is in the 'TransitToNextSection' location, the 'footage_uploaded' flag must be true, satisfying the 'before' condition.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded"
+          },
+          "total_time": 2.559509754180908,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always returns to base at end of patrol",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0389001369476318,
+            "tokens": 1901,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"returns to\", \"eventually\"],\n  \"cues\": [\"always\", \"returns to\", \"at end of\"],\n  \"trigger_text\": \"at end of patrol\",\n  \"response_text\": \"returns to base\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.591102123260498,
+            "tokens": 3301,
+            "prompt_chars": 11274,
+            "raw_text": "{\n  \"query\": \"HarborDrone.on_patrol --> HarborDrone.AtBase\",\n  \"explanation\": \"The constraint 'Always returns to base at end of patrol' implies that whenever the HarborDrone finishes its patrol, it must eventually return to the base. In the UPPAAL model, 'on_patrol' is a boolean variable indicating the patrol state, and 'AtBase' is the location representing the drone being at the base. The 'conditional_response' pattern is used here, where the condition is 'on_patrol' and the response is reaching the 'AtBase' location.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "HarborDrone.on_patrol --> HarborDrone.AtBase",
+              "explanation": "The constraint 'Always returns to base at end of patrol' implies that whenever the HarborDrone finishes its patrol, it must eventually return to the base. In the UPPAAL model, 'on_patrol' is a boolean variable indicating the patrol state, and 'AtBase' is the location representing the drone being at the base. The 'conditional_response' pattern is used here, where the condition is 'on_patrol' and the response is reaching the 'AtBase' location.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": false,
+            "error": "has no member named on_patrol.; Type error.",
+            "query": "HarborDrone.on_patrol --> HarborDrone.AtBase"
+          },
+          "total_time": 2.664588212966919,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "HarborDrone altitude between 8\u201320 m",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.820263147354126,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"between\",\"altitude\",\"range\",\"maintains\",\"keeps\"],\"cues\":[\">\",\"<\",\"between\"],\"trigger_text\":null,\"response_text\":\"HarborDrone altitude between 8\u201320 m\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.5673391819000244,
+            "tokens": 0,
+            "prompt_chars": 13065,
+            "raw_text": "{\"query\":\"A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)\",\"explanation\":\"The constraint says HarborDrone must keep its altitude between 8 and 20 meters at all times. In the model, those bounds are given by MIN_ALTITUDE and MAX_ALTITUDE, and the altitude is stored in HarborDrone.altitude. Since this is an unconditional maintained invariant (not limited to specific modes), the safety_immediate_response pattern is instantiated as a global safety property A[] condition, requiring that HarborDrone.altitude is always within [MIN_ALTITUDE, MAX_ALTITUDE].\",\"confidence\":0.9,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"&&\",\">=\",\"<=\"]}",
+            "uppaal_result": {
+              "query": "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
+              "explanation": "The constraint says HarborDrone must keep its altitude between 8 and 20 meters at all times. In the model, those bounds are given by MIN_ALTITUDE and MAX_ALTITUDE, and the altitude is stored in HarborDrone.altitude. Since this is an unconditional maintained invariant (not limited to specific modes), the safety_immediate_response pattern is instantiated as a global safety property A[] condition, requiring that HarborDrone.altitude is always within [MIN_ALTITUDE, MAX_ALTITUDE].",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "&&",
+                ">=",
+                "<="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)"
+          },
+          "total_time": 4.435672283172607,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone avoids restricted corridors",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8732168674468994,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"avoids\",\"restricted\"],\"cues\":[],\"trigger_text\":null,\"response_text\":\"HarborDrone in a restricted corridor\"}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.8222336769104004,
+            "tokens": 0,
+            "prompt_chars": 10563,
+            "raw_text": "{\"query\":\"A[] not (HarborDrone.via_corridor && corridor_restricted)\",\"explanation\":\"The constraint says the HarborDrone must avoid restricted corridors. In the model, `corridor_restricted` being true indicates that the air corridor is restricted, and `HarborDrone.via_corridor` is set when the drone chooses the transit that uses the corridor. The combination of both being true corresponds to the drone using a restricted corridor, which must never happen. Therefore we forbid this state with `A[] not (HarborDrone.via_corridor && corridor_restricted)`.\",\"confidence\":0.9,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A[] not (HarborDrone.via_corridor && corridor_restricted)",
+              "explanation": "The constraint says the HarborDrone must avoid restricted corridors. In the model, `corridor_restricted` being true indicates that the air corridor is restricted, and `HarborDrone.via_corridor` is set when the drone chooses the transit that uses the corridor. The combination of both being true corresponds to the drone using a restricted corridor, which must never happen. Therefore we forbid this state with `A[] not (HarborDrone.via_corridor && corridor_restricted)`.",
+              "confidence": 0.9,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (HarborDrone.via_corridor && corridor_restricted)"
+          },
+          "total_time": 4.728677272796631,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone ascends above 25 m when magnetic interference detected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.5047543048858643,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"ascends\",\"above\",\"when\",\"magnetic interference detected\"],\"cues\":[\"when\",\">\"],\"trigger_text\":\"magnetic interference detected\",\"response_text\":\"HarborDrone ascends above 25 m\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.4650208950042725,
+            "tokens": 0,
+            "prompt_chars": 11336,
+            "raw_text": "{\"query\":\"magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE\",\"explanation\":\"The constraint says: whenever magnetic interference is detected, HarborDrone must (eventually) ascend above 25 m. In the model, magnetic interference is represented by the global boolean variable `magnetic_interference`, and the target altitude threshold 25 m corresponds to the constant `INTERFERENCE_ALTITUDE`. Using the conditional-response pattern, the trigger condition is `magnetic_interference` and the required eventual response is that the drone\u2019s altitude becomes greater than `INTERFERENCE_ALTITUDE`, expressed as `HarborDrone.altitude > INTERFERENCE_ALTITUDE`. The query `p --> q` captures that every time the condition holds, the response will occur after some time.\",\"confidence\":0.9,\"pattern_used\":\"conditional_response\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE",
+              "explanation": "The constraint says: whenever magnetic interference is detected, HarborDrone must (eventually) ascend above 25 m. In the model, magnetic interference is represented by the global boolean variable `magnetic_interference`, and the target altitude threshold 25 m corresponds to the constant `INTERFERENCE_ALTITUDE`. Using the conditional-response pattern, the trigger condition is `magnetic_interference` and the required eventual response is that the drone\u2019s altitude becomes greater than `INTERFERENCE_ALTITUDE`, expressed as `HarborDrone.altitude > INTERFERENCE_ALTITUDE`. The query `p --> q` captures that every time the condition holds, the response will occur after some time.",
+              "confidence": 0.9,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE"
+          },
+          "total_time": 5.0120298862457275,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone uploads footage before moving to next section",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3808441162109375,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"before\",\"uploads\",\"moving\",\"next section\"],\"cues\":[\"before\"],\"trigger_text\":\"HarborDrone moving to next section\",\"response_text\":\"HarborDrone has uploaded footage\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.7318356037139893,
+            "tokens": 0,
+            "prompt_chars": 13105,
+            "raw_text": "{\"query\":\"A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded\",\"explanation\":\"The constraint says the HarborDrone must upload footage before moving to the next section. In the model, movement to the next section is represented by the `TransitToNextSection` location, and having uploaded footage is tracked by the boolean `footage_uploaded`, which is set to true on the transitions leaving `Uploading` toward either `TransitToNextSection` or `ReturningToBase`. Using the safety_immediate_response pattern for precedence, we encode that whenever the drone is in `TransitToNextSection` (i.e., moving to the next section), the flag `footage_uploaded` must already be true. This enforces that moving to the next section only occurs after an upload has completed.\",\"confidence\":0.9,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded",
+              "explanation": "The constraint says the HarborDrone must upload footage before moving to the next section. In the model, movement to the next section is represented by the `TransitToNextSection` location, and having uploaded footage is tracked by the boolean `footage_uploaded`, which is set to true on the transitions leaving `Uploading` toward either `TransitToNextSection` or `ReturningToBase`. Using the safety_immediate_response pattern for precedence, we encode that whenever the drone is in `TransitToNextSection` (i.e., moving to the next section), the flag `footage_uploaded` must already be true. This enforces that moving to the next section only occurs after an upload has completed.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded"
+          },
+          "total_time": 5.150677919387817,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always returns to base at end of patrol",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.5787866115570068,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"returns\",\"end of patrol\"],\"cues\":[\"returns\",\"at end\"],\"trigger_text\":\"end of patrol\",\"response_text\":\"returns to base\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.5658888816833496,
+            "tokens": 0,
+            "prompt_chars": 11255,
+            "raw_text": "{\"query\":\"HarborDrone.Uploading && !on_patrol --> HarborDrone.AtBase\",\"explanation\":\"\\\"End of patrol\\\" in the model corresponds to the moment the drone has finished the last section and is no longer on patrol. After the final section, the template moves from Uploading to ReturningToBase and then to AtBase, with the flag on_patrol set to false on the final-upload transition. Using the conditional response pattern, we encode that whenever the end-of-patrol condition holds (approximated as being in Uploading while not on patrol), the drone must eventually reach its base location HarborDrone.AtBase.\",\"confidence\":0.79,\"pattern_used\":\"conditional_response\",\"operator_used\":[\"-->\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "HarborDrone.Uploading && !on_patrol --> HarborDrone.AtBase",
+              "explanation": "\"End of patrol\" in the model corresponds to the moment the drone has finished the last section and is no longer on patrol. After the final section, the template moves from Uploading to ReturningToBase and then to AtBase, with the flag on_patrol set to false on the final-upload transition. Using the conditional response pattern, we encode that whenever the end-of-patrol condition holds (approximated as being in Uploading while not on patrol), the drone must eventually reach its base location HarborDrone.AtBase.",
+              "confidence": 0.79,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "HarborDrone.Uploading && !on_patrol --> HarborDrone.AtBase"
+          },
+          "total_time": 4.184174537658691,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "HarborDrone altitude between 8\u201320 m",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2562427520751953,
+            "tokens": 2137,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"altitude\", \"between\", \"range\", \"maintains\"],\n  \"cues\": [\"between\", \"altitude\"],\n  \"trigger_text\": \"HarborDrone operating\",\n  \"response_text\": \"altitude between 8\u201320 m\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.980807304382324,
+            "tokens": 4266,
+            "prompt_chars": 13063,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (HarborDrone.on_patrol) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)\",\n  \"explanation\": \"The constraint 'HarborDrone altitude between 8\u201320 m' is a maintenance requirement: while HarborDrone is operating (on_patrol), its altitude must remain within the range [MIN_ALTITUDE, MAX_ALTITUDE] = [8, 20]. This is a same-state invariant using the pattern 'X maintains <condition> while operating'. The query uses A[] with imply to express that whenever the drone is on patrol (operating condition), the altitude variable must satisfy the range constraint. The operating condition is captured by the on_patrol flag, which is set to true when the drone enters Filming mode and false when it returns to base.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (HarborDrone.on_patrol) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
+              "explanation": "The constraint 'HarborDrone altitude between 8\u201320 m' is a maintenance requirement: while HarborDrone is operating (on_patrol), its altitude must remain within the range [MIN_ALTITUDE, MAX_ALTITUDE] = [8, 20]. This is a same-state invariant using the pattern 'X maintains <condition> while operating'. The query uses A[] with imply to express that whenever the drone is on patrol (operating condition), the altitude variable must satisfy the range constraint. The operating condition is captured by the on_patrol flag, which is set to true when the drone enters Filming mode and false when it returns to base.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": false,
+            "error": "has no member named on_patrol.; Type error.",
+            "query": "A[] (HarborDrone.on_patrol) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)"
+          },
+          "total_time": 4.277896404266357,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone avoids restricted corridors",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.158740520477295,
+            "tokens": 2129,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"avoids\", \"restricted\", \"corridors\"],\n  \"cues\": [\"avoids\", \"restricted\"],\n  \"trigger_text\": \"HarborDrone in restricted corridor\",\n  \"response_text\": \"must not occur\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.436770439147949,
+            "tokens": 3528,
+            "prompt_chars": 10606,
+            "raw_text": "```json\n{\n  \"query\": \"A[] not (HarborDrone.TransitToNextSection && corridor_restricted && HarborDrone.via_corridor)\",\n  \"explanation\": \"The constraint 'HarborDrone avoids restricted corridors' means the drone must never transit through a restricted corridor. In the model, a restricted corridor transit occurs when: (1) the drone is in TransitToNextSection location, (2) corridor_restricted flag is true (indicating a restricted corridor exists), and (3) via_corridor is true (indicating the drone chose to use the corridor). The forbidden_state pattern A[] not(...) ensures this combination never happens during any execution.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not (HarborDrone.TransitToNextSection && corridor_restricted && HarborDrone.via_corridor)",
+              "explanation": "The constraint 'HarborDrone avoids restricted corridors' means the drone must never transit through a restricted corridor. In the model, a restricted corridor transit occurs when: (1) the drone is in TransitToNextSection location, (2) corridor_restricted flag is true (indicating a restricted corridor exists), and (3) via_corridor is true (indicating the drone chose to use the corridor). The forbidden_state pattern A[] not(...) ensures this combination never happens during any execution.",
+              "confidence": 0.92,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (HarborDrone.TransitToNextSection && corridor_restricted && HarborDrone.via_corridor)"
+          },
+          "total_time": 3.6371259689331055,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone ascends above 25 m when magnetic interference detected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1511900424957275,
+            "tokens": 2141,
+            "raw_text": "```json\n{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"ascends\", \"when\", \"detected\"],\n  \"cues\": [\"ascends\", \"when\", \"above\"],\n  \"trigger_text\": \"magnetic interference detected\",\n  \"response_text\": \"HarborDrone ascends above 25 m\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.0609328746795654,
+            "tokens": 3784,
+            "prompt_chars": 11324,
+            "raw_text": "```json\n{\n  \"query\": \"magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE\",\n  \"explanation\": \"The constraint states 'HarborDrone ascends above 25 m when magnetic interference detected'. This is a conditional_response pattern: when the condition (magnetic_interference) holds, the response (ascends above 25 m) must eventually follow. The response 'ascends above 25 m' takes time and must happen after interference is detected. Using the --> operator (top-level), the query expresses that whenever magnetic_interference becomes true, HarborDrone's altitude must eventually exceed INTERFERENCE_ALTITUDE (which is 25 m). The model shows that when interference_on is received, HarborDrone transitions to Ascending state and then to HoldingHighAltitude with altitude set to HIGH_ALTITUDE (30 m), satisfying the altitude > 25 m requirement.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}\n```",
+            "uppaal_result": {
+              "query": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE",
+              "explanation": "The constraint states 'HarborDrone ascends above 25 m when magnetic interference detected'. This is a conditional_response pattern: when the condition (magnetic_interference) holds, the response (ascends above 25 m) must eventually follow. The response 'ascends above 25 m' takes time and must happen after interference is detected. Using the --> operator (top-level), the query expresses that whenever magnetic_interference becomes true, HarborDrone's altitude must eventually exceed INTERFERENCE_ALTITUDE (which is 25 m). The model shows that when interference_on is received, HarborDrone transitions to Ascending state and then to HoldingHighAltitude with altitude set to HIGH_ALTITUDE (30 m), satisfying the altitude > 25 m requirement.",
+              "confidence": 0.92,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE"
+          },
+          "total_time": 4.2489235401153564,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone uploads footage before moving to next section",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1830918788909912,
+            "tokens": 2144,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"uploads\", \"before\", \"moving\"],\n  \"cues\": [\"before\", \"moving to\"],\n  \"trigger_text\": \"HarborDrone.MovingToNextSection\",\n  \"response_text\": \"HarborDrone.UploadFootageDone\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.5447208881378174,
+            "tokens": 4252,
+            "prompt_chars": 13096,
+            "raw_text": "```json\n{\n  \"query\": \"A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded\",\n  \"explanation\": \"The constraint 'HarborDrone uploads footage before moving to next section' is a precedence requirement: the drone must have completed uploading (footage_uploaded = true) before it enters the TransitToNextSection location. This is a same-state invariant where the left side is the restricted activity location (TransitToNextSection, where the drone is 'moving to next section') and the right side is the completion flag (footage_uploaded, which becomes true after UploadFootageDone). The query enforces that whenever HarborDrone is in TransitToNextSection, the flag footage_uploaded must be true, ensuring upload happened before transit began.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded",
+              "explanation": "The constraint 'HarborDrone uploads footage before moving to next section' is a precedence requirement: the drone must have completed uploading (footage_uploaded = true) before it enters the TransitToNextSection location. This is a same-state invariant where the left side is the restricted activity location (TransitToNextSection, where the drone is 'moving to next section') and the right side is the completion flag (footage_uploaded, which becomes true after UploadFootageDone). The query enforces that whenever HarborDrone is in TransitToNextSection, the flag footage_uploaded must be true, ensuring upload happened before transit began.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded"
+          },
+          "total_time": 3.7634692192077637,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always returns to base at end of patrol",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0287230014801025,
+            "tokens": 2122,
+            "raw_text": "```json\n{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"returns to\", \"end of patrol\"],\n  \"cues\": [\"returns to\", \"at end of\"],\n  \"trigger_text\": \"end of patrol\",\n  \"response_text\": \"returns to base\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.958070755004883,
+            "tokens": 3727,
+            "prompt_chars": 11264,
+            "raw_text": "```json\n{\n  \"query\": \"on_patrol --> HarborDrone.ReturningToBase\",\n  \"explanation\": \"The constraint 'Always returns to base at end of patrol' expresses a conditional response: when the patrol ends (on_patrol becomes false as the trigger), the drone must return to base. The trigger 'end of patrol' is captured by the condition on_patrol being true initially, and the response 'returns to base' is the drone reaching the ReturningToBase location. The '-->' operator is used because returning to base is a time-taking action (the drone must traverse from its current position, which takes time per the model's invariant x <= 20 in ReturningToBase). This is a top-level conditional response query matching the pattern template.\",\n  \"confidence\": 0.82,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}\n```",
+            "uppaal_result": {
+              "query": "on_patrol --> HarborDrone.ReturningToBase",
+              "explanation": "The constraint 'Always returns to base at end of patrol' expresses a conditional response: when the patrol ends (on_patrol becomes false as the trigger), the drone must return to base. The trigger 'end of patrol' is captured by the condition on_patrol being true initially, and the response 'returns to base' is the drone reaching the ReturningToBase location. The '-->' operator is used because returning to base is a time-taking action (the drone must traverse from its current position, which takes time per the model's invariant x <= 20 in ReturningToBase). This is a top-level conditional response query matching the pattern template.",
+              "confidence": 0.82,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "on_patrol --> HarborDrone.ReturningToBase"
+          },
+          "total_time": 4.028801679611206,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "HarborDrone altitude between 8\u201320 m",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.43473219871521,
+            "tokens": 3002,
+            "raw_text": "The constraint says HarborDrone keeps its altitude between 8 and 20 m. This is a \"maintains / keeps <condition>\" invariant, which the patterns define as safety_immediate_response. The required form is A[] (operating imply 8 <= altitude <= 20). Forbidden_state could also fit, but its rules assign \"maintains / keeps <condition>\" to safety_immediate_response.\n\n```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"HarborDrone\", \"altitude\", \"between\", \"8\", \"20\", \"m\", \"range\", \"maintain altitude band\"],\n  \"cues\": [\"between\", \"<\", \">\"],\n  \"trigger_text\": \"HarborDrone is operating\",\n  \"response_text\": \"altitude between 8 and 20 m\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.138753175735474,
+            "tokens": 6049,
+            "prompt_chars": 13112,
+            "raw_text": "{\n  \"query\": \"A[] (HarborDrone.Filming || HarborDrone.Uploading || HarborDrone.TransitToNextSection) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)\",\n  \"explanation\": \"This is a 'maintains <condition> while operating' constraint, so the query takes the form A[] (operating locations) imply condition. I took the operating locations to be the patrol activities Filming, Uploading and TransitToNextSection. The required condition is the altitude band 8\u201320 m, written with the model's constants MIN_ALTITUDE and MAX_ALTITUDE and the template-local variable HarborDrone.altitude. I left out the interference-avoidance locations (Ascending, HoldingHighAltitude), where the drone deliberately climbs to 30 m. I also left out PreFlight and AtBase, where the altitude is 0.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (HarborDrone.Filming || HarborDrone.Uploading || HarborDrone.TransitToNextSection) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
+              "explanation": "This is a 'maintains <condition> while operating' constraint, so the query takes the form A[] (operating locations) imply condition. I took the operating locations to be the patrol activities Filming, Uploading and TransitToNextSection. The required condition is the altitude band 8\u201320 m, written with the model's constants MIN_ALTITUDE and MAX_ALTITUDE and the template-local variable HarborDrone.altitude. I left out the interference-avoidance locations (Ascending, HoldingHighAltitude), where the drone deliberately climbs to 30 m. I also left out PreFlight and AtBase, where the altitude is 0.",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (HarborDrone.Filming || HarborDrone.Uploading || HarborDrone.TransitToNextSection) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)"
+          },
+          "total_time": 8.611676216125488,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone avoids restricted corridors",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3173136711120605,
+            "tokens": 2843,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"avoids\",\"restricted corridors\",\"never\",\"HarborDrone\"],\"cues\":[\"avoids\"],\"trigger_text\":\"HarborDrone in a restricted corridor\",\"response_text\":\"A[] not (HarborDrone.RestrictedCorridor)\"}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.567378282546997,
+            "tokens": 4941,
+            "prompt_chars": 10663,
+            "raw_text": "The model has no location named RestrictedCorridor, so the classifier's suggested query is not valid here. The only corridor-related items are:\n- the global flag `corridor_restricted`\n- the template-local flag `HarborDrone.via_corridor`\n- the location `TransitToNextSection`\n\nTransition id11 is the only place the drone travels through the corridor. It requires `!corridor_restricted`, which sets `via_corridor = true` and moves to `TransitToNextSection`. The other transition (id12) goes to the same location with `via_corridor = false`, so it does not use the corridor.\n\n\"Avoids restricted corridors\" therefore means the drone is never using the corridor while it is restricted. That is the forbidden state `HarborDrone.via_corridor && corridor_restricted`.\n\nThe model already blocks this by guard, so the property should hold. It is also the most faithful grounding of the constraint. A query on `TransitToNextSection` alone would be wrong, because the drone legitimately transits there when the corridor is not used.\n\nThe decision rules say to include only the conditions the constraint states. The two conjuncts are exactly \"in a corridor\" and \"corridor restricted\", so neither is extra.\n\n```json\n{\n  \"query\": \"A[] not (HarborDrone.via_corridor && corridor_restricted)\",\n  \"explanation\": \"The model has no RestrictedCorridor location. The drone uses the corridor only when HarborDrone.via_corridor is true, and the corridor is restricted when corridor_restricted is true. The forbidden state is the drone using the corridor while it is restricted, so the query states it must never occur (A[] not ...).\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\", \"not\", \"&&\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not (HarborDrone.via_corridor && corridor_restricted)",
+              "explanation": "The model has no RestrictedCorridor location. The drone uses the corridor only when HarborDrone.via_corridor is true, and the corridor is restricted when corridor_restricted is true. The forbidden state is the drone using the corridor while it is restricted, so the query states it must never occur (A[] not ...).",
+              "confidence": 0.8,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (HarborDrone.via_corridor && corridor_restricted)"
+          },
+          "total_time": 5.926787614822388,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone ascends above 25 m when magnetic interference detected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2898950576782227,
+            "tokens": 2845,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"ascends\",\"above 25 m\",\"magnetic interference detected\",\"when\",\"altitude\"],\"cues\":[\"when\",\"ascends\",\"above\"],\"trigger_text\":\"magnetic interference detected\",\"response_text\":\"HarborDrone ascends above 25 m\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.6911518573760986,
+            "tokens": 4923,
+            "prompt_chars": 11368,
+            "raw_text": "{\n  \"query\": \"magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE\",\n  \"explanation\": \"The constraint is a conditional response that takes time. The trigger is the global flag magnetic_interference, which the MagneticField process sets to true. The response is the drone climbing above 25 m, written as HarborDrone.altitude > INTERFERENCE_ALTITUDE, where INTERFERENCE_ALTITUDE is the model's constant for 25. In the model, interference sends the drone through Ascending to HoldingHighAltitude, where altitude = HIGH_ALTITUDE (30). The template-local variable is referenced as HarborDrone.altitude. The leads-to operator is used at top level, as the pattern requires.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE",
+              "explanation": "The constraint is a conditional response that takes time. The trigger is the global flag magnetic_interference, which the MagneticField process sets to true. The response is the drone climbing above 25 m, written as HarborDrone.altitude > INTERFERENCE_ALTITUDE, where INTERFERENCE_ALTITUDE is the model's constant for 25. In the model, interference sends the drone through Ascending to HoldingHighAltitude, where altitude = HIGH_ALTITUDE (30). The template-local variable is referenced as HarborDrone.altitude. The leads-to operator is used at top level, as the pattern requires.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE"
+          },
+          "total_time": 4.020079851150513,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone uploads footage before moving to next section",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.1098666191101074,
+            "tokens": 3081,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"uploads\", \"footage\", \"before\", \"moving\", \"next section\", \"precedence\"],\n  \"cues\": [\"before\"],\n  \"trigger_text\": \"moving to next section\",\n  \"response_text\": \"footage uploaded (upload completed)\"\n}\n\nThe constraint is a precedence rule of the form \"A does Y before B does X\". Moving to the next section is allowed only once the upload is complete. That makes it a same-state invariant, roughly `A[] Drone.Moving imply Drone.Uploaded`, and it restricts when the drone may move rather than obliging it to do anything later."
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.3855884075164795,
+            "tokens": 5763,
+            "prompt_chars": 13121,
+            "raw_text": "The constraint is a precedence: footage must be uploaded before the drone moves to the next section. The restricted activity is the transit, so the left side of the implication is HarborDrone.TransitToNextSection. The required state is HarborDrone.footage_uploaded, the completion flag.\n\nChecking the model confirms the flag works on both sides of the transit:\n- Both transitions from Uploading into TransitToNextSection (id11 and id12) set footage_uploaded = true.\n- Transit ends with the transition that resets footage_uploaded to false (id14), and that transition also moves the drone back to Filming. So the flag stays true throughout TransitToNextSection.\n- Interference can interrupt transit (id21 goes to Ascending, then HoldingHighAltitude, then back to TransitToNextSection via id22). The flag is not changed on that path, so it remains true.\n\nThe query is A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded. It holds in this model.\n\n```json\n{\n  \"query\": \"A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded\",\n  \"explanation\": \"Precedence 'uploads footage before moving to next section': whenever HarborDrone is in TransitToNextSection (moving to the next section), the upload must already be completed, i.e. footage_uploaded is true. This is a same-state invariant with the restricted activity on the left and A's completion flag on the right.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded",
+              "explanation": "Precedence 'uploads footage before moving to next section': whenever HarborDrone is in TransitToNextSection (moving to the next section), the upload must already be completed, i.e. footage_uploaded is true. This is a same-state invariant with the restricted activity on the left and A's completion flag on the right.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded"
+          },
+          "total_time": 7.532833576202393,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always returns to base at end of patrol",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1708440780639648,
+            "tokens": 2811,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"returns to\",\"base\",\"end of patrol\",\"always\"],\"cues\":[\"returns to\",\"end of\",\"always\"],\"trigger_text\":\"end of patrol\",\"response_text\":\"returns to base\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.3414998054504395,
+            "tokens": 5129,
+            "prompt_chars": 11289,
+            "raw_text": "I need a trigger for \"end of patrol\" and a response for \"returns to base\".\n\nIn the model, the patrol ends on the transition from Uploading to ReturningToBase, which sets on_patrol = false. The state that best represents the end of patrol is therefore HarborDrone.ReturningToBase, though it could also be read as on_patrol being false after the patrol started. The response \"returns to base\" is HarborDrone.AtBase.\n\nUsing on_patrol == false as the trigger would be wrong, because it is also true in PreFlight before the patrol begins. So the trigger is the ReturningToBase location, and the query is HarborDrone.ReturningToBase --> HarborDrone.AtBase.\n\nAnother option is to treat the end of patrol as the last Uploading step, with section == NUM_SECTIONS-1 and footage_uploaded. That adds conjuncts the constraint does not state, so I'm not using it.\n\nThe word \"always\" is already covered by the leads-to operator, which holds for every occurrence of the trigger.\n\n```json\n{\n  \"query\": \"HarborDrone.ReturningToBase --> HarborDrone.AtBase\",\n  \"explanation\": \"Returning to base takes time, so the conditional_response pattern (p --> q) applies. The end of patrol is modelled by HarborDrone.ReturningToBase, which is entered when the last section's upload finishes and on_patrol is set to false. The response is reaching HarborDrone.AtBase. The leads-to operator expresses 'always' because it covers every occurrence of the trigger.\",\n  \"confidence\": 0.82,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}\n```",
+            "uppaal_result": {
+              "query": "HarborDrone.ReturningToBase --> HarborDrone.AtBase",
+              "explanation": "Returning to base takes time, so the conditional_response pattern (p --> q) applies. The end of patrol is modelled by HarborDrone.ReturningToBase, which is entered when the last section's upload finishes and on_patrol is set to false. The response is reaching HarborDrone.AtBase. The leads-to operator expresses 'always' because it covers every occurrence of the trigger.",
+              "confidence": 0.82,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "HarborDrone.ReturningToBase --> HarborDrone.AtBase"
+          },
+          "total_time": 5.548531770706177,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "HarborDrone altitude between 8\u201320 m",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.227130174636841,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"altitude\",\"between\",\"range\",\"HarborDrone\",\"8\",\"20\",\"m\",\"limit\"],\"cues\":[\"between\",\"<\",\">\"],\"trigger_text\":\"HarborDrone altitude outside 8\u201320 m\",\"response_text\":\"altitude must remain between 8 m and 20 m\"}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.54136872291565,
+            "tokens": 0,
+            "prompt_chars": 10662,
+            "raw_text": "{\n  \"query\": \"A[] not (HarborDrone.altitude < MIN_ALTITUDE || HarborDrone.altitude > MAX_ALTITUDE)\",\n  \"explanation\": \"The constraint states that the HarborDrone's altitude must never be outside the 8\u201320 m range. This is a forbidden-state safety property: the query asserts that it is never the case that the altitude is below MIN_ALTITUDE or above MAX_ALTITUDE, using the model's named constants for the bounds.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\", \"not\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (HarborDrone.altitude < MIN_ALTITUDE || HarborDrone.altitude > MAX_ALTITUDE)",
+              "explanation": "The constraint states that the HarborDrone's altitude must never be outside the 8\u201320 m range. This is a forbidden-state safety property: the query asserts that it is never the case that the altitude is below MIN_ALTITUDE or above MAX_ALTITUDE, using the model's named constants for the bounds.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (HarborDrone.altitude < MIN_ALTITUDE || HarborDrone.altitude > MAX_ALTITUDE)"
+          },
+          "total_time": 14.808498859405518,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone avoids restricted corridors",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.0423765182495117,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"avoids\",\"restricted corridors\",\"must never occur\",\"bad state\"],\"cues\":[\"avoids\",\"never\"],\"trigger_text\":\"HarborDrone is in a restricted corridor\",\"response_text\":\"forbidden\"}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.521867275238037,
+            "tokens": 0,
+            "prompt_chars": 10631,
+            "raw_text": "{\"query\":\"A[] not (corridor_restricted && HarborDrone.via_corridor)\",\"explanation\":\"This forbids the bad state where the corridor is restricted and HarborDrone is using/via that corridor. It matches the constraint that HarborDrone must never be in a restricted corridor.\",\"confidence\":0.9,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\"]}",
+            "uppaal_result": {
+              "query": "A[] not (corridor_restricted && HarborDrone.via_corridor)",
+              "explanation": "This forbids the bad state where the corridor is restricted and HarborDrone is using/via that corridor. It matches the constraint that HarborDrone must never be in a restricted corridor.",
+              "confidence": 0.9,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (corridor_restricted && HarborDrone.via_corridor)"
+          },
+          "total_time": 8.60306167602539,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone ascends above 25 m when magnetic interference detected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8719234466552734,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"when\",\"magnetic interference detected\",\"ascends above 25 m\",\"altitude\",\"above\"],\"cues\":[\"when\",\">\",\"ascends\"],\"trigger_text\":\"magnetic interference detected\",\"response_text\":\"HarborDrone ascends above 25 m\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.091016530990601,
+            "tokens": 0,
+            "prompt_chars": 11370,
+            "raw_text": "{\n  \"query\": \"magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE\",\n  \"explanation\": \"The constraint states that when magnetic interference is detected, the HarborDrone must eventually ascend above 25 m. In the model, magnetic interference detection sets the global boolean magnetic_interference to true. The drone's altitude is stored in HarborDrone.altitude, and the constant INTERFERENCE_ALTITUDE equals 25. The query uses the conditional response pattern: condition --> response, asserting that whenever magnetic_interference holds, eventually HarborDrone.altitude exceeds INTERFERENCE_ALTITUDE, capturing the required ascent above 25 m.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE",
+              "explanation": "The constraint states that when magnetic interference is detected, the HarborDrone must eventually ascend above 25 m. In the model, magnetic interference detection sets the global boolean magnetic_interference to true. The drone's altitude is stored in HarborDrone.altitude, and the constant INTERFERENCE_ALTITUDE equals 25. The query uses the conditional response pattern: condition --> response, asserting that whenever magnetic_interference holds, eventually HarborDrone.altitude exceeds INTERFERENCE_ALTITUDE, capturing the required ascent above 25 m.",
+              "confidence": 0.95,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE"
+          },
+          "total_time": 8.00147008895874,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone uploads footage before moving to next section",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.4025588035583496,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"safety_immediate_response\", \"keywords\": [\"before\", \"uploads\", \"moving\", \"next section\", \"precedence\", \"only after\", \"UAV\", \"drone\"], \"cues\": [\"before\"], \"trigger_text\": \"moving to next section\", \"response_text\": \"HarborDrone uploads footage\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.985792398452759,
+            "tokens": 0,
+            "prompt_chars": 13159,
+            "raw_text": "{\"query\": \"A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded\", \"explanation\": \"The constraint is a precedence requirement: HarborDrone must upload footage before it may move to the next section. In the model, TransitToNextSection is the location where the drone performs the restricted activity of moving to the next section. The completion of the upload is captured by the footage_uploaded flag, which is set to true on the transitions leaving Uploading and entering TransitToNextSection. Thus, whenever the drone is in TransitToNextSection, footage_uploaded must already be true. This matches the safety_immediate_response template A[] B.DoingX imply A.Done, with B's restricted activity as TransitToNextSection and A's completion flag as footage_uploaded.\", \"confidence\": 0.92, \"pattern_used\": \"safety_immediate_response\", \"operator_used\": [\"A[]\", \"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded",
+              "explanation": "The constraint is a precedence requirement: HarborDrone must upload footage before it may move to the next section. In the model, TransitToNextSection is the location where the drone performs the restricted activity of moving to the next section. The completion of the upload is captured by the footage_uploaded flag, which is set to true on the transitions leaving Uploading and entering TransitToNextSection. Thus, whenever the drone is in TransitToNextSection, footage_uploaded must already be true. This matches the safety_immediate_response template A[] B.DoingX imply A.Done, with B's restricted activity as TransitToNextSection and A's completion flag as footage_uploaded.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded"
+          },
+          "total_time": 11.42451286315918,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always returns to base at end of patrol",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.751620054244995,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"always returns to\",\"returns to\",\"base\",\"end of patrol\",\"at end of\"],\"cues\":[\"always\",\"returns to\",\"at end of\"],\"trigger_text\":\"end of patrol\",\"response_text\":\"returns to base\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 95.21692061424255,
+            "tokens": 0,
+            "prompt_chars": 11316,
+            "raw_text": "{\n  \"query\": \"HarborDrone.Uploading && HarborDrone.section == NUM_SECTIONS - 1 --> HarborDrone.ReturningToBase\",\n  \"explanation\": \"The end of patrol is represented by the last section's upload state (section == NUM_SECTIONS - 1 in Uploading). The query asserts that from this end-of-patrol condition, the drone always eventually enters ReturningToBase, i.e., returns to base. The top-level --> operator captures the required conditional eventual response.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "HarborDrone.Uploading && HarborDrone.section == NUM_SECTIONS - 1 --> HarborDrone.ReturningToBase",
+              "explanation": "The end of patrol is represented by the last section's upload state (section == NUM_SECTIONS - 1 in Uploading). The query asserts that from this end-of-patrol condition, the drone always eventually enters ReturningToBase, i.e., returns to base. The top-level --> operator captures the required conditional eventual response.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "HarborDrone.Uploading && HarborDrone.section == NUM_SECTIONS - 1 --> HarborDrone.ReturningToBase"
+          },
+          "total_time": 98.01395463943481,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "HarborDrone altitude between 8\u201320 m",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.57529616355896,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"altitude\", \"between\", \"m\"],\n  \"cues\": [\"between\"],\n  \"trigger_text\": \"HarborDrone altitude between 8\u201320 m\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.747952461242676,
+            "tokens": 0,
+            "prompt_chars": 13029,
+            "raw_text": "{\n  \"query\": \"A[] (on_patrol imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE))\",\n  \"explanation\": \"safety_immediate_response pattern for 'maintains altitude between 8-20 m' while operating: A[] (operating_condition imply altitude_condition) using global on_patrol flag and template-local altitude variable with declared constants\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (on_patrol imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE))",
+              "explanation": "safety_immediate_response pattern for 'maintains altitude between 8-20 m' while operating: A[] (operating_condition imply altitude_condition) using global on_patrol flag and template-local altitude variable with declared constants",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (on_patrol imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE))"
+          },
+          "total_time": 18.365396738052368,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone avoids restricted corridors",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.459200620651245,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"avoids\", \"restricted corridors\", \"never\"],\n  \"cues\": [\"never\", \"avoids\", \"must not\"],\n  \"trigger_text\": \"HarborDrone avoids restricted corridors\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.400741338729858,
+            "tokens": 0,
+            "prompt_chars": 10636,
+            "raw_text": "{\n  \"query\": \"A[] not (HarborDrone.via_corridor && corridor_restricted)\",\n  \"explanation\": \"forbidden_state pattern directly encodes 'avoids'/'never' as A[] not(bad_state) where the bad state is using the corridor while it is restricted\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (HarborDrone.via_corridor && corridor_restricted)",
+              "explanation": "forbidden_state pattern directly encodes 'avoids'/'never' as A[] not(bad_state) where the bad state is using the corridor while it is restricted",
+              "confidence": 0.8,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (HarborDrone.via_corridor && corridor_restricted)"
+          },
+          "total_time": 13.903574466705322,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone ascends above 25 m when magnetic interference detected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.06905460357666,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"when\", \"ascends\", \"above\"],\n  \"cues\": [\"when\", \"ascends\", \"above\"],\n  \"trigger_text\": \"magnetic interference detected\",\n  \"response_text\": \"ascends above 25 m\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.717628002166748,
+            "tokens": 0,
+            "prompt_chars": 11305,
+            "raw_text": "{\n  \"query\": \"magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE\",\n  \"explanation\": \"Direct match to conditional_response pattern (trigger condition --> timed response of ascending above threshold) using global flag and process-local altitude variable as in the provided similar example.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE",
+              "explanation": "Direct match to conditional_response pattern (trigger condition --> timed response of ascending above threshold) using global flag and process-local altitude variable as in the provided similar example.",
+              "confidence": 0.9,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE"
+          },
+          "total_time": 8.8272385597229,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone uploads footage before moving to next section",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.042357683181763,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"before\"],\n  \"cues\": [\"before\"],\n  \"trigger_text\": \"uploads footage\",\n  \"response_text\": \"moving to next section\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.563060283660889,
+            "tokens": 0,
+            "prompt_chars": 13039,
+            "raw_text": "{\n  \"query\": \"A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded\",\n  \"explanation\": \"Precedence constraint 'uploads footage before moving to next section' maps to A[] B.DoingX imply A.Done per pattern rules: left side is TransitToNextSection location (B's activity), right side is the footage_uploaded flag set upon completing upload (A's done state).\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded",
+              "explanation": "Precedence constraint 'uploads footage before moving to next section' maps to A[] B.DoingX imply A.Done per pattern rules: left side is TransitToNextSection location (B's activity), right side is the footage_uploaded flag set upon completing upload (A's done state).",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded"
+          },
+          "total_time": 11.645298719406128,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always returns to base at end of patrol",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 13.516669273376465,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"returns to\", \"always\", \"end of patrol\"],\n  \"cues\": [\"always\", \"returns to\", \"at end of\"],\n  \"trigger_text\": \"end of patrol\",\n  \"response_text\": \"returns to base\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.374810695648193,
+            "tokens": 0,
+            "prompt_chars": 11284,
+            "raw_text": "{\n  \"query\": \"!on_patrol --> HarborDrone.AtBase\",\n  \"explanation\": \"Matches conditional_response pattern with end-of-patrol condition (!on_patrol, set on last-section upload) implying eventual response (reach AtBase) that takes time; --> is top-level per pattern rules.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "!on_patrol --> HarborDrone.AtBase",
+              "explanation": "Matches conditional_response pattern with end-of-patrol condition (!on_patrol, set on last-section upload) implying eventual response (reach AtBase) that takes time; --> is top-level per pattern rules.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "!on_patrol --> HarborDrone.AtBase"
+          },
+          "total_time": 24.933700799942017,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "HarborDrone altitude between 8\u201320 m",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.411280393600464,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"maintains\",\n    \"keeps\"\n  ],\n  \"cues\": [\n    \"between\",\n    \"8\",\n    \"20\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.988371133804321,
+            "tokens": 0,
+            "prompt_chars": 13003,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (HarborDrone.Filming || HarborDrone.Uploading || HarborDrone.TransitToNextSection) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)\",\n  \"explanation\": \"The classifier identified 'safety_immediate_response' and the implicit keywords 'maintains'/'keeps' from the constraint. The rule for 'X maintains / keeps <condition> while operating' states: A[] (X's operating locations) imply condition. The HarborDrone's operating locations, where it performs its mission tasks, are 'Filming', 'Uploading', and 'TransitToNextSection'. The condition 'altitude between 8\u201320 m' translates to `HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE`, using the model's constants `MIN_ALTITUDE` and `MAX_ALTITUDE`.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"||\", \"&&\", \">=\", \"<=\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (HarborDrone.Filming || HarborDrone.Uploading || HarborDrone.TransitToNextSection) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
+              "explanation": "The classifier identified 'safety_immediate_response' and the implicit keywords 'maintains'/'keeps' from the constraint. The rule for 'X maintains / keeps <condition> while operating' states: A[] (X's operating locations) imply condition. The HarborDrone's operating locations, where it performs its mission tasks, are 'Filming', 'Uploading', and 'TransitToNextSection'. The condition 'altitude between 8\u201320 m' translates to `HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE`, using the model's constants `MIN_ALTITUDE` and `MAX_ALTITUDE`.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "||",
+                "&&",
+                ">=",
+                "<="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (HarborDrone.Filming || HarborDrone.Uploading || HarborDrone.TransitToNextSection) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)"
+          },
+          "total_time": 18.439972639083862,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone avoids restricted corridors",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.3197507858276367,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\n    \"avoids\"\n  ],\n  \"cues\": [\n    \"avoids\"\n  ],\n  \"trigger_text\": null,\n  \"response_text\": null\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.66259241104126,
+            "tokens": 0,
+            "prompt_chars": 10525,
+            "raw_text": "```json\n{\n  \"query\": \"A[] not (corridor_restricted and HarborDrone.via_corridor)\",\n  \"explanation\": \"The constraint 'HarborDrone avoids restricted corridors' means that the HarborDrone must never be in a state where the corridor is restricted AND it is simultaneously using a corridor. The global boolean variable `corridor_restricted` indicates if the corridor is restricted. The local boolean variable `HarborDrone.via_corridor` indicates if the drone is currently using the corridor. Therefore, the forbidden state is when `corridor_restricted` is true and `HarborDrone.via_corridor` is true. The `A[] not (...)` operator from the forbidden_state pattern is used to assert that this state never occurs.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not (corridor_restricted and HarborDrone.via_corridor)",
+              "explanation": "The constraint 'HarborDrone avoids restricted corridors' means that the HarborDrone must never be in a state where the corridor is restricted AND it is simultaneously using a corridor. The global boolean variable `corridor_restricted` indicates if the corridor is restricted. The local boolean variable `HarborDrone.via_corridor` indicates if the drone is currently using the corridor. Therefore, the forbidden state is when `corridor_restricted` is true and `HarborDrone.via_corridor` is true. The `A[] not (...)` operator from the forbidden_state pattern is used to assert that this state never occurs.",
+              "confidence": 0.95,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (corridor_restricted and HarborDrone.via_corridor)"
+          },
+          "total_time": 10.024086713790894,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone ascends above 25 m when magnetic interference detected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.911765813827515,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\n    \"when\",\n    \"ascends\"\n  ],\n  \"cues\": [\n    \"when\",\n    \"ascends\",\n    \"above\"\n  ],\n  \"trigger_text\": \"magnetic interference detected\",\n  \"response_text\": \"HarborDrone ascends above 25 m\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.0592520236969,
+            "tokens": 0,
+            "prompt_chars": 11308,
+            "raw_text": "```json\n{\n  \"query\": \"magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE\",\n  \"explanation\": \"This query uses the `conditional_response` pattern and the `-->` operator, which is suitable for expressing responses that take time and must eventually occur. The condition `magnetic_interference` is directly represented by the global boolean variable `magnetic_interference` in the model, which is set to true when interference is detected. The response 'HarborDrone ascends above 25 m' is translated to `HarborDrone.altitude > INTERFERENCE_ALTITUDE`. The model defines `INTERFERENCE_ALTITUDE` as 25 and `HarborDrone` sets its altitude to `HIGH_ALTITUDE` (30) when responding to interference, satisfying the 'above 25 m' requirement. This structure aligns with the provided example `storm_detected --> Balloon.altitude > STORM_ALTITUDE` for expressing a target altitude.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}\n```",
+            "uppaal_result": {
+              "query": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE",
+              "explanation": "This query uses the `conditional_response` pattern and the `-->` operator, which is suitable for expressing responses that take time and must eventually occur. The condition `magnetic_interference` is directly represented by the global boolean variable `magnetic_interference` in the model, which is set to true when interference is detected. The response 'HarborDrone ascends above 25 m' is translated to `HarborDrone.altitude > INTERFERENCE_ALTITUDE`. The model defines `INTERFERENCE_ALTITUDE` as 25 and `HarborDrone` sets its altitude to `HIGH_ALTITUDE` (30) when responding to interference, satisfying the 'above 25 m' requirement. This structure aligns with the provided example `storm_detected --> Balloon.altitude > STORM_ALTITUDE` for expressing a target altitude.",
+              "confidence": 1.0,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE"
+          },
+          "total_time": 15.009950399398804,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone uploads footage before moving to next section",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.284765720367432,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"before\",\n    \"uploads footage\",\n    \"moving to next section\"\n  ],\n  \"cues\": [\n    \"before\"\n  ],\n  \"trigger_text\": \"moving to next section\",\n  \"response_text\": \"uploads footage\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.627585649490356,
+            "tokens": 0,
+            "prompt_chars": 13084,
+            "raw_text": "```json\n{\n  \"query\": \"A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded\",\n  \"explanation\": \"The constraint 'HarborDrone uploads footage before moving to next section' is a precedence requirement. Following the 'safety_immediate_response' pattern's rule for 'A does Y before B does X', the query takes the form 'A[] B.DoingX imply A.Done'. Here, 'B doing X' is the HarborDrone 'moving to next section', which maps to the `HarborDrone.TransitToNextSection` location. 'A has done Y' is the HarborDrone having 'uploaded footage', which is represented by the `HarborDrone.footage_uploaded` boolean flag. This flag is set to true on the transitions that lead into the `TransitToNextSection` location, ensuring the upload is considered complete before or at the moment of entry.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded",
+              "explanation": "The constraint 'HarborDrone uploads footage before moving to next section' is a precedence requirement. Following the 'safety_immediate_response' pattern's rule for 'A does Y before B does X', the query takes the form 'A[] B.DoingX imply A.Done'. Here, 'B doing X' is the HarborDrone 'moving to next section', which maps to the `HarborDrone.TransitToNextSection` location. 'A has done Y' is the HarborDrone having 'uploaded footage', which is represented by the `HarborDrone.footage_uploaded` boolean flag. This flag is set to true on the transitions that lead into the `TransitToNextSection` location, ensuring the upload is considered complete before or at the moment of entry.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded"
+          },
+          "total_time": 12.95373010635376,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always returns to base at end of patrol",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 15.737077713012695,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\n    \"Always\",\n    \"returns to base\",\n    \"at end of patrol\"\n  ],\n  \"cues\": [\n    \"Always\",\n    \"returns to\",\n    \"at end of\"\n  ],\n  \"trigger_text\": \"at end of patrol\",\n  \"response_text\": \"returns to base\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.029940843582153,
+            "tokens": 0,
+            "prompt_chars": 11036,
+            "raw_text": "```json\n{\n  \"query\": \"HarborDrone.ReturningToBase --> HarborDrone.AtBase\",\n  \"explanation\": \"The constraint 'Always returns to base at end of patrol' expresses a progress obligation. In the model, the 'end of patrol' is indicated when the HarborDrone completes the last section (section == NUM_SECTIONS - 1), which leads to its transition into the `ReturningToBase` location (transition id13, where `on_patrol` is set to `false`). The phrase 'returns to base' means that once this process starts (i.e., the drone enters `HarborDrone.ReturningToBase`), it must eventually reach the `HarborDrone.AtBase` location. The `sequential_workflow` pattern and its `-->` operator are suitable for expressing such an eventual consequence where one state must eventually lead to another.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}\n```",
+            "uppaal_result": {
+              "query": "HarborDrone.ReturningToBase --> HarborDrone.AtBase",
+              "explanation": "The constraint 'Always returns to base at end of patrol' expresses a progress obligation. In the model, the 'end of patrol' is indicated when the HarborDrone completes the last section (section == NUM_SECTIONS - 1), which leads to its transition into the `ReturningToBase` location (transition id13, where `on_patrol` is set to `false`). The phrase 'returns to base' means that once this process starts (i.e., the drone enters `HarborDrone.ReturningToBase`), it must eventually reach the `HarborDrone.AtBase` location. The `sequential_workflow` pattern and its `-->` operator are suitable for expressing such an eventual consequence where one state must eventually lead to another.",
+              "confidence": 0.95,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "HarborDrone.ReturningToBase --> HarborDrone.AtBase"
+          },
+          "total_time": 26.810434579849243,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "HarborDrone altitude between 8\u201320 m",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.734435081481934,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"between\",\"altitude\",\"maintains\",\"keeps\",\"always\",\"must\"],\"cues\":[\"between\",\"altitude\",\"8\",\"20\",\">=\",\"<=\",\"always\",\"must\"],\"trigger_text\":null,\"response_text\":\"A[] (HarborDrone.altitude >= 8 && HarborDrone.altitude <= 20)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.59384274482727,
+            "tokens": 0,
+            "prompt_chars": 13164,
+            "raw_text": "{\"query\":\"A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)\",\"explanation\":\"The constraint requires the HarborDrone altitude to always remain between 8 and 20 meters. This safety property is encoded as a global invariant using the model constants MIN_ALTITUDE and MAX_ALTITUDE to match the declared bounds and applies to the HarborDrone.altitude variable at all times (A[]).\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\">=\",\"<=\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
+              "explanation": "The constraint requires the HarborDrone altitude to always remain between 8 and 20 meters. This safety property is encoded as a global invariant using the model constants MIN_ALTITUDE and MAX_ALTITUDE to match the declared bounds and applies to the HarborDrone.altitude variable at all times (A[]).",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                ">=",
+                "<=",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)"
+          },
+          "total_time": 19.356309413909912,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone avoids restricted corridors",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 12.102221488952637,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\n    \"avoids\",\n    \"avoiding\",\n    \"restricted corridor\",\n    \"restricted corridors\",\n    \"never\",\n    \"must not\",\n    \"cannot\"\n  ],\n  \"cues\": [\n    \"avoids\",\n    \"restricted\",\n    \"never\",\n    \"must not\",\n    \"cannot\"\n  ],\n  \"trigger_text\": null,\n  \"response_text\": \"not (HarborDrone.InRestrictedCorridor)\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.253214836120605,
+            "tokens": 0,
+            "prompt_chars": 10694,
+            "raw_text": "{\"query\":\"A[] not (corridor_restricted && HarborDrone.via_corridor)\",\"explanation\":\"The constraint forbids the HarborDrone from being in a corridor while the corridor is marked restricted. corridor_restricted is the global flag for a restricted air corridor and HarborDrone.via_corridor is set when the drone transits via a corridor; the query asserts there is never a state where both are true, matching the 'forbidden_state' pattern.\",\"confidence\":0.85,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A[] not (corridor_restricted && HarborDrone.via_corridor)",
+              "explanation": "The constraint forbids the HarborDrone from being in a corridor while the corridor is marked restricted. corridor_restricted is the global flag for a restricted air corridor and HarborDrone.via_corridor is set when the drone transits via a corridor; the query asserts there is never a state where both are true, matching the 'forbidden_state' pattern.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (corridor_restricted && HarborDrone.via_corridor)"
+          },
+          "total_time": 22.39610505104065,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone ascends above 25 m when magnetic interference detected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.740113019943237,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"ascends\",\"when\",\"detected\",\"above\",\"moves to\"],\"cues\":[\"when\",\"ascends\",\"detected\",\"above\",\"magnetic interference\"],\"trigger_text\":\"magnetic interference detected\",\"response_text\":\"HarborDrone ascends above 25 m (HarborDrone.altitude > 25 m)\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.435489892959595,
+            "tokens": 0,
+            "prompt_chars": 11412,
+            "raw_text": "{\"query\":\"magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE\",\"explanation\":\"This encodes the conditional-response: whenever magnetic_interference holds (magnetic interference detected) the HarborDrone must eventually ascend so its altitude is greater than INTERFERENCE_ALTITUDE (25 m). It uses the global boolean magnetic_interference as the trigger and the HarborDrone.altitude variable with the model constant INTERFERENCE_ALTITUDE to represent \\\"above 25 m.\\\"\",\"confidence\":0.85,\"pattern_used\":\"conditional_response\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE",
+              "explanation": "This encodes the conditional-response: whenever magnetic_interference holds (magnetic interference detected) the HarborDrone must eventually ascend so its altitude is greater than INTERFERENCE_ALTITUDE (25 m). It uses the global boolean magnetic_interference as the trigger and the HarborDrone.altitude variable with the model constant INTERFERENCE_ALTITUDE to represent \"above 25 m.\"",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE"
+          },
+          "total_time": 18.21747875213623,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone uploads footage before moving to next section",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.202185869216919,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"before\",\"uploads\",\"moving\",\"only after\",\"precondition\",\"must\"],\"cues\":[\"before\",\"uploads\",\"moving\",\"next\",\"section\"],\"trigger_text\":\"moving to next section\",\"response_text\":\"footage uploaded\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.158951997756958,
+            "tokens": 0,
+            "prompt_chars": 13144,
+            "raw_text": "{\"query\":\"A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)\",\"explanation\":\"This encodes the precedence \u2018uploads footage before moving to next section\u2019. TransitToNextSection is the HarborDrone location representing movement to the next section; footage_uploaded is the flag set when Uploading completes (transitions id11\u2013id13). The property forces that whenever the drone is in TransitToNextSection it must already have footage_uploaded true, i.e. upload occurred before moving.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
+              "explanation": "This encodes the precedence \u2018uploads footage before moving to next section\u2019. TransitToNextSection is the HarborDrone location representing movement to the next section; footage_uploaded is the flag set when Uploading completes (transitions id11\u2013id13). The property forces that whenever the drone is in TransitToNextSection it must already have footage_uploaded true, i.e. upload occurred before moving.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)"
+          },
+          "total_time": 17.40389132499695,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always returns to base at end of patrol",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.481251001358032,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"returns to\",\"always\",\"end of patrol\",\"at end\"],\"cues\":[\"always\",\"returns\",\"end\",\"at end of patrol\",\"when\",\"if\"],\"trigger_text\":\"at end of patrol\",\"response_text\":\"returns to base (eventually)\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 22.418047189712524,
+            "tokens": 0,
+            "prompt_chars": 11335,
+            "raw_text": "{\"query\":\"(HarborDrone.section == NUM_SECTIONS - 1 && HarborDrone.footage_uploaded && !on_patrol) --> HarborDrone.AtBase\",\"explanation\":\"The NL constraint \\\"Always returns to base at end of patrol\\\" is encoded as a conditional_response: the condition 'end of patrol' is represented by HarborDrone.section == NUM_SECTIONS - 1 together with HarborDrone.footage_uploaded and on_patrol == false (these hold when the patrol finishes via the model transition that sets footage_uploaded = true and on_patrol = false). The response 'returns to base (eventually)' is represented by the HarborDrone.AtBase location. Using the pattern operator '-->' expresses that whenever the end-of-patrol condition holds, the drone must eventually reach AtBase. All identifiers (HarborDrone, section, footage_uploaded, on_patrol, NUM_SECTIONS, AtBase) come from the provided model.\",\"confidence\":0.85,\"pattern_used\":\"conditional_response\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "(HarborDrone.section == NUM_SECTIONS - 1 && HarborDrone.footage_uploaded && !on_patrol) --> HarborDrone.AtBase",
+              "explanation": "The NL constraint \"Always returns to base at end of patrol\" is encoded as a conditional_response: the condition 'end of patrol' is represented by HarborDrone.section == NUM_SECTIONS - 1 together with HarborDrone.footage_uploaded and on_patrol == false (these hold when the patrol finishes via the model transition that sets footage_uploaded = true and on_patrol = false). The response 'returns to base (eventually)' is represented by the HarborDrone.AtBase location. Using the pattern operator '-->' expresses that whenever the end-of-patrol condition holds, the drone must eventually reach AtBase. All identifiers (HarborDrone, section, footage_uploaded, on_patrol, NUM_SECTIONS, AtBase) come from the provided model.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(HarborDrone.section == NUM_SECTIONS - 1 && HarborDrone.footage_uploaded && !on_patrol) --> HarborDrone.AtBase"
+          },
+          "total_time": 27.940391302108765,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "HarborDrone altitude between 8\u201320 m",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.799098253250122,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"never\",\"cannot\",\"must not\",\"prohibited\",\"altitude\",\"between\"],\"cues\":[\"never\",\"cannot\",\"must not\",\"prohibited\",\"<\",\"<=\",\"between\",\"altitude\"],\"trigger_text\":null,\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.865869045257568,
+            "tokens": 0,
+            "prompt_chars": 10648,
+            "raw_text": "{\"query\":\"A[] not (HarborDrone.altitude < MIN_ALTITUDE || HarborDrone.altitude > MAX_ALTITUDE)\",\"explanation\":\"The constraint requires HarborDrone's altitude to stay within [MIN_ALTITUDE, MAX_ALTITUDE] at all times. The UPPAAL property asserts that it is never the case that altitude falls outside the inclusive range, i.e., the altitude is always within the allowed bounds.\",\"confidence\":0.85,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\",\"<\",\">\",\"||\"]}",
+            "uppaal_result": {
+              "query": "A[] not (HarborDrone.altitude < MIN_ALTITUDE || HarborDrone.altitude > MAX_ALTITUDE)",
+              "explanation": "The constraint requires HarborDrone's altitude to stay within [MIN_ALTITUDE, MAX_ALTITUDE] at all times. The UPPAAL property asserts that it is never the case that altitude falls outside the inclusive range, i.e., the altitude is always within the allowed bounds.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "<",
+                ">",
+                "||"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (HarborDrone.altitude < MIN_ALTITUDE || HarborDrone.altitude > MAX_ALTITUDE)"
+          },
+          "total_time": 12.702616930007935,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone avoids restricted corridors",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.6800689697265625,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"never\",\"cannot\",\"must not\",\"prohibited\"],\"cues\":[\"never\",\"cannot\",\"must not\",\"prohibited\",\"avoid\",\"restricted\",\"corridors\"],\"trigger_text\":null,\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.133298635482788,
+            "tokens": 0,
+            "prompt_chars": 10631,
+            "raw_text": "{\"query\":\"A[] not (HarborDrone.via_corridor && corridor_restricted)\",\"explanation\":\"This UPPAAL property forbids the simultaneous occurrence of two conditions: corridor_restricted being true and HarborDrone using the corridor (via_corridor = true). It directly encodes the constraint that HarborDrone avoids restricted corridors by never using a corridor when it is restricted.\",\"confidence\":0.85,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A[] not (HarborDrone.via_corridor && corridor_restricted)",
+              "explanation": "This UPPAAL property forbids the simultaneous occurrence of two conditions: corridor_restricted being true and HarborDrone using the corridor (via_corridor = true). It directly encodes the constraint that HarborDrone avoids restricted corridors by never using a corridor when it is restricted.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (HarborDrone.via_corridor && corridor_restricted)"
+          },
+          "total_time": 15.857101202011108,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone ascends above 25 m when magnetic interference detected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.775000095367432,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"when\",\"ascends\",\"magnetic interference detected\",\"above 25 m\"],\"cues\":[\"when\",\"ascends\",\"detected\",\"above\"],\"trigger_text\":\"magnetic interference detected\",\"response_text\":\"ascends above 25 m\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 16.231106758117676,
+            "tokens": 0,
+            "prompt_chars": 11356,
+            "raw_text": "{\"query\":\"magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE\",\"explanation\":\"Pattern conditional_response: when the condition magnetic_interference (magnetic interference detected) holds, the response is HarborDrone.altitude > INTERFERENCE_ALTITUDE (ascend above 25 m). In the model, magnetic_interference becomes true when interference_on! occurs, and HarborDrone transitions from Filming to Ascending and then to High Altitude, achieving altitude > 25. This matches the notion of a time-taking ascent after interference is detected.\",\"confidence\":0.85,\"pattern_used\":\"conditional_response\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE",
+              "explanation": "Pattern conditional_response: when the condition magnetic_interference (magnetic interference detected) holds, the response is HarborDrone.altitude > INTERFERENCE_ALTITUDE (ascend above 25 m). In the model, magnetic_interference becomes true when interference_on! occurs, and HarborDrone transitions from Filming to Ascending and then to High Altitude, achieving altitude > 25. This matches the notion of a time-taking ascent after interference is detected.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE"
+          },
+          "total_time": 25.044373035430908,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone uploads footage before moving to next section",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.939161777496338,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"after\",\"then\",\"is followed by\",\"uploads after\"],\"cues\":[\"before\",\"after\",\"then\",\"is followed by\"],\"trigger_text\":\"uploads footage before moving to next section\",\"response_text\":\"move to next section after upload completes\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.242803573608398,
+            "tokens": 0,
+            "prompt_chars": 11122,
+            "raw_text": "{\"query\":\"HarborDrone.Uploading --> HarborDrone.TransitToNextSection\",\"explanation\":\"The constraint requires that, after the upload completes in the Uploading state, the drone moves to the next section. In the model, the transition from Uploading to TransitToNextSection is taken only after footage_uploaded is set to true, i.e., after uploading finishes. Therefore, the top-level implication B after A is represented as HarborDrone.Uploading --> HarborDrone.TransitToNextSection.\",\"confidence\":0.85,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "HarborDrone.Uploading --> HarborDrone.TransitToNextSection",
+              "explanation": "The constraint requires that, after the upload completes in the Uploading state, the drone moves to the next section. In the model, the transition from Uploading to TransitToNextSection is taken only after footage_uploaded is set to true, i.e., after uploading finishes. Therefore, the top-level implication B after A is represented as HarborDrone.Uploading --> HarborDrone.TransitToNextSection.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "HarborDrone.Uploading --> HarborDrone.TransitToNextSection"
+          },
+          "total_time": 17.22543740272522,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always returns to base at end of patrol",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.971553087234497,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"after\",\"then\",\"eventually\",\"patrol ends\",\"return to base\",\"patrol_done\"],\"cues\":[\"after\",\"then\",\"eventually\",\"once\",\"PatrolEnds\",\"PatrolDone\",\"return to base\"],\"trigger_text\":\"end of patrol\",\"response_text\":\"return to base\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 20.045775175094604,
+            "tokens": 0,
+            "prompt_chars": 11110,
+            "raw_text": "{\"query\":\"HarborDrone.ReturningToBase --> HarborDrone.AtBase\", \"explanation\":\"Maps the constraint 'Always returns to base at end of patrol' to a sequential-workflow pattern: after the patrol ends, the drone begins returning to base (ReturningToBase), and it must eventually reach base (AtBase). This uses the top-level p --> q form to express that once the end-of-patrol transition to ReturningToBase occurs, base arrival (AtBase) will eventually follow.\", \"confidence\":0.85, \"pattern_used\":\"sequential_workflow\", \"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "HarborDrone.ReturningToBase --> HarborDrone.AtBase",
+              "explanation": "Maps the constraint 'Always returns to base at end of patrol' to a sequential-workflow pattern: after the patrol ends, the drone begins returning to base (ReturningToBase), and it must eventually reach base (AtBase). This uses the top-level p --> q form to express that once the end-of-patrol transition to ReturningToBase occurs, base arrival (AtBase) will eventually follow.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "HarborDrone.ReturningToBase --> HarborDrone.AtBase"
+          },
+          "total_time": 28.056408166885376,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "HarborDrone altitude between 8\u201320 m",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 18.31502056121826,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"between\"\n  ],\n  \"cues\": [\n    \"between\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 21.7839035987854,
+            "tokens": 0,
+            "prompt_chars": 12981,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (HarborDrone.Filming || HarborDrone.Uploading || HarborDrone.TransitToNextSection) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)\",\n  \"explanation\": \"This query formalizes a safety property stating that the HarborDrone must maintain a specific altitude range while operating. The pattern for \\\"maintains while operating\\\" is `A[] (operating_locations imply condition)`. The operating locations where this altitude range applies are the main patrol cycle states: `Filming`, `Uploading`, and `TransitToNextSection`. The required state is that the drone's `altitude` is between the model constants `MIN_ALTITUDE` (8) and `MAX_ALTITUDE` (20). The query thus ensures that whenever the drone is performing its primary patrol tasks, its altitude is within the prescribed range, while correctly ignoring other phases like interference avoidance where the altitude is higher.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (HarborDrone.Filming || HarborDrone.Uploading || HarborDrone.TransitToNextSection) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
+              "explanation": "This query formalizes a safety property stating that the HarborDrone must maintain a specific altitude range while operating. The pattern for \"maintains while operating\" is `A[] (operating_locations imply condition)`. The operating locations where this altitude range applies are the main patrol cycle states: `Filming`, `Uploading`, and `TransitToNextSection`. The required state is that the drone's `altitude` is between the model constants `MIN_ALTITUDE` (8) and `MAX_ALTITUDE` (20). The query thus ensures that whenever the drone is performing its primary patrol tasks, its altitude is within the prescribed range, while correctly ignoring other phases like interference avoidance where the altitude is higher.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (HarborDrone.Filming || HarborDrone.Uploading || HarborDrone.TransitToNextSection) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)"
+          },
+          "total_time": 40.141045570373535,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone avoids restricted corridors",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.572529077529907,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\n    \"avoids\"\n  ],\n  \"cues\": [],\n  \"trigger_text\": null,\n  \"response_text\": null\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.74571442604065,
+            "tokens": 0,
+            "prompt_chars": 10517,
+            "raw_text": "```json\n{\n  \"query\": \"A[] not (corridor_restricted and HarborDrone.via_corridor)\",\n  \"explanation\": \"This query verifies the safety property that the HarborDrone must never be in a forbidden state. The forbidden state is defined as the conjunction of the corridor being globally restricted (`corridor_restricted`) and the drone attempting to transit through it (`HarborDrone.via_corridor`). The `A[] not(...)` structure ensures this condition is checked for all reachable states.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\n    \"A[]\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not (corridor_restricted and HarborDrone.via_corridor)",
+              "explanation": "This query verifies the safety property that the HarborDrone must never be in a forbidden state. The forbidden state is defined as the conjunction of the corridor being globally restricted (`corridor_restricted`) and the drone attempting to transit through it (`HarborDrone.via_corridor`). The `A[] not(...)` structure ensures this condition is checked for all reachable states.",
+              "confidence": 0.9,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (corridor_restricted and HarborDrone.via_corridor)"
+          },
+          "total_time": 19.36040687561035,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone ascends above 25 m when magnetic interference detected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.213718891143799,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\n    \"ascends\",\n    \"when\"\n  ],\n  \"cues\": [\n    \"when\",\n    \">\"\n  ],\n  \"trigger_text\": \"magnetic interference detected\",\n  \"response_text\": \"HarborDrone ascends above 25 m\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.96434235572815,
+            "tokens": 0,
+            "prompt_chars": 11293,
+            "raw_text": "```json\n{\n  \"query\": \"magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE\",\n  \"explanation\": \"The constraint describes a conditional response: if a trigger event occurs, a certain state must eventually be reached. The trigger 'magnetic interference detected' corresponds to the global boolean variable 'magnetic_interference' becoming true. The response 'HarborDrone ascends above 25 m' corresponds to the drone's altitude variable 'HarborDrone.altitude' becoming greater than the constant 'INTERFERENCE_ALTITUDE' (defined as 25). The 'leads to' operator '-->' is the standard way to express this temporal implication: 'condition --> response'.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\n    \"-->\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE",
+              "explanation": "The constraint describes a conditional response: if a trigger event occurs, a certain state must eventually be reached. The trigger 'magnetic interference detected' corresponds to the global boolean variable 'magnetic_interference' becoming true. The response 'HarborDrone ascends above 25 m' corresponds to the drone's altitude variable 'HarborDrone.altitude' becoming greater than the constant 'INTERFERENCE_ALTITUDE' (defined as 25). The 'leads to' operator '-->' is the standard way to express this temporal implication: 'condition --> response'.",
+              "confidence": 0.95,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE"
+          },
+          "total_time": 22.219116926193237,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone uploads footage before moving to next section",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.935237169265747,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": \"before\",\n  \"cues\": [\n    \"before\"\n  ],\n  \"trigger_text\": \"moving to next section\",\n  \"response_text\": \"uploads footage\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.282699346542358,
+            "tokens": 0,
+            "prompt_chars": 13026,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)\",\n  \"explanation\": \"The constraint 'HarborDrone uploads footage before moving to next section' is a safety precedence property. According to the 'safety_immediate_response' pattern for precedence ('A before B'), the state of performing B must imply that A is complete. In the model, 'moving to next section' corresponds to the location `HarborDrone.TransitToNextSection`. The completion of 'uploads footage' is represented by the boolean variable `HarborDrone.footage_uploaded` being set to true. Therefore, the query `A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)` asserts that it is always the case that if the drone is in the `TransitToNextSection` state, the `footage_uploaded` flag must be true.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
+              "explanation": "The constraint 'HarborDrone uploads footage before moving to next section' is a safety precedence property. According to the 'safety_immediate_response' pattern for precedence ('A before B'), the state of performing B must imply that A is complete. In the model, 'moving to next section' corresponds to the location `HarborDrone.TransitToNextSection`. The completion of 'uploads footage' is represented by the boolean variable `HarborDrone.footage_uploaded` being set to true. Therefore, the query `A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)` asserts that it is always the case that if the drone is in the `TransitToNextSection` state, the `footage_uploaded` flag must be true.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)"
+          },
+          "total_time": 24.258924961090088,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always returns to base at end of patrol",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 13.009507656097412,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\n    \"returns to\",\n    \"at end of\",\n    \"after\"\n  ],\n  \"cues\": [\n    \"after\"\n  ],\n  \"trigger_text\": \"at end of patrol\",\n  \"response_text\": \"returns to base\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 33.32770276069641,
+            "tokens": 0,
+            "prompt_chars": 10995,
+            "raw_text": "```json\n{\n  \"query\": \"(HarborDrone.Uploading and HarborDrone.section == NUM_SECTIONS - 1) --> HarborDrone.AtBase\",\n  \"explanation\": \"The constraint specifies a sequential workflow where one event must be followed by another. The pattern for this is `A --> B`, meaning 'A leads to B'.\\n- The trigger event 'A' is \\\"at end of patrol\\\". In the model, the patrol ends when the drone is in the `Uploading` state after having patrolled the final section. This state is captured by the condition `HarborDrone.Uploading and HarborDrone.section == NUM_SECTIONS - 1`.\\n- The required response 'B' is that the drone \\\"returns to base\\\". This is fulfilled when the drone eventually reaches the `HarborDrone.AtBase` location.\\nTherefore, the query checks that whenever the system is in the state signifying the end of the patrol, it must eventually reach the base.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\n    \"-->\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "(HarborDrone.Uploading and HarborDrone.section == NUM_SECTIONS - 1) --> HarborDrone.AtBase",
+              "explanation": "The constraint specifies a sequential workflow where one event must be followed by another. The pattern for this is `A --> B`, meaning 'A leads to B'.\n- The trigger event 'A' is \"at end of patrol\". In the model, the patrol ends when the drone is in the `Uploading` state after having patrolled the final section. This state is captured by the condition `HarborDrone.Uploading and HarborDrone.section == NUM_SECTIONS - 1`.\n- The required response 'B' is that the drone \"returns to base\". This is fulfilled when the drone eventually reaches the `HarborDrone.AtBase` location.\nTherefore, the query checks that whenever the system is in the state signifying the end of the patrol, it must eventually reach the base.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(HarborDrone.Uploading and HarborDrone.section == NUM_SECTIONS - 1) --> HarborDrone.AtBase"
+          },
+          "total_time": 46.37853646278381,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "HarborDrone altitude between 8\u201320 m",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 13.048778533935547,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintains\", \"keeps\", \"altitude\"],\n  \"cues\": [\"between\", \">=\", \"<=\"],\n  \"trigger_text\": \"altitude between 8-20 m\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 40.974098682403564,
+            "tokens": 0,
+            "prompt_chars": 13035,
+            "raw_text": "{\n  \"query\": \"A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)\",\n  \"explanation\": \"The NL constraint requires the HarborDrone to keep its altitude between 8-20m. Per the safety_immediate_response pattern and decision rules for a maintains/keeps condition that holds at all times, this translates to the invariant A[] condition using the model's global constants and template-local variable (referenced as HarborDrone.altitude). No extra conjuncts, locations, or operators were added beyond what the constraint specifies.\",\n  \"confidence\": 0.65,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
+              "explanation": "The NL constraint requires the HarborDrone to keep its altitude between 8-20m. Per the safety_immediate_response pattern and decision rules for a maintains/keeps condition that holds at all times, this translates to the invariant A[] condition using the model's global constants and template-local variable (referenced as HarborDrone.altitude). No extra conjuncts, locations, or operators were added beyond what the constraint specifies.",
+              "confidence": 0.65,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)"
+          },
+          "total_time": 54.06391263008118,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone avoids restricted corridors",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.804780006408691,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"avoids\"],\n  \"cues\": [\"avoids\"]\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 19.472124099731445,
+            "tokens": 0,
+            "prompt_chars": 10525,
+            "raw_text": "{\n  \"query\": \"A[] not (corridor_restricted && HarborDrone.via_corridor)\",\n  \"explanation\": \"The forbidden_state pattern directly encodes 'avoids' as a safety property that must never occur. The query uses A[] not (C && X.A) for 'must not do A while C' where C=corridor_restricted and X.A=HarborDrone.via_corridor (the model variable representing transit via the air corridor), without adding any extra conjuncts or states.\",\n  \"confidence\": 0.7,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\", \"not\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (corridor_restricted && HarborDrone.via_corridor)",
+              "explanation": "The forbidden_state pattern directly encodes 'avoids' as a safety property that must never occur. The query uses A[] not (C && X.A) for 'must not do A while C' where C=corridor_restricted and X.A=HarborDrone.via_corridor (the model variable representing transit via the air corridor), without adding any extra conjuncts or states.",
+              "confidence": 0.7,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (corridor_restricted && HarborDrone.via_corridor)"
+          },
+          "total_time": 27.31660223007202,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone ascends above 25 m when magnetic interference detected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.908047437667847,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"ascends\", \"when\", \"climbs\"],\n  \"cues\": [\"ascends\", \"above\", \"when\", \">\"],\n  \"trigger_text\": \"magnetic interference detected\",\n  \"response_text\": \"ascends above 25 m\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.402989625930786,
+            "tokens": 0,
+            "prompt_chars": 11311,
+            "raw_text": "{\n  \"query\": \"magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE\",\n  \"explanation\": \"The conditional_response pattern matches 'when magnetic interference detected' (modeled by the global magnetic_interference flag) then the time-taking response 'ascends above 25 m' (modeled by HarborDrone.altitude > INTERFERENCE_ALTITUDE using the model's constant). This directly follows the template condition --> response and the provided example of storm_detected --> Balloon.altitude > STORM_ALTITUDE.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE",
+              "explanation": "The conditional_response pattern matches 'when magnetic interference detected' (modeled by the global magnetic_interference flag) then the time-taking response 'ascends above 25 m' (modeled by HarborDrone.altitude > INTERFERENCE_ALTITUDE using the model's constant). This directly follows the template condition --> response and the provided example of storm_detected --> Balloon.altitude > STORM_ALTITUDE.",
+              "confidence": 0.8,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE"
+          },
+          "total_time": 22.351748943328857,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone uploads footage before moving to next section",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.21818208694458,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"before\"],\n  \"cues\": [\"before\"],\n  \"trigger_text\": \"moving to next section\",\n  \"response_text\": \"uploads footage\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 18.426669120788574,
+            "tokens": 0,
+            "prompt_chars": 13039,
+            "raw_text": "{\n  \"query\": \"A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded\",\n  \"explanation\": \"The constraint expresses a precedence (uploads before moving to next section), a same-state safety requirement. Per the pattern, this is encoded as A[] (B.DoingX imply A.Done) with B's performing location (TransitToNextSection) on the left and the completion flag (footage_uploaded) on the right.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded",
+              "explanation": "The constraint expresses a precedence (uploads before moving to next section), a same-state safety requirement. Per the pattern, this is encoded as A[] (B.DoingX imply A.Done) with B's performing location (TransitToNextSection) on the left and the completion flag (footage_uploaded) on the right.",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded"
+          },
+          "total_time": 26.683008670806885,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always returns to base at end of patrol",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.73563814163208,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"returns to\", \"end of\", \"always\"],\n  \"cues\": [\"always\", \"returns to\", \"at end of\", \"end of\"],\n  \"trigger_text\": \"at end of patrol\",\n  \"response_text\": \"returns to base\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 30.3057222366333,
+            "tokens": 0,
+            "prompt_chars": 11290,
+            "raw_text": "{\n  \"query\": \"(HarborDrone.Uploading && HarborDrone.section == NUM_SECTIONS - 1) --> HarborDrone.ReturningToBase\",\n  \"explanation\": \"The conditional_response pattern maps 'at end of patrol' (represented by HarborDrone.Uploading with the final section) to the time-taking response 'returns to base' (HarborDrone.ReturningToBase location) using the top-level --> operator, ensuring the response eventually follows per the model's end-of-patrol transition.\",\n  \"confidence\": 0.65,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "(HarborDrone.Uploading && HarborDrone.section == NUM_SECTIONS - 1) --> HarborDrone.ReturningToBase",
+              "explanation": "The conditional_response pattern maps 'at end of patrol' (represented by HarborDrone.Uploading with the final section) to the time-taking response 'returns to base' (HarborDrone.ReturningToBase location) using the top-level --> operator, ensuring the response eventually follows per the model's end-of-patrol transition.",
+              "confidence": 0.65,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(HarborDrone.Uploading && HarborDrone.section == NUM_SECTIONS - 1) --> HarborDrone.ReturningToBase"
+          },
+          "total_time": 42.084739446640015,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "HarborDrone altitude between 8\u201320 m",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 70.4875955581665,
+            "tokens": 3754,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"HarborDrone\",\n    \"altitude\",\n    \"between\",\n    \"8\",\n    \"20\",\n    \"m\"\n  ],\n  \"cues\": [\n    \"between\",\n    \"<\",\n    \">\"\n  ],\n  \"trigger_text\": \"HarborDrone altitude between 8\u201320 m\",\n  \"response_text\": \"HarborDrone.altitude >= 8 && HarborDrone.altitude <= 20\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 139.67974185943604,
+            "tokens": 7558,
+            "prompt_chars": 13116,
+            "raw_text": "{\n  \"query\": \"A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)\",\n  \"explanation\": \"The constraint requires the drone's altitude to be within the inclusive range 8 to 20 m. The model declares MIN_ALTITUDE and MAX_ALTITUDE for these bounds, and altitude is a local variable of HarborDrone, so the safety invariant is expressed as an A[] property over HarborDrone.altitude.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
+              "explanation": "The constraint requires the drone's altitude to be within the inclusive range 8 to 20 m. The model declares MIN_ALTITUDE and MAX_ALTITUDE for these bounds, and altitude is a local variable of HarborDrone, so the safety invariant is expressed as an A[] property over HarborDrone.altitude.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)"
+          },
+          "total_time": 210.21605849266052,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone avoids restricted corridors",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 16.996694087982178,
+            "tokens": 2344,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"avoids\", \"restricted corridors\"],\n  \"cues\": [\"avoids\"],\n  \"trigger_text\": \"restricted corridors\",\n  \"response_text\": \"avoids\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 97.69776701927185,
+            "tokens": 5835,
+            "prompt_chars": 10567,
+            "raw_text": "{\n  \"query\": \"A[] not (HarborDrone.via_corridor && corridor_restricted)\",\n  \"explanation\": \"The forbidden state is HarborDrone using a corridor while that corridor is restricted. HarborDrone.via_corridor indicates the drone is in/via the corridor, and corridor_restricted indicates the corridor is restricted; A[] not ensures this state never occurs.\",\n  \"confidence\": 0.88,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\n    \"A[]\",\n    \"not\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] not (HarborDrone.via_corridor && corridor_restricted)",
+              "explanation": "The forbidden state is HarborDrone using a corridor while that corridor is restricted. HarborDrone.via_corridor indicates the drone is in/via the corridor, and corridor_restricted indicates the corridor is restricted; A[] not ensures this state never occurs.",
+              "confidence": 0.88,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (HarborDrone.via_corridor && corridor_restricted)"
+          },
+          "total_time": 114.73929238319397,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone ascends above 25 m when magnetic interference detected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 23.41946053504944,
+            "tokens": 2521,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\n    \"ascends\",\n    \"above\",\n    \"25 m\",\n    \"magnetic interference detected\",\n    \"when\"\n  ],\n  \"cues\": [\n    \"when\",\n    \"ascends\",\n    \"above\",\n    \"25\",\n    \"m\",\n    \"detected\"\n  ],\n  \"trigger_text\": \"magnetic interference detected\",\n  \"response_text\": \"HarborDrone ascends above 25 m\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 97.21410632133484,
+            "tokens": 6035,
+            "prompt_chars": 11382,
+            "raw_text": "{\n  \"query\": \"magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE\",\n  \"explanation\": \"The constraint says that when magnetic interference is detected, the HarborDrone must eventually ascend above 25 m. The model uses the global boolean magnetic_interference to represent detection, the local variable HarborDrone.altitude to represent altitude, and the named constant INTERFERENCE_ALTITUDE for 25 m. The conditional_response pattern uses a top-level implication from the trigger condition to the timed response condition.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE",
+              "explanation": "The constraint says that when magnetic interference is detected, the HarborDrone must eventually ascend above 25 m. The model uses the global boolean magnetic_interference to represent detection, the local variable HarborDrone.altitude to represent altitude, and the named constant INTERFERENCE_ALTITUDE for 25 m. The conditional_response pattern uses a top-level implication from the trigger condition to the timed response condition.",
+              "confidence": 0.92,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE"
+          },
+          "total_time": 120.67396950721741,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "HarborDrone uploads footage before moving to next section",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 23.298319339752197,
+            "tokens": 2514,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"before\", \"uploads\", \"moving to next section\"],\n  \"cues\": [\"before\", \"uploads\", \"moving\"],\n  \"trigger_text\": \"moving to next section\",\n  \"response_text\": \"uploads footage\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 50.647018909454346,
+            "tokens": 5187,
+            "prompt_chars": 13097,
+            "raw_text": "{\n  \"query\": \"A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded\",\n  \"explanation\": \"The constraint is a precedence requirement: moving to the next section may only occur after footage has been uploaded. In the model, 'moving to next section' is the location TransitToNextSection, and completed upload is represented by the local flag footage_uploaded. Therefore, whenever HarborDrone is in TransitToNextSection, footage_uploaded must already be true.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded",
+              "explanation": "The constraint is a precedence requirement: moving to the next section may only occur after footage has been uploaded. In the model, 'moving to next section' is the location TransitToNextSection, and completed upload is represented by the local flag footage_uploaded. Therefore, whenever HarborDrone is in TransitToNextSection, footage_uploaded must already be true.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded"
+          },
+          "total_time": 73.98814249038696,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always returns to base at end of patrol",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 27.237749576568604,
+            "tokens": 2615,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"returns to\", \"end of patrol\", \"always\"],\n  \"cues\": [\"always\", \"returns to\", \"end of patrol\"],\n  \"trigger_text\": \"end of patrol\",\n  \"response_text\": \"returns to base\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 219.4392831325531,
+            "tokens": 9080,
+            "prompt_chars": 11288,
+            "raw_text": "{\n  \"query\": \"(HarborDrone.Uploading && HarborDrone.section == NUM_SECTIONS - 1) --> HarborDrone.ReturningToBase\",\n  \"explanation\": \"The condition identifies the end of patrol: the drone is uploading in the final section. The top-level --> requires that, whenever this condition holds, the drone eventually enters ReturningToBase, matching 'always returns to base at end of patrol'.\",\n  \"confidence\": 0.86,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "(HarborDrone.Uploading && HarborDrone.section == NUM_SECTIONS - 1) --> HarborDrone.ReturningToBase",
+              "explanation": "The condition identifies the end of patrol: the drone is uploading in the final section. The top-level --> requires that, whenever this condition holds, the drone eventually enters ReturningToBase, matching 'always returns to base at end of patrol'.",
+              "confidence": 0.86,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(HarborDrone.Uploading && HarborDrone.section == NUM_SECTIONS - 1) --> HarborDrone.ReturningToBase"
+          },
+          "total_time": 246.7196352481842,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "id": "scenario_038",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A[] (MediRover.InElevator imply MediRover.elevator_checked)",
+        "A[] (MediRover.tray_timer <= DISINFECT_PERIOD)",
+        "A[] (emergency_alarm imply MediRover.Stopped or MediRover.MovingToSafeCorridor or MediRover.InSafeCorridor)",
+        "MediRover.Stopped and emergency_alarm --> MediRover.InSafeCorridor",
+        "A[] (comm_lost imply MediRover.pending_stored)",
+        "A<> deliveries_complete"
+      ],
+      "timing": 3.846482992172241,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "A[] (MediRover.CheckingElevator imply MediRover.elevator_checked)",
+        "A[] (MediRover.tray_timer >= DISINFECT_PERIOD imply MediRover.Disinfecting)",
+        "A[] (emergency_alarm imply MediRover.Stopped)",
+        "(MediRover.Stopped && emergency_alarm) --> MediRover.InSafeCorridor",
+        "A[] (comm_lost imply MediRover.pending_stored)",
+        "A<> deliveries_complete"
+      ],
+      "timing": 1.9256486892700195,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A[] (MediRover.InElevator imply MediRover.elevator_checked)",
+        "A[] (MediRover.tray_timer < DISINFECT_PERIOD)",
+        "A[] (emergency_alarm imply MediRover.Stopped)",
+        "(MediRover.Stopped && emergency_alarm) --> MediRover.InSafeCorridor",
+        "A[] (comm_lost imply MediRover.pending_stored)",
+        "A<> deliveries_complete"
+      ],
+      "timing": 2.2750167846679688,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "A[] (MediRover.InElevator imply MediRover.elevator_checked)",
+        "MediRover.tray_timer >= DISINFECT_PERIOD --> MediRover.Disinfecting",
+        "emergency_alarm --> MediRover.Stopped",
+        "(MediRover.Stopped && emergency_alarm) --> MediRover.MovingToSafeCorridor",
+        "comm_lost --> MediRover.pending_stored",
+        "A<> deliveries_complete"
+      ],
+      "timing": 18.730506896972656,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "A[] (MediRover.robot_in_elevator imply MediRover.elevator_checked)",
+        "MediRover.tray_timer >= DISINFECT_PERIOD --> <> MediRover.Disinfecting",
+        "A[] (MediRover.Stopped imply emergency_alarm)",
+        "(MediRover.Stopped && emergency_alarm) --> MediRover.MovingToSafeCorridor",
+        "A[] (comm_lost imply MediRover.pending_stored)",
+        "A<> deliveries_complete"
+      ],
+      "timing": 68.50727009773254,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "A[] (MediRover.robot_in_elevator imply MediRover.elevator_checked)",
+        "A[] (MediRover.tray_timer >= DISINFECT_PERIOD imply MediRover.Disinfecting)",
+        "A[] (emergency_alarm imply MediRover.Stopped)",
+        "MediRover.Stopped && emergency_alarm --> MediRover.MovingToSafeCorridor",
+        "A[] (comm_lost imply MediRover.pending_stored)",
+        "A<> MediRover.AllDeliveriesDone"
+      ],
+      "timing": 3.4395265579223633,
+      "tokens": 7471
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "A[] (MediRover.InElevator imply MediRover.elevator_checked)",
+        "(MediRover.tray_timer >= DISINFECT_PERIOD) --> MediRover.Disinfecting",
+        "emergency_alarm --> MediRover.Stopped",
+        "(MediRover.Stopped && emergency_alarm) --> MediRover.InSafeCorridor",
+        "A[] (comm_lost imply MediRover.pending_stored)",
+        "A<> deliveries_complete"
+      ],
+      "timing": 88.09825611114502,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "A[] (MediRover.InElevator imply MediRover.elevator_checked)",
+        "MediRover.tray_timer >= DISINFECT_PERIOD --> MediRover.Disinfecting",
+        "emergency_alarm --> MediRover.Stopped",
+        "(MediRover.Stopped && emergency_alarm) --> MediRover.InSafeCorridor",
+        "A[] (comm_lost imply MediRover.pending_stored)",
+        "A<> deliveries_complete"
+      ],
+      "timing": 63.51388692855835,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (MediRover.InElevator imply MediRover.elevator_checked)",
+        "A[] (MediRover.tray_timer <= DISINFECT_PERIOD)",
+        "A[] (emergency_alarm imply MediRover.Stopped)",
+        "MediRover.Stopped && emergency_alarm --> MediRover.MovingToSafeCorridor",
+        "A[] (comm_lost imply MediRover.pending_stored)",
+        "A<> MediRover.AllDeliveriesDone"
+      ],
+      "timing": 9.69993543624878,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "A[] (MediRover.InElevator imply MediRover.elevator_checked)",
+        "A[] (MediRover.tray_timer <= DISINFECT_PERIOD)",
+        "A[] (emergency_alarm imply MediRover.Stopped)",
+        "MediRover.Stopped --> MediRover.InSafeCorridor",
+        "A[] (comm_lost imply MediRover.pending_stored)",
+        "A<> deliveries_complete"
+      ],
+      "timing": 5.2509849071502686,
+      "tokens": 8637
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (MediRover.InElevator imply MediRover.elevator_checked)",
+        "(MediRover.tray_timer >= DISINFECT_PERIOD) --> MediRover.Disinfecting",
+        "emergency_alarm --> MediRover.Stopped",
+        "(MediRover.Stopped and emergency_alarm) --> MediRover.MovingToSafeCorridor",
+        "A[] (comm_lost imply MediRover.pending_stored)",
+        "A<> deliveries_complete"
+      ],
+      "timing": 21.57097363471985,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (MediRover.InElevator imply MediRover.elevator_checked)",
+        "A[] (MediRover.tray_timer <= DISINFECT_PERIOD)",
+        "A[] (emergency_alarm imply (MediRover.Stopped or MediRover.MovingToSafeCorridor or MediRover.InSafeCorridor))",
+        "(MediRover.Stopped and emergency_alarm) --> MediRover.MovingToSafeCorridor",
+        "A[] (comm_lost imply MediRover.pending_stored)",
+        "A<> deliveries_complete"
+      ],
+      "timing": 45.22455048561096,
+      "tokens": 0
+    }
+  ]
+}

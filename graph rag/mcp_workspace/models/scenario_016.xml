@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: seconds
+const int MAX_STOP_TIME = 10;
+const int REPOSITION_TIME = 8;
+
+bool package_misaligned = false;
+
+broadcast chan stop_belt, corrected;</declaration>
+	<template>
+		<name>SorterA</name>
+		<declaration>clock x;</declaration>
+		<location id="id0" x="0" y="-120">
+			<name x="-10" y="-154">Sorting</name>
+		</location>
+		<location id="id1" x="0" y="120">
+			<name x="-10" y="86">MisalignmentDetected</name>
+		</location>
+		<init ref="id0" />
+		<transition id="id2">
+			<source ref="id0" />
+			<target ref="id1" />
+			<label kind="guard" x="6" y="0">x &gt;= 2</label>
+			<label kind="synchronisation" x="6" y="17">stop_belt!</label>
+			<label kind="assignment" x="6" y="34">package_misaligned = true</label>
+		</transition>
+		<transition id="id3">
+			<source ref="id1" />
+			<target ref="id0" />
+			<label kind="synchronisation" x="6" y="0">corrected?</label>
+			<label kind="assignment" x="6" y="17">x = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>SorterB</name>
+		<declaration>clock y;</declaration>
+		<location id="id4" x="0" y="-120">
+			<name x="-10" y="-154">Sorting</name>
+		</location>
+		<location id="id5" x="0" y="120">
+			<name x="-10" y="86">Repositioning</name>
+			<label kind="invariant" x="-10" y="137">y &lt;= REPOSITION_TIME</label>
+		</location>
+		<init ref="id4" />
+		<transition id="id6">
+			<source ref="id4" />
+			<target ref="id5" />
+			<label kind="synchronisation" x="6" y="0">stop_belt?</label>
+			<label kind="assignment" x="6" y="17">y = 0</label>
+		</transition>
+		<transition id="id7">
+			<source ref="id5" />
+			<target ref="id4" />
+			<label kind="guard" x="6" y="0">y &gt;= 2</label>
+			<label kind="synchronisation" x="6" y="17">corrected!</label>
+			<label kind="assignment" x="6" y="34">package_misaligned = false</label>
+		</transition>
+	</template>
+	<template>
+		<name>Conveyor</name>
+		<declaration>clock stop_time;</declaration>
+		<location id="id8" x="0" y="-120">
+			<name x="-10" y="-154">Running</name>
+		</location>
+		<location id="id9" x="0" y="120">
+			<name x="-10" y="86">Stopped</name>
+		</location>
+		<init ref="id8" />
+		<transition id="id10">
+			<source ref="id8" />
+			<target ref="id9" />
+			<label kind="synchronisation" x="6" y="0">stop_belt?</label>
+			<label kind="assignment" x="6" y="17">stop_time = 0</label>
+		</transition>
+		<transition id="id11">
+			<source ref="id9" />
+			<target ref="id8" />
+			<label kind="synchronisation" x="6" y="0">corrected?</label>
+		</transition>
+	</template>
+	<system>system SorterA, SorterB, Conveyor;</system>
+	</nta>

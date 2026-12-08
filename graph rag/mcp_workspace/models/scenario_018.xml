@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: battery in %, time in seconds
+const int LOW_BATTERY = 15;
+const int FLIGHT_STEPS = 10;
+const int STEP_COST = 5;
+const int STEP_TIME = 2;
+const int CHARGE_TIME = 10;
+const int LAND_TIME = 3;
+const int STACK_TIME = 10;
+
+chan bricks_delivered;</declaration>
+	<template>
+		<name>DeliveryDrone</name>
+		<declaration>clock x;
+int battery = 100;
+int distance_flown = 0;</declaration>
+		<location id="id0" x="0" y="-120">
+			<name x="-10" y="-154">Ready</name>
+		</location>
+		<location id="id1" x="114" y="-37">
+			<name x="104" y="-71">Flying</name>
+			<label kind="invariant" x="104" y="-20">x &lt;= STEP_TIME</label>
+		</location>
+		<location id="id2" x="71" y="97">
+			<name x="61" y="63">Landing</name>
+			<label kind="invariant" x="61" y="114">x &lt;= LAND_TIME</label>
+		</location>
+		<location id="id3" x="-71" y="97">
+			<name x="-81" y="63">Charging</name>
+			<label kind="invariant" x="-81" y="114">x &lt;= CHARGE_TIME</label>
+		</location>
+		<location id="id4" x="-114" y="-37">
+			<name x="-124" y="-71">Delivered</name>
+		</location>
+		<init ref="id0" />
+		<transition id="id5">
+			<source ref="id0" />
+			<target ref="id1" />
+			<label kind="select" x="63" y="-79">b : int[3, 10]</label>
+			<label kind="assignment" x="63" y="-62">battery = b * 10, x = 0</label>
+		</transition>
+		<transition id="id6">
+			<source ref="id1" />
+			<target ref="id1" />
+			<label kind="guard" x="172" y="-53">x &gt;= STEP_TIME &amp;&amp; distance_flown &lt; FLIGHT_STEPS &amp;&amp; battery - STEP_COST &gt;= LOW_BATTERY</label>
+			<label kind="assignment" x="172" y="-36">battery = battery - STEP_COST, distance_flown++, x = 0</label>
+			<nail x="148" y="-86" />
+			<nail x="172" y="-53" />
+		</transition>
+		<transition id="id7">
+			<source ref="id1" />
+			<target ref="id2" />
+			<label kind="guard" x="98" y="30">x &gt;= STEP_TIME &amp;&amp; distance_flown &lt; FLIGHT_STEPS &amp;&amp; battery - STEP_COST &lt; LOW_BATTERY</label>
+			<label kind="assignment" x="98" y="47">battery = battery - STEP_COST, distance_flown++, x = 0</label>
+		</transition>
+		<transition id="id8">
+			<source ref="id1" />
+			<target ref="id4" />
+			<label kind="guard" x="6" y="-37">distance_flown == FLIGHT_STEPS</label>
+			<label kind="synchronisation" x="6" y="-20">bricks_delivered!</label>
+		</transition>
+		<transition id="id9">
+			<source ref="id2" />
+			<target ref="id3" />
+			<label kind="guard" x="6" y="97">x &gt;= 1</label>
+			<label kind="assignment" x="6" y="114">x = 0</label>
+		</transition>
+		<transition id="id10">
+			<source ref="id3" />
+			<target ref="id1" />
+			<label kind="guard" x="27" y="30">x &gt;= CHARGE_TIME</label>
+			<label kind="assignment" x="27" y="47">battery = 100, x = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>LiftBot</name>
+		<declaration>clock y;</declaration>
+		<location id="id11" x="0" y="-120">
+			<name x="-10" y="-154">WaitingForBricks</name>
+		</location>
+		<location id="id12" x="104" y="60">
+			<name x="94" y="26">Stacking</name>
+			<label kind="invariant" x="94" y="77">y &lt;= STACK_TIME</label>
+		</location>
+		<location id="id13" x="-104" y="60">
+			<name x="-114" y="26">Done</name>
+		</location>
+		<init ref="id11" />
+		<transition id="id14">
+			<source ref="id11" />
+			<target ref="id12" />
+			<label kind="synchronisation" x="58" y="-30">bricks_delivered?</label>
+			<label kind="assignment" x="58" y="-13">y = 0</label>
+		</transition>
+		<transition id="id15">
+			<source ref="id12" />
+			<target ref="id13" />
+			<label kind="guard" x="6" y="60">y &gt;= 5</label>
+		</transition>
+	</template>
+	<system>system DeliveryDrone, LiftBot;</system>
+	</nta>

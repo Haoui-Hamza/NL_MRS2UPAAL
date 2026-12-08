@@ -1,0 +1,2205 @@
+{
+  "id": "scenario_028",
+  "domain": "agriculture",
+  "prompt": "A drone surveys fields, a sprayer drone follows to apply fertilizer, two ground rovers collect samples, and a transport AMR carries full sample boxes to base. SprayerDrone acts only after SurveyDrone marks zones as safe. SampleRover1 and SampleRover2 cannot operate in the same zone simultaneously. The TransportAMR moves only when both rovers finish their collection. It must always be possible to reach a state where all zones are fertilized and samples collected.",
+  "robots": [
+    "SurveyDrone",
+    "SprayerDrone",
+    "SampleRover1",
+    "SampleRover2",
+    "TransportAMR"
+  ],
+  "constraints": [
+    "SprayerDrone starts only after SurveyDrone marks zone safe",
+    "SampleRover1 and SampleRover2 never collect in same zone simultaneously",
+    "TransportAMR starts only after both SampleRovers finish collecting",
+    "Always possible to reach a state where all zones are fertilized and samples collected"
+  ],
+  "reference_properties": [
+    "A[] SprayerDrone.Spraying imply SprayerDrone.zone < zones_marked_safe",
+    "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)",
+    "A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)",
+    "A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)"
+  ],
+  "uppaal_model": "scenario_028.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "SprayerDrone starts only after SurveyDrone marks zone safe",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.8936264514923096,
+            "tokens": 1904,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts after\"],\n  \"cues\": [\"only after\", \"starts\"],\n  \"trigger_text\": \"SurveyDrone marks zone safe\",\n  \"response_text\": \"SprayerDrone starts\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.6420493125915527,
+            "tokens": 3442,
+            "prompt_chars": 11989,
+            "raw_text": "{\n  \"query\": \"A[] SprayerDrone.Spraying imply SurveyDrone.Done\",\n  \"explanation\": \"The constraint 'SprayerDrone starts only after SurveyDrone marks zone safe' is a precedence requirement. According to the pattern, we use 'A[] B_doing_state imply A_done_state' for such constraints. In the UPPAAL model, 'SprayerDrone.Spraying' represents the state where the SprayerDrone is actively performing its task, and 'SurveyDrone.Done' represents the state where the SurveyDrone has completed marking the zones as safe. Therefore, the query ensures that the SprayerDrone can only be in the 'Spraying' state if the SurveyDrone is in the 'Done' state, satisfying the constraint.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] SprayerDrone.Spraying imply SurveyDrone.Done",
+              "explanation": "The constraint 'SprayerDrone starts only after SurveyDrone marks zone safe' is a precedence requirement. According to the pattern, we use 'A[] B_doing_state imply A_done_state' for such constraints. In the UPPAAL model, 'SprayerDrone.Spraying' represents the state where the SprayerDrone is actively performing its task, and 'SurveyDrone.Done' represents the state where the SurveyDrone has completed marking the zones as safe. Therefore, the query ensures that the SprayerDrone can only be in the 'Spraying' state if the SurveyDrone is in the 'Done' state, satisfying the constraint.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SprayerDrone.Spraying imply SurveyDrone.Done"
+          },
+          "total_time": 2.5673038959503174,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SampleRover1 and SampleRover2 never collect in same zone simultaneously",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.8403449058532715,
+            "tokens": 1915,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\", \"cannot\", \"must not\", \"prohibited\"],\n  \"cues\": [\"never\", \"simultaneously\"],\n  \"trigger_text/response_text\": \"SampleRover1 and SampleRover2 never collect in same zone simultaneously\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.658125638961792,
+            "tokens": 2815,
+            "prompt_chars": 9524,
+            "raw_text": "{\n  \"query\": \"A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)\",\n  \"explanation\": \"This query ensures that SampleRover1 and SampleRover2 are never in the Sampling state simultaneously while collecting samples from the same zone. The condition SampleRover1.zone == SampleRover2.zone checks if both rovers are in the same zone, and the forbidden state is when both are sampling in the same zone at the same time.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[] not(...)\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)",
+              "explanation": "This query ensures that SampleRover1 and SampleRover2 are never in the Sampling state simultaneously while collecting samples from the same zone. The condition SampleRover1.zone == SampleRover2.zone checks if both rovers are in the same zone, and the forbidden state is when both are sampling in the same zone at the same time.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[] not(...)"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)"
+          },
+          "total_time": 2.5255727767944336,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "TransportAMR starts only after both SampleRovers finish collecting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3879096508026123,
+            "tokens": 1916,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts after\", \"finishes\"],\n  \"cues\": [\"only after\", \"starts\", \"after\", \"finishes\"],\n  \"trigger_text\": \"SampleRovers finish collecting\",\n  \"response_text\": \"TransportAMR starts\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.5538530349731445,
+            "tokens": 3385,
+            "prompt_chars": 12046,
+            "raw_text": "{\n  \"query\": \"A[] TransportAMR.Transporting imply rovers_done == 2\",\n  \"explanation\": \"The query ensures that the TransportAMR can only start transporting (Transporting location) if both SampleRovers have finished collecting samples, which is indicated by the variable rovers_done being equal to 2. This matches the constraint 'TransportAMR starts only after both SampleRovers finish collecting'.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] TransportAMR.Transporting imply rovers_done == 2",
+              "explanation": "The query ensures that the TransportAMR can only start transporting (Transporting location) if both SampleRovers have finished collecting samples, which is indicated by the variable rovers_done being equal to 2. This matches the constraint 'TransportAMR starts only after both SampleRovers finish collecting'.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TransportAMR.Transporting imply rovers_done == 2"
+          },
+          "total_time": 2.980923652648926,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always possible to reach a state where all zones are fertilized and samples collected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.9723875522613525,
+            "tokens": 1924,
+            "raw_text": "{\n  \"pattern\": \"universal_reachability\",\n  \"keywords\": [\"always possible\", \"eventually\", \"must eventually\", \"all paths\", \"guaranteed reachable\"],\n  \"cues\": [\"always possible\", \"eventually\", \"must\", \"reach\"],\n  \"trigger_text/response_text\": \"all zones are fertilized and samples collected\"\n}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.4792001247406006,
+            "tokens": 2806,
+            "prompt_chars": 9545,
+            "raw_text": "{\n  \"query\": \"A<> (SprayerDrone.AllZonesFertilized && samples_collected == NUM_ZONES)\",\n  \"explanation\": \"The query checks if it is always possible to eventually reach a state where all zones are fertilized and samples are collected. The location 'AllZonesFertilized' in the SprayerDrone template indicates that all zones have been fertilized, and the condition 'samples_collected == NUM_ZONES' ensures that samples have been collected from all zones. This matches the constraint's requirement for eventual reachability of this state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"universal_reachability\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> (SprayerDrone.AllZonesFertilized && samples_collected == NUM_ZONES)",
+              "explanation": "The query checks if it is always possible to eventually reach a state where all zones are fertilized and samples are collected. The location 'AllZonesFertilized' in the SprayerDrone template indicates that all zones have been fertilized, and the condition 'samples_collected == NUM_ZONES' ensures that samples have been collected from all zones. This matches the constraint's requirement for eventual reachability of this state.",
+              "confidence": 0.85,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (SprayerDrone.AllZonesFertilized && samples_collected == NUM_ZONES)"
+          },
+          "total_time": 2.4872865676879883,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "SprayerDrone starts only after SurveyDrone marks zone safe",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.596219778060913,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"starts only after\",\"only after\",\"starts\",\"safe\"],\"cues\":[\"only after\",\"after\"],\"trigger_text\":\"SprayerDrone starts\",\"response_text\":\"SurveyDrone marks zone safe\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.5682849884033203,
+            "tokens": 0,
+            "prompt_chars": 12027,
+            "raw_text": "{\"query\":\"A[] SprayerDrone.Spraying imply SurveyDrone.Done\",\"explanation\":\"The constraint \\\"SprayerDrone starts only after SurveyDrone marks zone safe\\\" is a precedence-style safety condition. In the model, the SprayerDrone\u2019s actual spraying activity occurs in location `SprayerDrone.Spraying`, and the SurveyDrone has finished marking all zones safe when it reaches `SurveyDrone.Done`. Using the safety_immediate_response pattern, we express that whenever SprayerDrone is in its working state (Spraying), SurveyDrone must already be in its completed state (Done): `A[] SprayerDrone.Spraying imply SurveyDrone.Done`. This matches the intended \\\"B starts only after A\\\" semantics by forbidding any state where SprayerDrone is spraying before SurveyDrone has finished marking zones safe.\",\"confidence\":0.79,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] SprayerDrone.Spraying imply SurveyDrone.Done",
+              "explanation": "The constraint \"SprayerDrone starts only after SurveyDrone marks zone safe\" is a precedence-style safety condition. In the model, the SprayerDrone\u2019s actual spraying activity occurs in location `SprayerDrone.Spraying`, and the SurveyDrone has finished marking all zones safe when it reaches `SurveyDrone.Done`. Using the safety_immediate_response pattern, we express that whenever SprayerDrone is in its working state (Spraying), SurveyDrone must already be in its completed state (Done): `A[] SprayerDrone.Spraying imply SurveyDrone.Done`. This matches the intended \"B starts only after A\" semantics by forbidding any state where SprayerDrone is spraying before SurveyDrone has finished marking zones safe.",
+              "confidence": 0.79,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SprayerDrone.Spraying imply SurveyDrone.Done"
+          },
+          "total_time": 5.19838285446167,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SampleRover1 and SampleRover2 never collect in same zone simultaneously",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.9869606494903564,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"never\",\"simultaneously\"],\"cues\":[\"never\"],\"trigger_text\":null,\"response_text\":\"SampleRover1 and SampleRover2 both collecting in the same zone at the same time\"}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.200345516204834,
+            "tokens": 0,
+            "prompt_chars": 9585,
+            "raw_text": "{\"query\":\"A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)\",\"explanation\":\"The constraint forbids SampleRover1 and SampleRover2 from collecting in the same zone at the same time. In the model, being in the Sampling location corresponds to actively collecting, and each rover\u2019s current zone is stored in its local variable `zone`. The forbidden situation is thus both rovers in `Sampling` with equal `zone` values. Using the forbidden-state pattern, we state that in all reachable states (`A[]`) it is not the case that both are sampling the same zone simultaneously.\",\"confidence\":0.9,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\",\"&&\",\"==\"]}",
+            "uppaal_result": {
+              "query": "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)",
+              "explanation": "The constraint forbids SampleRover1 and SampleRover2 from collecting in the same zone at the same time. In the model, being in the Sampling location corresponds to actively collecting, and each rover\u2019s current zone is stored in its local variable `zone`. The forbidden situation is thus both rovers in `Sampling` with equal `zone` values. Using the forbidden-state pattern, we state that in all reachable states (`A[]`) it is not the case that both are sampling the same zone simultaneously.",
+              "confidence": 0.9,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "&&",
+                "=="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)"
+          },
+          "total_time": 5.2221221923828125,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "TransportAMR starts only after both SampleRovers finish collecting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.6223437786102295,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"starts only after\",\"only after\",\"starts\",\"finish\"],\"cues\":[\"only after\",\"after\"],\"trigger_text\":\"TransportAMR starts\",\"response_text\":\"both SampleRovers finish collecting\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.0617194175720215,
+            "tokens": 0,
+            "prompt_chars": 12045,
+            "raw_text": "{\"query\":\"A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)\",\"explanation\":\"The constraint says the TransportAMR may start transporting only after both SampleRovers have finished collecting. In the model, the activity \\\"starts\\\" when TransportAMR is in location Transporting, and each rover is finished when it is in its Done location. Using the safety_immediate_response pattern, we require that whenever TransportAMR is in Transporting, both SampleRover1 and SampleRover2 are in Done, expressed as A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done). This directly encodes the precedence: TransportAMR\u2019s transporting activity is allowed only after both rovers are done.\",\"confidence\":0.93,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)",
+              "explanation": "The constraint says the TransportAMR may start transporting only after both SampleRovers have finished collecting. In the model, the activity \"starts\" when TransportAMR is in location Transporting, and each rover is finished when it is in its Done location. Using the safety_immediate_response pattern, we require that whenever TransportAMR is in Transporting, both SampleRover1 and SampleRover2 are in Done, expressed as A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done). This directly encodes the precedence: TransportAMR\u2019s transporting activity is allowed only after both rovers are done.",
+              "confidence": 0.93,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)"
+          },
+          "total_time": 4.722346067428589,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always possible to reach a state where all zones are fertilized and samples collected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.589933156967163,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"universal_reachability\",\"keywords\":[\"always possible\",\"reachable\",\"state\",\"fertilized\",\"samples collected\"],\"cues\":[\"always possible\",\"reach\"],\"trigger_text\":null,\"response_text\":\"state where all zones are fertilized and samples collected\"}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.4612343311309814,
+            "tokens": 0,
+            "prompt_chars": 9564,
+            "raw_text": "{\"query\":\"A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)\",\"explanation\":\"The constraint asks that it is always possible to reach a state where all zones are fertilized and all samples are collected. In the model, fertilization progress is tracked by zones_fertilized and there are NUM_ZONES zones; similarly, sampling progress is tracked by samples_collected. The condition zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES therefore characterizes exactly the desired state. Using the universal reachability pattern A<> expresses that from any reachable state, it must always be possible to eventually reach such a state, matching the natural-language requirement of \\\"always possible to reach\\\" that state.\",\"confidence\":0.88,\"pattern_used\":\"universal_reachability\",\"operator_used\":[\"A<>\",\"==\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)",
+              "explanation": "The constraint asks that it is always possible to reach a state where all zones are fertilized and all samples are collected. In the model, fertilization progress is tracked by zones_fertilized and there are NUM_ZONES zones; similarly, sampling progress is tracked by samples_collected. The condition zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES therefore characterizes exactly the desired state. Using the universal reachability pattern A<> expresses that from any reachable state, it must always be possible to eventually reach such a state, matching the natural-language requirement of \"always possible to reach\" that state.",
+              "confidence": 0.88,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>",
+                "==",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)"
+          },
+          "total_time": 7.088956594467163,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "SprayerDrone starts only after SurveyDrone marks zone safe",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1364099979400635,
+            "tokens": 2145,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\", \"precedence\", \"precondition\"],\n  \"cues\": [\"only after\", \"starts\"],\n  \"trigger_text\": \"SurveyDrone marks zone safe\",\n  \"response_text\": \"SprayerDrone starts\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.6011130809783936,
+            "tokens": 3995,
+            "prompt_chars": 12010,
+            "raw_text": "```json\n{\n  \"query\": \"A[] SprayerDrone.Spraying imply zones_marked_safe > 0\",\n  \"explanation\": \"This is a precedence constraint: SprayerDrone starts (Spraying state) only after SurveyDrone marks zone safe (zones_marked_safe incremented). The constraint requires that whenever SprayerDrone is actively spraying, at least one zone must have been marked safe by SurveyDrone. The left side of the implication is SprayerDrone's working location (Spraying), and the right side is the completion condition from SurveyDrone (zones_marked_safe > 0, which is incremented when zones are marked safe). This ensures SprayerDrone cannot spray until SurveyDrone has marked at least one zone safe.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] SprayerDrone.Spraying imply zones_marked_safe > 0",
+              "explanation": "This is a precedence constraint: SprayerDrone starts (Spraying state) only after SurveyDrone marks zone safe (zones_marked_safe incremented). The constraint requires that whenever SprayerDrone is actively spraying, at least one zone must have been marked safe by SurveyDrone. The left side of the implication is SprayerDrone's working location (Spraying), and the right side is the completion condition from SurveyDrone (zones_marked_safe > 0, which is incremented when zones are marked safe). This ensures SprayerDrone cannot spray until SurveyDrone has marked at least one zone safe.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SprayerDrone.Spraying imply zones_marked_safe > 0"
+          },
+          "total_time": 3.7749226093292236,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SampleRover1 and SampleRover2 never collect in same zone simultaneously",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1719872951507568,
+            "tokens": 2142,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\", \"simultaneously\"],\n  \"cues\": [\"never\"],\n  \"trigger_text\": \"SampleRover1 and SampleRover2 collect in same zone\",\n  \"response_text\": \"must not occur at the same time\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.1587069034576416,
+            "tokens": 3261,
+            "prompt_chars": 9583,
+            "raw_text": "```json\n{\n  \"query\": \"A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)\",\n  \"explanation\": \"The constraint forbids SampleRover1 and SampleRover2 from collecting samples in the same zone at the same time. This is a forbidden state requiring A[] not(...). The condition captures: both rovers are in their Sampling locations AND they have claimed the same zone (zone variable equals). This ensures they never occupy the same zone simultaneously while sampling.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)",
+              "explanation": "The constraint forbids SampleRover1 and SampleRover2 from collecting samples in the same zone at the same time. This is a forbidden state requiring A[] not(...). The condition captures: both rovers are in their Sampling locations AND they have claimed the same zone (zone variable equals). This ensures they never occupy the same zone simultaneously while sampling.",
+              "confidence": 0.92,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)"
+          },
+          "total_time": 3.367149591445923,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "TransportAMR starts only after both SampleRovers finish collecting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1653740406036377,
+            "tokens": 2144,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\", \"finish\", \"precedence\"],\n  \"cues\": [\"only after\", \"starts\", \"finish\"],\n  \"trigger_text\": \"both SampleRovers finish collecting\",\n  \"response_text\": \"TransportAMR starts\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.8834214210510254,
+            "tokens": 4013,
+            "prompt_chars": 12049,
+            "raw_text": "```json\n{\n  \"query\": \"A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)\",\n  \"explanation\": \"The constraint 'TransportAMR starts only after both SampleRovers finish collecting' is a precedence requirement. It states that TransportAMR may only enter its Transporting state (when it actively starts transporting) after both SampleRover1 and SampleRover2 have reached their Done locations (indicating they have finished collecting samples). This is a same-state invariant: whenever TransportAMR is in Transporting, both rovers must simultaneously be in Done. The query uses A[] with imply to enforce this precedence: the left side is TransportAMR's working location (Transporting), and the right side is both rovers' completed states (Done).\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)",
+              "explanation": "The constraint 'TransportAMR starts only after both SampleRovers finish collecting' is a precedence requirement. It states that TransportAMR may only enter its Transporting state (when it actively starts transporting) after both SampleRover1 and SampleRover2 have reached their Done locations (indicating they have finished collecting samples). This is a same-state invariant: whenever TransportAMR is in Transporting, both rovers must simultaneously be in Done. The query uses A[] with imply to enforce this precedence: the left side is TransportAMR's working location (Transporting), and the right side is both rovers' completed states (Done).",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)"
+          },
+          "total_time": 4.081989765167236,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always possible to reach a state where all zones are fertilized and samples collected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2123279571533203,
+            "tokens": 2144,
+            "raw_text": "```json\n{\n  \"pattern\": \"universal_reachability\",\n  \"keywords\": [\"always possible to reach\", \"all zones fertilized\", \"samples collected\"],\n  \"cues\": [\"always possible to reach\", \"must be able to reach\"],\n  \"trigger_text\": null,\n  \"response_text\": \"all zones are fertilized and samples collected\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.3586668968200684,
+            "tokens": 3269,
+            "prompt_chars": 9574,
+            "raw_text": "```json\n{\n  \"query\": \"A<> (SprayerDrone.AllZonesFertilized && samples_collected == NUM_ZONES)\",\n  \"explanation\": \"The constraint requires that it is always possible to reach a state where all zones are fertilized AND samples are collected. The universal reachability pattern A<> ensures that from any state in any execution path, we can eventually reach the target state. SprayerDrone.AllZonesFertilized is the location where all zones have been sprayed (zones_fertilized == NUM_ZONES), and samples_collected == NUM_ZONES indicates all samples have been collected. Together, this query verifies that the system can always make progress toward and reach a state satisfying both conditions.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"universal_reachability\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> (SprayerDrone.AllZonesFertilized && samples_collected == NUM_ZONES)",
+              "explanation": "The constraint requires that it is always possible to reach a state where all zones are fertilized AND samples are collected. The universal reachability pattern A<> ensures that from any state in any execution path, we can eventually reach the target state. SprayerDrone.AllZonesFertilized is the location where all zones have been sprayed (zones_fertilized == NUM_ZONES), and samples_collected == NUM_ZONES indicates all samples have been collected. Together, this query verifies that the system can always make progress toward and reach a state satisfying both conditions.",
+              "confidence": 0.92,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (SprayerDrone.AllZonesFertilized && samples_collected == NUM_ZONES)"
+          },
+          "total_time": 3.613929033279419,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "SprayerDrone starts only after SurveyDrone marks zone safe",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.1861348152160645,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"SprayerDrone starts only after SurveyDrone marks zone safe\",\"only after\",\"starts after\",\"precondition\",\"SurveyDrone\",\"SprayerDrone\",\"marks zone safe\"],\"cues\":[\"only after\",\"after\"],\"trigger_text\":\"SurveyDrone marks zone safe\",\"response_text\":\"SprayerDrone starts\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.896267890930176,
+            "tokens": 0,
+            "prompt_chars": 12116,
+            "raw_text": "{\"query\": \"A[] SprayerDrone.Spraying imply zones_marked_safe > 0\", \"explanation\": \"The constraint is a precedence: SprayerDrone may be in its working location Spraying only after SurveyDrone has marked at least one zone safe. In the model, SurveyDrone records safe zones by incrementing zones_marked_safe, and SprayerDrone's entry into Spraying is guarded by zone < zones_marked_safe. Thus whenever SprayerDrone.Spraying holds, zones_marked_safe > 0 must hold, capturing the required precondition without over-strengthening it to SurveyDrone.Done (which only occurs after all zones are marked).\", \"confidence\": 0.85, \"pattern_used\": \"safety_immediate_response\", \"operator_used\": [\"A[]\", \"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] SprayerDrone.Spraying imply zones_marked_safe > 0",
+              "explanation": "The constraint is a precedence: SprayerDrone may be in its working location Spraying only after SurveyDrone has marked at least one zone safe. In the model, SurveyDrone records safe zones by incrementing zones_marked_safe, and SprayerDrone's entry into Spraying is guarded by zone < zones_marked_safe. Thus whenever SprayerDrone.Spraying holds, zones_marked_safe > 0 must hold, capturing the required precondition without over-strengthening it to SurveyDrone.Done (which only occurs after all zones are marked).",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SprayerDrone.Spraying imply zones_marked_safe > 0"
+          },
+          "total_time": 9.115998983383179,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SampleRover1 and SampleRover2 never collect in same zone simultaneously",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.2652647495269775,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"never\",\"simultaneously\",\"same zone\",\"collect\",\"SampleRover1\",\"SampleRover2\"],\"cues\":[\"never\"],\"trigger_text\":\"SampleRover1 and SampleRover2 collect in the same zone simultaneously\",\"response_text\":\"\"}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.767932415008545,
+            "tokens": 0,
+            "prompt_chars": 9627,
+            "raw_text": "{\"query\":\"A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)\",\"explanation\":\"The constraint forbids SampleRover1 and SampleRover2 from collecting/sampling in the same zone at the same time. The query uses A[] not(...) to assert that there is no reachable state where both rovers are in their Sampling locations and their local zone variables are equal.\",\"confidence\":0.9,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\"]}",
+            "uppaal_result": {
+              "query": "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)",
+              "explanation": "The constraint forbids SampleRover1 and SampleRover2 from collecting/sampling in the same zone at the same time. The query uses A[] not(...) to assert that there is no reachable state where both rovers are in their Sampling locations and their local zone variables are equal.",
+              "confidence": 0.9,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)"
+          },
+          "total_time": 5.070153713226318,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "TransportAMR starts only after both SampleRovers finish collecting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3535988330841064,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts after\",\"finish\",\"precondition\",\"precedence\"],\"cues\":[\"only after\",\"after\"],\"trigger_text\":\"both SampleRovers finish collecting\",\"response_text\":\"TransportAMR starts\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.277686834335327,
+            "tokens": 0,
+            "prompt_chars": 12063,
+            "raw_text": "{\"query\": \"A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)\", \"explanation\": \"The constraint is a precedence/immediate-response requirement: TransportAMR may only be in its activity state (Transporting) after both SampleRovers have finished collecting samples. This is encoded as a same-state invariant with A[] (condition imply required_state), where the left side is TransportAMR's actual working location (Transporting) and the right side is the completed locations of both rovers (SampleRover1.Done && SampleRover2.Done), matching the model's guard 'rovers_done == 2' on the TransportAMR start edge. The precedence is not reversed and no extra conjuncts are added.\", \"confidence\": 0.93, \"pattern_used\": \"safety_immediate_response\", \"operator_used\": [\"A[]\", \"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)",
+              "explanation": "The constraint is a precedence/immediate-response requirement: TransportAMR may only be in its activity state (Transporting) after both SampleRovers have finished collecting samples. This is encoded as a same-state invariant with A[] (condition imply required_state), where the left side is TransportAMR's actual working location (Transporting) and the right side is the completed locations of both rovers (SampleRover1.Done && SampleRover2.Done), matching the model's guard 'rovers_done == 2' on the TransportAMR start edge. The precedence is not reversed and no extra conjuncts are added.",
+              "confidence": 0.93,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)"
+          },
+          "total_time": 3.6679863929748535,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always possible to reach a state where all zones are fertilized and samples collected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.046436071395874,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"universal_reachability\",\"keywords\":[\"always possible to reach\",\"all zones fertilized\",\"samples collected\",\"target state\"],\"cues\":[\"always\",\"possible\",\"reach\",\"all\"],\"response_text\":\"all zones are fertilized and samples collected\"}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 28.15377950668335,
+            "tokens": 0,
+            "prompt_chars": 9575,
+            "raw_text": "{\"query\":\"A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)\",\"explanation\":\"The constraint is a universal liveness property: from any state, all execution paths must eventually reach a state where every zone has been fertilized and all samples have been collected. In the model, all zones fertilized is represented by zones_fertilized == NUM_ZONES, and all samples collected by samples_collected == NUM_ZONES. The A<> operator expresses guaranteed eventual reachability along all paths.\",\"confidence\":0.9,\"pattern_used\":\"universal_reachability\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)",
+              "explanation": "The constraint is a universal liveness property: from any state, all execution paths must eventually reach a state where every zone has been fertilized and all samples have been collected. In the model, all zones fertilized is represented by zones_fertilized == NUM_ZONES, and all samples collected by samples_collected == NUM_ZONES. The A<> operator expresses guaranteed eventual reachability along all paths.",
+              "confidence": 0.9,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)"
+          },
+          "total_time": 30.237378358840942,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "SprayerDrone starts only after SurveyDrone marks zone safe",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.6592533588409424,
+            "tokens": 2906,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\", \"marks zone safe\", \"precedence\", \"start precondition\", \"SprayerDrone\", \"SurveyDrone\"],\n  \"cues\": [\"only after\", \"starts\"],\n  \"trigger_text\": \"SprayerDrone starts (spraying)\",\n  \"response_text\": \"SurveyDrone has marked zone safe (SurveyDrone in its completed/zone-safe state)\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.298818826675415,
+            "tokens": 5520,
+            "prompt_chars": 12129,
+            "raw_text": "{\n  \"query\": \"A[] SprayerDrone.Spraying imply SurveyDrone.Done\",\n  \"explanation\": \"This is a precedence constraint, so it uses the same-state form A[] (B_active imply A_done). SprayerDrone's activity location is Spraying, not WaitingForSafeZone. SurveyDrone's completed state is Done, which it enters after marking the zones safe. The query says SprayerDrone can only be spraying when SurveyDrone is already in Done. One caveat: in this model SprayerDrone can start spraying once the first zone is marked safe, while SurveyDrone is still in Surveying, so the model checker may report this query as violated. I chose Done because the classifier and the pattern rules point to the completed location.\",\n  \"confidence\": 0.7,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] SprayerDrone.Spraying imply SurveyDrone.Done",
+              "explanation": "This is a precedence constraint, so it uses the same-state form A[] (B_active imply A_done). SprayerDrone's activity location is Spraying, not WaitingForSafeZone. SurveyDrone's completed state is Done, which it enters after marking the zones safe. The query says SprayerDrone can only be spraying when SurveyDrone is already in Done. One caveat: in this model SprayerDrone can start spraying once the first zone is marked safe, while SurveyDrone is still in Surveying, so the model checker may report this query as violated. I chose Done because the classifier and the pattern rules point to the completed location.",
+              "confidence": 0.7,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SprayerDrone.Spraying imply SurveyDrone.Done"
+          },
+          "total_time": 6.9965808391571045,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SampleRover1 and SampleRover2 never collect in same zone simultaneously",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.562833309173584,
+            "tokens": 2920,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\", \"collect\", \"same zone\", \"simultaneously\", \"SampleRover1\", \"SampleRover2\"],\n  \"cues\": [\"never\", \"simultaneously\", \"same zone\"],\n  \"trigger_text\": \"SampleRover1 and SampleRover2 collect in the same zone\",\n  \"response_text\": \"this state must never occur: A[] not (SampleRover1.Collecting && SampleRover2.Collecting && same zone)\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.9495882987976074,
+            "tokens": 4208,
+            "prompt_chars": 9745,
+            "raw_text": "{\n  \"query\": \"A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)\",\n  \"explanation\": \"This is a forbidden-state property. The model has no 'Collecting' location, so the Sampling location of each rover stands in for collecting. Each rover's local variable zone holds the zone it claimed, and the query forbids both rovers being in Sampling with equal zone values at the same time. No extra conjuncts are added.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\", \"not\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)",
+              "explanation": "This is a forbidden-state property. The model has no 'Collecting' location, so the Sampling location of each rover stands in for collecting. Each rover's local variable zone holds the zone it claimed, and the query forbids both rovers being in Sampling with equal zone values at the same time. No extra conjuncts are added.",
+              "confidence": 0.9,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)"
+          },
+          "total_time": 3.554419755935669,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "TransportAMR starts only after both SampleRovers finish collecting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.7904839515686035,
+            "tokens": 2876,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"starts only after\",\"precedence\",\"start precondition\",\"TransportAMR\",\"SampleRovers\",\"finish collecting\"],\"cues\":[\"only after\",\"starts\",\"after\",\"finish\"],\"trigger_text\":\"TransportAMR starts (moves/works)\",\"response_text\":\"both SampleRovers have finished collecting (are in their Done/Collected state)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.489579439163208,
+            "tokens": 5103,
+            "prompt_chars": 12161,
+            "raw_text": "{\n  \"query\": \"A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)\",\n  \"explanation\": \"This is a precedence constraint, so it uses the same-state form A[] (B_active imply A_done). TransportAMR does its work in the Transporting location, not in WaitingForSamples. The right side requires both SampleRover1 and SampleRover2 to be in their Done locations, which is where each rover ends up after it has finished collecting. The Delivered location is left out because the constraint only restricts when TransportAMR starts.\",\n  \"confidence\": 0.88,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"&&\"]\n}",
+            "uppaal_result": {
+              "query": "A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)",
+              "explanation": "This is a precedence constraint, so it uses the same-state form A[] (B_active imply A_done). TransportAMR does its work in the Transporting location, not in WaitingForSamples. The right side requires both SampleRover1 and SampleRover2 to be in their Done locations, which is where each rover ends up after it has finished collecting. The Delivered location is left out because the constraint only restricts when TransportAMR starts.",
+              "confidence": 0.88,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)"
+          },
+          "total_time": 4.325119972229004,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always possible to reach a state where all zones are fertilized and samples collected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3493738174438477,
+            "tokens": 2850,
+            "raw_text": "{\n  \"pattern\": \"universal_reachability\",\n  \"keywords\": [\"always possible\", \"reach\", \"all zones fertilized\", \"samples collected\"],\n  \"cues\": [\"always possible\", \"reach\"],\n  \"trigger_text\": null,\n  \"response_text\": \"all zones are fertilized and samples collected\"\n}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.152340412139893,
+            "tokens": 4380,
+            "prompt_chars": 9555,
+            "raw_text": "The pattern calls for `A<>` with a target state where all zones are fertilized and samples are collected.\n\n- \"All zones fertilized\" matches `SprayerDrone.AllZonesFertilized`. The variable `zones_fertilized == NUM_ZONES` would also work, but the location is a direct named state.\n- \"Samples collected\" matches `samples_collected == NUM_ZONES`. Each of the 3 zones is claimed once and sampled once, so the counter reaches NUM_ZONES, and no sampling location says this directly.\n\nConjoining the two gives `A<> (SprayerDrone.AllZonesFertilized && samples_collected == NUM_ZONES)`.\n\nBoth conditions persist once reached. The sprayer has no outgoing edge from `AllZonesFertilized`, and `samples_collected` only increases. The conjunction therefore holds eventually on all paths, provided the system does not deadlock first.\n\n```json\n{\n  \"query\": \"A<> (SprayerDrone.AllZonesFertilized && samples_collected == NUM_ZONES)\",\n  \"explanation\": \"The constraint 'always possible to reach' maps to the universal_reachability pattern, which uses A<>. The target state is the conjunction of all zones fertilized (SprayerDrone.AllZonesFertilized) and all samples collected (samples_collected == NUM_ZONES, one sample per zone).\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"universal_reachability\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> (SprayerDrone.AllZonesFertilized && samples_collected == NUM_ZONES)",
+              "explanation": "The constraint 'always possible to reach' maps to the universal_reachability pattern, which uses A<>. The target state is the conjunction of all zones fertilized (SprayerDrone.AllZonesFertilized) and all samples collected (samples_collected == NUM_ZONES, one sample per zone).",
+              "confidence": 0.85,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (SprayerDrone.AllZonesFertilized && samples_collected == NUM_ZONES)"
+          },
+          "total_time": 5.538129568099976,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "SprayerDrone starts only after SurveyDrone marks zone safe",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.6749303340911865,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts only after\"],\n  \"cues\": [\"only after\", \"after\"],\n  \"trigger_text\": \"SurveyDrone marks zone safe\",\n  \"response_text\": \"SprayerDrone starts\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.238621950149536,
+            "tokens": 0,
+            "prompt_chars": 11993,
+            "raw_text": "{\n  \"query\": \"A[] SprayerDrone.Spraying imply zones_marked_safe > 0\",\n  \"explanation\": \"safety_immediate_response precedence: A[] B.DoingX imply A_done_flag (SprayerDrone.Spraying left, zones_marked_safe flag right) matches 'SprayerDrone starts only after SurveyDrone marks zone safe'\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] SprayerDrone.Spraying imply zones_marked_safe > 0",
+              "explanation": "safety_immediate_response precedence: A[] B.DoingX imply A_done_flag (SprayerDrone.Spraying left, zones_marked_safe flag right) matches 'SprayerDrone starts only after SurveyDrone marks zone safe'",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SprayerDrone.Spraying imply zones_marked_safe > 0"
+          },
+          "total_time": 14.950436115264893,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SampleRover1 and SampleRover2 never collect in same zone simultaneously",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.335118055343628,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\"],\n  \"cues\": [\"never\"],\n  \"trigger_text/response_text\": null\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.012559175491333,
+            "tokens": 0,
+            "prompt_chars": 9492,
+            "raw_text": "{\n  \"query\": \"A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)\",\n  \"explanation\": \"forbidden_state pattern with A[] not(...) directly encodes 'never collect in same zone simultaneously' by forbidding both rovers in Sampling with equal local zone variables\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[] not\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)",
+              "explanation": "forbidden_state pattern with A[] not(...) directly encodes 'never collect in same zone simultaneously' by forbidding both rovers in Sampling with equal local zone variables",
+              "confidence": 0.9,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[] not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)"
+          },
+          "total_time": 8.390203475952148,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "TransportAMR starts only after both SampleRovers finish collecting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.283958435058594,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts after\", \"finish\"],\n  \"cues\": [\"only after\", \"after\"],\n  \"trigger_text\": \"both SampleRovers finish collecting\",\n  \"response_text\": \"TransportAMR starts\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.831383466720581,
+            "tokens": 0,
+            "prompt_chars": 12033,
+            "raw_text": "{\n  \"query\": \"A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)\",\n  \"explanation\": \"Precedence 'TransportAMR starts only after both SampleRovers finish' maps to A[] B.Active imply A.Done using Transporting on left and the two Done locations (or equivalent rovers_done==2 flag) on right per safety_immediate_response rules and examples.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)",
+              "explanation": "Precedence 'TransportAMR starts only after both SampleRovers finish' maps to A[] B.Active imply A.Done using Transporting on left and the two Done locations (or equivalent rovers_done==2 flag) on right per safety_immediate_response rules and examples.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)"
+          },
+          "total_time": 11.155290365219116,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always possible to reach a state where all zones are fertilized and samples collected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.5388336181640625,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"universal_reachability\",\n  \"keywords\": [\"always possible to reach\"],\n  \"cues\": [\"always possible to reach\"],\n  \"trigger_text\": \"Always possible to reach a state where all zones are fertilized and samples collected\",\n  \"response_text\": null\n}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.994174242019653,
+            "tokens": 0,
+            "prompt_chars": 9543,
+            "raw_text": "{\n  \"query\": \"A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)\",\n  \"explanation\": \"Matches universal_reachability pattern A<> target_state for the constraint 'always possible to reach' the combined condition on the global variables zones_fertilized and samples_collected.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"universal_reachability\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)",
+              "explanation": "Matches universal_reachability pattern A<> target_state for the constraint 'always possible to reach' the combined condition on the global variables zones_fertilized and samples_collected.",
+              "confidence": 0.9,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)"
+          },
+          "total_time": 9.57543134689331,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "SprayerDrone starts only after SurveyDrone marks zone safe",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.383842468261719,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only after\",\n    \"starts after\"\n  ],\n  \"cues\": [\n    \"starts\",\n    \"only after\"\n  ],\n  \"trigger_text\": \"SprayerDrone starts\",\n  \"response_text\": \"SurveyDrone marks zone safe\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.800397872924805,
+            "tokens": 0,
+            "prompt_chars": 11989,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (SprayerDrone.Spraying imply zones_marked_safe > 0)\",\n  \"explanation\": \"The constraint 'SprayerDrone starts only after SurveyDrone marks zone safe' is a precedence requirement, matching the 'safety_immediate_response' pattern. According to the pattern's decision rules for precedence ('B starts only after A finishes Y'), the query should be of the form 'A[] B.DoingX imply A.Done'. Here, 'B' is SprayerDrone, and its 'DoingX' state (when it starts spraying) is represented by the location `SprayerDrone.Spraying`. 'A' is SurveyDrone, and its 'Done' state (having marked a zone safe) is represented by the global variable `zones_marked_safe` being greater than 0. The guard on SprayerDrone's transition to 'Spraying' (`zone < zones_marked_safe`) confirms that it requires `zones_marked_safe` to be at least 1 (since `zone` starts at 0) before it can start spraying. Therefore, the query states that it is always true that if the `SprayerDrone` is in its `Spraying` location, then at least one zone must have been marked safe.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\",\n    \">\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (SprayerDrone.Spraying imply zones_marked_safe > 0)",
+              "explanation": "The constraint 'SprayerDrone starts only after SurveyDrone marks zone safe' is a precedence requirement, matching the 'safety_immediate_response' pattern. According to the pattern's decision rules for precedence ('B starts only after A finishes Y'), the query should be of the form 'A[] B.DoingX imply A.Done'. Here, 'B' is SprayerDrone, and its 'DoingX' state (when it starts spraying) is represented by the location `SprayerDrone.Spraying`. 'A' is SurveyDrone, and its 'Done' state (having marked a zone safe) is represented by the global variable `zones_marked_safe` being greater than 0. The guard on SprayerDrone's transition to 'Spraying' (`zone < zones_marked_safe`) confirms that it requires `zones_marked_safe` to be at least 1 (since `zone` starts at 0) before it can start spraying. Therefore, the query states that it is always true that if the `SprayerDrone` is in its `Spraying` location, then at least one zone must have been marked safe.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                ">"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (SprayerDrone.Spraying imply zones_marked_safe > 0)"
+          },
+          "total_time": 14.225276708602905,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SampleRover1 and SampleRover2 never collect in same zone simultaneously",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.944458961486816,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\n    \"never\",\n    \"simultaneously\"\n  ],\n  \"cues\": [\n    \"never\"\n  ],\n  \"trigger_text\": null,\n  \"response_text\": null\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.53173565864563,
+            "tokens": 0,
+            "prompt_chars": 9510,
+            "raw_text": "```json\n{\n  \"query\": \"A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)\",\n  \"explanation\": \"The constraint states that SampleRover1 and SampleRover2 must 'never' collect in the same zone 'simultaneously'. The 'never' keyword directly maps to the `A[] not` operator, characteristic of the 'forbidden_state' pattern. 'Collect' activity is represented by the `Sampling` location for both SampleRover1 and SampleRover2. The condition 'in same zone' translates to `SampleRover1.zone == SampleRover2.zone`. Therefore, the bad state is when both robots are in their `Sampling` location AND their `zone` variables (representing the zone they are currently collecting in) are equal, all simultaneously. The query ensures that this combined state is never reached.\",\n  \"confidence\": 0.98,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\", \"not\", \"&&\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)",
+              "explanation": "The constraint states that SampleRover1 and SampleRover2 must 'never' collect in the same zone 'simultaneously'. The 'never' keyword directly maps to the `A[] not` operator, characteristic of the 'forbidden_state' pattern. 'Collect' activity is represented by the `Sampling` location for both SampleRover1 and SampleRover2. The condition 'in same zone' translates to `SampleRover1.zone == SampleRover2.zone`. Therefore, the bad state is when both robots are in their `Sampling` location AND their `zone` variables (representing the zone they are currently collecting in) are equal, all simultaneously. The query ensures that this combined state is never reached.",
+              "confidence": 0.98,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)"
+          },
+          "total_time": 9.522722244262695,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "TransportAMR starts only after both SampleRovers finish collecting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.175064325332642,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"starts only after\"\n  ],\n  \"cues\": [\n    \"starts\",\n    \"only after\",\n    \"finish\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.880850315093994,
+            "tokens": 0,
+            "prompt_chars": 11960,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (TransportAMR.Transporting imply (rovers_done == 2))\",\n  \"explanation\": \"The constraint \\\"TransportAMR starts only after both SampleRovers finish collecting\\\" is a precedence condition, matching the `safety_immediate_response` pattern. The pattern's rule for precedence states: `A[] B.DoingX imply A.Done`. Here, 'B' is `TransportAMR` and 'X' is its transporting activity, which maps to the `TransportAMR.Transporting` location. 'A' refers to 'both SampleRovers', and 'Done' refers to their completion of collecting. In the model, the global variable `rovers_done` is incremented when each `SampleRover` enters its `Done` state. Thus, `rovers_done == 2` accurately represents that both `SampleRover1` and `SampleRover2` have finished. The query therefore asserts that *always* (`A[]`), if `TransportAMR` is in its `Transporting` location (meaning it has started), then it must be true (`imply`) that both rovers have finished collecting (`rovers_done == 2`).\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\",\n    \"==\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (TransportAMR.Transporting imply (rovers_done == 2))",
+              "explanation": "The constraint \"TransportAMR starts only after both SampleRovers finish collecting\" is a precedence condition, matching the `safety_immediate_response` pattern. The pattern's rule for precedence states: `A[] B.DoingX imply A.Done`. Here, 'B' is `TransportAMR` and 'X' is its transporting activity, which maps to the `TransportAMR.Transporting` location. 'A' refers to 'both SampleRovers', and 'Done' refers to their completion of collecting. In the model, the global variable `rovers_done` is incremented when each `SampleRover` enters its `Done` state. Thus, `rovers_done == 2` accurately represents that both `SampleRover1` and `SampleRover2` have finished. The query therefore asserts that *always* (`A[]`), if `TransportAMR` is in its `Transporting` location (meaning it has started), then it must be true (`imply`) that both rovers have finished collecting (`rovers_done == 2`).",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "=="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (TransportAMR.Transporting imply (rovers_done == 2))"
+          },
+          "total_time": 13.096698522567749,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always possible to reach a state where all zones are fertilized and samples collected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.330841064453125,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"universal_reachability\",\n  \"keywords\": [\n    \"Always possible to reach\",\n    \"all zones are fertilized\",\n    \"samples collected\"\n  ],\n  \"cues\": [\n    \"Always\",\n    \"possible\",\n    \"reach\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.594379663467407,
+            "tokens": 0,
+            "prompt_chars": 9514,
+            "raw_text": "```json\n{\n  \"query\": \"A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)\",\n  \"explanation\": \"The natural language constraint 'Always possible to reach a state where all zones are fertilized and samples collected' directly maps to the 'universal_reachability' pattern. The operator 'A<>' is used to check if it's always possible to eventually reach a target state from any system state. The target state is defined by the conjunction of two conditions: 'all zones are fertilized', which corresponds to the global variable `zones_fertilized` being equal to the constant `NUM_ZONES`, and 'samples collected', which corresponds to the global variable `samples_collected` being equal to `NUM_ZONES`. These global variables are incremented in the model as zones are fertilized by the SprayerDrone and samples are collected by the SampleRovers, respectively.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"universal_reachability\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)",
+              "explanation": "The natural language constraint 'Always possible to reach a state where all zones are fertilized and samples collected' directly maps to the 'universal_reachability' pattern. The operator 'A<>' is used to check if it's always possible to eventually reach a target state from any system state. The target state is defined by the conjunction of two conditions: 'all zones are fertilized', which corresponds to the global variable `zones_fertilized` being equal to the constant `NUM_ZONES`, and 'samples collected', which corresponds to the global variable `samples_collected` being equal to `NUM_ZONES`. These global variables are incremented in the model as zones are fertilized by the SprayerDrone and samples are collected by the SampleRovers, respectively.",
+              "confidence": 0.95,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)"
+          },
+          "total_time": 15.968809843063354,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "SprayerDrone starts only after SurveyDrone marks zone safe",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.497966289520264,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts only after\",\"starts\",\"only when\",\"after\",\"marks\",\"safe\",\"precondition\"],\"cues\":[\"only after\",\"starts\",\"after\",\"marks\",\"safe\",\"only\",\"when\"],\"trigger_text\":\"SurveyDrone marks zone safe\",\"response_text\":\"SprayerDrone starts (may start only when SurveyDrone has marked the zone safe)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 27.13130760192871,
+            "tokens": 0,
+            "prompt_chars": 12176,
+            "raw_text": "{\"query\":\"A[] (SprayerDrone.Spraying imply SprayerDrone.zone < zones_marked_safe)\",\"explanation\":\"SprayerDrone\u2019s Spraying location corresponds to the drone performing the spraying activity; zones_marked_safe is incremented by SurveyDrone when it marks a zone safe and SprayerDrone.zone is the index of the zone SprayerDrone is working on. This invariant ensures that whenever SprayerDrone is spraying a zone, that zone index is less than zones_marked_safe \u2014 i.e. the SurveyDrone has already marked that zone safe. This encodes the requirement that SprayerDrone starts spraying only after SurveyDrone has marked the zone safe.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (SprayerDrone.Spraying imply SprayerDrone.zone < zones_marked_safe)",
+              "explanation": "SprayerDrone\u2019s Spraying location corresponds to the drone performing the spraying activity; zones_marked_safe is incremented by SurveyDrone when it marks a zone safe and SprayerDrone.zone is the index of the zone SprayerDrone is working on. This invariant ensures that whenever SprayerDrone is spraying a zone, that zone index is less than zones_marked_safe \u2014 i.e. the SurveyDrone has already marked that zone safe. This encodes the requirement that SprayerDrone starts spraying only after SurveyDrone has marked the zone safe.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (SprayerDrone.Spraying imply SprayerDrone.zone < zones_marked_safe)"
+          },
+          "total_time": 33.66644096374512,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SampleRover1 and SampleRover2 never collect in same zone simultaneously",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.051761627197266,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"never\",\"simultaneously\",\"same zone\",\"collect\"],\"cues\":[\"never\",\"simultaneously\",\"same\",\"collect\",\"zone\",\"and\",\"in\"],\"trigger_text\":\"SampleRover1.Collecting && SampleRover2.Collecting && SampleRover1.zone == SampleRover2.zone\",\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.006989002227783,
+            "tokens": 0,
+            "prompt_chars": 9680,
+            "raw_text": "{\"query\":\"A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)\",\"explanation\":\"The property forbids the state where both SampleRover1 and SampleRover2 are in their Sampling location at the same time and have the same zone value. This directly encodes: \\\"SampleRover1 and SampleRover2 never collect in same zone simultaneously.\\\"\",\"confidence\":0.85,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\",\"&&\",\"==\"]}",
+            "uppaal_result": {
+              "query": "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)",
+              "explanation": "The property forbids the state where both SampleRover1 and SampleRover2 are in their Sampling location at the same time and have the same zone value. This directly encodes: \"SampleRover1 and SampleRover2 never collect in same zone simultaneously.\"",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "&&",
+                "=="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)"
+          },
+          "total_time": 17.100883722305298,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "TransportAMR starts only after both SampleRovers finish collecting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.620006799697876,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts\",\"after\",\"finish\",\"collecting\",\"both\"],\"cues\":[\"only after\",\"starts\",\"after\",\"both\",\"finish\",\"collecting\"],\"trigger_text\":\"both SampleRovers finish collecting\",\"response_text\":\"TransportAMR starts\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 14.432669639587402,
+            "tokens": 0,
+            "prompt_chars": 12097,
+            "raw_text": "{\"query\":\"A[] (TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done))\",\"explanation\":\"This safety (same-state) property enforces the precedence: whenever TransportAMR is in its Transporting location (i.e. it has started transporting) then both sample rovers must already be in their Done locations. SampleRover1.Done and SampleRover2.Done correspond to the rovers having finished collecting; TransportAMR.Transporting is the TransportAMR start/active state. This matches the 'only after both finish' immediate-response pattern.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done))",
+              "explanation": "This safety (same-state) property enforces the precedence: whenever TransportAMR is in its Transporting location (i.e. it has started transporting) then both sample rovers must already be in their Done locations. SampleRover1.Done and SampleRover2.Done correspond to the rovers having finished collecting; TransportAMR.Transporting is the TransportAMR start/active state. This matches the 'only after both finish' immediate-response pattern.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done))"
+          },
+          "total_time": 21.094642877578735,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always possible to reach a state where all zones are fertilized and samples collected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.067599534988403,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"universal_reachability\",\"keywords\":[\"always possible to reach\",\"guaranteed reachable\",\"all paths\",\"must be able to reach\",\"A<>\"],\"cues\":[\"always\",\"possible\",\"reach\",\"all\",\"fertilized\",\"samples\",\"collected\",\"can\"],\"trigger_text\":\"Always possible to reach a state where all zones are fertilized and samples collected\",\"response_text\":\"A<> (all_zones_fertilized && samples_collected)\"}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.964526414871216,
+            "tokens": 0,
+            "prompt_chars": 9710,
+            "raw_text": "{\"query\":\"A<> (SprayerDrone.AllZonesFertilized && zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)\",\"explanation\":\"A<> requires that on all paths it is eventually possible to reach a state where the SprayerDrone is in AllZonesFertilized and both counters zones_fertilized and samples_collected equal NUM_ZONES. SprayerDrone.AllZonesFertilized represents that all zones have been sprayed; the two equality checks ensure all zones are fertilized and all samples have been collected (using the model constant NUM_ZONES). This matches the requirement that it must always be possible to reach a state where all zones are fertilized and samples collected.\",\"confidence\":0.85,\"pattern_used\":\"universal_reachability\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> (SprayerDrone.AllZonesFertilized && zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)",
+              "explanation": "A<> requires that on all paths it is eventually possible to reach a state where the SprayerDrone is in AllZonesFertilized and both counters zones_fertilized and samples_collected equal NUM_ZONES. SprayerDrone.AllZonesFertilized represents that all zones have been sprayed; the two equality checks ensure all zones are fertilized and all samples have been collected (using the model constant NUM_ZONES). This matches the requirement that it must always be possible to reach a state where all zones are fertilized and samples collected.",
+              "confidence": 0.85,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (SprayerDrone.AllZonesFertilized && zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)"
+          },
+          "total_time": 16.07242441177368,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "SprayerDrone starts only after SurveyDrone marks zone safe",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.925136566162109,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts after\",\"finishes\",\"marks\",\"zone safe\"],\"cues\":[\"only after\",\"starts after\",\"after\",\"finishes\",\"marks\",\"zone safe\"],\"trigger_text\":\"SprayerDrone starts only after SurveyDrone marks zone safe\",\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 18.77773094177246,
+            "tokens": 0,
+            "prompt_chars": 12101,
+            "raw_text": "{\"query\":\"A[] SprayerDrone.Spraying imply SurveyDrone.Done\",\"explanation\":\"The constraint ensures SprayerDrone's Spraying (i.e., its start/ongoing activity) can only occur after SurveyDrone has marked the zone safe, represented by SurveyDrone.Done in the model. The safety-immediate-response form A[] P imply Q enforces that whenever SprayerDrone is Spraying, SurveyDrone must already be in the Done state, preventing SprayerDrone from starting before surveying completes.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"implies\"]}",
+            "uppaal_result": {
+              "query": "A[] SprayerDrone.Spraying imply SurveyDrone.Done",
+              "explanation": "The constraint ensures SprayerDrone's Spraying (i.e., its start/ongoing activity) can only occur after SurveyDrone has marked the zone safe, represented by SurveyDrone.Done in the model. The safety-immediate-response form A[] P imply Q enforces that whenever SprayerDrone is Spraying, SurveyDrone must already be in the Done state, preventing SprayerDrone from starting before surveying completes.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "implies"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SprayerDrone.Spraying imply SurveyDrone.Done"
+          },
+          "total_time": 25.74026107788086,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SampleRover1 and SampleRover2 never collect in same zone simultaneously",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.4295716285705566,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"never\",\"cannot\",\"must not\",\"prohibited\"],\"cues\":[\"never\",\"cannot\",\"must not\",\"prohibited\",\"simultaneously\",\"same zone\"],\"trigger_text\":null,\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 19.452811241149902,
+            "tokens": 0,
+            "prompt_chars": 9573,
+            "raw_text": "{\"query\":\"A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)\", \"explanation\":\"Constraint states that SampleRover1 and SampleRover2 never collect in the same zone at the same time. This is a safety property (forbidden state) expressed as a global invariant: it forbids the condition where both rovers are in their Sampling locations simultaneously and their assigned zone values are equal.\", \"confidence\":0.85, \"pattern_used\":\"forbidden_state\", \"operator_used\":[\"A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)\"]}",
+            "uppaal_result": {
+              "query": "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)",
+              "explanation": "Constraint states that SampleRover1 and SampleRover2 never collect in the same zone at the same time. This is a safety property (forbidden state) expressed as a global invariant: it forbids the condition where both rovers are in their Sampling locations simultaneously and their assigned zone values are equal.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)"
+          },
+          "total_time": 22.92025661468506,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "TransportAMR starts only after both SampleRovers finish collecting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.310746669769287,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts after\"],\"cues\":[\"only after\",\"starts after\",\"finishes\",\"collecting\"],\"trigger_text\":\"TransportAMR starts only after both SampleRovers finish collecting\",\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 24.25685214996338,
+            "tokens": 0,
+            "prompt_chars": 12053,
+            "raw_text": "{\"query\":\"A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)\",\"explanation\":\"TransportAMR starts (enters Transporting) only when both SampleRovers are in their Done locations, i.e., after they finish collecting. This follows the safety_immediate_response pattern: the activity B (TransportAMR's Transporting) may occur only if A (both rovers finished) is already satisfied.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)",
+              "explanation": "TransportAMR starts (enters Transporting) only when both SampleRovers are in their Done locations, i.e., after they finish collecting. This follows the safety_immediate_response pattern: the activity B (TransportAMR's Transporting) may occur only if A (both rovers finished) is already satisfied.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)"
+          },
+          "total_time": 34.60788607597351,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always possible to reach a state where all zones are fertilized and samples collected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.973428726196289,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"universal_reachability\",\"keywords\":[\"all paths\",\"guaranteed reachable\",\"always possible\",\"every path allows\",\"must be able to reach\"],\"cues\":[\"always\",\"possible\",\"reach\",\"all paths\",\"any state\"],\"trigger_text\":null,\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 17.021808385849,
+            "tokens": 0,
+            "prompt_chars": 9565,
+            "raw_text": "{\"query\":\"A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)\",\"explanation\":\"The constraint requires that from any system state, it is always possible to reach a state in which every zone is fertilized and the required samples have been collected. The UPPAAL query uses the universal reachability pattern A<> to express that, with the target condition zones_fertilized == NUM_ZONES and samples_collected == NUM_ZONES.\",\"confidence\":0.85,\"pattern_used\":\"universal_reachability\",\"operator_used\":[\"A<>\",\"==\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)",
+              "explanation": "The constraint requires that from any system state, it is always possible to reach a state in which every zone is fertilized and the required samples have been collected. The UPPAAL query uses the universal reachability pattern A<> to express that, with the target condition zones_fertilized == NUM_ZONES and samples_collected == NUM_ZONES.",
+              "confidence": 0.85,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>",
+                "==",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)"
+          },
+          "total_time": 23.0370454788208,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "SprayerDrone starts only after SurveyDrone marks zone safe",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.012315511703491,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"starts\",\n    \"only after\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"SprayerDrone starts\",\n  \"response_text\": \"SurveyDrone marks zone safe\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 14.942365646362305,
+            "tokens": 0,
+            "prompt_chars": 11989,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (SprayerDrone.Spraying imply SprayerDrone.zone < zones_marked_safe)\",\n  \"explanation\": \"The constraint is a safety property stating that the SprayerDrone can only start spraying a zone after the SurveyDrone has marked that zone as safe. This follows the 'safety_immediate_response' pattern for precedence: `A[] (B.Doing imply A.Done)`. Here, `B.Doing` is the SprayerDrone's active location, `SprayerDrone.Spraying`. The condition `A.Done` is represented in the model by the guard that allows the SprayerDrone to start: the number of zones marked safe (`zones_marked_safe`) must be greater than the index of the zone the SprayerDrone is about to spray (`SprayerDrone.zone`). Therefore, the query checks that whenever the SprayerDrone is in the `Spraying` state, this enabling condition must hold true.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (SprayerDrone.Spraying imply SprayerDrone.zone < zones_marked_safe)",
+              "explanation": "The constraint is a safety property stating that the SprayerDrone can only start spraying a zone after the SurveyDrone has marked that zone as safe. This follows the 'safety_immediate_response' pattern for precedence: `A[] (B.Doing imply A.Done)`. Here, `B.Doing` is the SprayerDrone's active location, `SprayerDrone.Spraying`. The condition `A.Done` is represented in the model by the guard that allows the SprayerDrone to start: the number of zones marked safe (`zones_marked_safe`) must be greater than the index of the zone the SprayerDrone is about to spray (`SprayerDrone.zone`). Therefore, the query checks that whenever the SprayerDrone is in the `Spraying` state, this enabling condition must hold true.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (SprayerDrone.Spraying imply SprayerDrone.zone < zones_marked_safe)"
+          },
+          "total_time": 25.99513816833496,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SampleRover1 and SampleRover2 never collect in same zone simultaneously",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.061466217041016,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\n    \"never\",\n    \"simultaneously\"\n  ],\n  \"cues\": [\n    \"never\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.573242664337158,
+            "tokens": 0,
+            "prompt_chars": 9510,
+            "raw_text": "```json\n{\n  \"query\": \"A[] not (SampleRover1.Sampling and SampleRover2.Sampling and SampleRover1.zone == SampleRover2.zone)\",\n  \"explanation\": \"The constraint requires that SampleRover1 and SampleRover2 are never collecting in the same zone at the same time. This is a safety property, specifying a state that must never occur. The UPPAAL query uses `A[] not (...)` to assert that for all reachable states, the condition in the parentheses is false. The condition `SampleRover1.Sampling and SampleRover2.Sampling` checks if both rovers are simultaneously in their respective 'Sampling' locations. The condition `SampleRover1.zone == SampleRover2.zone` checks if they are assigned to the same zone. Combining them precisely captures the forbidden state of simultaneous collection in the same zone.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\n    \"A[]\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not (SampleRover1.Sampling and SampleRover2.Sampling and SampleRover1.zone == SampleRover2.zone)",
+              "explanation": "The constraint requires that SampleRover1 and SampleRover2 are never collecting in the same zone at the same time. This is a safety property, specifying a state that must never occur. The UPPAAL query uses `A[] not (...)` to assert that for all reachable states, the condition in the parentheses is false. The condition `SampleRover1.Sampling and SampleRover2.Sampling` checks if both rovers are simultaneously in their respective 'Sampling' locations. The condition `SampleRover1.zone == SampleRover2.zone` checks if they are assigned to the same zone. Combining them precisely captures the forbidden state of simultaneous collection in the same zone.",
+              "confidence": 0.95,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (SampleRover1.Sampling and SampleRover2.Sampling and SampleRover1.zone == SampleRover2.zone)"
+          },
+          "total_time": 20.672290086746216,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "TransportAMR starts only after both SampleRovers finish collecting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.199068784713745,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"starts only after\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"TransportAMR starts\",\n  \"response_text\": \"both SampleRovers finish collecting\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.407929420471191,
+            "tokens": 0,
+            "prompt_chars": 11986,
+            "raw_text": "```json\n{\n  \"query\": \"A[] TransportAMR.Transporting imply rovers_done == 2\",\n  \"explanation\": \"This query enforces the safety property that the TransportAMR is only allowed to be in its 'Transporting' state if the condition 'both SampleRovers finish collecting' is true. In the model, the state 'TransportAMR starts' corresponds to the location 'TransportAMR.Transporting'. The condition 'both SampleRovers finish' is captured by the global variable 'rovers_done' being equal to 2, as each of the two rovers increments this counter when it transitions to its 'Done' location. The 'A[] (condition imply required_state)' structure ensures that at all times, if the AMR is transporting, the rovers must have finished.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] TransportAMR.Transporting imply rovers_done == 2",
+              "explanation": "This query enforces the safety property that the TransportAMR is only allowed to be in its 'Transporting' state if the condition 'both SampleRovers finish collecting' is true. In the model, the state 'TransportAMR starts' corresponds to the location 'TransportAMR.Transporting'. The condition 'both SampleRovers finish' is captured by the global variable 'rovers_done' being equal to 2, as each of the two rovers increments this counter when it transitions to its 'Done' location. The 'A[] (condition imply required_state)' structure ensures that at all times, if the AMR is transporting, the rovers must have finished.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TransportAMR.Transporting imply rovers_done == 2"
+          },
+          "total_time": 23.64867663383484,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always possible to reach a state where all zones are fertilized and samples collected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.481843948364258,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"universal_reachability\",\n  \"keywords\": [\n    \"always possible to reach\"\n  ],\n  \"cues\": [\n    \"always\",\n    \"possible\"\n  ],\n  \"trigger_text\": null,\n  \"response_text\": null\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 18.117570400238037,
+            "tokens": 0,
+            "prompt_chars": 9456,
+            "raw_text": "```json\n{\n  \"query\": \"A<> zones_fertilized == NUM_ZONES and samples_collected >= NUM_ZONES\",\n  \"explanation\": \"The phrase 'Always possible to reach' translates to the universal liveness operator `A<>`, which asserts that for all paths, a state satisfying the predicate will eventually be reached. The target state 'where all zones are fertilized' is captured by the condition `zones_fertilized == NUM_ZONES`, using the global counter. The state 'samples collected' implies that the sampling task is complete, which means at least one sample has been taken from each zone. This is represented by `samples_collected >= NUM_ZONES`, as each of the `NUM_ZONES` must be visited and sampled at least once.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"universal_reachability\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> zones_fertilized == NUM_ZONES and samples_collected >= NUM_ZONES",
+              "explanation": "The phrase 'Always possible to reach' translates to the universal liveness operator `A<>`, which asserts that for all paths, a state satisfying the predicate will eventually be reached. The target state 'where all zones are fertilized' is captured by the condition `zones_fertilized == NUM_ZONES`, using the global counter. The state 'samples collected' implies that the sampling task is complete, which means at least one sample has been taken from each zone. This is represented by `samples_collected >= NUM_ZONES`, as each of the `NUM_ZONES` must be visited and sampled at least once.",
+              "confidence": 0.95,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> zones_fertilized == NUM_ZONES and samples_collected >= NUM_ZONES"
+          },
+          "total_time": 27.64001226425171,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "SprayerDrone starts only after SurveyDrone marks zone safe",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 13.065319299697876,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts only after\"],\n  \"cues\": [\"only after\", \"after\"],\n  \"trigger_text\": \"SurveyDrone marks zone safe\",\n  \"response_text\": \"SprayerDrone starts\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 37.25763916969299,
+            "tokens": 0,
+            "prompt_chars": 11993,
+            "raw_text": "{\n  \"query\": \"A[] (SprayerDrone.Spraying imply SurveyDrone.Done)\",\n  \"explanation\": \"The constraint expresses a precedence (SprayerDrone starts/sprays only after SurveyDrone marks zone safe), mapped to safety_immediate_response: B's performing location on left of imply, A's completed location on right per decision rules for 'B starts only after A finishes'.\",\n  \"confidence\": 0.65,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (SprayerDrone.Spraying imply SurveyDrone.Done)",
+              "explanation": "The constraint expresses a precedence (SprayerDrone starts/sprays only after SurveyDrone marks zone safe), mapped to safety_immediate_response: B's performing location on left of imply, A's completed location on right per decision rules for 'B starts only after A finishes'.",
+              "confidence": 0.65,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (SprayerDrone.Spraying imply SurveyDrone.Done)"
+          },
+          "total_time": 50.36367177963257,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SampleRover1 and SampleRover2 never collect in same zone simultaneously",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.719786167144775,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\"],\n  \"cues\": [\"never\", \"simultaneously\"],\n  \"trigger_text\": \"collect in same zone simultaneously\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 16.04904580116272,
+            "tokens": 0,
+            "prompt_chars": 9541,
+            "raw_text": "{\n  \"query\": \"A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)\",\n  \"explanation\": \"The forbidden_state pattern with A[] not (bad_state) directly encodes that SampleRover1 and SampleRover2 must never collect (Sampling locations) in the same zone (equal zone variables) simultaneously, matching the NL constraint, cues, and similar examples without adding extraneous conjuncts.\",\n  \"confidence\": 0.75,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[] not\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)",
+              "explanation": "The forbidden_state pattern with A[] not (bad_state) directly encodes that SampleRover1 and SampleRover2 must never collect (Sampling locations) in the same zone (equal zone variables) simultaneously, matching the NL constraint, cues, and similar examples without adding extraneous conjuncts.",
+              "confidence": 0.75,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[] not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)"
+          },
+          "total_time": 26.805834770202637,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "TransportAMR starts only after both SampleRovers finish collecting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.86760401725769,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\", \"finish\"],\n  \"cues\": [\"only after\", \"after\", \"starts\"],\n  \"trigger_text\": \"TransportAMR starts\",\n  \"response_text\": \"both SampleRovers finish collecting\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.698600769042969,
+            "tokens": 0,
+            "prompt_chars": 12034,
+            "raw_text": "{\n  \"query\": \"A[] (TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done))\",\n  \"explanation\": \"This precedence constraint (TransportAMR starts only after both SampleRovers finish) matches the safety_immediate_response pattern. Per decision rules, use A[] with B's working location (Transporting) implying the completed states of both A processes (Done locations), exactly as in the provided example for Packer after both Feeders.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done))",
+              "explanation": "This precedence constraint (TransportAMR starts only after both SampleRovers finish) matches the safety_immediate_response pattern. Per decision rules, use A[] with B's working location (Transporting) implying the completed states of both A processes (Done locations), exactly as in the provided example for Packer after both Feeders.",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done))"
+          },
+          "total_time": 20.60362410545349,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always possible to reach a state where all zones are fertilized and samples collected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 17.36833381652832,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"universal_reachability\",\n  \"keywords\": [\"always possible to reach\"],\n  \"cues\": [\"always\", \"possible\", \"reach\"],\n  \"trigger_text\": \"all zones are fertilized and samples collected\"\n}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 17.9103581905365,
+            "tokens": 0,
+            "prompt_chars": 9507,
+            "raw_text": "{\n  \"query\": \"A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)\",\n  \"explanation\": \"The universal_reachability pattern with keyword 'always possible to reach' maps directly to template A<> target_state. The target 'all zones are fertilized and samples collected' is expressed using the model's global variables zones_fertilized and samples_collected against NUM_ZONES, without adding unmentioned locations or conjuncts.\",\n  \"confidence\": 0.75,\n  \"pattern_used\": \"universal_reachability\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)",
+              "explanation": "The universal_reachability pattern with keyword 'always possible to reach' maps directly to template A<> target_state. The target 'all zones are fertilized and samples collected' is expressed using the model's global variables zones_fertilized and samples_collected against NUM_ZONES, without adding unmentioned locations or conjuncts.",
+              "confidence": 0.75,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)"
+          },
+          "total_time": 35.31859517097473,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "SprayerDrone starts only after SurveyDrone marks zone safe",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 20.455264806747437,
+            "tokens": 2367,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts\", \"after\", \"marks\", \"safe\"],\n  \"cues\": [\"only after\", \"starts\", \"after\", \"marks\", \"safe\"],\n  \"trigger_text\": \"SurveyDrone marks zone safe\",\n  \"response_text\": \"SprayerDrone starts\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 512.2944443225861,
+            "tokens": 14365,
+            "prompt_chars": 12051,
+            "raw_text": "{\n  \"query\": \"A[] SprayerDrone.Spraying imply zones_marked_safe > 0\",\n  \"explanation\": \"SprayerDrone has started when it is in the Spraying location. The condition that SurveyDrone has marked a zone safe is represented by the global counter zones_marked_safe being greater than 0. The safety invariant requires this condition to hold at the same time as SprayerDrone is spraying.\",\n  \"confidence\": 0.88,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] SprayerDrone.Spraying imply zones_marked_safe > 0",
+              "explanation": "SprayerDrone has started when it is in the Spraying location. The condition that SurveyDrone has marked a zone safe is represented by the global counter zones_marked_safe being greater than 0. The safety invariant requires this condition to hold at the same time as SprayerDrone is spraying.",
+              "confidence": 0.88,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SprayerDrone.Spraying imply zones_marked_safe > 0"
+          },
+          "total_time": 532.7954361438751,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SampleRover1 and SampleRover2 never collect in same zone simultaneously",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 20.84299874305725,
+            "tokens": 2347,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\n    \"never\",\n    \"collect\",\n    \"same zone\",\n    \"simultaneously\"\n  ],\n  \"cues\": [\n    \"never\",\n    \"same zone\",\n    \"simultaneously\"\n  ],\n  \"trigger_text\": \"SampleRover1 and SampleRover2 collect in same zone simultaneously\",\n  \"response_text\": \"never\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 53.65136384963989,
+            "tokens": 4165,
+            "prompt_chars": 9627,
+            "raw_text": "{\n  \"query\": \"A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)\",\n  \"explanation\": \"The forbidden state is that both sample rovers are simultaneously in their Sampling location while their local zone variables are equal. The A[] not query checks that this state is never reachable.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\", \"not\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)",
+              "explanation": "The forbidden state is that both sample rovers are simultaneously in their Sampling location while their local zone variables are equal. The A[] not query checks that this state is never reachable.",
+              "confidence": 0.95,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)"
+          },
+          "total_time": 74.53817439079285,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "TransportAMR starts only after both SampleRovers finish collecting",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 22.080699920654297,
+            "tokens": 2350,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts\", \"finish collecting\", \"both\"],\n  \"cues\": [\"only after\", \"starts\", \"finish\", \"collecting\", \"both\"],\n  \"trigger_text\": \"both SampleRovers finish collecting\",\n  \"response_text\": \"TransportAMR starts\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 105.87642431259155,
+            "tokens": 5878,
+            "prompt_chars": 12076,
+            "raw_text": "{\n  \"query\": \"A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)\",\n  \"explanation\": \"The constraint is a precedence/safety condition: TransportAMR may be in its active starting/transporting state only when both sample rovers have reached their completed collecting state. The left side uses TransportAMR.Transporting, the location where TransportAMR is actively performing the restricted activity. The right side uses SampleRover1.Done && SampleRover2.Done, the completed states of both SampleRovers, matching the pattern A[] B.Active imply A.Done.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)",
+              "explanation": "The constraint is a precedence/safety condition: TransportAMR may be in its active starting/transporting state only when both sample rovers have reached their completed collecting state. The left side uses TransportAMR.Transporting, the location where TransportAMR is actively performing the restricted activity. The right side uses SampleRover1.Done && SampleRover2.Done, the completed states of both SampleRovers, matching the pattern A[] B.Active imply A.Done.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)"
+          },
+          "total_time": 127.99923086166382,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Always possible to reach a state where all zones are fertilized and samples collected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 17.979501247406006,
+            "tokens": 2312,
+            "raw_text": "{\n  \"pattern\": \"universal_reachability\",\n  \"keywords\": [\n    \"always possible\",\n    \"reach\",\n    \"state\",\n    \"all zones are fertilized\",\n    \"samples collected\"\n  ],\n  \"cues\": [\n    \"always possible\",\n    \"reach\",\n    \"state\"\n  ],\n  \"trigger_text\": \"Always possible to reach\",\n  \"response_text\": \"a state where all zones are fertilized and samples collected\"\n}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 276.8918709754944,
+            "tokens": 9087,
+            "prompt_chars": 9611,
+            "raw_text": "{\n  \"query\": \"A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)\",\n  \"explanation\": \"The constraint asks for universal reachability of a state in which every zone has been fertilized and the required samples have been collected. zones_fertilized == NUM_ZONES captures all zones fertilized, samples_collected == NUM_ZONES captures all samples collected, and A<> asserts that this state is reachable on all paths.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"universal_reachability\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)",
+              "explanation": "The constraint asks for universal reachability of a state in which every zone has been fertilized and the required samples have been collected. zones_fertilized == NUM_ZONES captures all zones fertilized, samples_collected == NUM_ZONES captures all samples collected, and A<> asserts that this state is reachable on all paths.",
+              "confidence": 0.9,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)"
+          },
+          "total_time": 294.91336035728455,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

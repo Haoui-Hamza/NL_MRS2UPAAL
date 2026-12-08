@@ -1,0 +1,22 @@
+{
+  "id": "scenario_021",
+  "domain": "marine",
+  "prompt": "Two underwater drones inspect ship hulls. They must always remain within communication range. Eventually, all sections must be inspected. If visibility < 30%, will both start returning to surface.",
+  "robots": ["SubDroneA", "SubDroneB"],
+  "constraints": [
+    "Both drones maintain communication range at all times",
+    "All sections eventually inspected",
+    "If visibility < 30%, both start returning to surface "
+  ],
+  "reference_properties": [
+    "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)",
+    "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+    "A[] visibility < MIN_VISIBILITY imply ((SubDroneA.Returning || SubDroneA.Surfaced) && (SubDroneB.Returning || SubDroneB.Surfaced))"
+  ],
+  "llm_output_properties": [],
+  "metadata": {
+    "annotator": "hamza_haoui",
+    "creation_date": "2025-11-12"
+  },
+  "uppaal_model": "scenario_021.xml"
+}

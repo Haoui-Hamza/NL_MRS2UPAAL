@@ -1,0 +1,190 @@
+{
+  "id": "scenario_034",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+        "A[] (PickerBot.Aborting imply PickerBot.item_weight > MAX_PAYLOAD)",
+        "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor",
+        "A[] (HumanDetector.HumanNear imply speed == REDUCED_SPEED)",
+        "PickerBot.blocked_time >= HELP_TIMEOUT --> PickerBot.RequestingAssistance",
+        "A<> PickerBot.AllOrdersDone",
+        "A<> PickerBot.ReportSent"
+      ],
+      "timing": 3.0724737644195557,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+        "A[] (PickerBot.Transporting imply item_weight <= MAX_PAYLOAD)",
+        "PickerBot.Aborting --> PickerBot.NotifyingSupervisor",
+        "A[] (speed == REDUCED_SPEED imply human_distance < SAFE_HUMAN_DISTANCE)",
+        "PickerBot.Blocked && blocked_time >= HELP_TIMEOUT --> PickerBot.RequestingAssistance",
+        "A<> PickerBot.orders_done == NUM_ORDERS",
+        "A<> PickerBot.ReportSent"
+      ],
+      "timing": 2.369363784790039,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+        "A[] ((PickerBot.item_weight > MAX_PAYLOAD) imply PickerBot.Aborting)",
+        "E<> (PickerBot.item_weight > MAX_PAYLOAD and PickerBot.NotifyingSupervisor)",
+        "A[] ((human_distance < SAFE_HUMAN_DISTANCE) imply speed == REDUCED_SPEED)",
+        "A[] ((PickerBot.Blocked and PickerBot.blocked_time >= HELP_TIMEOUT) imply PickerBot.RequestingAssistance)",
+        "A<> PickerBot.AllOrdersDone",
+        "A<> PickerBot.ReportSent"
+      ],
+      "timing": 3.1816816329956055,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+        "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.Aborting",
+        "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor",
+        "human_distance < SAFE_HUMAN_DISTANCE --> speed == REDUCED_SPEED",
+        "(PickerBot.Blocked && PickerBot.blocked_time >= HELP_TIMEOUT) --> PickerBot.RequestingAssistance",
+        "A<> PickerBot.AllOrdersDone",
+        "A<> PickerBot.ReportSent"
+      ],
+      "timing": 19.644616842269897,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+        "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.Aborting",
+        "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor",
+        "HumanDetector.HumanNear --> speed == REDUCED_SPEED",
+        "PickerBot.Blocked && blocked_time >= HELP_TIMEOUT --> PickerBot.RequestingAssistance",
+        "A<> PickerBot.AllOrdersDone",
+        "A<> PickerBot.ReportSent"
+      ],
+      "timing": 79.70673155784607,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+        "A[] (PickerBot.Aborting imply PickerBot.item_weight > MAX_PAYLOAD)",
+        "A[] (PickerBot.NotifyingSupervisor imply PickerBot.item_weight > MAX_PAYLOAD)",
+        "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
+        "PickerBot.Blocked --> PickerBot.RequestingAssistance",
+        "A<> PickerBot.AllOrdersDone",
+        "A<> PickerBot.ReportSent"
+      ],
+      "timing": 1.9259722232818604,
+      "tokens": 3571
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+        "A[] (PickerBot.Aborting imply PickerBot.item_weight > MAX_PAYLOAD)",
+        "(PickerBot.item_weight > MAX_PAYLOAD) --> PickerBot.NotifyingSupervisor",
+        "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
+        "(PickerBot.Blocked && PickerBot.blocked_time >= HELP_TIMEOUT) --> PickerBot.RequestingAssistance",
+        "A<> PickerBot.AllOrdersDone",
+        "A<> PickerBot.ReportSent"
+      ],
+      "timing": 77.93050217628479,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+        "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.Aborting",
+        "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor",
+        "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
+        "PickerBot.blocked_time > HELP_TIMEOUT --> PickerBot.RequestingAssistance",
+        "A<> PickerBot.AllOrdersDone",
+        "A<> PickerBot.ReportSent"
+      ],
+      "timing": 47.61404323577881,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+        "A[] (PickerBot.Aborting imply PickerBot.item_weight > MAX_PAYLOAD)",
+        "PickerBot.Aborting --> PickerBot.NotifyingSupervisor",
+        "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
+        "A[] (PickerBot.RequestingAssistance imply PickerBot.blocked_time >= HELP_TIMEOUT)",
+        "A<> PickerBot.AllOrdersDone",
+        "A<> PickerBot.ReportSent"
+      ],
+      "timing": 11.213455438613892,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+        "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.Aborting",
+        "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor",
+        "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
+        "PickerBot.blocked_time >= HELP_TIMEOUT --> PickerBot.RequestingAssistance",
+        "A<> PickerBot.AllOrdersDone",
+        "A<> PickerBot.ReportSent"
+      ],
+      "timing": 4.820630788803101,
+      "tokens": 4017
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+        "PickerBot.item_weight > MAX_PAYLOAD --> (PickerBot.Aborting or PickerBot.NotifyingSupervisor)",
+        "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor",
+        "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
+        "(PickerBot.Blocked && PickerBot.blocked_time >= HELP_TIMEOUT) --> PickerBot.RequestingAssistance",
+        "A<> PickerBot.AllOrdersDone",
+        "A<> PickerBot.ReportSent"
+      ],
+      "timing": 38.36961889266968,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+        "A[] (PickerBot.Transporting imply PickerBot.item_weight <= MAX_PAYLOAD)",
+        "PickerBot.Aborting --> PickerBot.NotifyingSupervisor",
+        "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
+        "(PickerBot.Blocked and PickerBot.blocked_time >= HELP_TIMEOUT) --> PickerBot.RequestingAssistance",
+        "A<> PickerBot.AllOrdersDone",
+        "A<> PickerBot.ReportSent"
+      ],
+      "timing": 25.252668857574463,
+      "tokens": 0
+    }
+  ]
+}

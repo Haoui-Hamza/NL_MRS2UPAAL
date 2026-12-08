@@ -1,0 +1,2890 @@
+{
+  "instructions": "Labels here override the LLM judge; \"label_note\" says where each comes from. Items with an empty \"label\" are unlabelled: set it to \"correct\" or \"wrong\" (and \"gold_index\" for correct ones), then re-run semantic_check.py.",
+  "pending": 0,
+  "items": [
+    {
+      "id": 0,
+      "scenario_id": "scenario_002",
+      "property": "A<> mission_complete",
+      "produced_by": [
+        "anthropic::claude-haiku-4-5-20251001",
+        "anthropic::claude-sonnet-4-5-20250929",
+        "deepseek::deepseek-reasoner",
+        "google::gemini-2.5-flash",
+        "google::gemini-2.5-pro",
+        "openai::gpt-4o",
+        "openai::gpt-5-mini",
+        "openai::gpt-5-nano",
+        "openai::gpt-5.1",
+        "xai::grok-4.7"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
+      "llm_judge_suggestion": "equivalent (gold 3, high confidence): mission_complete is set to true only on the transition into Controller.Complete, and Complete has no outgoing edges, so the flag is true exactly when Controller is in Complete. A<> mission_complete is therefore equivalent to A<> Controller.Complete.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] Agv.Moving imply Camera.Scanned"
+        },
+        {
+          "index": 1,
+          "text": "A[] Conveyor.Moving imply Agv.Loaded"
+        },
+        {
+          "index": 2,
+          "text": "A[] RobotArm.Moving imply Conveyor.Arrived"
+        },
+        {
+          "index": 3,
+          "text": "A<> Controller.Complete"
+        }
+      ],
+      "constraints": [
+        "Agv starts only after Camera finishes scanning",
+        "Conveyor moves only after Agv is loaded",
+        "RobotArm places only after Conveyor arrives",
+        "mission eventually completes"
+      ]
+    },
+    {
+      "id": 1,
+      "scenario_id": "scenario_006",
+      "property": "A[] (Environment.Windy imply not SprayDrone.Spraying)",
+      "produced_by": [
+        "aviary::Qwen3.8-27B-AIC"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2",
+      "llm_judge_suggestion": "equivalent (gold 0, high confidence): In this model the Environment is in Windy exactly when wind_speed has been set to a value in [26,40], i.e. wind_speed > MAX_WIND. In Calm it is always <= 25. So the generated property expresses the same invariant as gold [0].",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] not (wind_speed > MAX_WIND && SprayDrone.Spraying)"
+        },
+        {
+          "index": 1,
+          "text": "A[] SoilRover.t <= REPORT_PERIOD"
+        },
+        {
+          "index": 2,
+          "text": "A[] not (humidity < MIN_HUMIDITY && SprayDrone.Spraying)"
+        }
+      ],
+      "constraints": [
+        "SprayDrone stops spraying when wind speed exceeds 25 km/h",
+        "SoilRover reports humidity every 10 minutes",
+        "SprayDrone pauses spraying if humidity below 20%"
+      ]
+    },
+    {
+      "id": 2,
+      "scenario_id": "scenario_011",
+      "property": "A[] ((Harvester.Stopped and TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT)",
+      "produced_by": [
+        "google::gemini-2.5-pro"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; weaker than gold 3",
+      "llm_judge_suggestion": "equivalent (gold 3, low confidence): The generated property uses 'and' where gold [3] uses '||'. In this model both automata move to and from Stopped together through the broadcasts 'separated' and 'resynced', so Harvester.Stopped holds exactly when TrailerBot.Stopped holds and the two conditions coincide on reachable states. Syntactically, though, the generated formula is weaker, so the verdict depends on accepting this model-specific reasoning.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] TrailerBot.Following imply distance <= FOLLOW_DISTANCE"
+        },
+        {
+          "index": 1,
+          "text": "A[] distance > MAX_SEPARATION imply Harvester.Stopped"
+        },
+        {
+          "index": 2,
+          "text": "A[] distance > MAX_SEPARATION imply TrailerBot.Stopped"
+        },
+        {
+          "index": 3,
+          "text": "A[] (Harvester.Stopped || TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT"
+        }
+      ],
+      "constraints": [
+        "TrailerBot maintains distance ≤ 5 meters from Harvester",
+        "If distance > 10 meters, Harvester stop",
+        "If distance > 10 meters, TrailerBot stop",
+        "Harvester and TrailerBot must resynchronize within 15 seconds of stopping"
+      ]
+    },
+    {
+      "id": 3,
+      "scenario_id": "scenario_011",
+      "property": "A[] (Harvester.Stopped && TrailerBot.Stopped imply resync_clock <= RESYNC_LIMIT)",
+      "produced_by": [
+        "openai::gpt-4o"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; weaker than gold 3",
+      "llm_judge_suggestion": "equivalent (gold 3, low confidence): The generated property uses && where gold [3] uses ||, so syntactically it is weaker. However, in this model the Harvester and TrailerBot always enter Stopped together via the 'separated' broadcast and leave together via 'resynced', so in every reachable state the two conditions coincide and the properties are equivalent.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] TrailerBot.Following imply distance <= FOLLOW_DISTANCE"
+        },
+        {
+          "index": 1,
+          "text": "A[] distance > MAX_SEPARATION imply Harvester.Stopped"
+        },
+        {
+          "index": 2,
+          "text": "A[] distance > MAX_SEPARATION imply TrailerBot.Stopped"
+        },
+        {
+          "index": 3,
+          "text": "A[] (Harvester.Stopped || TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT"
+        }
+      ],
+      "constraints": [
+        "TrailerBot maintains distance ≤ 5 meters from Harvester",
+        "If distance > 10 meters, Harvester stop",
+        "If distance > 10 meters, TrailerBot stop",
+        "Harvester and TrailerBot must resynchronize within 15 seconds of stopping"
+      ]
+    },
+    {
+      "id": 4,
+      "scenario_id": "scenario_011",
+      "property": "A[] (Harvester.Stopped and TrailerBot.Stopped imply resync_clock <= RESYNC_LIMIT)",
+      "produced_by": [
+        "openai::gpt-5.1"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; weaker than gold 3",
+      "llm_judge_suggestion": "equivalent (gold 3, low confidence): The generated property uses a conjunction where gold [3] uses a disjunction, so it is weaker in general. In this model, however, both robots enter and leave Stopped together via the broadcasts 'separated' and 'resynced'. While they are stopped, distance stays above 10, so 'separated' cannot fire again, which keeps their Stopped locations always coinciding and makes the two conditions equivalent.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] TrailerBot.Following imply distance <= FOLLOW_DISTANCE"
+        },
+        {
+          "index": 1,
+          "text": "A[] distance > MAX_SEPARATION imply Harvester.Stopped"
+        },
+        {
+          "index": 2,
+          "text": "A[] distance > MAX_SEPARATION imply TrailerBot.Stopped"
+        },
+        {
+          "index": 3,
+          "text": "A[] (Harvester.Stopped || TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT"
+        }
+      ],
+      "constraints": [
+        "TrailerBot maintains distance ≤ 5 meters from Harvester",
+        "If distance > 10 meters, Harvester stop",
+        "If distance > 10 meters, TrailerBot stop",
+        "Harvester and TrailerBot must resynchronize within 15 seconds of stopping"
+      ]
+    },
+    {
+      "id": 5,
+      "scenario_id": "scenario_011",
+      "property": "A[] (Harvester.Stopped imply resync_clock <= RESYNC_LIMIT)",
+      "produced_by": [
+        "anthropic::claude-sonnet-4-5-20250929"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; weaker than gold 3",
+      "llm_judge_suggestion": "equivalent (gold 3, low confidence): In this model the Harvester and TrailerBot always enter and leave Stopped together: the broadcast 'separated' moves both, and 'resynced' returns both. Terrain cannot fire again while they are stopped because distance stays above 5, so Harvester.Stopped is equivalent to (Harvester.Stopped || TrailerBot.Stopped) in all reachable states. Syntactically, though, the generated property drops one disjunct.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] TrailerBot.Following imply distance <= FOLLOW_DISTANCE"
+        },
+        {
+          "index": 1,
+          "text": "A[] distance > MAX_SEPARATION imply Harvester.Stopped"
+        },
+        {
+          "index": 2,
+          "text": "A[] distance > MAX_SEPARATION imply TrailerBot.Stopped"
+        },
+        {
+          "index": 3,
+          "text": "A[] (Harvester.Stopped || TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT"
+        }
+      ],
+      "constraints": [
+        "TrailerBot maintains distance ≤ 5 meters from Harvester",
+        "If distance > 10 meters, Harvester stop",
+        "If distance > 10 meters, TrailerBot stop",
+        "Harvester and TrailerBot must resynchronize within 15 seconds of stopping"
+      ]
+    },
+    {
+      "id": 6,
+      "scenario_id": "scenario_011",
+      "property": "A[] not ((Harvester.Stopped and TrailerBot.Stopped) and resync_clock > RESYNC_LIMIT)",
+      "produced_by": [
+        "google::gemini-2.5-flash"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; weaker than gold 3",
+      "llm_judge_suggestion": "equivalent (gold 3, low confidence): Both stop on the same broadcast 'separated' (Terrain only fires it when distance <= 5, so never while stopped), and both resume on the same broadcast 'resynced'. So Harvester.Stopped holds exactly when TrailerBot.Stopped holds, making the conjunction equivalent to the gold's disjunction in this model. Confidence is low because this relies on that model-specific reasoning; syntactically the generated property is weaker.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] TrailerBot.Following imply distance <= FOLLOW_DISTANCE"
+        },
+        {
+          "index": 1,
+          "text": "A[] distance > MAX_SEPARATION imply Harvester.Stopped"
+        },
+        {
+          "index": 2,
+          "text": "A[] distance > MAX_SEPARATION imply TrailerBot.Stopped"
+        },
+        {
+          "index": 3,
+          "text": "A[] (Harvester.Stopped || TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT"
+        }
+      ],
+      "constraints": [
+        "TrailerBot maintains distance ≤ 5 meters from Harvester",
+        "If distance > 10 meters, Harvester stop",
+        "If distance > 10 meters, TrailerBot stop",
+        "Harvester and TrailerBot must resynchronize within 15 seconds of stopping"
+      ]
+    },
+    {
+      "id": 7,
+      "scenario_id": "scenario_013",
+      "property": "visibility < MIN_VISIBILITY --> SurveillanceDrone.Landing || SurveillanceDrone.Landed",
+      "produced_by": [
+        "aviary::Qwen3.8-27B-AIC"
+      ],
+      "automatic_comparison": "different from gold 0; weaker than gold 1; different from gold 2",
+      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property accepts reaching either Landing or Landed, which is formally weaker than gold [1]'s `--> SurveillanceDrone.Landed`. In this model Landing always progresses to Landed, so the two may have the same truth value, but the requirement is stated differently.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)"
+        },
+        {
+          "index": 1,
+          "text": "visibility < MIN_VISIBILITY --> SurveillanceDrone.Landed"
+        },
+        {
+          "index": 2,
+          "text": "A[] SurveillanceDrone.Landing imply PatrolAGV.Stopped"
+        }
+      ],
+      "constraints": [
+        "SurveillanceDrone maintains altitude between 10 and 50 meters when flying",
+        "SurveillanceDrone lands when visibility below 50%",
+        "PatrolAGV stops when SurveillanceDrone is landing nearby"
+      ]
+    },
+    {
+      "id": 8,
+      "scenario_id": "scenario_016",
+      "property": "A[] (SorterA.Sorting imply !package_misaligned)",
+      "produced_by": [
+        "anthropic::claude-haiku-4-5-20251001"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4",
+      "llm_judge_suggestion": "equivalent (gold 1, low confidence): SorterA and SorterB always switch between Sorting and their other location together, via the broadcast channels stop_belt and corrected. So in every reachable state SorterA.Sorting holds exactly when SorterB.Sorting does, and the generated property matches gold [1] for this model. Confidence is low because this rests on that reachable-state correspondence rather than on the two names denoting the same location.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] SorterA.MisalignmentDetected imply !Conveyor.Running"
+        },
+        {
+          "index": 1,
+          "text": "A[] SorterB.Sorting imply !package_misaligned"
+        },
+        {
+          "index": 2,
+          "text": "SorterA.MisalignmentDetected --> SorterA.Sorting"
+        },
+        {
+          "index": 3,
+          "text": "SorterB.Repositioning --> SorterB.Sorting"
+        },
+        {
+          "index": 4,
+          "text": "A[] Conveyor.Stopped imply Conveyor.stop_time <= MAX_STOP_TIME"
+        }
+      ],
+      "constraints": [
+        "SorterA stops conveyor when misalignment detected",
+        "SorterB corrects package alignment before resuming",
+        "SorterA returns to normal operation once the package is corrected",
+        "SorterB returns to normal operation once the package is corrected",
+        "Conveyor must not stop for more than 10 seconds"
+      ]
+    },
+    {
+      "id": 9,
+      "scenario_id": "scenario_016",
+      "property": "SorterB.Repositioning --> !package_misaligned",
+      "produced_by": [
+        "openai::gpt-5.1"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4",
+      "llm_judge_suggestion": "equivalent (gold 3, high confidence): SorterA and SorterB change location together, via the stop_belt and corrected broadcasts. package_misaligned is set false exactly when SorterB goes from Repositioning to Sorting, so in every reachable state !package_misaligned holds iff SorterB.Sorting. The generated leads-to property therefore matches gold [3].",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] SorterA.MisalignmentDetected imply !Conveyor.Running"
+        },
+        {
+          "index": 1,
+          "text": "A[] SorterB.Sorting imply !package_misaligned"
+        },
+        {
+          "index": 2,
+          "text": "SorterA.MisalignmentDetected --> SorterA.Sorting"
+        },
+        {
+          "index": 3,
+          "text": "SorterB.Repositioning --> SorterB.Sorting"
+        },
+        {
+          "index": 4,
+          "text": "A[] Conveyor.Stopped imply Conveyor.stop_time <= MAX_STOP_TIME"
+        }
+      ],
+      "constraints": [
+        "SorterA stops conveyor when misalignment detected",
+        "SorterB corrects package alignment before resuming",
+        "SorterA returns to normal operation once the package is corrected",
+        "SorterB returns to normal operation once the package is corrected",
+        "Conveyor must not stop for more than 10 seconds"
+      ]
+    },
+    {
+      "id": 10,
+      "scenario_id": "scenario_016",
+      "property": "SorterB.Repositioning --> SorterA.Sorting",
+      "produced_by": [
+        "aviary::Qwen3.8-27B-AIC",
+        "openai::gpt-5.1"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4",
+      "llm_judge_suggestion": "equivalent (gold 3, low confidence): Because of the broadcast synchronisations, SorterB.Repositioning holds exactly when SorterA.MisalignmentDetected holds, and SorterA.Sorting holds exactly when SorterB.Sorting holds. So in this model the property has the same meaning as gold [3] (and [2]). Confidence is low because the match rests on that reachable-state correspondence rather than identical locations.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] SorterA.MisalignmentDetected imply !Conveyor.Running"
+        },
+        {
+          "index": 1,
+          "text": "A[] SorterB.Sorting imply !package_misaligned"
+        },
+        {
+          "index": 2,
+          "text": "SorterA.MisalignmentDetected --> SorterA.Sorting"
+        },
+        {
+          "index": 3,
+          "text": "SorterB.Repositioning --> SorterB.Sorting"
+        },
+        {
+          "index": 4,
+          "text": "A[] Conveyor.Stopped imply Conveyor.stop_time <= MAX_STOP_TIME"
+        }
+      ],
+      "constraints": [
+        "SorterA stops conveyor when misalignment detected",
+        "SorterB corrects package alignment before resuming",
+        "SorterA returns to normal operation once the package is corrected",
+        "SorterB returns to normal operation once the package is corrected",
+        "Conveyor must not stop for more than 10 seconds"
+      ]
+    },
+    {
+      "id": 11,
+      "scenario_id": "scenario_016",
+      "property": "SorterB.Repositioning --> package_misaligned imply !package_misaligned",
+      "produced_by": [
+        "anthropic::claude-haiku-4-5-20251001"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4",
+      "llm_judge_suggestion": "equivalent (gold 3, low confidence): The consequent '(package_misaligned imply !package_misaligned)' simplifies to !package_misaligned, so the property reads SorterB.Repositioning --> !package_misaligned. In this model the flag is set exactly when SorterB enters Repositioning (via the stop_belt broadcast) and cleared exactly when it returns to Sorting, so !package_misaligned holds iff SorterB.Sorting, matching gold [3]; the verdict rests on that model invariant and on reading 'imply' as part of the right-hand side of '-->'.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] SorterA.MisalignmentDetected imply !Conveyor.Running"
+        },
+        {
+          "index": 1,
+          "text": "A[] SorterB.Sorting imply !package_misaligned"
+        },
+        {
+          "index": 2,
+          "text": "SorterA.MisalignmentDetected --> SorterA.Sorting"
+        },
+        {
+          "index": 3,
+          "text": "SorterB.Repositioning --> SorterB.Sorting"
+        },
+        {
+          "index": 4,
+          "text": "A[] Conveyor.Stopped imply Conveyor.stop_time <= MAX_STOP_TIME"
+        }
+      ],
+      "constraints": [
+        "SorterA stops conveyor when misalignment detected",
+        "SorterB corrects package alignment before resuming",
+        "SorterA returns to normal operation once the package is corrected",
+        "SorterB returns to normal operation once the package is corrected",
+        "Conveyor must not stop for more than 10 seconds"
+      ]
+    },
+    {
+      "id": 12,
+      "scenario_id": "scenario_017",
+      "property": "A<> AgriDrone.Done",
+      "produced_by": [
+        "anthropic::claude-haiku-4-5-20251001",
+        "anthropic::claude-sonnet-4-5-20250929",
+        "aviary::Qwen3.8-27B-AIC",
+        "google::gemini-2.5-pro",
+        "openai::gpt-4o",
+        "openai::gpt-5-mini",
+        "openai::gpt-5-nano",
+        "xai::grok-3-mini",
+        "xai::grok-4.7"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2",
+      "llm_judge_suggestion": "equivalent (gold 0, high confidence): AgriDrone is the only process that increments zones_inspected. When the count reaches NUM_ZONES it sits in the committed ZoneFinished location, whose only enabled edge leads to Done, so Done is reached on every path where the count reaches NUM_ZONES, and Done implies the count equals NUM_ZONES. Both A<> formulas therefore hold or fail on exactly the same paths.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A<> zones_inspected == NUM_ZONES"
+        },
+        {
+          "index": 1,
+          "text": "A[] SoilRover.Sampling imply SoilRover.zone < zones_inspected"
+        },
+        {
+          "index": 2,
+          "text": "A[] comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling)"
+        }
+      ],
+      "constraints": [
+        "Drone inspects all zones eventually",
+        "Rover samples only after drone finishes scanning zone",
+        "AgriDrone and SoilRover halt if communication lost"
+      ]
+    },
+    {
+      "id": 13,
+      "scenario_id": "scenario_019",
+      "property": "A[] (MediBot.zone != 0 && MediBot.zone != 1 && MediBot.zone != 2 imply false)",
+      "produced_by": [
+        "aviary::Qwen3.8-27B-AIC"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; stronger than gold 2",
+      "llm_judge_suggestion": "equivalent (gold 2, low confidence): The generated property states that zone is always 0, 1 or 2. The model declares zones 0–3 and only ever assigns 0, 1 or 2, so within that domain this means the same as zone never being 3 (RESTRICTED_ZONE). As a formula, though, it is strictly stronger than the gold property, so equivalence depends on reading zone as limited to 0–3.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] MediBot.RidingElevator imply !elevator_busy"
+        },
+        {
+          "index": 1,
+          "text": "Hospital.RequestPending --> MediBot.RequestFulfilled"
+        },
+        {
+          "index": 2,
+          "text": "A[] MediBot.zone != RESTRICTED_ZONE"
+        }
+      ],
+      "constraints": [
+        "MediBot waits if elevator busy",
+        "Each delivery request eventually fulfilled",
+        "MediBot never leaves safe areas"
+      ]
+    },
+    {
+      "id": 14,
+      "scenario_id": "scenario_025",
+      "property": "(DockAMR1.Charging && DockAMR1.level == FULL_CHARGE) --> DockAMR1.Operating",
+      "produced_by": [
+        "openai::gpt-5-mini",
+        "xai::grok-4.7"
+      ],
+      "automatic_comparison": "different from gold 0; weaker than gold 1; different from gold 2; different from gold 3",
+      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property adds `level == FULL_CHARGE` to the antecedent, so it is weaker than gold [1] `DockAMR1.Charging --> DockAMR1.Operating` and the two antecedents do not denote the same situation. In this model the charging self-loops force the level to reach full, so the two may have the same truth value, which is why confidence is low.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] (DockAMR1.Charging || DockAMR2.Charging || DockAMR3.Charging)"
+        },
+        {
+          "index": 1,
+          "text": "DockAMR1.Charging --> DockAMR1.Operating"
+        },
+        {
+          "index": 2,
+          "text": "DockAMR2.Charging --> DockAMR2.Operating"
+        },
+        {
+          "index": 3,
+          "text": "DockAMR3.Charging --> DockAMR3.Operating"
+        }
+      ],
+      "constraints": [
+        "At least one AMR must always be charging",
+        "DockAMR1 can operate after DockAMR1 has recharged",
+        "DockAMR2 can operate after DockAMR2 has recharged",
+        "DockAMR3 can operate after DockAMR3 has recharged"
+      ]
+    },
+    {
+      "id": 15,
+      "scenario_id": "scenario_025",
+      "property": "(DockAMR2.Charging && DockAMR2.level == FULL_CHARGE) --> DockAMR2.Operating",
+      "produced_by": [
+        "openai::gpt-5-mini",
+        "xai::grok-4.7"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; weaker than gold 2; different from gold 3",
+      "llm_judge_suggestion": "equivalent (gold 2, low confidence): The generated property adds level == FULL_CHARGE to the antecedent of gold [2]. In this model, DockAMR2 can only leave Charging once level == FULL_CHARGE, and the invariant forces level to rise until it reaches full charge. Every Charging state therefore inevitably leads to Charging with full charge, so by transitivity of leads-to the two properties have the same truth value.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] (DockAMR1.Charging || DockAMR2.Charging || DockAMR3.Charging)"
+        },
+        {
+          "index": 1,
+          "text": "DockAMR1.Charging --> DockAMR1.Operating"
+        },
+        {
+          "index": 2,
+          "text": "DockAMR2.Charging --> DockAMR2.Operating"
+        },
+        {
+          "index": 3,
+          "text": "DockAMR3.Charging --> DockAMR3.Operating"
+        }
+      ],
+      "constraints": [
+        "At least one AMR must always be charging",
+        "DockAMR1 can operate after DockAMR1 has recharged",
+        "DockAMR2 can operate after DockAMR2 has recharged",
+        "DockAMR3 can operate after DockAMR3 has recharged"
+      ]
+    },
+    {
+      "id": 16,
+      "scenario_id": "scenario_025",
+      "property": "A[] (charging_count >= 1)",
+      "produced_by": [
+        "anthropic::claude-sonnet-4-5-20250929",
+        "aviary::Qwen3.8-27B-AIC",
+        "google::gemini-2.5-pro",
+        "openai::gpt-4o"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
+      "llm_judge_suggestion": "equivalent (gold 0, high confidence): charging_count starts at 1, matching the single AMR (DockAMR1) that starts in Charging. It is incremented on every edge into Charging and decremented on every edge out of it, so it always equals the number of AMRs in Charging. Hence charging_count >= 1 holds exactly when at least one AMR is charging.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] (DockAMR1.Charging || DockAMR2.Charging || DockAMR3.Charging)"
+        },
+        {
+          "index": 1,
+          "text": "DockAMR1.Charging --> DockAMR1.Operating"
+        },
+        {
+          "index": 2,
+          "text": "DockAMR2.Charging --> DockAMR2.Operating"
+        },
+        {
+          "index": 3,
+          "text": "DockAMR3.Charging --> DockAMR3.Operating"
+        }
+      ],
+      "constraints": [
+        "At least one AMR must always be charging",
+        "DockAMR1 can operate after DockAMR1 has recharged",
+        "DockAMR2 can operate after DockAMR2 has recharged",
+        "DockAMR3 can operate after DockAMR3 has recharged"
+      ]
+    },
+    {
+      "id": 17,
+      "scenario_id": "scenario_025",
+      "property": "A[] charging_count >= 1",
+      "produced_by": [
+        "xai::grok-3-mini"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
+      "llm_judge_suggestion": "equivalent (gold 0, high confidence): charging_count starts at 1 with only DockAMR1 in Charging, is incremented on every entry into Charging and decremented on every exit. So it always equals the number of AMRs in Charging, and charging_count >= 1 holds exactly when at least one AMR is charging.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] (DockAMR1.Charging || DockAMR2.Charging || DockAMR3.Charging)"
+        },
+        {
+          "index": 1,
+          "text": "DockAMR1.Charging --> DockAMR1.Operating"
+        },
+        {
+          "index": 2,
+          "text": "DockAMR2.Charging --> DockAMR2.Operating"
+        },
+        {
+          "index": 3,
+          "text": "DockAMR3.Charging --> DockAMR3.Operating"
+        }
+      ],
+      "constraints": [
+        "At least one AMR must always be charging",
+        "DockAMR1 can operate after DockAMR1 has recharged",
+        "DockAMR2 can operate after DockAMR2 has recharged",
+        "DockAMR3 can operate after DockAMR3 has recharged"
+      ]
+    },
+    {
+      "id": 18,
+      "scenario_id": "scenario_025",
+      "property": "DockAMR1.level == FULL_CHARGE --> DockAMR1.Operating",
+      "produced_by": [
+        "openai::gpt-5-nano"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
+      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated premise is DockAMR1.level == FULL_CHARGE, while gold [1] uses DockAMR1.Charging. These are different state conditions: level also equals FULL_CHARGE in Operating, and Charging includes states with level below full. The two leads-to properties may share a truth value in this model, but they state different requirements.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] (DockAMR1.Charging || DockAMR2.Charging || DockAMR3.Charging)"
+        },
+        {
+          "index": 1,
+          "text": "DockAMR1.Charging --> DockAMR1.Operating"
+        },
+        {
+          "index": 2,
+          "text": "DockAMR2.Charging --> DockAMR2.Operating"
+        },
+        {
+          "index": 3,
+          "text": "DockAMR3.Charging --> DockAMR3.Operating"
+        }
+      ],
+      "constraints": [
+        "At least one AMR must always be charging",
+        "DockAMR1 can operate after DockAMR1 has recharged",
+        "DockAMR2 can operate after DockAMR2 has recharged",
+        "DockAMR3 can operate after DockAMR3 has recharged"
+      ]
+    },
+    {
+      "id": 19,
+      "scenario_id": "scenario_026",
+      "property": "A[] (InspectorBot.Inspecting imply PainterBot.Idle)",
+      "produced_by": [
+        "anthropic::claude-haiku-4-5-20251001",
+        "openai::gpt-4o",
+        "openai::gpt-5.1"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
+      "llm_judge_suggestion": "equivalent (gold 2, high confidence): In this model painting_complete is set to true only on the transition into PainterBot.Idle, starts false, and Idle has no outgoing edges. So painting_complete holds exactly when PainterBot.Idle does, making the property identical to gold [2].",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] WelderBot.Welding imply assembly_complete"
+        },
+        {
+          "index": 1,
+          "text": "A[] PainterBot.Painting imply welding_complete"
+        },
+        {
+          "index": 2,
+          "text": "A[] InspectorBot.Inspecting imply painting_complete"
+        },
+        {
+          "index": 3,
+          "text": "A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)"
+        }
+      ],
+      "constraints": [
+        "WelderBot starts only after AssemblerBot completes assembly",
+        "PainterBot starts only after WelderBot finishes welding",
+        "InspectorBot starts only after PainterBot finishes painting",
+        "Eventually all robots reach idle state"
+      ]
+    },
+    {
+      "id": 20,
+      "scenario_id": "scenario_026",
+      "property": "A[] (PainterBot.Painting imply WelderBot.Idle)",
+      "produced_by": [
+        "anthropic::claude-haiku-4-5-20251001",
+        "openai::gpt-4o",
+        "openai::gpt-5.1"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
+      "llm_judge_suggestion": "equivalent (gold 1, high confidence): welding_complete is set to true exactly on WelderBot's transition into Idle, and WelderBot never leaves Idle. So in every reachable state welding_complete holds iff WelderBot.Idle, which makes the generated property the same as gold [1].",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] WelderBot.Welding imply assembly_complete"
+        },
+        {
+          "index": 1,
+          "text": "A[] PainterBot.Painting imply welding_complete"
+        },
+        {
+          "index": 2,
+          "text": "A[] InspectorBot.Inspecting imply painting_complete"
+        },
+        {
+          "index": 3,
+          "text": "A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)"
+        }
+      ],
+      "constraints": [
+        "WelderBot starts only after AssemblerBot completes assembly",
+        "PainterBot starts only after WelderBot finishes welding",
+        "InspectorBot starts only after PainterBot finishes painting",
+        "Eventually all robots reach idle state"
+      ]
+    },
+    {
+      "id": 21,
+      "scenario_id": "scenario_026",
+      "property": "A[] (WelderBot.Welding imply AssemblerBot.Idle)",
+      "produced_by": [
+        "anthropic::claude-haiku-4-5-20251001",
+        "openai::gpt-4o",
+        "openai::gpt-5.1"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
+      "llm_judge_suggestion": "equivalent (gold 0, high confidence): assembly_complete is set to true exactly on AssemblerBot's transition into Idle and is never reset, and Idle has no outgoing edges. So assembly_complete holds exactly when AssemblerBot.Idle holds in every reachable state, which makes the generated property the same as gold [0].",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] WelderBot.Welding imply assembly_complete"
+        },
+        {
+          "index": 1,
+          "text": "A[] PainterBot.Painting imply welding_complete"
+        },
+        {
+          "index": 2,
+          "text": "A[] InspectorBot.Inspecting imply painting_complete"
+        },
+        {
+          "index": 3,
+          "text": "A<> (AssemblerBot.Idle && WelderBot.Idle && PainterBot.Idle && InspectorBot.Idle)"
+        }
+      ],
+      "constraints": [
+        "WelderBot starts only after AssemblerBot completes assembly",
+        "PainterBot starts only after WelderBot finishes welding",
+        "InspectorBot starts only after PainterBot finishes painting",
+        "Eventually all robots reach idle state"
+      ]
+    },
+    {
+      "id": 22,
+      "scenario_id": "scenario_027",
+      "property": "A[] ((AGV1.Transporting || AGV1.AtTransferZone || AGV2.Transporting || AGV2.AtTransferZone) imply unloading_complete)",
+      "produced_by": [
+        "xai::grok-4.7"
+      ],
+      "automatic_comparison": "stronger than gold 0; different from gold 1; different from gold 2; different from gold 3",
+      "llm_judge_suggestion": "equivalent (gold 0, low confidence): The generated property adds AtTransferZone to the antecedent. In this model AtTransferZone is only reachable through Transporting, and unloading_complete is never reset, so it holds exactly when gold [0] holds. It is syntactically stronger, though, which is why confidence is low.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] (AGV1.Transporting || AGV2.Transporting) imply unloading_complete"
+        },
+        {
+          "index": 1,
+          "text": "A[] Forklift.Transporting imply transfer_reached"
+        },
+        {
+          "index": 2,
+          "text": "A[] drone_crane_distance >= MIN_DRONE_DISTANCE"
+        },
+        {
+          "index": 3,
+          "text": "A<> containers_in_storage == TOTAL_CONTAINERS"
+        }
+      ],
+      "constraints": [
+        "AGV1 and AGV2 wait until CraneBot signals unloading complete",
+        "Forklift starts only after at least one AGV reaches transfer zone",
+        "DroneSupervisor maintains at least 20 m distance from CraneBot",
+        "Eventually all containers reach storage area"
+      ]
+    },
+    {
+      "id": 23,
+      "scenario_id": "scenario_027",
+      "property": "A[] (Forklift.Transporting imply AGV1.AtTransferZone || AGV2.AtTransferZone)",
+      "produced_by": [
+        "openai::gpt-5-nano"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
+      "llm_judge_suggestion": "equivalent (gold 1, high confidence): transfer_reached is set exactly when an AGV enters AtTransferZone, and AtTransferZone has no outgoing edges, so transfer_reached is equivalent to (AGV1.AtTransferZone || AGV2.AtTransferZone). Because imply binds more loosely than ||, the generated formula expresses the same invariant as gold [1].",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] (AGV1.Transporting || AGV2.Transporting) imply unloading_complete"
+        },
+        {
+          "index": 1,
+          "text": "A[] Forklift.Transporting imply transfer_reached"
+        },
+        {
+          "index": 2,
+          "text": "A[] drone_crane_distance >= MIN_DRONE_DISTANCE"
+        },
+        {
+          "index": 3,
+          "text": "A<> containers_in_storage == TOTAL_CONTAINERS"
+        }
+      ],
+      "constraints": [
+        "AGV1 and AGV2 wait until CraneBot signals unloading complete",
+        "Forklift starts only after at least one AGV reaches transfer zone",
+        "DroneSupervisor maintains at least 20 m distance from CraneBot",
+        "Eventually all containers reach storage area"
+      ]
+    },
+    {
+      "id": 24,
+      "scenario_id": "scenario_028",
+      "property": "A[] (SampleRover2.Sampling imply SampleRover1.zone != SampleRover2.zone)",
+      "produced_by": [
+        "openai::gpt-5-nano"
+      ],
+      "automatic_comparison": "different from gold 0; stronger than gold 1; different from gold 2; different from gold 3",
+      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property drops the SampleRover1.Sampling condition, so it also requires distinct zones when only Rover2 is sampling, which makes it strictly stronger than gold [1]. Both formulas happen to hold in this model because zone claims are unique, but they state different requirements.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] SprayerDrone.Spraying imply SprayerDrone.zone < zones_marked_safe"
+        },
+        {
+          "index": 1,
+          "text": "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)"
+        },
+        {
+          "index": 2,
+          "text": "A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)"
+        },
+        {
+          "index": 3,
+          "text": "A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)"
+        }
+      ],
+      "constraints": [
+        "SprayerDrone starts only after SurveyDrone marks zone safe",
+        "SampleRover1 and SampleRover2 never collect in same zone simultaneously",
+        "TransportAMR starts only after both SampleRovers finish collecting",
+        "Always possible to reach a state where all zones are fertilized and samples collected"
+      ]
+    },
+    {
+      "id": 25,
+      "scenario_id": "scenario_028",
+      "property": "A[] (TransportAMR.Transporting imply rovers_done == 2)",
+      "produced_by": [
+        "anthropic::claude-sonnet-4-5-20250929",
+        "aviary::Qwen3.8-27B-AIC",
+        "deepseek::deepseek-reasoner",
+        "google::gemini-2.5-flash",
+        "google::gemini-2.5-pro",
+        "openai::gpt-5-mini",
+        "openai::gpt-5-nano",
+        "openai::gpt-5.1",
+        "xai::grok-3-mini"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
+      "llm_judge_suggestion": "equivalent (gold 2, high confidence): rovers_done is incremented exactly once, on each rover's edge into its absorbing Done location, so rovers_done == 2 holds exactly when both rovers are in Done. The generated property therefore states the same invariant as gold [2].",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] SprayerDrone.Spraying imply SprayerDrone.zone < zones_marked_safe"
+        },
+        {
+          "index": 1,
+          "text": "A[] not (SampleRover1.Sampling && SampleRover2.Sampling && SampleRover1.zone == SampleRover2.zone)"
+        },
+        {
+          "index": 2,
+          "text": "A[] TransportAMR.Transporting imply (SampleRover1.Done && SampleRover2.Done)"
+        },
+        {
+          "index": 3,
+          "text": "A<> (zones_fertilized == NUM_ZONES && samples_collected == NUM_ZONES)"
+        }
+      ],
+      "constraints": [
+        "SprayerDrone starts only after SurveyDrone marks zone safe",
+        "SampleRover1 and SampleRover2 never collect in same zone simultaneously",
+        "TransportAMR starts only after both SampleRovers finish collecting",
+        "Always possible to reach a state where all zones are fertilized and samples collected"
+      ]
+    },
+    {
+      "id": 26,
+      "scenario_id": "scenario_029",
+      "property": "A<> (WelderBot.AllBeamsWelded && MonitorDrone.ReportSent)",
+      "produced_by": [
+        "aviary::Qwen3.8-27B-AIC",
+        "openai::gpt-4o",
+        "openai::gpt-5-mini",
+        "openai::gpt-5.1",
+        "xai::grok-3-mini",
+        "xai::grok-4.7"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
+      "llm_judge_suggestion": "equivalent (gold 3, high confidence): In the model, beams_welded reaches NUM_BEAMS (2) exactly on the edge into WelderBot.AllBeamsWelded and never changes afterwards. So WelderBot.AllBeamsWelded holds exactly when beams_welded == NUM_BEAMS, and the A<> conjunction with MonitorDrone.ReportSent is the same.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)"
+        },
+        {
+          "index": 1,
+          "text": "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)"
+        },
+        {
+          "index": 2,
+          "text": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)"
+        },
+        {
+          "index": 3,
+          "text": "A<> (beams_welded == NUM_BEAMS && MonitorDrone.ReportSent)"
+        }
+      ],
+      "constraints": [
+        "WelderBot starts only after CraneA and CraneB finish lifting",
+        "MonitorDrone must remain within 50 m radius of both cranes",
+        "DeliveryAMR1 and DeliveryAMR2 alternate deliveries (mutual exclusion)",
+        "Eventually all beams welded and MonitorDrone reports completion"
+      ]
+    },
+    {
+      "id": 27,
+      "scenario_id": "scenario_029",
+      "property": "A<> (WelderBot.AllBeamsWelded and MonitorDrone.ReportSent)",
+      "produced_by": [
+        "anthropic::claude-sonnet-4-5-20250929",
+        "google::gemini-2.5-flash",
+        "google::gemini-2.5-pro"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
+      "llm_judge_suggestion": "equivalent (gold 3, high confidence): In the model, beams_welded reaches NUM_BEAMS only on the final edge into WelderBot.AllBeamsWelded, and it never changes afterwards. So beams_welded == NUM_BEAMS holds exactly when WelderBot is in AllBeamsWelded, and the generated A<> property matches gold [3].",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)"
+        },
+        {
+          "index": 1,
+          "text": "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)"
+        },
+        {
+          "index": 2,
+          "text": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)"
+        },
+        {
+          "index": 3,
+          "text": "A<> (beams_welded == NUM_BEAMS && MonitorDrone.ReportSent)"
+        }
+      ],
+      "constraints": [
+        "WelderBot starts only after CraneA and CraneB finish lifting",
+        "MonitorDrone must remain within 50 m radius of both cranes",
+        "DeliveryAMR1 and DeliveryAMR2 alternate deliveries (mutual exclusion)",
+        "Eventually all beams welded and MonitorDrone reports completion"
+      ]
+    },
+    {
+      "id": 28,
+      "scenario_id": "scenario_029",
+      "property": "A<> MonitorDrone.ReportSent",
+      "produced_by": [
+        "openai::gpt-5-nano"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; weaker than gold 3",
+      "llm_judge_suggestion": "equivalent (gold 3, high confidence): MonitorDrone can reach ReportSent only by receiving the all_beams_welded broadcast. That same transition sets beams_welded to NUM_BEAMS, and the value never changes afterwards, so ReportSent implies beams_welded == NUM_BEAMS in every reachable state. The generated property is therefore equivalent to gold [3] for this model.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)"
+        },
+        {
+          "index": 1,
+          "text": "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)"
+        },
+        {
+          "index": 2,
+          "text": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)"
+        },
+        {
+          "index": 3,
+          "text": "A<> (beams_welded == NUM_BEAMS && MonitorDrone.ReportSent)"
+        }
+      ],
+      "constraints": [
+        "WelderBot starts only after CraneA and CraneB finish lifting",
+        "MonitorDrone must remain within 50 m radius of both cranes",
+        "DeliveryAMR1 and DeliveryAMR2 alternate deliveries (mutual exclusion)",
+        "Eventually all beams welded and MonitorDrone reports completion"
+      ]
+    },
+    {
+      "id": 29,
+      "scenario_id": "scenario_029",
+      "property": "A[] (MonitorDrone.Monitoring imply (MonitorDrone.dist_to_crane_a <= MAX_RADIUS and MonitorDrone.dist_to_crane_b <= MAX_RADIUS))",
+      "produced_by": [
+        "google::gemini-2.5-flash"
+      ],
+      "automatic_comparison": "different from gold 0; weaker than gold 1; different from gold 2; different from gold 3",
+      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): Gold [1] requires both distances to stay within MAX_RADIUS in every state. The generated property only requires this while MonitorDrone is in Monitoring, which is a weaker formula. In this model the distances are not changed after ReportSent, so both properties happen to hold, but the formulas still express different requirements.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)"
+        },
+        {
+          "index": 1,
+          "text": "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)"
+        },
+        {
+          "index": 2,
+          "text": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)"
+        },
+        {
+          "index": 3,
+          "text": "A<> (beams_welded == NUM_BEAMS && MonitorDrone.ReportSent)"
+        }
+      ],
+      "constraints": [
+        "WelderBot starts only after CraneA and CraneB finish lifting",
+        "MonitorDrone must remain within 50 m radius of both cranes",
+        "DeliveryAMR1 and DeliveryAMR2 alternate deliveries (mutual exclusion)",
+        "Eventually all beams welded and MonitorDrone reports completion"
+      ]
+    },
+    {
+      "id": 30,
+      "scenario_id": "scenario_029",
+      "property": "A[] (MonitorDrone.Monitoring imply MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)",
+      "produced_by": [
+        "openai::gpt-5-mini"
+      ],
+      "automatic_comparison": "different from gold 0; weaker than gold 1; different from gold 2; different from gold 3",
+      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property only requires the distance bound while MonitorDrone is in Monitoring, which is weaker than gold [1], which requires it in every state. In this model the distances never change after ReportSent, so both properties happen to hold, but the formulas still express different requirements.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)"
+        },
+        {
+          "index": 1,
+          "text": "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)"
+        },
+        {
+          "index": 2,
+          "text": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)"
+        },
+        {
+          "index": 3,
+          "text": "A<> (beams_welded == NUM_BEAMS && MonitorDrone.ReportSent)"
+        }
+      ],
+      "constraints": [
+        "WelderBot starts only after CraneA and CraneB finish lifting",
+        "MonitorDrone must remain within 50 m radius of both cranes",
+        "DeliveryAMR1 and DeliveryAMR2 alternate deliveries (mutual exclusion)",
+        "Eventually all beams welded and MonitorDrone reports completion"
+      ]
+    },
+    {
+      "id": 31,
+      "scenario_id": "scenario_029",
+      "property": "A[] (WelderBot.Welding imply cranes_done == 2)",
+      "produced_by": [
+        "aviary::Qwen3.8-27B-AIC",
+        "openai::gpt-5-nano",
+        "xai::grok-3-mini"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
+      "llm_judge_suggestion": "equivalent (gold 0, high confidence): cranes_done is incremented exactly once by each crane, on its transition into Done, and is never otherwise modified. So cranes_done == 2 holds exactly when CraneA.Done && CraneB.Done, which makes the generated property match gold [0].",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] WelderBot.Welding imply (CraneA.Done && CraneB.Done)"
+        },
+        {
+          "index": 1,
+          "text": "A[] (MonitorDrone.dist_to_crane_a <= MAX_RADIUS && MonitorDrone.dist_to_crane_b <= MAX_RADIUS)"
+        },
+        {
+          "index": 2,
+          "text": "A[] not (DeliveryAMR1.Delivering && DeliveryAMR2.Delivering)"
+        },
+        {
+          "index": 3,
+          "text": "A<> (beams_welded == NUM_BEAMS && MonitorDrone.ReportSent)"
+        }
+      ],
+      "constraints": [
+        "WelderBot starts only after CraneA and CraneB finish lifting",
+        "MonitorDrone must remain within 50 m radius of both cranes",
+        "DeliveryAMR1 and DeliveryAMR2 alternate deliveries (mutual exclusion)",
+        "Eventually all beams welded and MonitorDrone reports completion"
+      ]
+    },
+    {
+      "id": 32,
+      "scenario_id": "scenario_030",
+      "property": "A[] ((SearchBot1.zone != -1 && SearchBot2.zone != -1) imply SearchBot1.zone != SearchBot2.zone)",
+      "produced_by": [
+        "google::gemini-2.5-flash"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
+      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): Gold [0] only forbids equal zones while both bots are in Searching. The generated property constrains every state where both zone variables are not -1. Since zone keeps its old value when a bot returns to ChoosingZone, that covers non-searching states too, so it is a different and stronger condition, even though both hold in this model.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)"
+        },
+        {
+          "index": 1,
+          "text": "A[] MedicalBot.DeliveringAid imply survivors_found > 0"
+        },
+        {
+          "index": 2,
+          "text": "A[] TransportAMR.Transporting imply MedicalBot.Done"
+        },
+        {
+          "index": 3,
+          "text": "A<> survivors_rescued == TOTAL_SURVIVORS"
+        }
+      ],
+      "constraints": [
+        "SearchBot1 and SearchBot2 must not enter overlapping zones",
+        "MedicalBot delivers aid only after confirmation from at least one SearchBot",
+        "TransportAMR starts only after MedicalBot finishes aid delivery",
+        "Always possible to reach a state where all survivors are rescued"
+      ]
+    },
+    {
+      "id": 33,
+      "scenario_id": "scenario_030",
+      "property": "A[] ((SearchBot1.zone == -1) || (SearchBot2.zone == -1) || (SearchBot1.zone != SearchBot2.zone))",
+      "produced_by": [
+        "openai::gpt-5-nano"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
+      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property compares the zone variables in every location, not only when both bots are in Searching. The zone variable keeps its value in ChoosingZone, so the generated formula is a stronger state condition than gold [0]. Both happen to hold in this model, since each zone is claimed only once.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)"
+        },
+        {
+          "index": 1,
+          "text": "A[] MedicalBot.DeliveringAid imply survivors_found > 0"
+        },
+        {
+          "index": 2,
+          "text": "A[] TransportAMR.Transporting imply MedicalBot.Done"
+        },
+        {
+          "index": 3,
+          "text": "A<> survivors_rescued == TOTAL_SURVIVORS"
+        }
+      ],
+      "constraints": [
+        "SearchBot1 and SearchBot2 must not enter overlapping zones",
+        "MedicalBot delivers aid only after confirmation from at least one SearchBot",
+        "TransportAMR starts only after MedicalBot finishes aid delivery",
+        "Always possible to reach a state where all survivors are rescued"
+      ]
+    },
+    {
+      "id": 34,
+      "scenario_id": "scenario_030",
+      "property": "A[] (MedicalBot.DeliveringAid imply survivors_found > survivors_aided)",
+      "produced_by": [
+        "openai::gpt-5-nano"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
+      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property requires survivors_found > survivors_aided whenever aid is delivered. That is a stronger state condition than gold [1]'s survivors_found > 0. Both happen to hold in this model, but the conditions do not mean the same thing, so the property is strictly stronger rather than equivalent.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)"
+        },
+        {
+          "index": 1,
+          "text": "A[] MedicalBot.DeliveringAid imply survivors_found > 0"
+        },
+        {
+          "index": 2,
+          "text": "A[] TransportAMR.Transporting imply MedicalBot.Done"
+        },
+        {
+          "index": 3,
+          "text": "A<> survivors_rescued == TOTAL_SURVIVORS"
+        }
+      ],
+      "constraints": [
+        "SearchBot1 and SearchBot2 must not enter overlapping zones",
+        "MedicalBot delivers aid only after confirmation from at least one SearchBot",
+        "TransportAMR starts only after MedicalBot finishes aid delivery",
+        "Always possible to reach a state where all survivors are rescued"
+      ]
+    },
+    {
+      "id": 35,
+      "scenario_id": "scenario_030",
+      "property": "A[] (SearchBot1.Searching imply SearchBot1.zone == -1 || SearchBot2.zone == -1 || SearchBot1.zone != SearchBot2.zone)",
+      "produced_by": [
+        "anthropic::claude-sonnet-4-5-20250929"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
+      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property only requires SearchBot1.Searching, not SearchBot2.Searching, so it also demands distinct zones while SearchBot2 is outside Searching. That makes it a stronger formula than gold [0]. Both properties happen to hold in this model because zones are claimed exclusively, so the verdict depends on judging the formula rather than the model's behaviour.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)"
+        },
+        {
+          "index": 1,
+          "text": "A[] MedicalBot.DeliveringAid imply survivors_found > 0"
+        },
+        {
+          "index": 2,
+          "text": "A[] TransportAMR.Transporting imply MedicalBot.Done"
+        },
+        {
+          "index": 3,
+          "text": "A<> survivors_rescued == TOTAL_SURVIVORS"
+        }
+      ],
+      "constraints": [
+        "SearchBot1 and SearchBot2 must not enter overlapping zones",
+        "MedicalBot delivers aid only after confirmation from at least one SearchBot",
+        "TransportAMR starts only after MedicalBot finishes aid delivery",
+        "Always possible to reach a state where all survivors are rescued"
+      ]
+    },
+    {
+      "id": 36,
+      "scenario_id": "scenario_030",
+      "property": "A[] (TransportAMR.Transporting imply survivors_aided == TOTAL_SURVIVORS)",
+      "produced_by": [
+        "aviary::Qwen3.8-27B-AIC",
+        "google::gemini-2.5-flash",
+        "openai::gpt-5.1"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
+      "llm_judge_suggestion": "equivalent (gold 2, high confidence): In this model MedicalBot reaches Done only via the edge that makes survivors_aided equal TOTAL_SURVIVORS, and Done has no outgoing edges. The only other increment keeps survivors_aided below TOTAL_SURVIVORS, so MedicalBot.Done holds exactly when survivors_aided == TOTAL_SURVIVORS, making the generated property match gold [2].",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)"
+        },
+        {
+          "index": 1,
+          "text": "A[] MedicalBot.DeliveringAid imply survivors_found > 0"
+        },
+        {
+          "index": 2,
+          "text": "A[] TransportAMR.Transporting imply MedicalBot.Done"
+        },
+        {
+          "index": 3,
+          "text": "A<> survivors_rescued == TOTAL_SURVIVORS"
+        }
+      ],
+      "constraints": [
+        "SearchBot1 and SearchBot2 must not enter overlapping zones",
+        "MedicalBot delivers aid only after confirmation from at least one SearchBot",
+        "TransportAMR starts only after MedicalBot finishes aid delivery",
+        "Always possible to reach a state where all survivors are rescued"
+      ]
+    },
+    {
+      "id": 37,
+      "scenario_id": "scenario_030",
+      "property": "A[] forall (i:int[0, NUM_ZONES-1]) !(SearchBot1.zone == i && SearchBot2.zone == i && SearchBot1.zone != -1 && SearchBot2.zone != -1)",
+      "produced_by": [
+        "openai::gpt-5.1"
+      ],
+      "automatic_comparison": "could not be analysed automatically (unexpected text: ':int[0, NUM_ZON')",
+      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property drops the requirement that both bots are in Searching and only checks zone values. In this model a bot keeps its zone value after returning to ChoosingZone, so zone != -1 does not mean Searching, and the generated invariant is strictly stronger. Both properties happen to hold here because zone claims are exclusive, which is why confidence is low.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] not (SearchBot1.Searching && SearchBot2.Searching && SearchBot1.zone == SearchBot2.zone)"
+        },
+        {
+          "index": 1,
+          "text": "A[] MedicalBot.DeliveringAid imply survivors_found > 0"
+        },
+        {
+          "index": 2,
+          "text": "A[] TransportAMR.Transporting imply MedicalBot.Done"
+        },
+        {
+          "index": 3,
+          "text": "A<> survivors_rescued == TOTAL_SURVIVORS"
+        }
+      ],
+      "constraints": [
+        "SearchBot1 and SearchBot2 must not enter overlapping zones",
+        "MedicalBot delivers aid only after confirmation from at least one SearchBot",
+        "TransportAMR starts only after MedicalBot finishes aid delivery",
+        "Always possible to reach a state where all survivors are rescued"
+      ]
+    },
+    {
+      "id": 38,
+      "scenario_id": "scenario_032",
+      "property": "A[] ((wind_speed > MAX_WIND && AgroDrone.altitude == SAFE_ALTITUDE) imply AgroDrone.Hovering)",
+      "produced_by": [
+        "xai::grok-4.7"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; weaker than gold 2; different from gold 3; different from gold 4; different from gold 5; different from gold 6",
+      "llm_judge_suggestion": "equivalent (gold 2, high confidence): The altitude variable only ever takes the values 0, 20, 60 or 80, and SAFE_ALTITUDE is 80, so altitude >= SAFE_ALTITUDE and altitude == SAFE_ALTITUDE hold in exactly the same states. The A[] invariant therefore matches gold [2] for this model.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] AgroDrone.altitude < MIN_ALTITUDE imply (AgroDrone.Calibrating || AgroDrone.AtBase)"
+        },
+        {
+          "index": 1,
+          "text": "wind_speed > MAX_WIND --> AgroDrone.altitude >= SAFE_ALTITUDE"
+        },
+        {
+          "index": 2,
+          "text": "A[] (wind_speed > MAX_WIND && AgroDrone.altitude >= SAFE_ALTITUDE) imply AgroDrone.Hovering"
+        },
+        {
+          "index": 3,
+          "text": "(AgroDrone.Hovering && wind_speed <= MAX_WIND) --> AgroDrone.Surveying"
+        },
+        {
+          "index": 4,
+          "text": "A[] AgroDrone.battery < LOW_BATTERY imply ((AgroDrone.ReturningToBase && AgroDrone.return_time <= RETURN_LIMIT) || AgroDrone.AtBase)"
+        },
+        {
+          "index": 5,
+          "text": "A<> AgroDrone.DataTransmitted"
+        },
+        {
+          "index": 6,
+          "text": "A<> AgroDrone.zones_scanned == NUM_ZONES"
+        }
+      ],
+      "constraints": [
+        "AgroDrone maintains altitude ≥ 40 m except during calibration",
+        "AgroDrone climbs to safe altitude when wind speed > 35 km/h",
+        "AgroDrone when wind speed > 35 km/h and AgroDrone is in a safe altitude, it must hover",
+        "AgroDrone when hovering, it resumes survey when wind speed ≤ 35 km/h",
+        "AgroDrone returns to base within 60 seconds when battery < 20%",
+        "Eventually all data transmitted to control center",
+        "Eventually AgroDrone must scan all ten sub-zones"
+      ]
+    },
+    {
+      "id": 39,
+      "scenario_id": "scenario_032",
+      "property": "A[] ((wind_speed > MAX_WIND and AgroDrone.altitude == SAFE_ALTITUDE) imply AgroDrone.Hovering)",
+      "produced_by": [
+        "google::gemini-2.5-flash",
+        "google::gemini-2.5-pro"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; weaker than gold 2; different from gold 3; different from gold 4; different from gold 5; different from gold 6",
+      "llm_judge_suggestion": "equivalent (gold 2, high confidence): In this model altitude only ever takes the values 0, 20, 60 or 80, and SAFE_ALTITUDE is 80. So altitude >= SAFE_ALTITUDE holds exactly when altitude == SAFE_ALTITUDE, and the generated A[] implication matches gold [2].",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] AgroDrone.altitude < MIN_ALTITUDE imply (AgroDrone.Calibrating || AgroDrone.AtBase)"
+        },
+        {
+          "index": 1,
+          "text": "wind_speed > MAX_WIND --> AgroDrone.altitude >= SAFE_ALTITUDE"
+        },
+        {
+          "index": 2,
+          "text": "A[] (wind_speed > MAX_WIND && AgroDrone.altitude >= SAFE_ALTITUDE) imply AgroDrone.Hovering"
+        },
+        {
+          "index": 3,
+          "text": "(AgroDrone.Hovering && wind_speed <= MAX_WIND) --> AgroDrone.Surveying"
+        },
+        {
+          "index": 4,
+          "text": "A[] AgroDrone.battery < LOW_BATTERY imply ((AgroDrone.ReturningToBase && AgroDrone.return_time <= RETURN_LIMIT) || AgroDrone.AtBase)"
+        },
+        {
+          "index": 5,
+          "text": "A<> AgroDrone.DataTransmitted"
+        },
+        {
+          "index": 6,
+          "text": "A<> AgroDrone.zones_scanned == NUM_ZONES"
+        }
+      ],
+      "constraints": [
+        "AgroDrone maintains altitude ≥ 40 m except during calibration",
+        "AgroDrone climbs to safe altitude when wind speed > 35 km/h",
+        "AgroDrone when wind speed > 35 km/h and AgroDrone is in a safe altitude, it must hover",
+        "AgroDrone when hovering, it resumes survey when wind speed ≤ 35 km/h",
+        "AgroDrone returns to base within 60 seconds when battery < 20%",
+        "Eventually all data transmitted to control center",
+        "Eventually AgroDrone must scan all ten sub-zones"
+      ]
+    },
+    {
+      "id": 40,
+      "scenario_id": "scenario_032",
+      "property": "A[] (wind_speed > MAX_WIND && AgroDrone.altitude == SAFE_ALTITUDE imply AgroDrone.Hovering)",
+      "produced_by": [
+        "openai::gpt-4o",
+        "xai::grok-3-mini"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; weaker than gold 2; different from gold 3; different from gold 4; different from gold 5; different from gold 6",
+      "llm_judge_suggestion": "equivalent (gold 2, high confidence): In this model altitude only ever takes the values 0, 20, 60 or 80, and SAFE_ALTITUDE is 80, so altitude >= SAFE_ALTITUDE holds exactly when altitude == SAFE_ALTITUDE. Because imply binds more loosely than &&, the generated formula parses as (wind && alt) imply Hovering, which is the same as gold [2].",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] AgroDrone.altitude < MIN_ALTITUDE imply (AgroDrone.Calibrating || AgroDrone.AtBase)"
+        },
+        {
+          "index": 1,
+          "text": "wind_speed > MAX_WIND --> AgroDrone.altitude >= SAFE_ALTITUDE"
+        },
+        {
+          "index": 2,
+          "text": "A[] (wind_speed > MAX_WIND && AgroDrone.altitude >= SAFE_ALTITUDE) imply AgroDrone.Hovering"
+        },
+        {
+          "index": 3,
+          "text": "(AgroDrone.Hovering && wind_speed <= MAX_WIND) --> AgroDrone.Surveying"
+        },
+        {
+          "index": 4,
+          "text": "A[] AgroDrone.battery < LOW_BATTERY imply ((AgroDrone.ReturningToBase && AgroDrone.return_time <= RETURN_LIMIT) || AgroDrone.AtBase)"
+        },
+        {
+          "index": 5,
+          "text": "A<> AgroDrone.DataTransmitted"
+        },
+        {
+          "index": 6,
+          "text": "A<> AgroDrone.zones_scanned == NUM_ZONES"
+        }
+      ],
+      "constraints": [
+        "AgroDrone maintains altitude ≥ 40 m except during calibration",
+        "AgroDrone climbs to safe altitude when wind speed > 35 km/h",
+        "AgroDrone when wind speed > 35 km/h and AgroDrone is in a safe altitude, it must hover",
+        "AgroDrone when hovering, it resumes survey when wind speed ≤ 35 km/h",
+        "AgroDrone returns to base within 60 seconds when battery < 20%",
+        "Eventually all data transmitted to control center",
+        "Eventually AgroDrone must scan all ten sub-zones"
+      ]
+    },
+    {
+      "id": 41,
+      "scenario_id": "scenario_032",
+      "property": "wind_speed > MAX_WIND --> AgroDrone.altitude == SAFE_ALTITUDE",
+      "produced_by": [
+        "xai::grok-4.7"
+      ],
+      "automatic_comparison": "different from gold 0; stronger than gold 1; different from gold 2; different from gold 3; different from gold 4; different from gold 5; different from gold 6",
+      "llm_judge_suggestion": "equivalent (gold 1, high confidence): Altitude in the model only takes the values 0, 20, 60 and 80, and SAFE_ALTITUDE is 80. So altitude >= SAFE_ALTITUDE holds exactly when altitude == SAFE_ALTITUDE, and the leads-to property means the same as gold [1].",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] AgroDrone.altitude < MIN_ALTITUDE imply (AgroDrone.Calibrating || AgroDrone.AtBase)"
+        },
+        {
+          "index": 1,
+          "text": "wind_speed > MAX_WIND --> AgroDrone.altitude >= SAFE_ALTITUDE"
+        },
+        {
+          "index": 2,
+          "text": "A[] (wind_speed > MAX_WIND && AgroDrone.altitude >= SAFE_ALTITUDE) imply AgroDrone.Hovering"
+        },
+        {
+          "index": 3,
+          "text": "(AgroDrone.Hovering && wind_speed <= MAX_WIND) --> AgroDrone.Surveying"
+        },
+        {
+          "index": 4,
+          "text": "A[] AgroDrone.battery < LOW_BATTERY imply ((AgroDrone.ReturningToBase && AgroDrone.return_time <= RETURN_LIMIT) || AgroDrone.AtBase)"
+        },
+        {
+          "index": 5,
+          "text": "A<> AgroDrone.DataTransmitted"
+        },
+        {
+          "index": 6,
+          "text": "A<> AgroDrone.zones_scanned == NUM_ZONES"
+        }
+      ],
+      "constraints": [
+        "AgroDrone maintains altitude ≥ 40 m except during calibration",
+        "AgroDrone climbs to safe altitude when wind speed > 35 km/h",
+        "AgroDrone when wind speed > 35 km/h and AgroDrone is in a safe altitude, it must hover",
+        "AgroDrone when hovering, it resumes survey when wind speed ≤ 35 km/h",
+        "AgroDrone returns to base within 60 seconds when battery < 20%",
+        "Eventually all data transmitted to control center",
+        "Eventually AgroDrone must scan all ten sub-zones"
+      ]
+    },
+    {
+      "id": 42,
+      "scenario_id": "scenario_034",
+      "property": "A<> PickerBot.orders_done == NUM_ORDERS",
+      "produced_by": [
+        "anthropic::claude-haiku-4-5-20251001"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4; different from gold 5; different from gold 6",
+      "llm_judge_suggestion": "equivalent (gold 5, high confidence): In the model, orders_done reaches NUM_ORDERS only on the transition into AllOrdersDone, and it never changes afterwards. So eventually reaching orders_done == NUM_ORDERS is the same as eventually reaching AllOrdersDone.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] PickerBot.Grasping imply PickerBot.item_verified"
+        },
+        {
+          "index": 1,
+          "text": "A[] PickerBot.Transporting imply PickerBot.item_weight <= MAX_PAYLOAD"
+        },
+        {
+          "index": 2,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor"
+        },
+        {
+          "index": 3,
+          "text": "A[] human_distance < SAFE_HUMAN_DISTANCE imply speed <= REDUCED_SPEED"
+        },
+        {
+          "index": 4,
+          "text": "A[] PickerBot.Blocked imply PickerBot.blocked_time <= HELP_TIMEOUT"
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone"
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent"
+        }
+      ],
+      "constraints": [
+        "PickerBot verifies item via QR before grasping",
+        "PickerBot aborts pick  when load exceeds limit",
+        "when load exceeds limit PickerBot notifies supervisor",
+        "PickerBot reduces speed to 0.3 m/s when human < 2 m",
+        "PickerBot requests help if obstacle persists > 10 s",
+        "Eventually all orders completed",
+        "Eventually all orders reported"
+      ]
+    },
+    {
+      "id": 43,
+      "scenario_id": "scenario_034",
+      "property": "A[] ((human_distance < SAFE_HUMAN_DISTANCE) imply speed == REDUCED_SPEED)",
+      "produced_by": [
+        "openai::gpt-5.1"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; stronger than gold 3; different from gold 4; different from gold 5; different from gold 6",
+      "llm_judge_suggestion": "equivalent (gold 3, low confidence): In this model `speed` only ever takes the values NORMAL_SPEED (100) and REDUCED_SPEED (30), so `speed <= REDUCED_SPEED` and `speed == REDUCED_SPEED` hold in exactly the same reachable states. Syntactically, though, `==` is a stronger condition than `<=`, which is why confidence is low.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] PickerBot.Grasping imply PickerBot.item_verified"
+        },
+        {
+          "index": 1,
+          "text": "A[] PickerBot.Transporting imply PickerBot.item_weight <= MAX_PAYLOAD"
+        },
+        {
+          "index": 2,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor"
+        },
+        {
+          "index": 3,
+          "text": "A[] human_distance < SAFE_HUMAN_DISTANCE imply speed <= REDUCED_SPEED"
+        },
+        {
+          "index": 4,
+          "text": "A[] PickerBot.Blocked imply PickerBot.blocked_time <= HELP_TIMEOUT"
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone"
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent"
+        }
+      ],
+      "constraints": [
+        "PickerBot verifies item via QR before grasping",
+        "PickerBot aborts pick  when load exceeds limit",
+        "when load exceeds limit PickerBot notifies supervisor",
+        "PickerBot reduces speed to 0.3 m/s when human < 2 m",
+        "PickerBot requests help if obstacle persists > 10 s",
+        "Eventually all orders completed",
+        "Eventually all orders reported"
+      ]
+    },
+    {
+      "id": 44,
+      "scenario_id": "scenario_034",
+      "property": "A[] (HumanDetector.HumanNear imply speed == REDUCED_SPEED)",
+      "produced_by": [
+        "anthropic::claude-sonnet-4-5-20250929"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4; different from gold 5; different from gold 6",
+      "llm_judge_suggestion": "equivalent (gold 3, low confidence): In this model human_distance < 2 holds exactly when HumanDetector is in HumanNear, since entering it sets d∈{0,1} and leaving it resets the distance to 5. Speed only ever takes the values 30 or 100, so speed <= REDUCED_SPEED is the same as speed == REDUCED_SPEED, although syntactically the generated property is stronger.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] PickerBot.Grasping imply PickerBot.item_verified"
+        },
+        {
+          "index": 1,
+          "text": "A[] PickerBot.Transporting imply PickerBot.item_weight <= MAX_PAYLOAD"
+        },
+        {
+          "index": 2,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor"
+        },
+        {
+          "index": 3,
+          "text": "A[] human_distance < SAFE_HUMAN_DISTANCE imply speed <= REDUCED_SPEED"
+        },
+        {
+          "index": 4,
+          "text": "A[] PickerBot.Blocked imply PickerBot.blocked_time <= HELP_TIMEOUT"
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone"
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent"
+        }
+      ],
+      "constraints": [
+        "PickerBot verifies item via QR before grasping",
+        "PickerBot aborts pick  when load exceeds limit",
+        "when load exceeds limit PickerBot notifies supervisor",
+        "PickerBot reduces speed to 0.3 m/s when human < 2 m",
+        "PickerBot requests help if obstacle persists > 10 s",
+        "Eventually all orders completed",
+        "Eventually all orders reported"
+      ]
+    },
+    {
+      "id": 45,
+      "scenario_id": "scenario_034",
+      "property": "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
+      "produced_by": [
+        "aviary::Qwen3.8-27B-AIC",
+        "deepseek::deepseek-reasoner",
+        "google::gemini-2.5-flash",
+        "google::gemini-2.5-pro",
+        "openai::gpt-4o",
+        "xai::grok-3-mini",
+        "xai::grok-4.7"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; stronger than gold 3; different from gold 4; different from gold 5; different from gold 6",
+      "llm_judge_suggestion": "equivalent (gold 3, low confidence): In this model speed only ever takes the values NORMAL_SPEED (100) and REDUCED_SPEED (30), so speed <= REDUCED_SPEED holds exactly when speed == REDUCED_SPEED. The generated property therefore matches gold [3] for this model, although it is syntactically stronger.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] PickerBot.Grasping imply PickerBot.item_verified"
+        },
+        {
+          "index": 1,
+          "text": "A[] PickerBot.Transporting imply PickerBot.item_weight <= MAX_PAYLOAD"
+        },
+        {
+          "index": 2,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor"
+        },
+        {
+          "index": 3,
+          "text": "A[] human_distance < SAFE_HUMAN_DISTANCE imply speed <= REDUCED_SPEED"
+        },
+        {
+          "index": 4,
+          "text": "A[] PickerBot.Blocked imply PickerBot.blocked_time <= HELP_TIMEOUT"
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone"
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent"
+        }
+      ],
+      "constraints": [
+        "PickerBot verifies item via QR before grasping",
+        "PickerBot aborts pick  when load exceeds limit",
+        "when load exceeds limit PickerBot notifies supervisor",
+        "PickerBot reduces speed to 0.3 m/s when human < 2 m",
+        "PickerBot requests help if obstacle persists > 10 s",
+        "Eventually all orders completed",
+        "Eventually all orders reported"
+      ]
+    },
+    {
+      "id": 46,
+      "scenario_id": "scenario_034",
+      "property": "PickerBot.Aborting --> PickerBot.NotifyingSupervisor",
+      "produced_by": [
+        "anthropic::claude-haiku-4-5-20251001",
+        "google::gemini-2.5-pro",
+        "xai::grok-3-mini"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4; different from gold 5; different from gold 6",
+      "llm_judge_suggestion": "equivalent (gold 2, low confidence): In this model item_weight > MAX_PAYLOAD holds exactly in Aborting and NotifyingSupervisor: it is set on entering Aborting and reset when leaving NotifyingSupervisor. NotifyingSupervisor satisfies the leads-to target trivially, so gold [2] reduces to Aborting --> NotifyingSupervisor, though the state conditions are written differently.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] PickerBot.Grasping imply PickerBot.item_verified"
+        },
+        {
+          "index": 1,
+          "text": "A[] PickerBot.Transporting imply PickerBot.item_weight <= MAX_PAYLOAD"
+        },
+        {
+          "index": 2,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor"
+        },
+        {
+          "index": 3,
+          "text": "A[] human_distance < SAFE_HUMAN_DISTANCE imply speed <= REDUCED_SPEED"
+        },
+        {
+          "index": 4,
+          "text": "A[] PickerBot.Blocked imply PickerBot.blocked_time <= HELP_TIMEOUT"
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone"
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent"
+        }
+      ],
+      "constraints": [
+        "PickerBot verifies item via QR before grasping",
+        "PickerBot aborts pick  when load exceeds limit",
+        "when load exceeds limit PickerBot notifies supervisor",
+        "PickerBot reduces speed to 0.3 m/s when human < 2 m",
+        "PickerBot requests help if obstacle persists > 10 s",
+        "Eventually all orders completed",
+        "Eventually all orders reported"
+      ]
+    },
+    {
+      "id": 47,
+      "scenario_id": "scenario_035",
+      "property": "A<> (ExploroRover.checkpoints_reached == NUM_CHECKPOINTS && ExploroRover.packets_sent * 100 >= ExploroRover.checkpoints_reached * MIN_SUCCESS_RATE)",
+      "produced_by": [
+        "deepseek::deepseek-reasoner"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4; stronger than gold 5; different from gold 6",
+      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): Gold [6] requires reaching the MissionComplete location with packets_sent*100 >= 900. The generated property replaces MissionComplete with checkpoints_reached == NUM_CHECKPOINTS, which already holds in Transmitting and LoggingFailure before mission completion, so it is a weaker state condition. It also effectively merges gold [5] with the success-rate part of [6].",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] ExploroRover.CollectingData imply ExploroRover.distance_since_sample == SAMPLE_INTERVAL"
+        },
+        {
+          "index": 1,
+          "text": "A[] ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE"
+        },
+        {
+          "index": 2,
+          "text": "A[] ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on"
+        },
+        {
+          "index": 3,
+          "text": "A[] ExploroRover.tx_failures == MAX_TX_FAILURES imply ExploroRover.LoggingFailure"
+        },
+        {
+          "index": 4,
+          "text": "ExploroRover.LoggingFailure --> (ExploroRover.Driving || ExploroRover.MissionComplete)"
+        },
+        {
+          "index": 5,
+          "text": "A<> ExploroRover.checkpoints_reached == NUM_CHECKPOINTS"
+        },
+        {
+          "index": 6,
+          "text": "A<> (ExploroRover.MissionComplete && ExploroRover.packets_sent * 100 >= MIN_SUCCESS_RATE * NUM_CHECKPOINTS)"
+        }
+      ],
+      "constraints": [
+        "ExploroRover collects data every 200 m",
+        "ExploroRover avoids lava zones by ≥ 5 m",
+        "ExploroRover activates stabilizers when slope > 30°",
+        "ExploroRover logs transmission failure after 3 retries",
+        "ExploroRover fails transmission three times, ExploroRover continues.",
+        "ExploroRover must eventually reach all checkpoints.",
+        "Eventually ≥ 90% data must be successfully transmitted "
+      ]
+    },
+    {
+      "id": 48,
+      "scenario_id": "scenario_035",
+      "property": "A[] (ExploroRover.distance_since_sample == SAMPLE_INTERVAL imply ExploroRover.CollectingData)",
+      "produced_by": [
+        "anthropic::claude-sonnet-4-5-20250929",
+        "openai::gpt-4o"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4; different from gold 5; different from gold 6",
+      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property is the converse of gold [0]. Gold [0] says CollectingData implies distance == SAMPLE_INTERVAL; the generated one says distance == SAMPLE_INTERVAL implies CollectingData. In this model both happen to hold, but as requirements they are logically different.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] ExploroRover.CollectingData imply ExploroRover.distance_since_sample == SAMPLE_INTERVAL"
+        },
+        {
+          "index": 1,
+          "text": "A[] ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE"
+        },
+        {
+          "index": 2,
+          "text": "A[] ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on"
+        },
+        {
+          "index": 3,
+          "text": "A[] ExploroRover.tx_failures == MAX_TX_FAILURES imply ExploroRover.LoggingFailure"
+        },
+        {
+          "index": 4,
+          "text": "ExploroRover.LoggingFailure --> (ExploroRover.Driving || ExploroRover.MissionComplete)"
+        },
+        {
+          "index": 5,
+          "text": "A<> ExploroRover.checkpoints_reached == NUM_CHECKPOINTS"
+        },
+        {
+          "index": 6,
+          "text": "A<> (ExploroRover.MissionComplete && ExploroRover.packets_sent * 100 >= MIN_SUCCESS_RATE * NUM_CHECKPOINTS)"
+        }
+      ],
+      "constraints": [
+        "ExploroRover collects data every 200 m",
+        "ExploroRover avoids lava zones by ≥ 5 m",
+        "ExploroRover activates stabilizers when slope > 30°",
+        "ExploroRover logs transmission failure after 3 retries",
+        "ExploroRover fails transmission three times, ExploroRover continues.",
+        "ExploroRover must eventually reach all checkpoints.",
+        "Eventually ≥ 90% data must be successfully transmitted "
+      ]
+    },
+    {
+      "id": 49,
+      "scenario_id": "scenario_035",
+      "property": "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE or ExploroRover.Detouring)",
+      "produced_by": [
+        "anthropic::claude-sonnet-4-5-20250929"
+      ],
+      "automatic_comparison": "different from gold 0; weaker than gold 1; different from gold 2; different from gold 3; different from gold 4; different from gold 5; different from gold 6",
+      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property weakens gold [1] by allowing distance_to_lava below MIN_LAVA_DISTANCE while in Detouring, so it no longer requires the clearance to hold in every state. In this particular model distance_to_lava never actually drops below 5, so both properties would have the same truth value, which is why confidence is low.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] ExploroRover.CollectingData imply ExploroRover.distance_since_sample == SAMPLE_INTERVAL"
+        },
+        {
+          "index": 1,
+          "text": "A[] ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE"
+        },
+        {
+          "index": 2,
+          "text": "A[] ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on"
+        },
+        {
+          "index": 3,
+          "text": "A[] ExploroRover.tx_failures == MAX_TX_FAILURES imply ExploroRover.LoggingFailure"
+        },
+        {
+          "index": 4,
+          "text": "ExploroRover.LoggingFailure --> (ExploroRover.Driving || ExploroRover.MissionComplete)"
+        },
+        {
+          "index": 5,
+          "text": "A<> ExploroRover.checkpoints_reached == NUM_CHECKPOINTS"
+        },
+        {
+          "index": 6,
+          "text": "A<> (ExploroRover.MissionComplete && ExploroRover.packets_sent * 100 >= MIN_SUCCESS_RATE * NUM_CHECKPOINTS)"
+        }
+      ],
+      "constraints": [
+        "ExploroRover collects data every 200 m",
+        "ExploroRover avoids lava zones by ≥ 5 m",
+        "ExploroRover activates stabilizers when slope > 30°",
+        "ExploroRover logs transmission failure after 3 retries",
+        "ExploroRover fails transmission three times, ExploroRover continues.",
+        "ExploroRover must eventually reach all checkpoints.",
+        "Eventually ≥ 90% data must be successfully transmitted "
+      ]
+    },
+    {
+      "id": 50,
+      "scenario_id": "scenario_035",
+      "property": "ExploroRover.LoggingFailure --> (ExploroRover.PlanningStep or ExploroRover.MissionComplete)",
+      "produced_by": [
+        "google::gemini-2.5-pro"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4; different from gold 5; different from gold 6",
+      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): Gold [4] requires that LoggingFailure leads to Driving or MissionComplete, while the generated property targets PlanningStep instead of Driving. PlanningStep is a committed intermediate location, not the same situation as Driving, even though in this model it eventually leads to Driving.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] ExploroRover.CollectingData imply ExploroRover.distance_since_sample == SAMPLE_INTERVAL"
+        },
+        {
+          "index": 1,
+          "text": "A[] ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE"
+        },
+        {
+          "index": 2,
+          "text": "A[] ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on"
+        },
+        {
+          "index": 3,
+          "text": "A[] ExploroRover.tx_failures == MAX_TX_FAILURES imply ExploroRover.LoggingFailure"
+        },
+        {
+          "index": 4,
+          "text": "ExploroRover.LoggingFailure --> (ExploroRover.Driving || ExploroRover.MissionComplete)"
+        },
+        {
+          "index": 5,
+          "text": "A<> ExploroRover.checkpoints_reached == NUM_CHECKPOINTS"
+        },
+        {
+          "index": 6,
+          "text": "A<> (ExploroRover.MissionComplete && ExploroRover.packets_sent * 100 >= MIN_SUCCESS_RATE * NUM_CHECKPOINTS)"
+        }
+      ],
+      "constraints": [
+        "ExploroRover collects data every 200 m",
+        "ExploroRover avoids lava zones by ≥ 5 m",
+        "ExploroRover activates stabilizers when slope > 30°",
+        "ExploroRover logs transmission failure after 3 retries",
+        "ExploroRover fails transmission three times, ExploroRover continues.",
+        "ExploroRover must eventually reach all checkpoints.",
+        "Eventually ≥ 90% data must be successfully transmitted "
+      ]
+    },
+    {
+      "id": 51,
+      "scenario_id": "scenario_035",
+      "property": "ExploroRover.LoggingFailure --> (ExploroRover.PlanningStep || ExploroRover.MissionComplete)",
+      "produced_by": [
+        "deepseek::deepseek-reasoner",
+        "google::gemini-2.5-flash"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4; different from gold 5; different from gold 6",
+      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): Gold [4] requires that after LoggingFailure the rover eventually reaches Driving or MissionComplete. The generated property uses PlanningStep instead of Driving, which is a different location and so states a different requirement, even though in this model PlanningStep always leads on to Driving and both properties happen to hold.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] ExploroRover.CollectingData imply ExploroRover.distance_since_sample == SAMPLE_INTERVAL"
+        },
+        {
+          "index": 1,
+          "text": "A[] ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE"
+        },
+        {
+          "index": 2,
+          "text": "A[] ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on"
+        },
+        {
+          "index": 3,
+          "text": "A[] ExploroRover.tx_failures == MAX_TX_FAILURES imply ExploroRover.LoggingFailure"
+        },
+        {
+          "index": 4,
+          "text": "ExploroRover.LoggingFailure --> (ExploroRover.Driving || ExploroRover.MissionComplete)"
+        },
+        {
+          "index": 5,
+          "text": "A<> ExploroRover.checkpoints_reached == NUM_CHECKPOINTS"
+        },
+        {
+          "index": 6,
+          "text": "A<> (ExploroRover.MissionComplete && ExploroRover.packets_sent * 100 >= MIN_SUCCESS_RATE * NUM_CHECKPOINTS)"
+        }
+      ],
+      "constraints": [
+        "ExploroRover collects data every 200 m",
+        "ExploroRover avoids lava zones by ≥ 5 m",
+        "ExploroRover activates stabilizers when slope > 30°",
+        "ExploroRover logs transmission failure after 3 retries",
+        "ExploroRover fails transmission three times, ExploroRover continues.",
+        "ExploroRover must eventually reach all checkpoints.",
+        "Eventually ≥ 90% data must be successfully transmitted "
+      ]
+    },
+    {
+      "id": 52,
+      "scenario_id": "scenario_035",
+      "property": "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.PlanningStep || ExploroRover.MissionComplete",
+      "produced_by": [
+        "xai::grok-4.7"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4; different from gold 5; different from gold 6",
+      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The premise matches gold [4], because tx_failures==MAX_TX_FAILURES holds exactly in LoggingFailure. The target state differs, though: PlanningStep versus Driving. These are different locations, even if both leads-to properties happen to hold in this model.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] ExploroRover.CollectingData imply ExploroRover.distance_since_sample == SAMPLE_INTERVAL"
+        },
+        {
+          "index": 1,
+          "text": "A[] ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE"
+        },
+        {
+          "index": 2,
+          "text": "A[] ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on"
+        },
+        {
+          "index": 3,
+          "text": "A[] ExploroRover.tx_failures == MAX_TX_FAILURES imply ExploroRover.LoggingFailure"
+        },
+        {
+          "index": 4,
+          "text": "ExploroRover.LoggingFailure --> (ExploroRover.Driving || ExploroRover.MissionComplete)"
+        },
+        {
+          "index": 5,
+          "text": "A<> ExploroRover.checkpoints_reached == NUM_CHECKPOINTS"
+        },
+        {
+          "index": 6,
+          "text": "A<> (ExploroRover.MissionComplete && ExploroRover.packets_sent * 100 >= MIN_SUCCESS_RATE * NUM_CHECKPOINTS)"
+        }
+      ],
+      "constraints": [
+        "ExploroRover collects data every 200 m",
+        "ExploroRover avoids lava zones by ≥ 5 m",
+        "ExploroRover activates stabilizers when slope > 30°",
+        "ExploroRover logs transmission failure after 3 retries",
+        "ExploroRover fails transmission three times, ExploroRover continues.",
+        "ExploroRover must eventually reach all checkpoints.",
+        "Eventually ≥ 90% data must be successfully transmitted "
+      ]
+    },
+    {
+      "id": 53,
+      "scenario_id": "scenario_036",
+      "property": "(FrostBot.Standby && temperature > RESUME_TEMP) --> !FrostBot.Standby",
+      "produced_by": [
+        "deepseek::deepseek-reasoner"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; weaker than gold 2; different from gold 3; different from gold 4; weaker than gold 5",
+      "llm_judge_suggestion": "equivalent (gold 2, high confidence): In this model Standby can only be left via edges to WarmingUp or LoggingAnomaly, and those locations are not Standby, so eventually reaching !Standby is the same as eventually reaching WarmingUp || LoggingAnomaly. The premise is identical to gold [2].",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME"
+        },
+        {
+          "index": 1,
+          "text": "A[] temperature < STANDBY_TEMP imply FrostBot.Standby"
+        },
+        {
+          "index": 2,
+          "text": "(FrostBot.Standby && temperature > RESUME_TEMP) --> (FrostBot.WarmingUp || FrostBot.LoggingAnomaly)"
+        },
+        {
+          "index": 3,
+          "text": "A<> FrostBot.motors_analysed == NUM_MOTORS"
+        },
+        {
+          "index": 4,
+          "text": "A[] FrostBot.MovingToNextMotor imply !FrostBot.anomaly_pending"
+        },
+        {
+          "index": 5,
+          "text": "FrostBot.Standby --> (FrostBot.WarmingUp || FrostBot.LoggingAnomaly)"
+        }
+      ],
+      "constraints": [
+        "FrostBot warms sensors for 30 s before measurements",
+        "FrostBot enters standby when temperature < −25°C",
+        "FrostBot resumes when temperature > −15°C",
+        "FrostBot performs vibration analysis for each motor",
+        "FrostBot logs anomalies for each motor",
+        "Always possible to recover from standby to active"
+      ]
+    },
+    {
+      "id": 54,
+      "scenario_id": "scenario_036",
+      "property": "(FrostBot.Standby and temperature > RESUME_TEMP) --> not FrostBot.Standby",
+      "produced_by": [
+        "google::gemini-2.5-pro"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; weaker than gold 2; different from gold 3; different from gold 4; weaker than gold 5",
+      "llm_judge_suggestion": "equivalent (gold 2, high confidence): In the model, Standby can only be left via edges to WarmingUp or LoggingAnomaly. So on any path starting in Standby, eventually reaching a non-Standby state is the same as eventually reaching WarmingUp or LoggingAnomaly, which makes the property match gold [2].",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME"
+        },
+        {
+          "index": 1,
+          "text": "A[] temperature < STANDBY_TEMP imply FrostBot.Standby"
+        },
+        {
+          "index": 2,
+          "text": "(FrostBot.Standby && temperature > RESUME_TEMP) --> (FrostBot.WarmingUp || FrostBot.LoggingAnomaly)"
+        },
+        {
+          "index": 3,
+          "text": "A<> FrostBot.motors_analysed == NUM_MOTORS"
+        },
+        {
+          "index": 4,
+          "text": "A[] FrostBot.MovingToNextMotor imply !FrostBot.anomaly_pending"
+        },
+        {
+          "index": 5,
+          "text": "FrostBot.Standby --> (FrostBot.WarmingUp || FrostBot.LoggingAnomaly)"
+        }
+      ],
+      "constraints": [
+        "FrostBot warms sensors for 30 s before measurements",
+        "FrostBot enters standby when temperature < −25°C",
+        "FrostBot resumes when temperature > −15°C",
+        "FrostBot performs vibration analysis for each motor",
+        "FrostBot logs anomalies for each motor",
+        "Always possible to recover from standby to active"
+      ]
+    },
+    {
+      "id": 55,
+      "scenario_id": "scenario_036",
+      "property": "FrostBot.Standby --> !FrostBot.Standby",
+      "produced_by": [
+        "deepseek::deepseek-reasoner"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4; weaker than gold 5",
+      "llm_judge_suggestion": "equivalent (gold 5, high confidence): In the model, Standby can only be left via edges to WarmingUp or LoggingAnomaly; its self-loop stays in Standby. So eventually reaching !Standby from Standby is the same as reaching WarmingUp or LoggingAnomaly, which matches gold [5].",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME"
+        },
+        {
+          "index": 1,
+          "text": "A[] temperature < STANDBY_TEMP imply FrostBot.Standby"
+        },
+        {
+          "index": 2,
+          "text": "(FrostBot.Standby && temperature > RESUME_TEMP) --> (FrostBot.WarmingUp || FrostBot.LoggingAnomaly)"
+        },
+        {
+          "index": 3,
+          "text": "A<> FrostBot.motors_analysed == NUM_MOTORS"
+        },
+        {
+          "index": 4,
+          "text": "A[] FrostBot.MovingToNextMotor imply !FrostBot.anomaly_pending"
+        },
+        {
+          "index": 5,
+          "text": "FrostBot.Standby --> (FrostBot.WarmingUp || FrostBot.LoggingAnomaly)"
+        }
+      ],
+      "constraints": [
+        "FrostBot warms sensors for 30 s before measurements",
+        "FrostBot enters standby when temperature < −25°C",
+        "FrostBot resumes when temperature > −15°C",
+        "FrostBot performs vibration analysis for each motor",
+        "FrostBot logs anomalies for each motor",
+        "Always possible to recover from standby to active"
+      ]
+    },
+    {
+      "id": 56,
+      "scenario_id": "scenario_036",
+      "property": "FrostBot.Standby --> not FrostBot.Standby",
+      "produced_by": [
+        "google::gemini-2.5-flash",
+        "google::gemini-2.5-pro"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4; weaker than gold 5",
+      "llm_judge_suggestion": "equivalent (gold 5, high confidence): The only edges leaving Standby (other than the self-loop) go to WarmingUp or LoggingAnomaly. So, on every path, eventually leaving Standby is the same as eventually reaching one of those two locations, which makes the property match gold [5].",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME"
+        },
+        {
+          "index": 1,
+          "text": "A[] temperature < STANDBY_TEMP imply FrostBot.Standby"
+        },
+        {
+          "index": 2,
+          "text": "(FrostBot.Standby && temperature > RESUME_TEMP) --> (FrostBot.WarmingUp || FrostBot.LoggingAnomaly)"
+        },
+        {
+          "index": 3,
+          "text": "A<> FrostBot.motors_analysed == NUM_MOTORS"
+        },
+        {
+          "index": 4,
+          "text": "A[] FrostBot.MovingToNextMotor imply !FrostBot.anomaly_pending"
+        },
+        {
+          "index": 5,
+          "text": "FrostBot.Standby --> (FrostBot.WarmingUp || FrostBot.LoggingAnomaly)"
+        }
+      ],
+      "constraints": [
+        "FrostBot warms sensors for 30 s before measurements",
+        "FrostBot enters standby when temperature < −25°C",
+        "FrostBot resumes when temperature > −15°C",
+        "FrostBot performs vibration analysis for each motor",
+        "FrostBot logs anomalies for each motor",
+        "Always possible to recover from standby to active"
+      ]
+    },
+    {
+      "id": 57,
+      "scenario_id": "scenario_036",
+      "property": "FrostBot.Standby and temperature > RESUME_TEMP --> not FrostBot.Standby",
+      "produced_by": [
+        "google::gemini-2.5-flash"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; weaker than gold 2; different from gold 3; different from gold 4; weaker than gold 5",
+      "llm_judge_suggestion": "equivalent (gold 2, high confidence): In the model, Standby can only be left via edges to WarmingUp or LoggingAnomaly. Eventually reaching !Standby from the premise state therefore means first reaching WarmingUp or LoggingAnomaly, and the converse also holds, so this matches gold [2].",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME"
+        },
+        {
+          "index": 1,
+          "text": "A[] temperature < STANDBY_TEMP imply FrostBot.Standby"
+        },
+        {
+          "index": 2,
+          "text": "(FrostBot.Standby && temperature > RESUME_TEMP) --> (FrostBot.WarmingUp || FrostBot.LoggingAnomaly)"
+        },
+        {
+          "index": 3,
+          "text": "A<> FrostBot.motors_analysed == NUM_MOTORS"
+        },
+        {
+          "index": 4,
+          "text": "A[] FrostBot.MovingToNextMotor imply !FrostBot.anomaly_pending"
+        },
+        {
+          "index": 5,
+          "text": "FrostBot.Standby --> (FrostBot.WarmingUp || FrostBot.LoggingAnomaly)"
+        }
+      ],
+      "constraints": [
+        "FrostBot warms sensors for 30 s before measurements",
+        "FrostBot enters standby when temperature < −25°C",
+        "FrostBot resumes when temperature > −15°C",
+        "FrostBot performs vibration analysis for each motor",
+        "FrostBot logs anomalies for each motor",
+        "Always possible to recover from standby to active"
+      ]
+    },
+    {
+      "id": 58,
+      "scenario_id": "scenario_036",
+      "property": "temperature > RESUME_TEMP --> !FrostBot.Standby",
+      "produced_by": [
+        "xai::grok-4.7"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4; different from gold 5",
+      "llm_judge_suggestion": "equivalent (gold 2, low confidence): In this model, states with temperature > RESUME_TEMP outside Standby satisfy the consequent trivially. From Standby, the only exits lead to WarmingUp or LoggingAnomaly, so 'eventually !Standby' matches gold [2]'s consequent. However, the formula is syntactically weaker in form, so equivalence relies on the model's structure.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME"
+        },
+        {
+          "index": 1,
+          "text": "A[] temperature < STANDBY_TEMP imply FrostBot.Standby"
+        },
+        {
+          "index": 2,
+          "text": "(FrostBot.Standby && temperature > RESUME_TEMP) --> (FrostBot.WarmingUp || FrostBot.LoggingAnomaly)"
+        },
+        {
+          "index": 3,
+          "text": "A<> FrostBot.motors_analysed == NUM_MOTORS"
+        },
+        {
+          "index": 4,
+          "text": "A[] FrostBot.MovingToNextMotor imply !FrostBot.anomaly_pending"
+        },
+        {
+          "index": 5,
+          "text": "FrostBot.Standby --> (FrostBot.WarmingUp || FrostBot.LoggingAnomaly)"
+        }
+      ],
+      "constraints": [
+        "FrostBot warms sensors for 30 s before measurements",
+        "FrostBot enters standby when temperature < −25°C",
+        "FrostBot resumes when temperature > −15°C",
+        "FrostBot performs vibration analysis for each motor",
+        "FrostBot logs anomalies for each motor",
+        "Always possible to recover from standby to active"
+      ]
+    },
+    {
+      "id": 59,
+      "scenario_id": "scenario_037",
+      "property": "A[] (!HarborDrone.via_corridor || !corridor_restricted)",
+      "produced_by": [
+        "openai::gpt-5.1"
+      ],
+      "automatic_comparison": "different from gold 0; stronger than gold 1; different from gold 2; different from gold 3; different from gold 4",
+      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property drops gold [1]'s TransitToNextSection condition, so it is a stronger invariant. via_corridor stays true in Ascending and HoldingHighAltitude after an interference during transit, so the two state conditions do not coincide in this model. Both formulas happen to hold, which is why confidence is low.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] (HarborDrone.Filming || HarborDrone.Uploading || HarborDrone.TransitToNextSection) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)"
+        },
+        {
+          "index": 1,
+          "text": "A[] not (HarborDrone.TransitToNextSection && HarborDrone.via_corridor && corridor_restricted)"
+        },
+        {
+          "index": 2,
+          "text": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE"
+        },
+        {
+          "index": 3,
+          "text": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded"
+        },
+        {
+          "index": 4,
+          "text": "A<> HarborDrone.AtBase"
+        }
+      ],
+      "constraints": [
+        "HarborDrone altitude between 8–20 m",
+        "HarborDrone avoids restricted corridors",
+        "HarborDrone ascends above 25 m when magnetic interference detected",
+        "HarborDrone uploads footage before moving to next section",
+        "Always returns to base at end of patrol"
+      ]
+    },
+    {
+      "id": 60,
+      "scenario_id": "scenario_037",
+      "property": "A[] (HarborDrone.via_corridor imply !corridor_restricted)",
+      "produced_by": [
+        "anthropic::claude-haiku-4-5-20251001",
+        "aviary::Qwen3.8-27B-AIC",
+        "deepseek::deepseek-reasoner",
+        "google::gemini-2.5-flash",
+        "openai::gpt-5-mini",
+        "xai::grok-4.7"
+      ],
+      "automatic_comparison": "different from gold 0; stronger than gold 1; different from gold 2; different from gold 3; different from gold 4",
+      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property drops the TransitToNextSection condition, so it is stronger than gold [1]. In this model via_corridor stays true in Ascending and HoldingHighAltitude after interference during transit, so it constrains states the gold property does not. Both properties happen to hold here, which is why confidence is low.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] (HarborDrone.Filming || HarborDrone.Uploading || HarborDrone.TransitToNextSection) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)"
+        },
+        {
+          "index": 1,
+          "text": "A[] not (HarborDrone.TransitToNextSection && HarborDrone.via_corridor && corridor_restricted)"
+        },
+        {
+          "index": 2,
+          "text": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE"
+        },
+        {
+          "index": 3,
+          "text": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded"
+        },
+        {
+          "index": 4,
+          "text": "A<> HarborDrone.AtBase"
+        }
+      ],
+      "constraints": [
+        "HarborDrone altitude between 8–20 m",
+        "HarborDrone avoids restricted corridors",
+        "HarborDrone ascends above 25 m when magnetic interference detected",
+        "HarborDrone uploads footage before moving to next section",
+        "Always returns to base at end of patrol"
+      ]
+    },
+    {
+      "id": 61,
+      "scenario_id": "scenario_037",
+      "property": "A[] (corridor_restricted imply not HarborDrone.via_corridor)",
+      "produced_by": [
+        "google::gemini-2.5-pro"
+      ],
+      "automatic_comparison": "different from gold 0; stronger than gold 1; different from gold 2; different from gold 3; different from gold 4",
+      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property drops the HarborDrone.TransitToNextSection condition, so it is formally stronger than gold [1]. In this model via_corridor stays true in Ascending and HoldingHighAltitude after an interference during transit, so the two state conditions are not identical. Both properties likely hold, because corridor_restricted is fixed at take-off.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] (HarborDrone.Filming || HarborDrone.Uploading || HarborDrone.TransitToNextSection) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)"
+        },
+        {
+          "index": 1,
+          "text": "A[] not (HarborDrone.TransitToNextSection && HarborDrone.via_corridor && corridor_restricted)"
+        },
+        {
+          "index": 2,
+          "text": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE"
+        },
+        {
+          "index": 3,
+          "text": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded"
+        },
+        {
+          "index": 4,
+          "text": "A<> HarborDrone.AtBase"
+        }
+      ],
+      "constraints": [
+        "HarborDrone altitude between 8–20 m",
+        "HarborDrone avoids restricted corridors",
+        "HarborDrone ascends above 25 m when magnetic interference detected",
+        "HarborDrone uploads footage before moving to next section",
+        "Always returns to base at end of patrol"
+      ]
+    },
+    {
+      "id": 62,
+      "scenario_id": "scenario_037",
+      "property": "magnetic_interference --> (HarborDrone.altitude >= INTERFERENCE_ALTITUDE)",
+      "produced_by": [
+        "anthropic::claude-sonnet-4-5-20250929"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; weaker than gold 2; different from gold 3; different from gold 4",
+      "llm_judge_suggestion": "equivalent (gold 2, low confidence): The generated property uses >= 25 where gold [2] uses > 25, but altitude in this model only ever takes the values 0, 12, 8–20 or 30, never 25. The two leads-to properties therefore hold in exactly the same states, though the operator difference is formally stricter than the model alone shows.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] (HarborDrone.Filming || HarborDrone.Uploading || HarborDrone.TransitToNextSection) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)"
+        },
+        {
+          "index": 1,
+          "text": "A[] not (HarborDrone.TransitToNextSection && HarborDrone.via_corridor && corridor_restricted)"
+        },
+        {
+          "index": 2,
+          "text": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE"
+        },
+        {
+          "index": 3,
+          "text": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded"
+        },
+        {
+          "index": 4,
+          "text": "A<> HarborDrone.AtBase"
+        }
+      ],
+      "constraints": [
+        "HarborDrone altitude between 8–20 m",
+        "HarborDrone avoids restricted corridors",
+        "HarborDrone ascends above 25 m when magnetic interference detected",
+        "HarborDrone uploads footage before moving to next section",
+        "Always returns to base at end of patrol"
+      ]
+    },
+    {
+      "id": 63,
+      "scenario_id": "scenario_037",
+      "property": "magnetic_interference --> HarborDrone.HoldingHighAltitude",
+      "produced_by": [
+        "openai::gpt-5-mini"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4",
+      "llm_judge_suggestion": "equivalent (gold 2, high confidence): In this model altitude is set to HIGH_ALTITUDE (30) only on entering HoldingHighAltitude and is reset to PATROL_ALTITUDE (12) on every exit from it. Elsewhere altitude is 0, 12 or 8–20, so 'altitude > 25' holds exactly when the drone is in HoldingHighAltitude, making the two leads-to properties equivalent.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] (HarborDrone.Filming || HarborDrone.Uploading || HarborDrone.TransitToNextSection) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)"
+        },
+        {
+          "index": 1,
+          "text": "A[] not (HarborDrone.TransitToNextSection && HarborDrone.via_corridor && corridor_restricted)"
+        },
+        {
+          "index": 2,
+          "text": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE"
+        },
+        {
+          "index": 3,
+          "text": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded"
+        },
+        {
+          "index": 4,
+          "text": "A<> HarborDrone.AtBase"
+        }
+      ],
+      "constraints": [
+        "HarborDrone altitude between 8–20 m",
+        "HarborDrone avoids restricted corridors",
+        "HarborDrone ascends above 25 m when magnetic interference detected",
+        "HarborDrone uploads footage before moving to next section",
+        "Always returns to base at end of patrol"
+      ]
+    },
+    {
+      "id": 64,
+      "scenario_id": "scenario_037",
+      "property": "on_patrol --> HarborDrone.AtBase",
+      "produced_by": [
+        "aviary::Qwen3.8-27B-AIC"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4",
+      "llm_judge_suggestion": "equivalent (gold 4, low confidence): In this model every run leaves PreFlight and sets on_patrol to true, and AtBase is absorbing. So 'on_patrol --> AtBase' holds exactly when every path eventually reaches AtBase, which is gold [4] (A<> AtBase). The formulas differ in form, so this equivalence depends on that reading of the model.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] (HarborDrone.Filming || HarborDrone.Uploading || HarborDrone.TransitToNextSection) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)"
+        },
+        {
+          "index": 1,
+          "text": "A[] not (HarborDrone.TransitToNextSection && HarborDrone.via_corridor && corridor_restricted)"
+        },
+        {
+          "index": 2,
+          "text": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE"
+        },
+        {
+          "index": 3,
+          "text": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded"
+        },
+        {
+          "index": 4,
+          "text": "A<> HarborDrone.AtBase"
+        }
+      ],
+      "constraints": [
+        "HarborDrone altitude between 8–20 m",
+        "HarborDrone avoids restricted corridors",
+        "HarborDrone ascends above 25 m when magnetic interference detected",
+        "HarborDrone uploads footage before moving to next section",
+        "Always returns to base at end of patrol"
+      ]
+    },
+    {
+      "id": 65,
+      "scenario_id": "scenario_037",
+      "property": "on_patrol == false --> HarborDrone.AtBase",
+      "produced_by": [
+        "openai::gpt-5-mini"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4",
+      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property uses leads-to (on_patrol == false --> AtBase), while gold [4] is A<> HarborDrone.AtBase, and the instructions treat these operators as not interchangeable. In this model on_patrol is false initially, so the two may coincide, which is why confidence is low.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] (HarborDrone.Filming || HarborDrone.Uploading || HarborDrone.TransitToNextSection) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)"
+        },
+        {
+          "index": 1,
+          "text": "A[] not (HarborDrone.TransitToNextSection && HarborDrone.via_corridor && corridor_restricted)"
+        },
+        {
+          "index": 2,
+          "text": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE"
+        },
+        {
+          "index": 3,
+          "text": "A[] HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded"
+        },
+        {
+          "index": 4,
+          "text": "A<> HarborDrone.AtBase"
+        }
+      ],
+      "constraints": [
+        "HarborDrone altitude between 8–20 m",
+        "HarborDrone avoids restricted corridors",
+        "HarborDrone ascends above 25 m when magnetic interference detected",
+        "HarborDrone uploads footage before moving to next section",
+        "Always returns to base at end of patrol"
+      ]
+    },
+    {
+      "id": 66,
+      "scenario_id": "scenario_038",
+      "property": "A<> deliveries_complete",
+      "produced_by": [
+        "anthropic::claude-haiku-4-5-20251001",
+        "anthropic::claude-sonnet-4-5-20250929",
+        "aviary::Qwen3.8-27B-AIC",
+        "deepseek::deepseek-reasoner",
+        "google::gemini-2.5-flash",
+        "google::gemini-2.5-pro",
+        "openai::gpt-5-mini",
+        "openai::gpt-5-nano",
+        "openai::gpt-5.1",
+        "xai::grok-4.7"
+      ],
+      "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4; different from gold 5",
+      "llm_judge_suggestion": "equivalent (gold 5, high confidence): deliveries_complete is set to true only on the edge into AllDeliveriesDone. That location is absorbing apart from comm self-loops, so the flag is true exactly when MediRover is in AllDeliveriesDone. A<> deliveries_complete therefore matches A<> MediRover.AllDeliveriesDone.",
+      "label": "wrong",
+      "gold_index": null,
+      "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+      "gold_properties": [
+        {
+          "index": 0,
+          "text": "A[] MediRover.InElevator imply MediRover.elevator_checked"
+        },
+        {
+          "index": 1,
+          "text": "A[] !MediRover.AllDeliveriesDone imply MediRover.tray_timer <= DISINFECT_PERIOD"
+        },
+        {
+          "index": 2,
+          "text": "A[] emergency_alarm imply (MediRover.Stopped || MediRover.MovingToSafeCorridor || MediRover.InSafeCorridor)"
+        },
+        {
+          "index": 3,
+          "text": "(MediRover.Stopped && emergency_alarm) --> MediRover.MovingToSafeCorridor"
+        },
+        {
+          "index": 4,
+          "text": "A[] comm_lost imply MediRover.pending_stored"
+        },
+        {
+          "index": 5,
+          "text": "A<> MediRover.AllDeliveriesDone"
+        }
+      ],
+      "constraints": [
+        "MediRover checks elevator availability before entering",
+        "MediRover disinfects tray every 15 minutes",
+        "MediRover stops  when emergency alarm active",
+        "MediRover is stopped and emergency alarm is active, MediRover has to move to safe corridor ",
+        "MediRover stores pending deliveries locally if comm lost",
+        "Eventually all deliveries completed"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: seconds
+const int NUM_PANELS = 2;
+const int MISALIGN_LIMIT = 60;
+const int MAX_MISALIGNMENTS = 2;
+const int REPAIR_TIME = 30;
+const int VERIFY_TIME = 5;
+const int MIN_REALIGN = 10;
+const int MAX_REALIGN = 90;
+
+int misalignments = 0;
+
+chan panel_repaired, aligned, misaligned;
+broadcast chan realigned, emergency_stop;</declaration>
+	<template>
+		<name>RepairDrone</name>
+		<declaration>clock x;
+int repaired = 0;</declaration>
+		<location id="id0" x="0" y="-120">
+			<name x="-10" y="-154">Repairing</name>
+			<label kind="invariant" x="-10" y="-103">x &lt;= REPAIR_TIME</label>
+		</location>
+		<location id="id1" x="120" y="0">
+			<name x="110" y="-34">WaitingCheck</name>
+		</location>
+		<location id="id2" x="0" y="120">
+			<name x="-10" y="86">Realigning</name>
+			<label kind="invariant" x="-10" y="137">x &lt;= MAX_REALIGN</label>
+		</location>
+		<location id="id3" x="-120" y="0">
+			<name x="-130" y="-34">SafeShutdown</name>
+		</location>
+		<init ref="id0" />
+		<transition id="id4">
+			<source ref="id0" />
+			<target ref="id1" />
+			<label kind="guard" x="66" y="-60">x &gt;= 10</label>
+			<label kind="synchronisation" x="66" y="-43">panel_repaired!</label>
+			<label kind="assignment" x="66" y="-26">repaired++</label>
+		</transition>
+		<transition id="id5">
+			<source ref="id1" />
+			<target ref="id0" />
+			<label kind="guard" x="66" y="-60">repaired &lt; NUM_PANELS</label>
+			<label kind="synchronisation" x="66" y="-43">aligned?</label>
+			<label kind="assignment" x="66" y="-26">x = 0</label>
+		</transition>
+		<transition id="id6">
+			<source ref="id1" />
+			<target ref="id3" />
+			<label kind="guard" x="6" y="0">repaired == NUM_PANELS</label>
+			<label kind="synchronisation" x="6" y="17">aligned?</label>
+		</transition>
+		<transition id="id7">
+			<source ref="id1" />
+			<target ref="id2" />
+			<label kind="synchronisation" x="66" y="60">misaligned?</label>
+			<label kind="assignment" x="66" y="77">x = 0</label>
+		</transition>
+		<transition id="id8">
+			<source ref="id2" />
+			<target ref="id1" />
+			<label kind="guard" x="66" y="60">x &gt;= MIN_REALIGN</label>
+			<label kind="synchronisation" x="66" y="77">realigned!</label>
+		</transition>
+		<transition id="id9">
+			<source ref="id2" />
+			<target ref="id3" />
+			<label kind="synchronisation" x="-54" y="60">emergency_stop?</label>
+		</transition>
+	</template>
+	<template>
+		<name>InspectBot</name>
+		<declaration>clock y, misalign_time;</declaration>
+		<location id="id10" x="0" y="-120">
+			<name x="-10" y="-154">Idle</name>
+		</location>
+		<location id="id11" x="120" y="0">
+			<name x="110" y="-34">Verifying</name>
+			<label kind="invariant" x="110" y="17">y &lt;= VERIFY_TIME</label>
+		</location>
+		<location id="id12" x="0" y="120">
+			<name x="-10" y="86">MisalignmentDetected</name>
+			<label kind="invariant" x="-10" y="137">misalign_time &lt;= MISALIGN_LIMIT</label>
+		</location>
+		<location id="id13" x="-120" y="0">
+			<name x="-130" y="-34">EmergencyStop</name>
+		</location>
+		<init ref="id10" />
+		<transition id="id14">
+			<source ref="id10" />
+			<target ref="id11" />
+			<label kind="synchronisation" x="66" y="-60">panel_repaired?</label>
+			<label kind="assignment" x="66" y="-43">y = 0</label>
+		</transition>
+		<transition id="id15">
+			<source ref="id11" />
+			<target ref="id10" />
+			<label kind="guard" x="66" y="-60">y &gt;= 1</label>
+			<label kind="synchronisation" x="66" y="-43">aligned!</label>
+		</transition>
+		<transition id="id16">
+			<source ref="id11" />
+			<target ref="id12" />
+			<label kind="guard" x="66" y="60">y &gt;= 1 &amp;&amp; misalignments &lt; MAX_MISALIGNMENTS</label>
+			<label kind="synchronisation" x="66" y="77">misaligned!</label>
+			<label kind="assignment" x="66" y="94">misalignments++, misalign_time = 0</label>
+		</transition>
+		<transition id="id17">
+			<source ref="id12" />
+			<target ref="id11" />
+			<label kind="synchronisation" x="66" y="60">realigned?</label>
+			<label kind="assignment" x="66" y="77">y = 0</label>
+		</transition>
+		<transition id="id18">
+			<source ref="id12" />
+			<target ref="id13" />
+			<label kind="guard" x="-54" y="60">misalign_time &gt;= MISALIGN_LIMIT</label>
+			<label kind="synchronisation" x="-54" y="77">emergency_stop!</label>
+		</transition>
+	</template>
+	<system>system RepairDrone, InspectBot;</system>
+	</nta>

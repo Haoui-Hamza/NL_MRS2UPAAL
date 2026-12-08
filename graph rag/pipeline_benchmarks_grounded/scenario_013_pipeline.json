@@ -1,0 +1,1685 @@
+{
+  "id": "scenario_013",
+  "domain": "harbor",
+  "prompt": "A drone monitors dock areas while patrol AGVs move containers. The drone must maintain altitude between 10 and 50 meters. If visibility < 50%, drone must land. Patrol AGVs must stop if the drone is landing nearby.",
+  "robots": [
+    "SurveillanceDrone",
+    "PatrolAGV"
+  ],
+  "constraints": [
+    "SurveillanceDrone maintains altitude between 10 and 50 meters when flying",
+    "SurveillanceDrone lands when visibility below 50%",
+    "PatrolAGV stops when SurveillanceDrone is landing nearby"
+  ],
+  "reference_properties": [
+    "A[] SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)",
+    "visibility < MIN_VISIBILITY --> SurveillanceDrone.Landed",
+    "A[] SurveillanceDrone.Landing imply PatrolAGV.Stopped"
+  ],
+  "uppaal_model": "scenario_013.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "SurveillanceDrone maintains altitude between 10 and 50 meters when flying",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.013871192932129,
+            "tokens": 1907,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintains\", \"when\"],\n  \"cues\": [\"maintains\", \"when\"],\n  \"trigger_text/response_text\": \"SurveillanceDrone maintains altitude between 10 and 50 meters when flying\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.663351058959961,
+            "tokens": 2684,
+            "prompt_chars": 9765,
+            "raw_text": "{\n  \"query\": \"A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))\",\n  \"explanation\": \"The query ensures that whenever the SurveillanceDrone is in the Flying state, it maintains an altitude between the defined minimum and maximum limits. This matches the constraint that the drone maintains a specific altitude range while flying.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))",
+              "explanation": "The query ensures that whenever the SurveillanceDrone is in the Flying state, it maintains an altitude between the defined minimum and maximum limits. This matches the constraint that the drone maintains a specific altitude range while flying.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))"
+          },
+          "total_time": 2.7081847190856934,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SurveillanceDrone lands when visibility below 50%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.251330852508545,
+            "tokens": 1902,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"lands\", \"when\", \"below\"],\n  \"cues\": [\"lands\", \"when\", \"below\"],\n  \"trigger_text\": \"visibility below 50%\",\n  \"response_text\": \"SurveillanceDrone lands\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.015526533126831,
+            "tokens": 2317,
+            "prompt_chars": 8021,
+            "raw_text": "{\n  \"query\": \"visibility < MIN_VISIBILITY --> SurveillanceDrone.Landed\",\n  \"explanation\": \"The constraint specifies that the SurveillanceDrone must land when visibility drops below 50%. In the UPPAAL model, the visibility condition is represented by the variable 'visibility' and the threshold is 'MIN_VISIBILITY'. The 'Landed' location in the SurveillanceDrone template represents the drone being on the ground. The 'conditional_response' pattern is used here, with the '-->' operator indicating that the response (landing) must eventually follow the condition (visibility below 50%).\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "visibility < MIN_VISIBILITY --> SurveillanceDrone.Landed",
+              "explanation": "The constraint specifies that the SurveillanceDrone must land when visibility drops below 50%. In the UPPAAL model, the visibility condition is represented by the variable 'visibility' and the threshold is 'MIN_VISIBILITY'. The 'Landed' location in the SurveillanceDrone template represents the drone being on the ground. The 'conditional_response' pattern is used here, with the '-->' operator indicating that the response (landing) must eventually follow the condition (visibility below 50%).",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "visibility < MIN_VISIBILITY --> SurveillanceDrone.Landed"
+          },
+          "total_time": 3.2968623638153076,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "PatrolAGV stops when SurveillanceDrone is landing nearby",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0109825134277344,
+            "tokens": 1905,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"when\"],\n  \"cues\": [\"stops\", \"when\"],\n  \"trigger_text\": \"SurveillanceDrone is landing nearby\",\n  \"response_text\": \"PatrolAGV stops\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.4113552570343018,
+            "tokens": 2707,
+            "prompt_chars": 9782,
+            "raw_text": "{\n  \"query\": \"A[] SurveillanceDrone.Landing imply !PatrolAGV.Moving\",\n  \"explanation\": \"The query ensures that whenever the SurveillanceDrone is in the Landing state, the PatrolAGV is not in the Moving state. This matches the constraint 'PatrolAGV stops when SurveillanceDrone is landing nearby' by using the pattern for immediate stop reactions, where the condition is the SurveillanceDrone landing and the required state is the PatrolAGV not moving.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] SurveillanceDrone.Landing imply !PatrolAGV.Moving",
+              "explanation": "The query ensures that whenever the SurveillanceDrone is in the Landing state, the PatrolAGV is not in the Moving state. This matches the constraint 'PatrolAGV stops when SurveillanceDrone is landing nearby' by using the pattern for immediate stop reactions, where the condition is the SurveillanceDrone landing and the required state is the PatrolAGV not moving.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SurveillanceDrone.Landing imply !PatrolAGV.Moving"
+          },
+          "total_time": 2.459527015686035,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "SurveillanceDrone maintains altitude between 10 and 50 meters when flying",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.6379218101501465,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"maintains\",\"between\",\"when\"],\"cues\":[\"maintains\",\"when\"],\"trigger_text\":\"SurveillanceDrone is flying\",\"response_text\":\"SurveillanceDrone altitude between 10 and 50 meters\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.5918571949005127,
+            "tokens": 0,
+            "prompt_chars": 9846,
+            "raw_text": "{\"query\":\"A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))\",\"explanation\":\"The constraint says that whenever the SurveillanceDrone is flying, it must maintain an altitude between 10 and 50 meters. In the model, the operating state \\\"flying\\\" is represented by the location SurveillanceDrone.Flying, and the allowed altitude bounds match the constants MIN_ALTITUDE and MAX_ALTITUDE (10 and 50). Using the safety_immediate_response pattern, we express this as an invariant over all time: in every reachable state (A[]), if the drone is in the Flying location, then its altitude variable is within [MIN_ALTITUDE, MAX_ALTITUDE].\",\"confidence\":0.93,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"&&\",\">=\",\"<=\"]}",
+            "uppaal_result": {
+              "query": "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))",
+              "explanation": "The constraint says that whenever the SurveillanceDrone is flying, it must maintain an altitude between 10 and 50 meters. In the model, the operating state \"flying\" is represented by the location SurveillanceDrone.Flying, and the allowed altitude bounds match the constants MIN_ALTITUDE and MAX_ALTITUDE (10 and 50). Using the safety_immediate_response pattern, we express this as an invariant over all time: in every reachable state (A[]), if the drone is in the Flying location, then its altitude variable is within [MIN_ALTITUDE, MAX_ALTITUDE].",
+              "confidence": 0.93,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "&&",
+                ">=",
+                "<="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))"
+          },
+          "total_time": 4.2653489112854,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SurveillanceDrone lands when visibility below 50%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8542919158935547,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"lands\",\"when\",\"below\",\"visibility\"],\"cues\":[\"when\",\"below\",\"<=\"],\"trigger_text\":\"visibility below 50%\",\"response_text\":\"SurveillanceDrone lands\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.062514305114746,
+            "tokens": 0,
+            "prompt_chars": 9856,
+            "raw_text": "{\"query\":\"A[] (visibility < MIN_VISIBILITY imply SurveillanceDrone.Landed)\",\"explanation\":\"The constraint says that whenever visibility is below 50%, the SurveillanceDrone must be in a landed state at that same time. In the model, visibility < 50% corresponds to visibility < MIN_VISIBILITY (with MIN_VISIBILITY = 50), and the drone\u2019s landed state is the location SurveillanceDrone.Landed. Using the safety_immediate_response pattern, we encode this as an invariant: at all times (A[]), if the low-visibility condition holds, then the drone must be in the Landed location.\",\"confidence\":0.9,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"<\"]}",
+            "uppaal_result": {
+              "query": "A[] (visibility < MIN_VISIBILITY imply SurveillanceDrone.Landed)",
+              "explanation": "The constraint says that whenever visibility is below 50%, the SurveillanceDrone must be in a landed state at that same time. In the model, visibility < 50% corresponds to visibility < MIN_VISIBILITY (with MIN_VISIBILITY = 50), and the drone\u2019s landed state is the location SurveillanceDrone.Landed. Using the safety_immediate_response pattern, we encode this as an invariant: at all times (A[]), if the low-visibility condition holds, then the drone must be in the Landed location.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "<"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (visibility < MIN_VISIBILITY imply SurveillanceDrone.Landed)"
+          },
+          "total_time": 4.951648950576782,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "PatrolAGV stops when SurveillanceDrone is landing nearby",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.4728100299835205,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stops\",\"when\"],\"cues\":[\"stops\",\"when\"],\"trigger_text\":\"SurveillanceDrone is landing nearby\",\"response_text\":\"PatrolAGV stops\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.9269521236419678,
+            "tokens": 0,
+            "prompt_chars": 9782,
+            "raw_text": "{\"query\":\"A[] SurveillanceDrone.Landing imply PatrolAGV.Stopped\",\"explanation\":\"The natural-language constraint says that whenever the SurveillanceDrone is landing nearby, the PatrolAGV must be stopped at that same time. In the model, the drone is landing in location `SurveillanceDrone.Landing`, and the AGV is stopped in location `PatrolAGV.Stopped`. Using the safety_immediate_response pattern, we encode this as a same-state invariant: always, if the condition (drone landing) holds, then the required state (AGV stopped) must also hold.\",\"confidence\":0.86,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] SurveillanceDrone.Landing imply PatrolAGV.Stopped",
+              "explanation": "The natural-language constraint says that whenever the SurveillanceDrone is landing nearby, the PatrolAGV must be stopped at that same time. In the model, the drone is landing in location `SurveillanceDrone.Landing`, and the AGV is stopped in location `PatrolAGV.Stopped`. Using the safety_immediate_response pattern, we encode this as a same-state invariant: always, if the condition (drone landing) holds, then the required state (AGV stopped) must also hold.",
+              "confidence": 0.86,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SurveillanceDrone.Landing imply PatrolAGV.Stopped"
+          },
+          "total_time": 4.431394338607788,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "SurveillanceDrone maintains altitude between 10 and 50 meters when flying",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.7872943878173828,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"maintains\",\"keeps\",\"altitude\",\"between\",\"when flying\",\"while operating\",\"range\"],\"cues\":[\"maintains\",\"between\",\"when\"],\"trigger_text\":\"when flying\",\"response_text\":\"altitude between 10 and 50 meters\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.0775041580200195,
+            "tokens": 0,
+            "prompt_chars": 9895,
+            "raw_text": "{\"query\":\"A[] SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)\",\"explanation\":\"The constraint says the drone maintains altitude within 10\u201350 meters while flying. In the model, SurveillanceDrone's operating location is Flying and altitude is a template-local variable. The safety invariant therefore requires that whenever SurveillanceDrone is in Flying, its altitude is between MIN_ALTITUDE and MAX_ALTITUDE.\",\"confidence\":0.95,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)",
+              "explanation": "The constraint says the drone maintains altitude within 10\u201350 meters while flying. In the model, SurveillanceDrone's operating location is Flying and altitude is a template-local variable. The safety invariant therefore requires that whenever SurveillanceDrone is in Flying, its altitude is between MIN_ALTITUDE and MAX_ALTITUDE.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)"
+          },
+          "total_time": 4.901647090911865,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SurveillanceDrone lands when visibility below 50%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1033830642700195,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"lands\",\"when\",\"visibility below\",\"conditional response\"],\"cues\":[\"when\",\"below\"],\"trigger_text\":\"visibility below 50%\",\"response_text\":\"SurveillanceDrone lands\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.544424533843994,
+            "tokens": 0,
+            "prompt_chars": 8047,
+            "raw_text": "{\"query\": \"(visibility < MIN_VISIBILITY) --> SurveillanceDrone.Landed\", \"explanation\": \"The constraint states a condition-response obligation: whenever visibility drops below the limit (50%, modeled by the constant MIN_VISIBILITY), the SurveillanceDrone must eventually land. The response 'lands' is a time-taking movement, so the conditional-response pattern with the top-level '-->' leadsto operator is used, with the condition being the global variable check visibility < MIN_VISIBILITY and the response being the drone's completed landing location SurveillanceDrone.Landed (the template's named location reached after the landing sequence).\", \"confidence\": 0.88, \"pattern_used\": \"conditional_response\", \"operator_used\": [\"-->\"]}",
+            "uppaal_result": {
+              "query": "(visibility < MIN_VISIBILITY) --> SurveillanceDrone.Landed",
+              "explanation": "The constraint states a condition-response obligation: whenever visibility drops below the limit (50%, modeled by the constant MIN_VISIBILITY), the SurveillanceDrone must eventually land. The response 'lands' is a time-taking movement, so the conditional-response pattern with the top-level '-->' leadsto operator is used, with the condition being the global variable check visibility < MIN_VISIBILITY and the response being the drone's completed landing location SurveillanceDrone.Landed (the template's named location reached after the landing sequence).",
+              "confidence": 0.88,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(visibility < MIN_VISIBILITY) --> SurveillanceDrone.Landed"
+          },
+          "total_time": 3.684129476547241,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "PatrolAGV stops when SurveillanceDrone is landing nearby",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.4783656597137451,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stops\",\"when\",\"landing nearby\",\"PatrolAGV\",\"SurveillanceDrone\"],\"cues\":[\"stops\",\"when\"],\"trigger_text\":\"SurveillanceDrone is landing nearby\",\"response_text\":\"PatrolAGV stops\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.4254446029663086,
+            "tokens": 0,
+            "prompt_chars": 9834,
+            "raw_text": "{\n  \"query\": \"A[] SurveillanceDrone.Landing imply !PatrolAGV.Moving\",\n  \"explanation\": \"The constraint is an immediate stop reaction: whenever the SurveillanceDrone is landing, the PatrolAGV must not be performing its activity (moving). Following the safety_immediate_response pattern, the condition is the drone's landing location (SurveillanceDrone.Landing, the state entered upon the synchronous landing_started signal), and the required state is that PatrolAGV is NOT in its activity location Moving (equivalently, it is in Stopped). The query asserts this invariant at every moment.\",\n  \"confidence\": 0.88,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] SurveillanceDrone.Landing imply !PatrolAGV.Moving",
+              "explanation": "The constraint is an immediate stop reaction: whenever the SurveillanceDrone is landing, the PatrolAGV must not be performing its activity (moving). Following the safety_immediate_response pattern, the condition is the drone's landing location (SurveillanceDrone.Landing, the state entered upon the synchronous landing_started signal), and the required state is that PatrolAGV is NOT in its activity location Moving (equivalently, it is in Stopped). The query asserts this invariant at every moment.",
+              "confidence": 0.88,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SurveillanceDrone.Landing imply !PatrolAGV.Moving"
+          },
+          "total_time": 3.940366268157959,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "SurveillanceDrone maintains altitude between 10 and 50 meters when flying",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3595554828643799,
+            "tokens": 2150,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintains\", \"altitude\", \"when flying\"],\n  \"cues\": [\"maintains\", \"when\", \"between\"],\n  \"trigger_text\": \"SurveillanceDrone is flying\",\n  \"response_text\": \"altitude between 10 and 50 meters\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.612394094467163,
+            "tokens": 3186,
+            "prompt_chars": 9863,
+            "raw_text": "```json\n{\n  \"query\": \"A[] SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)\",\n  \"explanation\": \"The constraint 'SurveillanceDrone maintains altitude between 10 and 50 meters when flying' is a same-state invariant requiring that whenever the drone is in the Flying location, its altitude must be within the specified range [MIN_ALTITUDE, MAX_ALTITUDE]. This follows the 'maintains <condition> while operating' pattern: A[] (X's operating location) imply condition. The left side of the implication is the Flying state where the drone is active; the right side is the altitude constraint that must hold at the same time.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)",
+              "explanation": "The constraint 'SurveillanceDrone maintains altitude between 10 and 50 meters when flying' is a same-state invariant requiring that whenever the drone is in the Flying location, its altitude must be within the specified range [MIN_ALTITUDE, MAX_ALTITUDE]. This follows the 'maintains <condition> while operating' pattern: A[] (X's operating location) imply condition. The left side of the implication is the Flying state where the drone is active; the right side is the altitude constraint that must hold at the same time.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)"
+          },
+          "total_time": 4.005257606506348,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SurveillanceDrone lands when visibility below 50%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0585293769836426,
+            "tokens": 2128,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"lands\", \"when\"],\n  \"cues\": [\"when\"],\n  \"trigger_text\": \"visibility below 50%\",\n  \"response_text\": \"SurveillanceDrone lands\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.6798293590545654,
+            "tokens": 3160,
+            "prompt_chars": 9759,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (visibility < MIN_VISIBILITY) imply (SurveillanceDrone.Landing || SurveillanceDrone.Landed)\",\n  \"explanation\": \"The constraint 'SurveillanceDrone lands when visibility below 50%' is an immediate mode-switch requirement: whenever visibility drops below the threshold (50%, represented by MIN_VISIBILITY constant), the drone must be in a landing or landed state at that same moment. This follows the safety_immediate_response pattern for 'X does R when C', where the condition is 'visibility < MIN_VISIBILITY' and the required response states are Landing (in-progress) or Landed (completed). The query uses A[] with imply to enforce that this relationship holds at all times.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (visibility < MIN_VISIBILITY) imply (SurveillanceDrone.Landing || SurveillanceDrone.Landed)",
+              "explanation": "The constraint 'SurveillanceDrone lands when visibility below 50%' is an immediate mode-switch requirement: whenever visibility drops below the threshold (50%, represented by MIN_VISIBILITY constant), the drone must be in a landing or landed state at that same moment. This follows the safety_immediate_response pattern for 'X does R when C', where the condition is 'visibility < MIN_VISIBILITY' and the required response states are Landing (in-progress) or Landed (completed). The query uses A[] with imply to enforce that this relationship holds at all times.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (visibility < MIN_VISIBILITY) imply (SurveillanceDrone.Landing || SurveillanceDrone.Landed)"
+          },
+          "total_time": 3.774989604949951,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "PatrolAGV stops when SurveillanceDrone is landing nearby",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0711381435394287,
+            "tokens": 2137,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"when\"],\n  \"cues\": [\"stops\", \"when\"],\n  \"trigger_text\": \"SurveillanceDrone is landing nearby\",\n  \"response_text\": \"PatrolAGV stops\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.5305042266845703,
+            "tokens": 3198,
+            "prompt_chars": 9782,
+            "raw_text": "```json\n{\n  \"query\": \"A[] SurveillanceDrone.Landing imply PatrolAGV.Stopped\",\n  \"explanation\": \"The constraint 'PatrolAGV stops when SurveillanceDrone is landing nearby' is an immediate stop reaction. The condition is 'SurveillanceDrone is landing' (represented by the Landing location), and the required state is that PatrolAGV must be in its Stopped location at the same time. This follows the safety_immediate_response pattern with the form A[] condition imply required_state, where the condition (left side) is the drone's landing state and the required state (right side) is the AGV's stopped state. The landing_started broadcast synchronization triggers PatrolAGV to transition from Moving to Stopped, so whenever the drone is in its Landing location, the AGV must simultaneously be in its Stopped location.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] SurveillanceDrone.Landing imply PatrolAGV.Stopped",
+              "explanation": "The constraint 'PatrolAGV stops when SurveillanceDrone is landing nearby' is an immediate stop reaction. The condition is 'SurveillanceDrone is landing' (represented by the Landing location), and the required state is that PatrolAGV must be in its Stopped location at the same time. This follows the safety_immediate_response pattern with the form A[] condition imply required_state, where the condition (left side) is the drone's landing state and the required state (right side) is the AGV's stopped state. The landing_started broadcast synchronization triggers PatrolAGV to transition from Moving to Stopped, so whenever the drone is in its Landing location, the AGV must simultaneously be in its Stopped location.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SurveillanceDrone.Landing imply PatrolAGV.Stopped"
+          },
+          "total_time": 3.6399929523468018,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "SurveillanceDrone maintains altitude between 10 and 50 meters when flying",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.5381457805633545,
+            "tokens": 2873,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"maintains\",\"altitude\",\"between\",\"flying\",\"invariant while operating\"],\"cues\":[\"maintains\",\"when\",\"between\",\"10\",\"50\"],\"trigger_text\":\"SurveillanceDrone is flying\",\"response_text\":\"altitude between 10 and 50 meters (altitude >= 10 && altitude <= 50)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.2596261501312256,
+            "tokens": 4154,
+            "prompt_chars": 9945,
+            "raw_text": "{\n  \"query\": \"A[] SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)\",\n  \"explanation\": \"This is a 'maintains while operating' same-state invariant. The drone's operating location is SurveillanceDrone.Flying, and while it is there the altitude must stay within [MIN_ALTITUDE, MAX_ALTITUDE], i.e. 10 to 50 meters. The altitude variable is local to the SurveillanceDrone template, so it is written SurveillanceDrone.altitude. The model's named constants replace the literals.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)",
+              "explanation": "This is a 'maintains while operating' same-state invariant. The drone's operating location is SurveillanceDrone.Flying, and while it is there the altitude must stay within [MIN_ALTITUDE, MAX_ALTITUDE], i.e. 10 to 50 meters. The altitude variable is local to the SurveillanceDrone template, so it is written SurveillanceDrone.altitude. The model's named constants replace the literals.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)"
+          },
+          "total_time": 3.8263630867004395,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SurveillanceDrone lands when visibility below 50%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3673455715179443,
+            "tokens": 2843,
+            "raw_text": "{\"pattern\": \"conditional_response\", \"keywords\": [\"lands\", \"when\", \"visibility below 50%\", \"SurveillanceDrone\"], \"cues\": [\"lands\", \"when\", \"<\"], \"trigger_text\": \"visibility below 50%\", \"response_text\": \"SurveillanceDrone lands\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.539891719818115,
+            "tokens": 3824,
+            "prompt_chars": 8053,
+            "raw_text": "{\n  \"query\": \"(visibility < MIN_VISIBILITY) --> SurveillanceDrone.Landed\",\n  \"explanation\": \"Landing takes time (Flying -> LandingRequested -> Landing -> Landed), so the conditional_response pattern with --> applies. The trigger 'visibility below 50%' is the global variable visibility compared with the constant MIN_VISIBILITY (50). The response 'SurveillanceDrone lands' is the location SurveillanceDrone.Landed.\",\n  \"confidence\": 0.88,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "(visibility < MIN_VISIBILITY) --> SurveillanceDrone.Landed",
+              "explanation": "Landing takes time (Flying -> LandingRequested -> Landing -> Landed), so the conditional_response pattern with --> applies. The trigger 'visibility below 50%' is the global variable visibility compared with the constant MIN_VISIBILITY (50). The response 'SurveillanceDrone lands' is the location SurveillanceDrone.Landed.",
+              "confidence": 0.88,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(visibility < MIN_VISIBILITY) --> SurveillanceDrone.Landed"
+          },
+          "total_time": 6.937882661819458,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "PatrolAGV stops when SurveillanceDrone is landing nearby",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.380629062652588,
+            "tokens": 2883,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"when\", \"landing nearby\", \"PatrolAGV\", \"SurveillanceDrone\", \"immediate stop reaction\"],\n  \"cues\": [\"stops\", \"when\"],\n  \"trigger_text\": \"SurveillanceDrone is landing nearby\",\n  \"response_text\": \"PatrolAGV stops\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.9141831398010254,
+            "tokens": 4254,
+            "prompt_chars": 9861,
+            "raw_text": "{\n  \"query\": \"A[] SurveillanceDrone.Landing imply !PatrolAGV.Moving\",\n  \"explanation\": \"This is an immediate stop reaction, so it uses the same-state form A[] (condition imply not activity). The condition 'SurveillanceDrone is landing nearby' maps to the location SurveillanceDrone.Landing. The activity that must stop is PatrolAGV.Moving. The query requires that whenever the drone is in Landing, the AGV is not Moving. It does not name a particular Stopped location.\",\n  \"confidence\": 0.88,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"!\"]\n}",
+            "uppaal_result": {
+              "query": "A[] SurveillanceDrone.Landing imply !PatrolAGV.Moving",
+              "explanation": "This is an immediate stop reaction, so it uses the same-state form A[] (condition imply not activity). The condition 'SurveillanceDrone is landing nearby' maps to the location SurveillanceDrone.Landing. The activity that must stop is PatrolAGV.Moving. The query requires that whenever the drone is in Landing, the AGV is not Moving. It does not name a particular Stopped location.",
+              "confidence": 0.88,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SurveillanceDrone.Landing imply !PatrolAGV.Moving"
+          },
+          "total_time": 4.3328330516815186,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "SurveillanceDrone maintains altitude between 10 and 50 meters when flying",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.604267120361328,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintains\", \"when flying\", \"altitude between 10 and 50 meters\"],\n  \"cues\": [\"maintains\", \"when\", \"between\"],\n  \"trigger_text\": \"when flying\",\n  \"response_text\": \"maintains altitude between 10 and 50 meters\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.084341764450073,
+            "tokens": 0,
+            "prompt_chars": 9882,
+            "raw_text": "{\n  \"query\": \"A[] SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)\",\n  \"explanation\": \"Matches 'maintains <condition> while operating' via A[] (operating_location imply condition) using the Flying location and altitude variable from the model.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)",
+              "explanation": "Matches 'maintains <condition> while operating' via A[] (operating_location imply condition) using the Flying location and altitude variable from the model.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)"
+          },
+          "total_time": 11.729697227478027,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SurveillanceDrone lands when visibility below 50%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.115036249160767,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"lands\", \"when\"],\n  \"cues\": [\"when\", \"lands\"],\n  \"trigger_text\": \"visibility below 50%\",\n  \"response_text\": \"lands\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.010069131851196,
+            "tokens": 0,
+            "prompt_chars": 7985,
+            "raw_text": "{\n  \"query\": \"visibility < MIN_VISIBILITY --> SurveillanceDrone.Landed\",\n  \"explanation\": \"Matches conditional_response pattern with visibility condition triggering the time-taking 'lands' response (reaching Landed location) via top-level --> operator, using model constants and exact process/location names.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "visibility < MIN_VISIBILITY --> SurveillanceDrone.Landed",
+              "explanation": "Matches conditional_response pattern with visibility condition triggering the time-taking 'lands' response (reaching Landed location) via top-level --> operator, using model constants and exact process/location names.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "visibility < MIN_VISIBILITY --> SurveillanceDrone.Landed"
+          },
+          "total_time": 12.171932458877563,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "PatrolAGV stops when SurveillanceDrone is landing nearby",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.233827114105225,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"when\"],\n  \"cues\": [\"stops\", \"when\"],\n  \"trigger_text\": \"SurveillanceDrone is landing nearby\",\n  \"response_text\": \"PatrolAGV stops\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.293670177459717,
+            "tokens": 0,
+            "prompt_chars": 9782,
+            "raw_text": "{\n  \"query\": \"A[] SurveillanceDrone.Landing imply !PatrolAGV.Moving\",\n  \"explanation\": \"safety_immediate_response pattern for 'X stops when C': C maps to SurveillanceDrone.Landing (the state entered on landing_started), X.ActivityLocation is PatrolAGV.Moving; A[] C imply !X.ActivityLocation enforces the same-state invariant that AGV is stopped whenever Drone is landing.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] SurveillanceDrone.Landing imply !PatrolAGV.Moving",
+              "explanation": "safety_immediate_response pattern for 'X stops when C': C maps to SurveillanceDrone.Landing (the state entered on landing_started), X.ActivityLocation is PatrolAGV.Moving; A[] C imply !X.ActivityLocation enforces the same-state invariant that AGV is stopped whenever Drone is landing.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SurveillanceDrone.Landing imply !PatrolAGV.Moving"
+          },
+          "total_time": 14.56870722770691,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "SurveillanceDrone maintains altitude between 10 and 50 meters when flying",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.450625896453857,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"maintains\",\n    \"when\"\n  ],\n  \"cues\": [\n    \"maintains\",\n    \"between\",\n    \"when\"\n  ],\n  \"trigger_text\": \"SurveillanceDrone is flying\",\n  \"response_text\": \"altitude between 10 and 50 meters\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.2283241748809814,
+            "tokens": 0,
+            "prompt_chars": 9828,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))\",\n  \"explanation\": \"The constraint states that the 'SurveillanceDrone maintains altitude between 10 and 50 meters when flying'. This matches the 'maintains <condition> while operating' rule of the 'safety_immediate_response' pattern. According to this rule, the query should be of the form `A[] (X's operating locations) imply condition`. Here, 'X' is SurveillanceDrone, its 'operating location' for 'when flying' is SurveillanceDrone.Flying, and the 'condition' is SurveillanceDrone.altitude being between MIN_ALTITUDE and MAX_ALTITUDE (10 and 50 meters, respectively), inclusive. The query asserts that it is always true that if the drone is flying, its altitude must be within the specified range.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\",\n    \"&&\",\n    \">=\",\n    \"<=\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))",
+              "explanation": "The constraint states that the 'SurveillanceDrone maintains altitude between 10 and 50 meters when flying'. This matches the 'maintains <condition> while operating' rule of the 'safety_immediate_response' pattern. According to this rule, the query should be of the form `A[] (X's operating locations) imply condition`. Here, 'X' is SurveillanceDrone, its 'operating location' for 'when flying' is SurveillanceDrone.Flying, and the 'condition' is SurveillanceDrone.altitude being between MIN_ALTITUDE and MAX_ALTITUDE (10 and 50 meters, respectively), inclusive. The query asserts that it is always true that if the drone is flying, its altitude must be within the specified range.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "&&",
+                ">=",
+                "<="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))"
+          },
+          "total_time": 9.716916561126709,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SurveillanceDrone lands when visibility below 50%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.677753925323486,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\n    \"lands\",\n    \"when\"\n  ],\n  \"cues\": [\n    \"when\",\n    \"below\"\n  ],\n  \"trigger_text\": \"visibility below 50%\",\n  \"response_text\": \"SurveillanceDrone lands\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.619734525680542,
+            "tokens": 0,
+            "prompt_chars": 8003,
+            "raw_text": "```json\n{\n  \"query\": \"visibility < MIN_VISIBILITY --> SurveillanceDrone.Landed\",\n  \"explanation\": \"The constraint states 'SurveillanceDrone lands when visibility below 50%'. This matches the 'conditional_response' pattern where a condition (visibility below 50%) eventually leads to a response that takes time (SurveillanceDrone lands). The condition 'visibility below 50%' is translated to `visibility < MIN_VISIBILITY`, using the global variable `visibility` and the constant `MIN_VISIBILITY` (which is 50 in the model). The response 'SurveillanceDrone lands' is translated to `SurveillanceDrone.Landed`, which is the location representing the drone being on the ground. The `-->` operator is used as per the pattern context for responses that take time and must eventually happen.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\n    \"-->\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "visibility < MIN_VISIBILITY --> SurveillanceDrone.Landed",
+              "explanation": "The constraint states 'SurveillanceDrone lands when visibility below 50%'. This matches the 'conditional_response' pattern where a condition (visibility below 50%) eventually leads to a response that takes time (SurveillanceDrone lands). The condition 'visibility below 50%' is translated to `visibility < MIN_VISIBILITY`, using the global variable `visibility` and the constant `MIN_VISIBILITY` (which is 50 in the model). The response 'SurveillanceDrone lands' is translated to `SurveillanceDrone.Landed`, which is the location representing the drone being on the ground. The `-->` operator is used as per the pattern context for responses that take time and must eventually happen.",
+              "confidence": 0.95,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "visibility < MIN_VISIBILITY --> SurveillanceDrone.Landed"
+          },
+          "total_time": 9.33939528465271,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "PatrolAGV stops when SurveillanceDrone is landing nearby",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.702716588973999,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"stops\",\n    \"when\"\n  ],\n  \"cues\": [\n    \"stops\",\n    \"when\"\n  ],\n  \"trigger_text\": \"SurveillanceDrone is landing nearby\",\n  \"response_text\": \"PatrolAGV stops\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.689271688461304,
+            "tokens": 0,
+            "prompt_chars": 9782,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (SurveillanceDrone.Landing imply !PatrolAGV.Moving)\",\n  \"explanation\": \"The constraint states an immediate reaction: 'PatrolAGV stops when SurveillanceDrone is landing nearby'. This matches the 'safety_immediate_response' pattern, specifically the 'immediate stop reaction' rule which dictates the form 'A[] C imply !X.ActivityLocation'.\\n- The condition 'SurveillanceDrone is landing nearby' is mapped to the `SurveillanceDrone.Landing` location in the model, representing the drone actively performing its landing procedure.\\n- The required state 'PatrolAGV stops' is mapped to `!PatrolAGV.Moving`. This means that whenever the SurveillanceDrone is landing, the PatrolAGV must not be in its 'Moving' state, thereby implying it has stopped.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\",\n    \"!\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (SurveillanceDrone.Landing imply !PatrolAGV.Moving)",
+              "explanation": "The constraint states an immediate reaction: 'PatrolAGV stops when SurveillanceDrone is landing nearby'. This matches the 'safety_immediate_response' pattern, specifically the 'immediate stop reaction' rule which dictates the form 'A[] C imply !X.ActivityLocation'.\n- The condition 'SurveillanceDrone is landing nearby' is mapped to the `SurveillanceDrone.Landing` location in the model, representing the drone actively performing its landing procedure.\n- The required state 'PatrolAGV stops' is mapped to `!PatrolAGV.Moving`. This means that whenever the SurveillanceDrone is landing, the PatrolAGV must not be in its 'Moving' state, thereby implying it has stopped.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (SurveillanceDrone.Landing imply !PatrolAGV.Moving)"
+          },
+          "total_time": 10.427828311920166,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "SurveillanceDrone maintains altitude between 10 and 50 meters when flying",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.3812994956970215,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"maintains\",\"when\",\"while\",\"between\",\"altitude\",\"must\"],\"cues\":[\"maintains\",\"when\",\"between\",\"altitude\",\"while\"],\"trigger_text\":\"SurveillanceDrone.Flying\",\"response_text\":\"10 <= SurveillanceDrone.altitude <= 50\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.781545162200928,
+            "tokens": 0,
+            "prompt_chars": 9928,
+            "raw_text": "{\"query\":\"A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))\",\"explanation\":\"This is a safety (same-state) requirement: whenever the SurveillanceDrone is in the Flying location, its altitude (the template-local variable SurveillanceDrone.altitude) must be between the model constants MIN_ALTITUDE and MAX_ALTITUDE. It uses an always (A[]) immediate implication to enforce the invariant while flying.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\">=\",\"<=\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))",
+              "explanation": "This is a safety (same-state) requirement: whenever the SurveillanceDrone is in the Flying location, its altitude (the template-local variable SurveillanceDrone.altitude) must be between the model constants MIN_ALTITUDE and MAX_ALTITUDE. It uses an always (A[]) immediate implication to enforce the invariant while flying.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                ">=",
+                "<=",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))"
+          },
+          "total_time": 17.203304290771484,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SurveillanceDrone lands when visibility below 50%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.4089741706848145,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"lands\",\"when\",\"below\",\"visibility\",\"landing\"],\"cues\":[\"when\",\"below\",\"lands\",\"visibility\",\"%\"],\"trigger_text\":\"visibility below 50%\",\"response_text\":\"SurveillanceDrone lands\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.556522607803345,
+            "tokens": 0,
+            "prompt_chars": 8076,
+            "raw_text": "{\"query\":\"(visibility < MIN_VISIBILITY) --> SurveillanceDrone.Landed\",\"explanation\":\"This encodes the conditional-response: whenever visibility is below the minimum visibility threshold (visibility < MIN_VISIBILITY, where MIN_VISIBILITY = 50), the SurveillanceDrone must eventually reach the Landed location. The left side is the condition on the global visibility variable; the right side is the drone being in its Landed location (landing is a timed response in the model), using the top-level '-->' operator required for conditional responses that take time.\",\"confidence\":0.85,\"pattern_used\":\"conditional_response\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "(visibility < MIN_VISIBILITY) --> SurveillanceDrone.Landed",
+              "explanation": "This encodes the conditional-response: whenever visibility is below the minimum visibility threshold (visibility < MIN_VISIBILITY, where MIN_VISIBILITY = 50), the SurveillanceDrone must eventually reach the Landed location. The left side is the condition on the global visibility variable; the right side is the drone being in its Landed location (landing is a timed response in the model), using the top-level '-->' operator required for conditional responses that take time.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(visibility < MIN_VISIBILITY) --> SurveillanceDrone.Landed"
+          },
+          "total_time": 17.999541759490967,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "PatrolAGV stops when SurveillanceDrone is landing nearby",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.019190073013306,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stops\",\"when\",\"landing\",\"nearby\"],\"cues\":[\"when\",\"stops\",\"landing\",\"nearby\"],\"trigger_text\":\"SurveillanceDrone is landing nearby\",\"response_text\":\"PatrolAGV stops (is not moving)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.2031888961792,
+            "tokens": 0,
+            "prompt_chars": 9840,
+            "raw_text": "{\"query\":\"A[] (SurveillanceDrone.Landing imply !PatrolAGV.Moving)\",\"explanation\":\"Maps the NL constraint to a same-state safety property: whenever the SurveillanceDrone is in its Landing location (interpreting 'landing nearby' as the drone being in Landing), the PatrolAGV must not be in its Moving location (i.e. it is stopped). Uses a universal invariant (A[]) with implication to enforce the immediate-stop requirement.\", \"confidence\":0.85, \"pattern_used\":\"safety_immediate_response\", \"operator_used\":[\"A[]\",\"imply\",\"!\"]}",
+            "uppaal_result": {
+              "query": "A[] (SurveillanceDrone.Landing imply !PatrolAGV.Moving)",
+              "explanation": "Maps the NL constraint to a same-state safety property: whenever the SurveillanceDrone is in its Landing location (interpreting 'landing nearby' as the drone being in Landing), the PatrolAGV must not be in its Moving location (i.e. it is stopped). Uses a universal invariant (A[]) with implication to enforce the immediate-stop requirement.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (SurveillanceDrone.Landing imply !PatrolAGV.Moving)"
+          },
+          "total_time": 18.26406192779541,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "SurveillanceDrone maintains altitude between 10 and 50 meters when flying",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.233808517456055,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"maintains\",\n    \"when\"\n  ],\n  \"cues\": [\n    \"when\"\n  ],\n  \"trigger_text\": \"when flying\",\n  \"response_text\": \"maintains altitude between 10 and 50 meters\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.928739309310913,
+            "tokens": 0,
+            "prompt_chars": 9798,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (SurveillanceDrone.Flying imply SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)\",\n  \"explanation\": \"The query uses the safety operator A[] to express that a property must always hold. The property is an implication ('imply') that formalizes the 'when' condition. It states that whenever the 'SurveillanceDrone' process is in its 'Flying' location, its 'altitude' variable must be between the constants 'MIN_ALTITUDE' (10) and 'MAX_ALTITUDE' (50). This directly translates the constraint 'maintains altitude ... when flying'.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (SurveillanceDrone.Flying imply SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)",
+              "explanation": "The query uses the safety operator A[] to express that a property must always hold. The property is an implication ('imply') that formalizes the 'when' condition. It states that whenever the 'SurveillanceDrone' process is in its 'Flying' location, its 'altitude' variable must be between the constants 'MIN_ALTITUDE' (10) and 'MAX_ALTITUDE' (50). This directly translates the constraint 'maintains altitude ... when flying'.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (SurveillanceDrone.Flying imply SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)"
+          },
+          "total_time": 20.204975843429565,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SurveillanceDrone lands when visibility below 50%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.01447081565857,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\n    \"lands\",\n    \"when\"\n  ],\n  \"cues\": [\n    \"when\",\n    \"<\"\n  ],\n  \"trigger_text\": \"visibility below 50%\",\n  \"response_text\": \"lands\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 34.28056240081787,
+            "tokens": 0,
+            "prompt_chars": 7981,
+            "raw_text": "```json\n{\n  \"query\": \"visibility < MIN_VISIBILITY --> SurveillanceDrone.Landed\",\n  \"explanation\": \"The constraint \\\"SurveillanceDrone lands when visibility below 50%\\\" is a conditional response. The condition is \\\"visibility below 50%\\\", which translates to the model expression `visibility < MIN_VISIBILITY`. The response is that the `SurveillanceDrone` must land, which means it must eventually reach the `Landed` location. The `-->` (leads to) operator is used to express that whenever the condition holds, the response must eventually follow.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\n    \"-->\",\n    \"<\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "visibility < MIN_VISIBILITY --> SurveillanceDrone.Landed",
+              "explanation": "The constraint \"SurveillanceDrone lands when visibility below 50%\" is a conditional response. The condition is \"visibility below 50%\", which translates to the model expression `visibility < MIN_VISIBILITY`. The response is that the `SurveillanceDrone` must land, which means it must eventually reach the `Landed` location. The `-->` (leads to) operator is used to express that whenever the condition holds, the response must eventually follow.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->",
+                "<"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "visibility < MIN_VISIBILITY --> SurveillanceDrone.Landed"
+          },
+          "total_time": 44.33365178108215,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "PatrolAGV stops when SurveillanceDrone is landing nearby",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.870064496994019,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"stops\",\n    \"when\"\n  ],\n  \"cues\": [\n    \"when\"\n  ],\n  \"trigger_text\": \"SurveillanceDrone is landing nearby\",\n  \"response_text\": \"PatrolAGV stops\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.107276201248169,
+            "tokens": 0,
+            "prompt_chars": 9773,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (SurveillanceDrone.Landing imply PatrolAGV.Stopped)\",\n  \"explanation\": \"The constraint is a safety property requiring an immediate response: whenever a condition is true, a state must hold. The pattern for this is `A[] (condition imply required_state)`. The condition 'SurveillanceDrone is landing' corresponds to the `SurveillanceDrone.Landing` location in the model. The required state 'PatrolAGV stops' corresponds to the `PatrolAGV.Stopped` location. Therefore, the query asserts that it must always be the case that if the SurveillanceDrone is in its `Landing` state, the PatrolAGV must be in its `Stopped` state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (SurveillanceDrone.Landing imply PatrolAGV.Stopped)",
+              "explanation": "The constraint is a safety property requiring an immediate response: whenever a condition is true, a state must hold. The pattern for this is `A[] (condition imply required_state)`. The condition 'SurveillanceDrone is landing' corresponds to the `SurveillanceDrone.Landing` location in the model. The required state 'PatrolAGV stops' corresponds to the `PatrolAGV.Stopped` location. Therefore, the query asserts that it must always be the case that if the SurveillanceDrone is in its `Landing` state, the PatrolAGV must be in its `Stopped` state.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (SurveillanceDrone.Landing imply PatrolAGV.Stopped)"
+          },
+          "total_time": 20.02087712287903,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "SurveillanceDrone maintains altitude between 10 and 50 meters when flying",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.1386096477508545,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"when\",\"maintains\",\"flying\",\"altitude\",\"between\",\"10\",\"50\"],\"cues\":[\"when\",\"maintains\",\"flying\",\"altitude\",\"between\",\"10\",\"50\"],\"trigger_text\":null,\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.305853128433228,
+            "tokens": 0,
+            "prompt_chars": 9898,
+            "raw_text": "{\"query\":\"A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))\",\"explanation\":\"Matches constraint: whenever SurveillanceDrone is in Flying, its altitude must stay between MIN_ALTITUDE and MAX_ALTITUDE (10 and 50). This uses safety_immediate_response pattern to express a maintained condition during the Flying state.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))",
+              "explanation": "Matches constraint: whenever SurveillanceDrone is in Flying, its altitude must stay between MIN_ALTITUDE and MAX_ALTITUDE (10 and 50). This uses safety_immediate_response pattern to express a maintained condition during the Flying state.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))"
+          },
+          "total_time": 15.484193563461304,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SurveillanceDrone lands when visibility below 50%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.601344585418701,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"lands\",\"when\",\"visibility\",\"below\",\"50%\"],\"cues\":[\"when\",\"below\",\"<\",\"50%\"],\"trigger_text\":\"visibility below 50%\",\"response_text\":\"lands\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 15.046807765960693,
+            "tokens": 0,
+            "prompt_chars": 8038,
+            "raw_text": "{\"query\":\"(visibility < MIN_VISIBILITY) --> SurveillanceDrone.Landed\",\"explanation\":\"Constraint: SurveillanceDrone lands when visibility falls below 50%. In the model, MIN_VISIBILITY = 50 and visibility is a global variable in Environment. The left side uses visibility < MIN_VISIBILITY to represent visibility below 50%. The right side Refs the final landing state of SurveillanceDrone: Landed. Landing is a time-taking process (landing sequence through LandingRequested and Landing) rather than instantaneous, so using the p --> q form (a conditional response that must eventually occur) is appropriate. This matches the GraphRAG conditional_response pattern: if the condition holds, the response (landing) must eventually occur.\",\"confidence\":0.85,\"pattern_used\":\"conditional_response\",\"operator_used\":[\"<\",\"-->\"]}",
+            "uppaal_result": {
+              "query": "(visibility < MIN_VISIBILITY) --> SurveillanceDrone.Landed",
+              "explanation": "Constraint: SurveillanceDrone lands when visibility falls below 50%. In the model, MIN_VISIBILITY = 50 and visibility is a global variable in Environment. The left side uses visibility < MIN_VISIBILITY to represent visibility below 50%. The right side Refs the final landing state of SurveillanceDrone: Landed. Landing is a time-taking process (landing sequence through LandingRequested and Landing) rather than instantaneous, so using the p --> q form (a conditional response that must eventually occur) is appropriate. This matches the GraphRAG conditional_response pattern: if the condition holds, the response (landing) must eventually occur.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "<",
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(visibility < MIN_VISIBILITY) --> SurveillanceDrone.Landed"
+          },
+          "total_time": 20.68661665916443,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "PatrolAGV stops when SurveillanceDrone is landing nearby",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.003604412078857,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stops\",\"when\"],\"cues\":[\"when\",\"stops\"],\"trigger_text\":\"SurveillanceDrone is landing nearby\",\"response_text\":\"PatrolAGV stops\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 24.862064361572266,
+            "tokens": 0,
+            "prompt_chars": 9782,
+            "raw_text": "{\"query\":\"A[] SurveillanceDrone.Landing imply PatrolAGV.Stopped\",\"explanation\":\"The constraint specifies an immediate stop reaction: PatrolAGV must be stopped whenever SurveillanceDrone is landing. In the UPPAAL model, PatrolAGV is stopped by being in the location 'Stopped', and the drone being in the 'Landing' location represents the moment it is landing. Thus, the property is encoded as an always condition (A[]) that if SurveillanceDrone is in Landing then PatrolAGV must be in Stopped.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] SurveillanceDrone.Landing imply PatrolAGV.Stopped",
+              "explanation": "The constraint specifies an immediate stop reaction: PatrolAGV must be stopped whenever SurveillanceDrone is landing. In the UPPAAL model, PatrolAGV is stopped by being in the location 'Stopped', and the drone being in the 'Landing' location represents the moment it is landing. Thus, the property is encoded as an always condition (A[]) that if SurveillanceDrone is in Landing then PatrolAGV must be in Stopped.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SurveillanceDrone.Landing imply PatrolAGV.Stopped"
+          },
+          "total_time": 34.903940200805664,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "SurveillanceDrone maintains altitude between 10 and 50 meters when flying",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.9461846351623535,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintains\", \"keeps\"],\n  \"cues\": [\"maintains\", \"when\", \"between\"],\n  \"trigger_text\": \"when flying\",\n  \"response_text\": \"altitude between 10 and 50 meters\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.772984743118286,
+            "tokens": 0,
+            "prompt_chars": 9829,
+            "raw_text": "{\n  \"query\": \"A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))\",\n  \"explanation\": \"The constraint requires the drone to maintain the altitude condition at all times while in the flying state. Per the safety_immediate_response pattern for 'maintains/keep <condition> while operating', this uses A[] (operating_location imply condition) with the model's Flying location and global constants for the altitude bounds.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))",
+              "explanation": "The constraint requires the drone to maintain the altitude condition at all times while in the flying state. Per the safety_immediate_response pattern for 'maintains/keep <condition> while operating', this uses A[] (operating_location imply condition) with the model's Flying location and global constants for the altitude bounds.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE))"
+          },
+          "total_time": 19.759023427963257,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SurveillanceDrone lands when visibility below 50%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.46017837524414,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"lands\", \"when\"],\n  \"cues\": [\"when\", \"below\", \"<\"],\n  \"trigger_text\": \"visibility below 50%\",\n  \"response_text\": \"lands\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 19.07827138900757,
+            "tokens": 0,
+            "prompt_chars": 7990,
+            "raw_text": "{\n  \"query\": \"(visibility < MIN_VISIBILITY) --> SurveillanceDrone.Landed\",\n  \"explanation\": \"Constraint matches conditional_response pattern for 'when condition, response that takes time' (lands); uses top-level --> per template and examples like (battery < 20) --> Robot.at_charging_station, with model's identifiers and constant only (no added conjuncts).\",\n  \"confidence\": 0.75,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "(visibility < MIN_VISIBILITY) --> SurveillanceDrone.Landed",
+              "explanation": "Constraint matches conditional_response pattern for 'when condition, response that takes time' (lands); uses top-level --> per template and examples like (battery < 20) --> Robot.at_charging_station, with model's identifiers and constant only (no added conjuncts).",
+              "confidence": 0.75,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(visibility < MIN_VISIBILITY) --> SurveillanceDrone.Landed"
+          },
+          "total_time": 27.57943367958069,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "PatrolAGV stops when SurveillanceDrone is landing nearby",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.524430990219116,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"when\"],\n  \"cues\": [\"stops\", \"when\"],\n  \"trigger_text\": \"SurveillanceDrone is landing nearby\",\n  \"response_text\": \"PatrolAGV stops\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.820946216583252,
+            "tokens": 0,
+            "prompt_chars": 9782,
+            "raw_text": "{\n  \"query\": \"A[] (SurveillanceDrone.Landing imply !PatrolAGV.Moving)\",\n  \"explanation\": \"This matches the safety_immediate_response pattern for an immediate stop: A[] C imply !X.ActivityLocation. SurveillanceDrone.Landing represents 'is landing nearby'; PatrolAGV.Moving is the activity location that must not hold at the same time (i.e. stops).\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (SurveillanceDrone.Landing imply !PatrolAGV.Moving)",
+              "explanation": "This matches the safety_immediate_response pattern for an immediate stop: A[] C imply !X.ActivityLocation. SurveillanceDrone.Landing represents 'is landing nearby'; PatrolAGV.Moving is the activity location that must not hold at the same time (i.e. stops).",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (SurveillanceDrone.Landing imply !PatrolAGV.Moving)"
+          },
+          "total_time": 22.38614535331726,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "SurveillanceDrone maintains altitude between 10 and 50 meters when flying",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 20.37906050682068,
+            "tokens": 2369,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintains\", \"altitude\", \"between\", \"when\", \"flying\"],\n  \"cues\": [\"maintains\", \"when\", \"between\", \"<\", \">\"],\n  \"trigger_text\": \"flying\",\n  \"response_text\": \"altitude between 10 and 50 meters\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 42.75457143783569,
+            "tokens": 3723,
+            "prompt_chars": 9850,
+            "raw_text": "{\n  \"query\": \"A[] SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)\",\n  \"explanation\": \"The constraint is a same-state safety invariant: whenever the drone is in its Flying location, its altitude must be within the model's MIN_ALTITUDE and MAX_ALTITUDE bounds. The query uses A[] with imply to check this condition at every reachable state.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)",
+              "explanation": "The constraint is a same-state safety invariant: whenever the drone is in its Flying location, its altitude must be within the model's MIN_ALTITUDE and MAX_ALTITUDE bounds. The query uses A[] with imply to check this condition at every reachable state.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] SurveillanceDrone.Flying imply (SurveillanceDrone.altitude >= MIN_ALTITUDE && SurveillanceDrone.altitude <= MAX_ALTITUDE)"
+          },
+          "total_time": 63.17971611022949,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "SurveillanceDrone lands when visibility below 50%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 17.777973651885986,
+            "tokens": 2288,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"lands\", \"when\", \"visibility\", \"below\", \"50%\"],\n  \"cues\": [\"when\", \"below\", \"<\"],\n  \"trigger_text\": \"visibility below 50%\",\n  \"response_text\": \"SurveillanceDrone lands\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 588.9882271289825,
+            "tokens": 15903,
+            "prompt_chars": 8049,
+            "raw_text": "{\n  \"query\": \"(visibility < MIN_VISIBILITY) --> (SurveillanceDrone.LandingRequested || SurveillanceDrone.Landing || SurveillanceDrone.Landed)\",\n  \"explanation\": \"The trigger is the global condition visibility < MIN_VISIBILITY. The response 'lands' is a timed action in the model, represented by the drone entering the landing sequence (LandingRequested, then Landing) and finally reaching Landed. The top-level implication checks that whenever visibility is below the minimum, the drone is in one of these landing-related states rather than still flying.\",\n  \"confidence\": 0.82,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\n    \"-->\",\n    \"||\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "(visibility < MIN_VISIBILITY) --> (SurveillanceDrone.LandingRequested || SurveillanceDrone.Landing || SurveillanceDrone.Landed)",
+              "explanation": "The trigger is the global condition visibility < MIN_VISIBILITY. The response 'lands' is a timed action in the model, represented by the drone entering the landing sequence (LandingRequested, then Landing) and finally reaching Landed. The top-level implication checks that whenever visibility is below the minimum, the drone is in one of these landing-related states rather than still flying.",
+              "confidence": 0.82,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->",
+                "||"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(visibility < MIN_VISIBILITY) --> (SurveillanceDrone.LandingRequested || SurveillanceDrone.Landing || SurveillanceDrone.Landed)"
+          },
+          "total_time": 606.8098156452179,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "PatrolAGV stops when SurveillanceDrone is landing nearby",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 12.348984003067017,
+            "tokens": 2194,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"when\", \"landing nearby\"],\n  \"cues\": [\"stops\", \"when\"],\n  \"trigger_text\": \"SurveillanceDrone is landing nearby\",\n  \"response_text\": \"PatrolAGV stops\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 82.21256804466248,
+            "tokens": 4548,
+            "prompt_chars": 9800,
+            "raw_text": "{\n  \"query\": \"A[] (SurveillanceDrone.Landing imply !PatrolAGV.Moving)\",\n  \"explanation\": \"The constraint is an immediate stop reaction: whenever the SurveillanceDrone is in its Landing state, the PatrolAGV must not be in its Moving state. This uses the safety_immediate_response template A[] (condition imply !X.ActivityLocation), where the activity location for PatrolAGV is Moving.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (SurveillanceDrone.Landing imply !PatrolAGV.Moving)",
+              "explanation": "The constraint is an immediate stop reaction: whenever the SurveillanceDrone is in its Landing state, the PatrolAGV must not be in its Moving state. This uses the safety_immediate_response template A[] (condition imply !X.ActivityLocation), where the activity location for PatrolAGV is Moving.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (SurveillanceDrone.Landing imply !PatrolAGV.Moving)"
+          },
+          "total_time": 94.6033787727356,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

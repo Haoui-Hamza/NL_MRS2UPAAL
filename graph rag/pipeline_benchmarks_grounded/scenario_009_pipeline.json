@@ -1,0 +1,1685 @@
+{
+  "id": "scenario_009",
+  "domain": "construction",
+  "prompt": "A crane lifts steel beams while a ground robot bolts them in place. The ground robot begins only after crane placement is confirmed. If a human enters the safety zone, both robots must halt within 5 seconds.",
+  "robots": [
+    "CraneBot",
+    "GroundBot"
+  ],
+  "constraints": [
+    "GroundBot starts bolting after CraneBot confirms placement",
+    "If a human enters the safety zone, CraneBot must halt within 5 seconds",
+    "If a human enters the safety zone, GroundBot  must halt within 5 seconds"
+  ],
+  "reference_properties": [
+    "A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed",
+    "A[] (human_in_zone && human_timer > HALT_TIME) imply !(CraneBot.Lifting || CraneBot.Halting)",
+    "A[] (human_in_zone && human_timer > HALT_TIME) imply !(GroundBot.Bolting || GroundBot.Halting)"
+  ],
+  "uppaal_model": "scenario_009.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "GroundBot starts bolting after CraneBot confirms placement",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.139934778213501,
+            "tokens": 1918,
+            "raw_text": "{\n    \"pattern\": \"safety_immediate_response\",\n    \"keywords\": [\"starts after\", \"only after\", \"before\"],\n    \"cues\": [\"starts after\", \"after\"],\n    \"trigger_text/response_text\": {\n        \"trigger_text\": \"CraneBot confirms placement\",\n        \"response_text\": \"GroundBot starts bolting\"\n    }\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.6899237632751465,
+            "tokens": 2890,
+            "prompt_chars": 10340,
+            "raw_text": "{\n  \"query\": \"A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed\",\n  \"explanation\": \"The constraint specifies that GroundBot starts bolting only after CraneBot confirms placement. According to the pattern 'safety_immediate_response', this is a precedence constraint where GroundBot's bolting activity must only occur after CraneBot has confirmed placement. In the UPPAAL model, 'Bolting' is the location where GroundBot performs the bolting activity, and 'PlacementConfirmed' is the location indicating that CraneBot has confirmed the placement. Therefore, the query ensures that whenever GroundBot is in the 'Bolting' state, CraneBot must be in the 'PlacementConfirmed' state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed",
+              "explanation": "The constraint specifies that GroundBot starts bolting only after CraneBot confirms placement. According to the pattern 'safety_immediate_response', this is a precedence constraint where GroundBot's bolting activity must only occur after CraneBot has confirmed placement. In the UPPAAL model, 'Bolting' is the location where GroundBot performs the bolting activity, and 'PlacementConfirmed' is the location indicating that CraneBot has confirmed the placement. Therefore, the query ensures that whenever GroundBot is in the 'Bolting' state, CraneBot must be in the 'PlacementConfirmed' state.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed"
+          },
+          "total_time": 2.8613438606262207,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If a human enters the safety zone, CraneBot must halt within 5 seconds",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.9464006423950195,
+            "tokens": 1926,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"within\", \"no more than\", \"at most\", \"timeout\"],\n  \"cues\": [\"if\", \"within\", \"must\", \"halt\"],\n  \"trigger_text\": \"a human enters the safety zone\",\n  \"response_text\": \"CraneBot must halt within 5 seconds\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.6702353954315186,
+            "tokens": 2501,
+            "prompt_chars": 8807,
+            "raw_text": "{\n  \"query\": \"A[] (human_in_zone imply (CraneBot.Halting && human_timer <= HALT_TIME))\",\n  \"explanation\": \"The query ensures that whenever a human enters the safety zone (human_in_zone is true), the CraneBot must be in the Halting state within 5 seconds, as indicated by the human_timer being less than or equal to HALT_TIME. This matches the constraint that CraneBot must halt within 5 seconds of a human entering the safety zone.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (human_in_zone imply (CraneBot.Halting && human_timer <= HALT_TIME))",
+              "explanation": "The query ensures that whenever a human enters the safety zone (human_in_zone is true), the CraneBot must be in the Halting state within 5 seconds, as indicated by the human_timer being less than or equal to HALT_TIME. This matches the constraint that CraneBot must halt within 5 seconds of a human entering the safety zone.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (human_in_zone imply (CraneBot.Halting && human_timer <= HALT_TIME))"
+          },
+          "total_time": 2.649667263031006,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If a human enters the safety zone, GroundBot  must halt within 5 seconds",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1738710403442383,
+            "tokens": 1924,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"within\", \"seconds\", \"halt\"],\n  \"cues\": [\"if\", \"enters\", \"must\", \"within\", \"seconds\"],\n  \"trigger_text\": \"a human enters the safety zone\",\n  \"response_text\": \"GroundBot must halt within 5 seconds\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.4724669456481934,
+            "tokens": 2503,
+            "prompt_chars": 8812,
+            "raw_text": "{\n  \"query\": \"A[] (Environment.HumanInZone imply (GroundBot.Halting && human_timer <= HALT_TIME))\",\n  \"explanation\": \"The query ensures that whenever a human enters the safety zone (Environment.HumanInZone), the GroundBot must transition to the Halting state within 5 seconds, as indicated by the human_timer being less than or equal to HALT_TIME. This matches the constraint that GroundBot must halt within 5 seconds of a human entering the safety zone.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (Environment.HumanInZone imply (GroundBot.Halting && human_timer <= HALT_TIME))",
+              "explanation": "The query ensures that whenever a human enters the safety zone (Environment.HumanInZone), the GroundBot must transition to the Halting state within 5 seconds, as indicated by the human_timer being less than or equal to HALT_TIME. This matches the constraint that GroundBot must halt within 5 seconds of a human entering the safety zone.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Environment.HumanInZone imply (GroundBot.Halting && human_timer <= HALT_TIME))"
+          },
+          "total_time": 2.6800882816314697,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "GroundBot starts bolting after CraneBot confirms placement",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.155853033065796,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"starts\",\"after\",\"confirms placement\",\"only after (implicit precedence)\"],\"cues\":[\"starts\",\"after\"],\"trigger_text\":\"GroundBot starts bolting\",\"response_text\":\"CraneBot confirms placement\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.304039478302002,
+            "tokens": 0,
+            "prompt_chars": 10421,
+            "raw_text": "{\"query\":\"A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed\",\"explanation\":\"The constraint says GroundBot may bolt only after CraneBot has confirmed placement. In the model, GroundBot performs bolting in location `Bolting`, and CraneBot signals completion by moving to `PlacementConfirmed` after sending `placement_confirmed!`. Using the safety_immediate_response pattern for precedence, we state that whenever GroundBot is in `Bolting`, CraneBot must already be in `PlacementConfirmed`: `A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed`. This enforces the required ordering without adding extra obligations.\",\"confidence\":0.91,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed",
+              "explanation": "The constraint says GroundBot may bolt only after CraneBot has confirmed placement. In the model, GroundBot performs bolting in location `Bolting`, and CraneBot signals completion by moving to `PlacementConfirmed` after sending `placement_confirmed!`. Using the safety_immediate_response pattern for precedence, we state that whenever GroundBot is in `Bolting`, CraneBot must already be in `PlacementConfirmed`: `A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed`. This enforces the required ordering without adding extra obligations.",
+              "confidence": 0.91,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed"
+          },
+          "total_time": 5.495431661605835,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If a human enters the safety zone, CraneBot must halt within 5 seconds",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8923795223236084,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\"within 5 seconds\",\"halt\",\"enters\",\"safety zone\",\"must\"],\"cues\":[\"if\",\"enters\",\"within\"],\"trigger_text\":\"a human enters the safety zone\",\"response_text\":\"CraneBot halts within 5 seconds\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.8476369380950928,
+            "tokens": 0,
+            "prompt_chars": 8725,
+            "raw_text": "{\"query\":\"A[] (Environment.HumanInZone imply human_timer <= HALT_TIME)\",\"explanation\":\"The natural-language constraint says: whenever a human enters the safety zone, CraneBot must halt within 5 seconds. In the model, human presence in the safety zone is represented by Environment being in location HumanInZone, and the time since entry is tracked by the global clock human_timer, which is reset to 0 on human_enters and bounded by the constant HALT_TIME = 5. Using the time-bounded pattern, we encode that in all reachable states (A[]), if the human is in the safety zone (Environment.HumanInZone), then the elapsed time since entry can never exceed the allowed halt time (human_timer <= HALT_TIME). This ensures the system never lets more than 5 seconds pass after a human enters the zone, which matches the required \\\"halt within 5 seconds\\\" safety bound on CraneBot\u2019s response.\",\"confidence\":0.86,\"pattern_used\":\"time_bounded_constraint\",\"operator_used\":[\"A[]\",\"imply\",\"<=\"]}",
+            "uppaal_result": {
+              "query": "A[] (Environment.HumanInZone imply human_timer <= HALT_TIME)",
+              "explanation": "The natural-language constraint says: whenever a human enters the safety zone, CraneBot must halt within 5 seconds. In the model, human presence in the safety zone is represented by Environment being in location HumanInZone, and the time since entry is tracked by the global clock human_timer, which is reset to 0 on human_enters and bounded by the constant HALT_TIME = 5. Using the time-bounded pattern, we encode that in all reachable states (A[]), if the human is in the safety zone (Environment.HumanInZone), then the elapsed time since entry can never exceed the allowed halt time (human_timer <= HALT_TIME). This ensures the system never lets more than 5 seconds pass after a human enters the zone, which matches the required \"halt within 5 seconds\" safety bound on CraneBot\u2019s response.",
+              "confidence": 0.86,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "<="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Environment.HumanInZone imply human_timer <= HALT_TIME)"
+          },
+          "total_time": 5.776885271072388,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If a human enters the safety zone, GroundBot  must halt within 5 seconds",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.9947235584259033,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\"within 5 seconds\",\"halt\",\"enters\",\"safety zone\",\"must\"],\"cues\":[\"if\",\"within\",\"seconds\",\"must\"],\"trigger_text\":\"a human enters the safety zone\",\"response_text\":\"GroundBot halts within 5 seconds\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.941462516784668,
+            "tokens": 0,
+            "prompt_chars": 8737,
+            "raw_text": "{\"query\":\"A[] (Environment.HumanInZone imply GroundBot.human_timer <= HALT_TIME)\",\"explanation\":\"The constraint says that whenever a human enters the safety zone, GroundBot must halt within 5 seconds. In the model, entering the safety zone is represented by the environment moving to location HumanInZone and setting human_timer = 0. The global clock human_timer then measures how long the human has been in the zone, and HALT_TIME is defined as 5. A time-bounded safety requirement is encoded as A[] (condition imply clock <= LIMIT). Here, the condition is that the human is in the zone (Environment.HumanInZone), and the bound is that the time since entry (human_timer) never exceeds HALT_TIME while that condition holds. This ensures that from any moment the human is in the safety zone, no execution can let more than 5 seconds pass without the system having reacted (i.e., it forbids runs where GroundBot fails to be halted within 5 seconds of the human being in the zone).\",\"confidence\":0.78,\"pattern_used\":\"time_bounded_constraint\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (Environment.HumanInZone imply GroundBot.human_timer <= HALT_TIME)",
+              "explanation": "The constraint says that whenever a human enters the safety zone, GroundBot must halt within 5 seconds. In the model, entering the safety zone is represented by the environment moving to location HumanInZone and setting human_timer = 0. The global clock human_timer then measures how long the human has been in the zone, and HALT_TIME is defined as 5. A time-bounded safety requirement is encoded as A[] (condition imply clock <= LIMIT). Here, the condition is that the human is in the zone (Environment.HumanInZone), and the bound is that the time since entry (human_timer) never exceeds HALT_TIME while that condition holds. This ensures that from any moment the human is in the safety zone, no execution can let more than 5 seconds pass without the system having reacted (i.e., it forbids runs where GroundBot fails to be halted within 5 seconds of the human being in the zone).",
+              "confidence": 0.78,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": false,
+            "error": "has no member named human_timer.; Type error.",
+            "query": "A[] (Environment.HumanInZone imply GroundBot.human_timer <= HALT_TIME)"
+          },
+          "total_time": 5.975580215454102,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "GroundBot starts bolting after CraneBot confirms placement",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8773226737976074,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"starts after\",\"after\",\"confirms placement\",\"start precondition\",\"precedence\"],\"cues\":[\"after\",\"starts after\"],\"trigger_text\":\"CraneBot confirms placement\",\"response_text\":\"GroundBot starts bolting\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.844578266143799,
+            "tokens": 0,
+            "prompt_chars": 10433,
+            "raw_text": "{\"query\": \"A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed\", \"explanation\": \"The constraint is a precedence/start-precondition: GroundBot may begin bolting only after CraneBot has confirmed placement. In the model GroundBot performs the restricted activity in the location GroundBot.Bolting, while CraneBot reaches the completed state CraneBot.PlacementConfirmed right after emitting the placement_confirmed! synchronisation that lets GroundBot leave WaitingForPlacement. The same-state invariant A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed therefore states that whenever GroundBot is bolting, CraneBot must already be in its placement-confirmed state, exactly expressing 'GroundBot starts bolting after CraneBot confirms placement'.\", \"confidence\": 0.93, \"pattern_used\": \"safety_immediate_response\", \"operator_used\": [\"A[]\", \"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed",
+              "explanation": "The constraint is a precedence/start-precondition: GroundBot may begin bolting only after CraneBot has confirmed placement. In the model GroundBot performs the restricted activity in the location GroundBot.Bolting, while CraneBot reaches the completed state CraneBot.PlacementConfirmed right after emitting the placement_confirmed! synchronisation that lets GroundBot leave WaitingForPlacement. The same-state invariant A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed therefore states that whenever GroundBot is bolting, CraneBot must already be in its placement-confirmed state, exactly expressing 'GroundBot starts bolting after CraneBot confirms placement'.",
+              "confidence": 0.93,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed"
+          },
+          "total_time": 4.7590556144714355,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If a human enters the safety zone, CraneBot must halt within 5 seconds",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.0433101654052734,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\"within 5 seconds\",\"halt\",\"human enters safety zone\",\"must halt\",\"time limit\",\"safety zone\"],\"cues\":[\"when\",\"within\",\"must\",\"halt\",\"5 seconds\"],\"trigger_text\":\"a human enters the safety zone\",\"response_text\":\"CraneBot must halt within 5 seconds\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.0358872413635254,
+            "tokens": 0,
+            "prompt_chars": 8875,
+            "raw_text": "{\n  \"query\": \"A[] human_in_zone imply ((CraneBot.Halting && human_timer <= HALT_TIME) || CraneBot.Stopped)\",\n  \"explanation\": \"The constraint requires that whenever a human is in the safety zone, CraneBot is either already halting within the allowed HALT_TIME (5 seconds, tracked by the global human_timer which is reset on human_enters) or has already reached the Stopped location. This matches the time_bounded_constraint pattern's response form: A[] C imply ((X.Responding && clock <= LIMIT) || X.ResponseDone), using the model's constant HALT_TIME and clock human_timer.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] human_in_zone imply ((CraneBot.Halting && human_timer <= HALT_TIME) || CraneBot.Stopped)",
+              "explanation": "The constraint requires that whenever a human is in the safety zone, CraneBot is either already halting within the allowed HALT_TIME (5 seconds, tracked by the global human_timer which is reset on human_enters) or has already reached the Stopped location. This matches the time_bounded_constraint pattern's response form: A[] C imply ((X.Responding && clock <= LIMIT) || X.ResponseDone), using the model's constant HALT_TIME and clock human_timer.",
+              "confidence": 0.9,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] human_in_zone imply ((CraneBot.Halting && human_timer <= HALT_TIME) || CraneBot.Stopped)"
+          },
+          "total_time": 6.111246585845947,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If a human enters the safety zone, GroundBot  must halt within 5 seconds",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.038450241088867,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\"human enters safety zone\",\"halt\",\"within 5 seconds\",\"response time\"],\"cues\":[\"if\",\"within\",\"must\"],\"trigger_text\":\"a human enters the safety zone\",\"response_text\":\"GroundBot must halt within 5 seconds\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.737101078033447,
+            "tokens": 0,
+            "prompt_chars": 8830,
+            "raw_text": "{\"query\":\"A[] human_in_zone imply ((GroundBot.Halting && human_timer <= HALT_TIME) || GroundBot.Stopped)\",\"explanation\":\"The constraint says that whenever a human is in the safety zone, GroundBot must halt within 5 seconds. The query uses the global flag human_in_zone as the trigger, and requires GroundBot to either be in its Halting state while human_timer is still within HALT_TIME, or already be Stopped. HALT_TIME is the model constant representing the 5-second limit.\",\"confidence\":0.92,\"pattern_used\":\"time_bounded_constraint\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] human_in_zone imply ((GroundBot.Halting && human_timer <= HALT_TIME) || GroundBot.Stopped)",
+              "explanation": "The constraint says that whenever a human is in the safety zone, GroundBot must halt within 5 seconds. The query uses the global flag human_in_zone as the trigger, and requires GroundBot to either be in its Halting state while human_timer is still within HALT_TIME, or already be Stopped. HALT_TIME is the model constant representing the 5-second limit.",
+              "confidence": 0.92,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] human_in_zone imply ((GroundBot.Halting && human_timer <= HALT_TIME) || GroundBot.Stopped)"
+          },
+          "total_time": 9.813506841659546,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "GroundBot starts bolting after CraneBot confirms placement",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1027379035949707,
+            "tokens": 2142,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts after\", \"confirms\", \"precedence\", \"precondition\"],\n  \"cues\": [\"starts after\", \"confirms\"],\n  \"trigger_text\": \"CraneBot confirms placement\",\n  \"response_text\": \"GroundBot starts bolting\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.9699673652648926,
+            "tokens": 3385,
+            "prompt_chars": 10395,
+            "raw_text": "```json\n{\n  \"query\": \"A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed\",\n  \"explanation\": \"This is a precedence constraint: 'GroundBot starts bolting after CraneBot confirms placement' means GroundBot must only be in its Bolting state when CraneBot has already reached PlacementConfirmed state. The left side (GroundBot.Bolting) is GroundBot's working location where bolting occurs. The right side (CraneBot.PlacementConfirmed) is CraneBot's completed state after emitting the placement_confirmed signal that GroundBot waits for. The model shows that GroundBot transitions to Bolting only upon receiving placement_confirmed, so this query enforces that this precedence is maintained: bolting can never happen unless placement has been confirmed.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed",
+              "explanation": "This is a precedence constraint: 'GroundBot starts bolting after CraneBot confirms placement' means GroundBot must only be in its Bolting state when CraneBot has already reached PlacementConfirmed state. The left side (GroundBot.Bolting) is GroundBot's working location where bolting occurs. The right side (CraneBot.PlacementConfirmed) is CraneBot's completed state after emitting the placement_confirmed signal that GroundBot waits for. The model shows that GroundBot transitions to Bolting only upon receiving placement_confirmed, so this query enforces that this precedence is maintained: bolting can never happen unless placement has been confirmed.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed"
+          },
+          "total_time": 4.113999128341675,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If a human enters the safety zone, CraneBot must halt within 5 seconds",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.295602560043335,
+            "tokens": 2155,
+            "raw_text": "```json\n{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"halt\", \"within\", \"time\", \"safety zone\", \"human enters\"],\n  \"cues\": [\"within\", \"must\", \"5 seconds\"],\n  \"trigger_text\": \"human enters the safety zone\",\n  \"response_text\": \"CraneBot must halt within 5 seconds\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.1677842140197754,
+            "tokens": 2979,
+            "prompt_chars": 8813,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (human_in_zone imply ((CraneBot.Halting && human_timer <= HALT_TIME) || CraneBot.Stopped))\",\n  \"explanation\": \"The constraint requires that when a human enters the safety zone, CraneBot must halt within 5 seconds. This is a time-bounded response: the trigger is 'human_in_zone' becoming true, and the required response is that CraneBot reaches the Halting state and completes halting (Stopped) before human_timer exceeds HALT_TIME (5 seconds). The formula uses A[] with imply to enforce that whenever the human is in the zone, either CraneBot is actively halting with time still within the limit, or it has already stopped. The human_timer clock is reset when the human enters (per the Environment template) and measures the halt duration.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (human_in_zone imply ((CraneBot.Halting && human_timer <= HALT_TIME) || CraneBot.Stopped))",
+              "explanation": "The constraint requires that when a human enters the safety zone, CraneBot must halt within 5 seconds. This is a time-bounded response: the trigger is 'human_in_zone' becoming true, and the required response is that CraneBot reaches the Halting state and completes halting (Stopped) before human_timer exceeds HALT_TIME (5 seconds). The formula uses A[] with imply to enforce that whenever the human is in the zone, either CraneBot is actively halting with time still within the limit, or it has already stopped. The human_timer clock is reset when the human enters (per the Environment template) and measures the halt duration.",
+              "confidence": 0.92,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (human_in_zone imply ((CraneBot.Halting && human_timer <= HALT_TIME) || CraneBot.Stopped))"
+          },
+          "total_time": 4.488500595092773,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If a human enters the safety zone, GroundBot  must halt within 5 seconds",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3561806678771973,
+            "tokens": 2157,
+            "raw_text": "```json\n{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"halt\", \"within\", \"time\", \"safety zone\", \"human enters\"],\n  \"cues\": [\"If\", \"must\", \"within\", \"seconds\"],\n  \"trigger_text\": \"human enters the safety zone\",\n  \"response_text\": \"GroundBot must halt within 5 seconds\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.797743320465088,
+            "tokens": 2991,
+            "prompt_chars": 8820,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (human_in_zone imply ((GroundBot.Halting && human_timer <= HALT_TIME) || GroundBot.Stopped))\",\n  \"explanation\": \"The constraint states that when a human enters the safety zone, GroundBot must halt within 5 seconds. This is a same-state time-bounded requirement: whenever the human is in the zone (trigger condition), GroundBot must either be in the Halting state with the human_timer not exceeding HALT_TIME (5 seconds), or already be in the Stopped state. The query uses A[] with imply to enforce that this condition always holds. The human_timer clock is reset to 0 when human_enters is received (per the Environment template), and the invariant on the Halting location ensures human_timer <= HALT_TIME. If GroundBot reaches Stopped, the halt is complete.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (human_in_zone imply ((GroundBot.Halting && human_timer <= HALT_TIME) || GroundBot.Stopped))",
+              "explanation": "The constraint states that when a human enters the safety zone, GroundBot must halt within 5 seconds. This is a same-state time-bounded requirement: whenever the human is in the zone (trigger condition), GroundBot must either be in the Halting state with the human_timer not exceeding HALT_TIME (5 seconds), or already be in the Stopped state. The query uses A[] with imply to enforce that this condition always holds. The human_timer clock is reset to 0 when human_enters is received (per the Environment template), and the invariant on the Halting location ensures human_timer <= HALT_TIME. If GroundBot reaches Stopped, the halt is complete.",
+              "confidence": 0.92,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (human_in_zone imply ((GroundBot.Halting && human_timer <= HALT_TIME) || GroundBot.Stopped))"
+          },
+          "total_time": 4.1835081577301025,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "GroundBot starts bolting after CraneBot confirms placement",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.0443265438079834,
+            "tokens": 2843,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"starts\",\"after\",\"confirms\",\"precedence\",\"start precondition\",\"bolting\",\"placement\"],\"cues\":[\"starts\",\"after\"],\"trigger_text\":\"GroundBot starts bolting\",\"response_text\":\"CraneBot has confirmed placement\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.339833974838257,
+            "tokens": 4257,
+            "prompt_chars": 10440,
+            "raw_text": "{\n  \"query\": \"A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed\",\n  \"explanation\": \"This is a precedence constraint: GroundBot may only be in its working location (Bolting) if CraneBot is in its completed state (PlacementConfirmed, which CraneBot enters after emitting placement_confirmed!). The left side is GroundBot's activity location, not WaitingForPlacement. The right side is CraneBot's completion location. This follows the pattern A[] (B.DoingX imply A.Done).\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed",
+              "explanation": "This is a precedence constraint: GroundBot may only be in its working location (Bolting) if CraneBot is in its completed state (PlacementConfirmed, which CraneBot enters after emitting placement_confirmed!). The left side is GroundBot's activity location, not WaitingForPlacement. The right side is CraneBot's completion location. This follows the pattern A[] (B.DoingX imply A.Done).",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed"
+          },
+          "total_time": 4.4154839515686035,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If a human enters the safety zone, CraneBot must halt within 5 seconds",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3808839321136475,
+            "tokens": 2862,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\"human enters safety zone\",\"CraneBot\",\"halt\",\"within 5 seconds\",\"time limit\"],\"cues\":[\"if\",\"within\",\"must\",\"5 seconds\"],\"trigger_text\":\"a human enters the safety zone\",\"response_text\":\"CraneBot must halt within 5 seconds\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.46511697769165,
+            "tokens": 4095,
+            "prompt_chars": 8849,
+            "raw_text": "{\n  \"query\": \"A[] human_in_zone imply ((CraneBot.Halting && human_timer <= HALT_TIME) || CraneBot.Stopped)\",\n  \"explanation\": \"Follows the 'X does R within T when C' shape. The condition C is human_in_zone, which Environment sets to true when the human enters. While the human is in the zone, CraneBot must either be in Halting with human_timer (the time since the human entered) at most HALT_TIME (5 s), or already be Stopped. The model's own invariant on Halting enforces the same bound. This model does not guarantee the property holds: CraneBot ignores human_enters while Idle or PlacementConfirmed, so the checker may report a violation there.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] human_in_zone imply ((CraneBot.Halting && human_timer <= HALT_TIME) || CraneBot.Stopped)",
+              "explanation": "Follows the 'X does R within T when C' shape. The condition C is human_in_zone, which Environment sets to true when the human enters. While the human is in the zone, CraneBot must either be in Halting with human_timer (the time since the human entered) at most HALT_TIME (5 s), or already be Stopped. The model's own invariant on Halting enforces the same bound. This model does not guarantee the property holds: CraneBot ignores human_enters while Idle or PlacementConfirmed, so the checker may report a violation there.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] human_in_zone imply ((CraneBot.Halting && human_timer <= HALT_TIME) || CraneBot.Stopped)"
+          },
+          "total_time": 5.877244234085083,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If a human enters the safety zone, GroundBot  must halt within 5 seconds",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.1049437522888184,
+            "tokens": 3049,
+            "raw_text": "The constraint gives an explicit time limit (\"within 5 seconds\") for a response to a condition (a human entering the safety zone). The time_bounded_constraint rule covers this form: \"X does R within T when C\" becomes A[] C imply ((X.Responding && X.clock <= LIMIT) || X.ResponseDone). The response is a halt, which would normally point to safety_immediate_response, but the time bound makes time_bounded_constraint the better fit.\n\n```json\n{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"human enters safety zone\", \"GroundBot\", \"halt\", \"within 5 seconds\", \"time limit\", \"deadline\"],\n  \"cues\": [\"if\", \"must\", \"halt\", \"within\", \"5 seconds\"],\n  \"trigger_text\": \"a human enters the safety zone\",\n  \"response_text\": \"GroundBot must halt within 5 seconds\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.033237457275391,
+            "tokens": 4418,
+            "prompt_chars": 8873,
+            "raw_text": "{\n  \"query\": \"A[] GroundBot.Halting imply human_timer <= HALT_TIME\",\n  \"explanation\": \"human_timer is reset to 0 when the human enters the zone, and GroundBot.Halting is the location GroundBot enters on human_enters. The query says GroundBot may be in Halting only while human_timer <= HALT_TIME (5 s), so it must leave Halting for Stopped within 5 s of the human entering. I did not use the longer 'C imply ((Halting && clock <= LIMIT) || Stopped)' form. Its condition human_in_zone is also true while GroundBot is in WaitingForPlacement or Done, where GroundBot never receives human_enters, so that form would fail for reasons unrelated to the halt deadline.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] GroundBot.Halting imply human_timer <= HALT_TIME",
+              "explanation": "human_timer is reset to 0 when the human enters the zone, and GroundBot.Halting is the location GroundBot enters on human_enters. The query says GroundBot may be in Halting only while human_timer <= HALT_TIME (5 s), so it must leave Halting for Stopped within 5 s of the human entering. I did not use the longer 'C imply ((Halting && clock <= LIMIT) || Stopped)' form. Its condition human_in_zone is also true while GroundBot is in WaitingForPlacement or Done, where GroundBot never receives human_enters, so that form would fail for reasons unrelated to the halt deadline.",
+              "confidence": 0.8,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] GroundBot.Halting imply human_timer <= HALT_TIME"
+          },
+          "total_time": 10.173547983169556,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "GroundBot starts bolting after CraneBot confirms placement",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.729090452194214,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"after\", \"starts after\"],\n  \"cues\": [\"after\", \"starts\"],\n  \"trigger_text\": \"CraneBot confirms placement\",\n  \"response_text\": \"GroundBot starts bolting\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.44020938873291,
+            "tokens": 0,
+            "prompt_chars": 10369,
+            "raw_text": "{\n  \"query\": \"A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed\",\n  \"explanation\": \"Precedence constraint 'GroundBot starts bolting after CraneBot confirms placement' maps to A[] B_active imply A_done per safety_immediate_response pattern; GroundBot.Bolting is the working location on left, CraneBot.PlacementConfirmed is the completion location on right.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed",
+              "explanation": "Precedence constraint 'GroundBot starts bolting after CraneBot confirms placement' maps to A[] B_active imply A_done per safety_immediate_response pattern; GroundBot.Bolting is the working location on left, CraneBot.PlacementConfirmed is the completion location on right.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed"
+          },
+          "total_time": 11.199450016021729,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If a human enters the safety zone, CraneBot must halt within 5 seconds",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.7435688972473145,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"within\", \"must\", \"halt\", \"if\", \"enters\"],\n  \"cues\": [\"if\", \"when\", \"within\", \"must\", \"halt\"],\n  \"trigger_text\": \"If a human enters the safety zone\",\n  \"response_text\": \"CraneBot must halt within 5 seconds\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.815894365310669,
+            "tokens": 0,
+            "prompt_chars": 8812,
+            "raw_text": "{\n  \"query\": \"A[] (human_in_zone imply (CraneBot.Halting && human_timer <= HALT_TIME))\",\n  \"explanation\": \"Matches time_bounded_constraint pattern using A[] with imply for the safety requirement that CraneBot enters Halting (halts) within HALT_TIME when human_in_zone becomes true; uses global human_timer and named constant from model.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (human_in_zone imply (CraneBot.Halting && human_timer <= HALT_TIME))",
+              "explanation": "Matches time_bounded_constraint pattern using A[] with imply for the safety requirement that CraneBot enters Halting (halts) within HALT_TIME when human_in_zone becomes true; uses global human_timer and named constant from model.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (human_in_zone imply (CraneBot.Halting && human_timer <= HALT_TIME))"
+          },
+          "total_time": 20.58772325515747,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If a human enters the safety zone, GroundBot  must halt within 5 seconds",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.00462007522583,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"within\", \"halt\", \"safety zone\"],\n  \"cues\": [\"when\", \"within\", \"must\"],\n  \"trigger_text\": \"If a human enters the safety zone\",\n  \"response_text\": \"GroundBot must halt within 5 seconds\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.158326864242554,
+            "tokens": 0,
+            "prompt_chars": 8792,
+            "raw_text": "{\n  \"query\": \"A[] (human_in_zone && !GroundBot.Halting imply human_timer <= HALT_TIME)\",\n  \"explanation\": \"Matches time_bounded_constraint pattern with A[] + imply for the immediate halt response when human_in_zone becomes true; uses model constant HALT_TIME and GroundBot.Halting location as the halted state per similar examples and decision rules.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (human_in_zone && !GroundBot.Halting imply human_timer <= HALT_TIME)",
+              "explanation": "Matches time_bounded_constraint pattern with A[] + imply for the immediate halt response when human_in_zone becomes true; uses model constant HALT_TIME and GroundBot.Halting location as the halted state per similar examples and decision rules.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (human_in_zone && !GroundBot.Halting imply human_timer <= HALT_TIME)"
+          },
+          "total_time": 16.19487476348877,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "GroundBot starts bolting after CraneBot confirms placement",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.209492921829224,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"starts after\",\n    \"confirms\"\n  ],\n  \"cues\": [\n    \"after\",\n    \"starts\"\n  ],\n  \"trigger_text\": \"CraneBot confirms placement\",\n  \"response_text\": \"GroundBot starts bolting\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.469986915588379,
+            "tokens": 0,
+            "prompt_chars": 10356,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (GroundBot.Bolting imply CraneBot.PlacementConfirmed)\",\n  \"explanation\": \"This query uses the `safety_immediate_response` pattern for a precedence constraint. It asserts that 'always, if GroundBot is in the Bolting state, then CraneBot must be in the PlacementConfirmed state.' This directly enforces that GroundBot's bolting activity can only occur after CraneBot has confirmed placement, as CraneBot enters `PlacementConfirmed` after emitting the `placement_confirmed!` signal.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (GroundBot.Bolting imply CraneBot.PlacementConfirmed)",
+              "explanation": "This query uses the `safety_immediate_response` pattern for a precedence constraint. It asserts that 'always, if GroundBot is in the Bolting state, then CraneBot must be in the PlacementConfirmed state.' This directly enforces that GroundBot's bolting activity can only occur after CraneBot has confirmed placement, as CraneBot enters `PlacementConfirmed` after emitting the `placement_confirmed!` signal.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (GroundBot.Bolting imply CraneBot.PlacementConfirmed)"
+          },
+          "total_time": 12.71580719947815,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If a human enters the safety zone, CraneBot must halt within 5 seconds",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.426178693771362,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\n    \"within 5 seconds\",\n    \"must halt\"\n  ],\n  \"cues\": [\n    \"If\",\n    \"must\",\n    \"within\",\n    \"5 seconds\"\n  ],\n  \"trigger_text\": \"If a human enters the safety zone\",\n  \"response_text\": \"CraneBot must halt within 5 seconds\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 23.452043056488037,
+            "tokens": 0,
+            "prompt_chars": 8803,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (human_in_zone && !CraneBot.Stopped imply human_timer <= HALT_TIME)\",\n  \"explanation\": \"This query enforces the constraint 'If a human enters the safety zone, CraneBot must halt within 5 seconds'. It uses the `time_bounded_constraint` pattern's interpretation for 'X does R within T when C', specifically mirroring the structure of `ex[c025]`. \\n\\n- `A[]`: This universal quantifier ensures that the property always holds.\\n- `human_in_zone`: This global boolean variable becomes true when a human enters the safety zone, representing the condition 'If a human enters the safety zone'.\\n- `!CraneBot.Stopped`: This checks if `CraneBot` has NOT yet reached its `Stopped` location, meaning it is still actively responding or should be responding to the human's presence.\\n- `human_timer <= HALT_TIME`: `human_timer` is a global clock reset to 0 when `human_enters!` occurs, tracking the time since the human entered. `HALT_TIME` is the constant representing 5 seconds. This part of the query ensures that if the condition (`human_in_zone && !CraneBot.Stopped`) is met, the elapsed time must not exceed the specified limit.\\n\\nCombined, the query `A[] (human_in_zone && !CraneBot.Stopped imply human_timer <= HALT_TIME)` states that 'Always, if a human is in the safety zone AND CraneBot has not yet halted, then the time elapsed since the human entered the zone must be less than or equal to 5 seconds.' This ensures that CraneBot cannot remain in a non-stopped state for longer than 5 seconds after a human enters the zone.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (human_in_zone && !CraneBot.Stopped imply human_timer <= HALT_TIME)",
+              "explanation": "This query enforces the constraint 'If a human enters the safety zone, CraneBot must halt within 5 seconds'. It uses the `time_bounded_constraint` pattern's interpretation for 'X does R within T when C', specifically mirroring the structure of `ex[c025]`. \n\n- `A[]`: This universal quantifier ensures that the property always holds.\n- `human_in_zone`: This global boolean variable becomes true when a human enters the safety zone, representing the condition 'If a human enters the safety zone'.\n- `!CraneBot.Stopped`: This checks if `CraneBot` has NOT yet reached its `Stopped` location, meaning it is still actively responding or should be responding to the human's presence.\n- `human_timer <= HALT_TIME`: `human_timer` is a global clock reset to 0 when `human_enters!` occurs, tracking the time since the human entered. `HALT_TIME` is the constant representing 5 seconds. This part of the query ensures that if the condition (`human_in_zone && !CraneBot.Stopped`) is met, the elapsed time must not exceed the specified limit.\n\nCombined, the query `A[] (human_in_zone && !CraneBot.Stopped imply human_timer <= HALT_TIME)` states that 'Always, if a human is in the safety zone AND CraneBot has not yet halted, then the time elapsed since the human entered the zone must be less than or equal to 5 seconds.' This ensures that CraneBot cannot remain in a non-stopped state for longer than 5 seconds after a human enters the zone.",
+              "confidence": 0.95,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (human_in_zone && !CraneBot.Stopped imply human_timer <= HALT_TIME)"
+          },
+          "total_time": 31.910757064819336,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If a human enters the safety zone, GroundBot  must halt within 5 seconds",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.879822254180908,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\n    \"within 5 seconds\",\n    \"must halt\"\n  ],\n  \"cues\": [\n    \"If\",\n    \"must\",\n    \"within\"\n  ],\n  \"trigger_text\": \"a human enters the safety zone\",\n  \"response_text\": \"GroundBot must halt\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.931176900863647,
+            "tokens": 0,
+            "prompt_chars": 8773,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (human_in_zone imply ((GroundBot.Halting && human_timer <= HALT_TIME) || GroundBot.Stopped))\",\n  \"explanation\": \"The constraint 'If a human enters the safety zone, GroundBot must halt within 5 seconds' is a time-bounded safety property. Following the `time_bounded_constraint` pattern's decision rule 'X does R within T when C':\\n- 'C' (condition) is `human_in_zone` being true, which is set when a human enters the zone, and `human_timer` is reset to 0 at this point.\\n- 'X' is `GroundBot`.\\n- 'R' (response) is 'must halt'. This corresponds to `GroundBot` being in the `Halting` state or having already reached the `Stopped` state.\\n- 'T' (time limit) is `5 seconds`, which is represented by the constant `HALT_TIME`.\\n- 'X.Responding' is `GroundBot.Halting` and 'X.ResponseDone' is `GroundBot.Stopped`.\\n- 'X.clock' to measure the time since the event is `human_timer`.\\n\\nThe query translates to: 'Always, if a human is in the safety zone (human_in_zone is true), then GroundBot must either be in the process of halting (GroundBot.Halting) and still within the allowed time (human_timer <= HALT_TIME), or it must have already completed halting (GroundBot.Stopped).'\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (human_in_zone imply ((GroundBot.Halting && human_timer <= HALT_TIME) || GroundBot.Stopped))",
+              "explanation": "The constraint 'If a human enters the safety zone, GroundBot must halt within 5 seconds' is a time-bounded safety property. Following the `time_bounded_constraint` pattern's decision rule 'X does R within T when C':\n- 'C' (condition) is `human_in_zone` being true, which is set when a human enters the zone, and `human_timer` is reset to 0 at this point.\n- 'X' is `GroundBot`.\n- 'R' (response) is 'must halt'. This corresponds to `GroundBot` being in the `Halting` state or having already reached the `Stopped` state.\n- 'T' (time limit) is `5 seconds`, which is represented by the constant `HALT_TIME`.\n- 'X.Responding' is `GroundBot.Halting` and 'X.ResponseDone' is `GroundBot.Stopped`.\n- 'X.clock' to measure the time since the event is `human_timer`.\n\nThe query translates to: 'Always, if a human is in the safety zone (human_in_zone is true), then GroundBot must either be in the process of halting (GroundBot.Halting) and still within the allowed time (human_timer <= HALT_TIME), or it must have already completed halting (GroundBot.Stopped).'",
+              "confidence": 1.0,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (human_in_zone imply ((GroundBot.Halting && human_timer <= HALT_TIME) || GroundBot.Stopped))"
+          },
+          "total_time": 18.837002277374268,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "GroundBot starts bolting after CraneBot confirms placement",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.671101808547974,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"after\",\"starts after\",\"only after\",\"starts\",\"confirms\",\"precondition\"],\"cues\":[\"after\",\"starts\",\"confirms\",\"only after\",\"placement\"],\"trigger_text\":\"CraneBot confirms placement\",\"response_text\":\"GroundBot starts bolting (GroundBot.Bolting)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.444271564483643,
+            "tokens": 0,
+            "prompt_chars": 10480,
+            "raw_text": "{\"query\":\"A[] (GroundBot.Bolting imply CraneBot.PlacementConfirmed)\",\"explanation\":\"Precedence: GroundBot may only be in its Bolting location after CraneBot has confirmed placement. The safety property enforces that at every state where GroundBot is Bolting, CraneBot is simultaneously in PlacementConfirmed, matching 'GroundBot starts bolting after CraneBot confirms placement.'\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (GroundBot.Bolting imply CraneBot.PlacementConfirmed)",
+              "explanation": "Precedence: GroundBot may only be in its Bolting location after CraneBot has confirmed placement. The safety property enforces that at every state where GroundBot is Bolting, CraneBot is simultaneously in PlacementConfirmed, matching 'GroundBot starts bolting after CraneBot confirms placement.'",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (GroundBot.Bolting imply CraneBot.PlacementConfirmed)"
+          },
+          "total_time": 16.147742986679077,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If a human enters the safety zone, CraneBot must halt within 5 seconds",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.975696563720703,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\"within\",\"seconds\",\"must\",\"halt\",\"when\",\"if\",\"enters\"],\"cues\":[\"if\",\"when\",\"within\",\"must\",\"halt\",\"5 seconds\",\"enters\"],\"trigger_text\":\"human enters the safety zone\",\"response_text\":\"CraneBot must halt within 5 seconds\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.80476975440979,
+            "tokens": 0,
+            "prompt_chars": 8849,
+            "raw_text": "{\"query\":\"A[] (human_in_zone imply ((CraneBot.Halting && human_timer <= HALT_TIME) || CraneBot.Stopped))\",\"explanation\":\"Matches the time-bounded constraint pattern: whenever a human is in the safety zone (human_in_zone) CraneBot must either be in its Halting location with the global human_timer not exceeding HALT_TIME (5 seconds) or already in the Stopped location. Uses the model's CraneBot locations and the global human_timer and HALT_TIME constant to express the required bound.\",\"confidence\":0.85,\"pattern_used\":\"time_bounded_constraint\",\"operator_used\":[\"A[]\",\"imply\",\"&&\",\"||\",\"<=\"]}",
+            "uppaal_result": {
+              "query": "A[] (human_in_zone imply ((CraneBot.Halting && human_timer <= HALT_TIME) || CraneBot.Stopped))",
+              "explanation": "Matches the time-bounded constraint pattern: whenever a human is in the safety zone (human_in_zone) CraneBot must either be in its Halting location with the global human_timer not exceeding HALT_TIME (5 seconds) or already in the Stopped location. Uses the model's CraneBot locations and the global human_timer and HALT_TIME constant to express the required bound.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "&&",
+                "||",
+                "<="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (human_in_zone imply ((CraneBot.Halting && human_timer <= HALT_TIME) || CraneBot.Stopped))"
+          },
+          "total_time": 19.812052249908447,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If a human enters the safety zone, GroundBot  must halt within 5 seconds",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.097458124160767,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\"within X time\",\"within 5 seconds\",\"must halt\",\"timeout\",\"halt\",\"seconds\",\"must\"],\"cues\":[\"if\",\"when\",\"within\",\"must\",\"halt\",\"seconds\",\"enters\",\"safety zone\"],\"trigger_text\":\"human enters the safety zone\",\"response_text\":\"GroundBot halts within 5 seconds\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.519130229949951,
+            "tokens": 0,
+            "prompt_chars": 8888,
+            "raw_text": "{\"query\":\"A[] (human_in_zone imply ((GroundBot.Halting && GroundBot.y <= HALT_TIME) || GroundBot.Stopped))\",\"explanation\":\"The constraint requires that whenever a human is in the safety zone (modeled by the global flag human_in_zone set when human_enters occurs), GroundBot must halt within 5 seconds. In the model GroundBot's halting behavior is represented by location GroundBot.Halting with local clock y and the constant HALT_TIME (5 seconds), and the completed halt is GroundBot.Stopped. The query enforces that whenever human_in_zone is true, GroundBot is either in Halting with y <= HALT_TIME (i.e. halted within the allowed time) or already in Stopped.\",\"confidence\":0.85,\"pattern_used\":\"time_bounded_constraint\",\"operator_used\":[\"A[]\",\"imply\",\"&&\",\"||\",\"<=\"]}",
+            "uppaal_result": {
+              "query": "A[] (human_in_zone imply ((GroundBot.Halting && GroundBot.y <= HALT_TIME) || GroundBot.Stopped))",
+              "explanation": "The constraint requires that whenever a human is in the safety zone (modeled by the global flag human_in_zone set when human_enters occurs), GroundBot must halt within 5 seconds. In the model GroundBot's halting behavior is represented by location GroundBot.Halting with local clock y and the constant HALT_TIME (5 seconds), and the completed halt is GroundBot.Stopped. The query enforces that whenever human_in_zone is true, GroundBot is either in Halting with y <= HALT_TIME (i.e. halted within the allowed time) or already in Stopped.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "&&",
+                "||",
+                "<="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (human_in_zone imply ((GroundBot.Halting && GroundBot.y <= HALT_TIME) || GroundBot.Stopped))"
+          },
+          "total_time": 20.650416135787964,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "GroundBot starts bolting after CraneBot confirms placement",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 14.097877979278564,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"starts after\"\n  ],\n  \"cues\": [\n    \"starts\",\n    \"after\"\n  ],\n  \"trigger_text\": \"GroundBot starts bolting\",\n  \"response_text\": \"CraneBot confirms placement\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.297869443893433,
+            "tokens": 0,
+            "prompt_chars": 10344,
+            "raw_text": "```json\n{\n  \"query\": \"A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed\",\n  \"explanation\": \"The constraint 'GroundBot starts bolting after CraneBot confirms placement' is a safety property establishing a precondition. The pattern for this is `A[] B.Doing imply A.Done`. This query enforces that it is always true (`A[]`) that if the `GroundBot` is in its `Bolting` location, then the `CraneBot` must be in its `PlacementConfirmed` location. This ensures the bolting activity can only occur after the placement confirmation has happened.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed",
+              "explanation": "The constraint 'GroundBot starts bolting after CraneBot confirms placement' is a safety property establishing a precondition. The pattern for this is `A[] B.Doing imply A.Done`. This query enforces that it is always true (`A[]`) that if the `GroundBot` is in its `Bolting` location, then the `CraneBot` must be in its `PlacementConfirmed` location. This ensures the bolting activity can only occur after the placement confirmation has happened.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed"
+          },
+          "total_time": 26.438140869140625,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If a human enters the safety zone, CraneBot must halt within 5 seconds",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.922966957092285,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\n    \"halt within\",\n    \"must halt within 5 seconds\"\n  ],\n  \"cues\": [\n    \"If\",\n    \"must\",\n    \"within\"\n  ],\n  \"trigger_text\": \"a human enters the safety zone\",\n  \"response_text\": \"CraneBot must halt within 5 seconds\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 42.17109656333923,
+            "tokens": 0,
+            "prompt_chars": 8799,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (human_in_zone and CraneBot.Lifting imply human_timer <= HALT_TIME)\",\n  \"explanation\": \"This query specifies a safety property using the `A[]` (always) operator. It ensures that for any state where a human is in the safety zone (`human_in_zone` is true) AND the `CraneBot` is in its active `Lifting` state, the time elapsed since the human entered (`human_timer`) must be less than or equal to the allowed `HALT_TIME` (5 seconds). This forces the `CraneBot` to exit the `Lifting` state within the time limit, effectively ensuring it halts its operation as required by the constraint.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (human_in_zone and CraneBot.Lifting imply human_timer <= HALT_TIME)",
+              "explanation": "This query specifies a safety property using the `A[]` (always) operator. It ensures that for any state where a human is in the safety zone (`human_in_zone` is true) AND the `CraneBot` is in its active `Lifting` state, the time elapsed since the human entered (`human_timer`) must be less than or equal to the allowed `HALT_TIME` (5 seconds). This forces the `CraneBot` to exit the `Lifting` state within the time limit, effectively ensuring it halts its operation as required by the constraint.",
+              "confidence": 0.95,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (human_in_zone and CraneBot.Lifting imply human_timer <= HALT_TIME)"
+          },
+          "total_time": 51.125630140304565,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If a human enters the safety zone, GroundBot  must halt within 5 seconds",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.049665689468384,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\n    \"halt\",\n    \"within 5 seconds\"\n  ],\n  \"cues\": [\n    \"If\",\n    \"must\",\n    \"within\"\n  ],\n  \"trigger_text\": \"a human enters the safety zone\",\n  \"response_text\": \"GroundBot must halt within 5 seconds\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 43.35429859161377,
+            "tokens": 0,
+            "prompt_chars": 8785,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (human_in_zone and not GroundBot.Stopped) imply human_timer <= HALT_TIME\",\n  \"explanation\": \"This query formalizes the safety requirement as an invariant. It states that it must always (`A[]`) be true that if the condition 'a human is in the safety zone' (`human_in_zone`) is met and the 'GroundBot has not yet halted' (`not GroundBot.Stopped`) is also true, then the time elapsed since the human entered (`human_timer`) must be less than or equal to the allowed limit (`HALT_TIME`). This ensures that the robot cannot remain in any non-stopped state for more than 5 seconds after a human enters the zone.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (human_in_zone and not GroundBot.Stopped) imply human_timer <= HALT_TIME",
+              "explanation": "This query formalizes the safety requirement as an invariant. It states that it must always (`A[]`) be true that if the condition 'a human is in the safety zone' (`human_in_zone`) is met and the 'GroundBot has not yet halted' (`not GroundBot.Stopped`) is also true, then the time elapsed since the human entered (`human_timer`) must be less than or equal to the allowed limit (`HALT_TIME`). This ensures that the robot cannot remain in any non-stopped state for more than 5 seconds after a human enters the zone.",
+              "confidence": 0.95,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (human_in_zone and not GroundBot.Stopped) imply human_timer <= HALT_TIME"
+          },
+          "total_time": 51.433708906173706,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "GroundBot starts bolting after CraneBot confirms placement",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.880054235458374,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"after\",\"once\",\"then\",\"eventually\",\"is followed by\"],\"cues\":[\"after\",\"then\",\"once\",\"eventually\",\"is followed by\"],\"trigger_text\":\"CraneBot confirms placement\",\"response_text\":\"GroundBot starts bolting\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 14.911911725997925,
+            "tokens": 0,
+            "prompt_chars": 8381,
+            "raw_text": "{\"query\":\"CraneBot.PlacementConfirmed --> GroundBot.Bolting\",\"explanation\":\"GroundBot starts bolting after CraneBot confirms placement. In the model, CraneBot reaches the PlacementConfirmed location when placement is confirmed, and GroundBot transitions into Bolting upon the placement_confirmed synchronisation. The query expresses that once CraneBot is in PlacementConfirmed, GroundBot will eventually reach Bolting on all executions.\",\"confidence\":0.85,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "CraneBot.PlacementConfirmed --> GroundBot.Bolting",
+              "explanation": "GroundBot starts bolting after CraneBot confirms placement. In the model, CraneBot reaches the PlacementConfirmed location when placement is confirmed, and GroundBot transitions into Bolting upon the placement_confirmed synchronisation. The query expresses that once CraneBot is in PlacementConfirmed, GroundBot will eventually reach Bolting on all executions.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "CraneBot.PlacementConfirmed --> GroundBot.Bolting"
+          },
+          "total_time": 19.82649850845337,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If a human enters the safety zone, CraneBot must halt within 5 seconds",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.845086336135864,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\"within\",\"time\",\"seconds\",\"halt\",\"when\",\"safety zone\",\"must\"],\"cues\":[\"when\",\"within\",\"seconds\",\"must\",\"halt\"],\"trigger_text\":\"If a human enters the safety zone\",\"response_text\":\"CraneBot halts within 5 seconds\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 47.537529945373535,
+            "tokens": 0,
+            "prompt_chars": 8839,
+            "raw_text": "{\"query\":\"A[] (human_in_zone && !CraneBot.Halting) imply (CraneBot.Halting && human_timer <= HALT_TIME)\",\"explanation\":\"The constraint: If a human is in the safety zone, CraneBot must halt within 5 seconds. The left side triggers while the human is in zone and the crane has not yet halted. The right side enforces that CraneBot reaches the Halting location and that the time since the human entered (human_timer) does not exceed HALT_TIME (5 seconds). This matches the time-bounded pattern by tying the required action (halting) to a clock bound after the triggering condition.\",\"confidence\":0.85,\"pattern_used\":\"time_bounded_constraint\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (human_in_zone && !CraneBot.Halting) imply (CraneBot.Halting && human_timer <= HALT_TIME)",
+              "explanation": "The constraint: If a human is in the safety zone, CraneBot must halt within 5 seconds. The left side triggers while the human is in zone and the crane has not yet halted. The right side enforces that CraneBot reaches the Halting location and that the time since the human entered (human_timer) does not exceed HALT_TIME (5 seconds). This matches the time-bounded pattern by tying the required action (halting) to a clock bound after the triggering condition.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (human_in_zone && !CraneBot.Halting) imply (CraneBot.Halting && human_timer <= HALT_TIME)"
+          },
+          "total_time": 56.41580533981323,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If a human enters the safety zone, GroundBot  must halt within 5 seconds",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.857947111129761,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"within X time\", \"within 5 seconds\", \"seconds\", \"timeout\"],\n  \"cues\": [\"when\", \"within\", \"seconds\", \"must\", \"5\"],\n  \"trigger_text\": \"If a human enters the safety zone\",\n  \"response_text\": \"GroundBot must halt within 5 seconds\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 24.449142932891846,
+            "tokens": 0,
+            "prompt_chars": 8842,
+            "raw_text": "{\"query\":\"A[] (human_in_zone imply GroundBot.y <= HALT_TIME)\",\"explanation\":\"The property enforces that once a human is in the safety zone (human_in_zone becomes true), GroundBot's local clock y must remain within HALT_TIME, i.e., GroundBot must reach a halting state within 5 seconds of the human being in zone. It uses the time-bounded constraint pattern by tying a universal clock bound to the occurrence condition.\",\"confidence\":0.85,\"pattern_used\":\"time_bounded_constraint\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (human_in_zone imply GroundBot.y <= HALT_TIME)",
+              "explanation": "The property enforces that once a human is in the safety zone (human_in_zone becomes true), GroundBot's local clock y must remain within HALT_TIME, i.e., GroundBot must reach a halting state within 5 seconds of the human being in zone. It uses the time-bounded constraint pattern by tying a universal clock bound to the occurrence condition.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (human_in_zone imply GroundBot.y <= HALT_TIME)"
+          },
+          "total_time": 32.34543776512146,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "GroundBot starts bolting after CraneBot confirms placement",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.258085250854492,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts after\"],\n  \"cues\": [\"starts\", \"after\"],\n  \"trigger_text\": \"GroundBot starts bolting\",\n  \"response_text\": \"CraneBot confirms placement\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.848827600479126,
+            "tokens": 0,
+            "prompt_chars": 10344,
+            "raw_text": "{\n  \"query\": \"A[] (GroundBot.Bolting imply CraneBot.PlacementConfirmed)\",\n  \"explanation\": \"The constraint is a precedence requirement (GroundBot bolting only after CraneBot confirms placement). Per the safety_immediate_response decision rules, this is encoded as A[] B.DoingX imply A.Done using GroundBot's working location Bolting on the left and CraneBot's completed location PlacementConfirmed on the right.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (GroundBot.Bolting imply CraneBot.PlacementConfirmed)",
+              "explanation": "The constraint is a precedence requirement (GroundBot bolting only after CraneBot confirms placement). Per the safety_immediate_response decision rules, this is encoded as A[] B.DoingX imply A.Done using GroundBot's working location Bolting on the left and CraneBot's completed location PlacementConfirmed on the right.",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (GroundBot.Bolting imply CraneBot.PlacementConfirmed)"
+          },
+          "total_time": 23.14201068878174,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If a human enters the safety zone, CraneBot must halt within 5 seconds",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.393251895904541,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"within\", \"must\", \"halt\", \"timeout\"],\n  \"cues\": [\"If\", \"must\", \"within\", \"seconds\"],\n  \"trigger_text\": \"a human enters the safety zone\",\n  \"response_text\": \"CraneBot must halt\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 31.008997201919556,
+            "tokens": 0,
+            "prompt_chars": 8782,
+            "raw_text": "{\n  \"query\": \"A[] (human_in_zone imply ((CraneBot.Halting && human_timer <= HALT_TIME) || CraneBot.Stopped))\",\n  \"explanation\": \"This follows the time_bounded_constraint pattern for 'X does R within T when C' by ensuring that when the trigger condition holds (human_in_zone after human_enters), CraneBot is either responding (in Halting with the dedicated clock not exceeding the model's HALT_TIME limit) or has reached the response completion (Stopped). It uses only model identifiers, the named constant, and avoids extra conjuncts, nested operators, or literals.\",\n  \"confidence\": 0.75,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (human_in_zone imply ((CraneBot.Halting && human_timer <= HALT_TIME) || CraneBot.Stopped))",
+              "explanation": "This follows the time_bounded_constraint pattern for 'X does R within T when C' by ensuring that when the trigger condition holds (human_in_zone after human_enters), CraneBot is either responding (in Halting with the dedicated clock not exceeding the model's HALT_TIME limit) or has reached the response completion (Stopped). It uses only model identifiers, the named constant, and avoids extra conjuncts, nested operators, or literals.",
+              "confidence": 0.75,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (human_in_zone imply ((CraneBot.Halting && human_timer <= HALT_TIME) || CraneBot.Stopped))"
+          },
+          "total_time": 38.4350004196167,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If a human enters the safety zone, GroundBot  must halt within 5 seconds",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 12.061469316482544,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"within X time\"],\n  \"cues\": [\"if\", \"must\", \"within\", \"seconds\"],\n  \"trigger_text\": \"a human enters the safety zone\",\n  \"response_text\": \"GroundBot must halt\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 72.59120440483093,
+            "tokens": 0,
+            "prompt_chars": 8768,
+            "raw_text": "{\n  \"query\": \"A[] (human_in_zone && not GroundBot.Stopped imply human_timer <= HALT_TIME)\",\n  \"explanation\": \"This follows the time_bounded_constraint pattern for 'must respond within T when C' by ensuring that after the trigger (human_in_zone from human_enters) if the response is not complete (not in Stopped), the clock cannot exceed the model's LIMIT (human_timer <= HALT_TIME), directly matching the NL constraint and model elements without extra conjuncts.\",\n  \"confidence\": 0.7,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (human_in_zone && not GroundBot.Stopped imply human_timer <= HALT_TIME)",
+              "explanation": "This follows the time_bounded_constraint pattern for 'must respond within T when C' by ensuring that after the trigger (human_in_zone from human_enters) if the response is not complete (not in Stopped), the clock cannot exceed the model's LIMIT (human_timer <= HALT_TIME), directly matching the NL constraint and model elements without extra conjuncts.",
+              "confidence": 0.7,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (human_in_zone && not GroundBot.Stopped imply human_timer <= HALT_TIME)"
+          },
+          "total_time": 84.68349170684814,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "GroundBot starts bolting after CraneBot confirms placement",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 24.329858541488647,
+            "tokens": 2491,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"starts after\",\n    \"after\",\n    \"confirms placement\",\n    \"bolting\"\n  ],\n  \"cues\": [\n    \"after\",\n    \"starts\",\n    \"confirms\"\n  ],\n  \"trigger_text\": \"CraneBot confirms placement\",\n  \"response_text\": \"GroundBot starts bolting\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 37.16052603721619,
+            "tokens": 3905,
+            "prompt_chars": 10414,
+            "raw_text": "{\n  \"query\": \"A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed\",\n  \"explanation\": \"The constraint is a precedence/safety requirement: GroundBot may be bolting only after CraneBot has confirmed placement. In the model, GroundBot.Bolting is the active bolting state, and CraneBot.PlacementConfirmed is the state reached when CraneBot emits placement_confirmed. Therefore, whenever GroundBot is in Bolting, CraneBot must be in PlacementConfirmed.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed",
+              "explanation": "The constraint is a precedence/safety requirement: GroundBot may be bolting only after CraneBot has confirmed placement. In the model, GroundBot.Bolting is the active bolting state, and CraneBot.PlacementConfirmed is the state reached when CraneBot emits placement_confirmed. Therefore, whenever GroundBot is in Bolting, CraneBot must be in PlacementConfirmed.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] GroundBot.Bolting imply CraneBot.PlacementConfirmed"
+          },
+          "total_time": 61.53430390357971,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If a human enters the safety zone, CraneBot must halt within 5 seconds",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 36.820451498031616,
+            "tokens": 2798,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"halt\", \"within 5 seconds\", \"must\", \"if\", \"human enters safety zone\"],\n  \"cues\": [\"if\", \"must\", \"halt\", \"within\", \"5 seconds\", \"enters\"],\n  \"trigger_text\": \"a human enters the safety zone\",\n  \"response_text\": \"CraneBot must halt within 5 seconds\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 395.12130069732666,
+            "tokens": 11688,
+            "prompt_chars": 8767,
+            "raw_text": "{\n  \"query\": \"A[] (human_in_zone imply ((CraneBot.Halting && human_timer <= HALT_TIME) || CraneBot.Stopped))\",\n  \"explanation\": \"human_in_zone represents the trigger that a human has entered the safety zone. While this condition holds, CraneBot must either be in its halting response location with the global entry clock human_timer not exceeding the model constant HALT_TIME, or have already completed halting in Stopped. This enforces the required 5-second response bound without adding extra conditions.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] (human_in_zone imply ((CraneBot.Halting && human_timer <= HALT_TIME) || CraneBot.Stopped))",
+              "explanation": "human_in_zone represents the trigger that a human has entered the safety zone. While this condition holds, CraneBot must either be in its halting response location with the global entry clock human_timer not exceeding the model constant HALT_TIME, or have already completed halting in Stopped. This enforces the required 5-second response bound without adding extra conditions.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (human_in_zone imply ((CraneBot.Halting && human_timer <= HALT_TIME) || CraneBot.Stopped))"
+          },
+          "total_time": 1034.1211988925934,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If a human enters the safety zone, GroundBot  must halt within 5 seconds",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 52.41513919830322,
+            "tokens": 3151,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\n    \"halt\",\n    \"within 5 seconds\",\n    \"must\",\n    \"human enters the safety zone\"\n  ],\n  \"cues\": [\n    \"if\",\n    \"must\",\n    \"halt\",\n    \"within\",\n    \"5 seconds\"\n  ],\n  \"trigger_text\": \"a human enters the safety zone\",\n  \"response_text\": \"GroundBot must halt within 5 seconds\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 240.6704456806183,
+            "tokens": 7926,
+            "prompt_chars": 8758,
+            "raw_text": "{\n  \"query\": \"A[] (human_in_zone imply ((GroundBot.Halting && human_timer <= HALT_TIME) || GroundBot.Stopped))\",\n  \"explanation\": \"The condition is the global flag human_in_zone, which is true after a human enters the safety zone. While that condition holds, GroundBot must either be in the Halting response location with the entry clock human_timer not exceeding HALT_TIME, or already be in Stopped, which represents the halt completed. This enforces that GroundBot halts within the 5-second bound after a human enters.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] (human_in_zone imply ((GroundBot.Halting && human_timer <= HALT_TIME) || GroundBot.Stopped))",
+              "explanation": "The condition is the global flag human_in_zone, which is true after a human enters the safety zone. While that condition holds, GroundBot must either be in the Halting response location with the entry clock human_timer not exceeding HALT_TIME, or already be in Stopped, which represents the halt completed. This enforces that GroundBot halts within the 5-second bound after a human enters.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (human_in_zone imply ((GroundBot.Halting && human_timer <= HALT_TIME) || GroundBot.Stopped))"
+          },
+          "total_time": 895.1927235126495,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

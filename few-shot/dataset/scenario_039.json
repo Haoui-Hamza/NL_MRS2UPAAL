@@ -1,0 +1,27 @@
+{
+  "id": "scenario_039",
+  "domain": "space",
+  "prompt": "An orbital maintenance robot services communication satellites. It must align within ±2° before docking. If solar radiation spikes above threshold, it retreats to shield position until radiation returns to normal. After each maintenance operation, it performs diagnostics lasting at least 120 seconds. Docking must be completed within 300 seconds after alignment achieved, and all satellites must eventually be serviced.",
+  "robots": ["OrbitalServicer"],
+  "constraints": [
+    "OrbitalServicer aligns within ±2° before docking",
+    "OrbitalServicer retreats to shield when radiation above threshold",
+    "OrbitalServicer performs diagnostics ≥ 120 s after maintenance",
+    "Docking completes within 300 s after alignment",
+    "Eventually all satellites serviced"
+  ],
+  "reference_properties": [
+    "A[] OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)",
+    "A[] radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield)",
+    "A[] OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME",
+    "A[] OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT",
+    "A<> OrbitalServicer.AllSatellitesServiced"
+  ],
+  "llm_output_properties": [],
+  "metadata": {
+    "annotator": "hamza_haoui",
+    "creation_date": "2025-11-10",
+    "validation_status": "validated"
+  },
+  "uppaal_model": "scenario_039.xml"
+}

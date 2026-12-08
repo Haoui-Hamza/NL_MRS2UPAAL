@@ -1,0 +1,34 @@
+{
+  "id": "scenario_003",
+  "domain": "manufacturing",
+  "prompt": "A mobile inspector robot navigates the factory floor scanning inventory. If battery drops below 20%, it must return to charging station. An AMR collector follows to pick up items, all robots maintain safe distance from humans and other robots. If path blocked, robots must find alternative routes within 30 seconds.",
+  "robots": [
+    "InspectorBot",
+    "CollectorAMR"
+  ],
+  "constraints": [
+    "InspectorBot returns to charging when battery below 20%",
+    "InspectorBot finishes scanning then the CollectorAMR starts picking itemns",
+    "InspectorBot maintains safe distance from humans",
+    "InspectorBot maintains safe distance from robots",
+    "CollectorAMR maintains safe distance from humans",
+    "CollectorAMR maintains safe distance from robots",
+    "Inspector find alternative routes within 30 seconds",
+    "CollectorAMR find alternative routes within 30 seconds"
+  ],
+  "reference_properties": [
+    "InspectorBot.battery_level < LOW_BATTERY --> InspectorBot.Returning",
+    "A[] CollectorAMR.Collecting imply InspectorBot.Done",
+    "A[] (InspectorBot.Scanning || InspectorBot.Rerouting) imply distance_to_human >= SAFE_DISTANCE",
+    "A[] (InspectorBot.Scanning || InspectorBot.Rerouting) imply distance_to_robot >= SAFE_DISTANCE",
+    "A[] (CollectorAMR.Collecting || CollectorAMR.Rerouting) imply distance_to_human >= SAFE_DISTANCE",
+    "A[] (CollectorAMR.Collecting || CollectorAMR.Rerouting) imply distance_to_robot >= SAFE_DISTANCE",
+    "A[] InspectorBot.Rerouting imply InspectorBot.reroute_timer <= REROUTE_LIMIT",
+    "A[] CollectorAMR.Rerouting imply CollectorAMR.reroute_timer <= REROUTE_LIMIT"
+  ],
+  "metadata": {
+    "annotator": "hamza_haoui",
+    "creation_date": "2025-11-07"
+  },
+  "uppaal_model": "scenario_003.xml"
+}

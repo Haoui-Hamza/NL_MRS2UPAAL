@@ -1,0 +1,142 @@
+{
+  "id": "scenario_004",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A[] (InspectorDrone.Scanning imply WelderBot.Done)",
+        "A[] (WelderBot.temperature > PAUSE_TEMP imply WelderBot.Paused)",
+        "WelderBot.Paused and WelderBot.temperature < RESUME_TEMP --> WelderBot.Welding"
+      ],
+      "timing": 2.5429847240448,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "A[] (InspectorDrone.Scanning imply WelderBot.Done)",
+        "A[] (WelderBot.temperature > PAUSE_TEMP imply WelderBot.Paused)",
+        "A[] (WelderBot.Paused imply WelderBot.temperature < RESUME_TEMP --> WelderBot.Welding)"
+      ],
+      "timing": 1.4699492454528809,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A[] (InspectorDrone.Scanning imply WelderBot.Done)",
+        "A[] (WelderBot.Welding imply WelderBot.temperature + 10 <= PAUSE_TEMP)",
+        "A[] (WelderBot.Welding imply WelderBot.temperature < RESUME_TEMP)"
+      ],
+      "timing": 1.7479326725006104,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "A[] (InspectorDrone.Scanning imply WelderBot.Done)",
+        "A[] (WelderBot.temperature > PAUSE_TEMP imply WelderBot.Paused)",
+        "WelderBot.temperature < RESUME_TEMP --> WelderBot.Welding"
+      ],
+      "timing": 12.536933660507202,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "WelderBot.Done --> InspectorDrone.Scanning",
+        "A[] (WelderBot.Paused imply WelderBot.temperature > PAUSE_TEMP)",
+        "WelderBot.temperature < RESUME_TEMP --> WelderBot.Welding"
+      ],
+      "timing": 32.59095573425293,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "A[] (InspectorDrone.Scanning imply WelderBot.Done)",
+        "A[] (WelderBot.Welding imply WelderBot.temperature <= PAUSE_TEMP)",
+        "A[] (WelderBot.Welding imply WelderBot.temperature < RESUME_TEMP)"
+      ],
+      "timing": 1.4411280155181885,
+      "tokens": 2674
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "A[] (InspectorDrone.Scanning imply WelderBot.Done)",
+        "A[] (WelderBot.Welding imply WelderBot.temperature <= PAUSE_TEMP)",
+        "(WelderBot.Paused && WelderBot.temperature <= RESUME_TEMP) --> WelderBot.Welding"
+      ],
+      "timing": 102.65374326705933,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "A[] (InspectorDrone.Scanning imply WelderBot.Done)",
+        "WelderBot.temperature > PAUSE_TEMP --> WelderBot.Paused",
+        "WelderBot.temperature < RESUME_TEMP --> WelderBot.Welding"
+      ],
+      "timing": 29.589343070983887,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (InspectorDrone.Scanning imply WelderBot.Done)",
+        "A[] (WelderBot.temperature > PAUSE_TEMP imply WelderBot.Paused)",
+        "A[] (WelderBot.Paused imply WelderBot.temperature >= RESUME_TEMP)"
+      ],
+      "timing": 19.060054302215576,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "A[] (InspectorDrone.Scanning imply WelderBot.Done)",
+        "WelderBot.temperature > PAUSE_TEMP --> WelderBot.Paused",
+        "WelderBot.temperature < RESUME_TEMP --> WelderBot.Welding"
+      ],
+      "timing": 2.7129530906677246,
+      "tokens": 3013
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (InspectorDrone.Scanning imply WelderBot.Done)",
+        "A[] (WelderBot.temperature > PAUSE_TEMP imply WelderBot.Paused)",
+        "(WelderBot.Paused && (WelderBot.temperature - 10 < RESUME_TEMP)) --> WelderBot.Welding"
+      ],
+      "timing": 34.068663358688354,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (InspectorDrone.Scanning imply WelderBot.Done)",
+        "WelderBot.temperature > PAUSE_TEMP --> WelderBot.Paused",
+        "(WelderBot.Paused and WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding"
+      ],
+      "timing": 28.47787117958069,
+      "tokens": 0
+    }
+  ]
+}

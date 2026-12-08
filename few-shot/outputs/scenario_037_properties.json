@@ -1,0 +1,166 @@
+{
+  "id": "scenario_037",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A[] (HarborDrone.on_patrol imply (HarborDrone.altitude >= MIN_ALTITUDE and HarborDrone.altitude <= MAX_ALTITUDE) or HarborDrone.altitude >= INTERFERENCE_ALTITUDE)",
+        "A[] (HarborDrone.via_corridor imply not corridor_restricted)",
+        "magnetic_interference --> (HarborDrone.altitude >= INTERFERENCE_ALTITUDE)",
+        "A[] (HarborDrone.section > 0 imply HarborDrone.footage_uploaded)",
+        "HarborDrone.on_patrol --> HarborDrone.AtBase"
+      ],
+      "timing": 3.0250084400177,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE || HarborDrone.altitude >= INTERFERENCE_ALTITUDE)",
+        "A[] (HarborDrone.via_corridor imply !corridor_restricted)",
+        "magnetic_interference --> HarborDrone.altitude >= INTERFERENCE_ALTITUDE",
+        "A[] (HarborDrone.section > 0 imply HarborDrone.footage_uploaded)",
+        "A<> HarborDrone.AtBase"
+      ],
+      "timing": 1.7613775730133057,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
+        "A[] (!HarborDrone.via_corridor || !corridor_restricted)",
+        "A[] (magnetic_interference imply (HarborDrone.altitude >= INTERFERENCE_ALTITUDE))",
+        "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
+        "A<> HarborDrone.AtBase"
+      ],
+      "timing": 3.32810378074646,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
+        "A[] (HarborDrone.via_corridor imply !corridor_restricted)",
+        "magnetic_interference --> HarborDrone.HoldingHighAltitude",
+        "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
+        "on_patrol == false --> HarborDrone.AtBase"
+      ],
+      "timing": 17.542080879211426,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
+        "A[] (HarborDrone.corridor_restricted imply !HarborDrone.via_corridor)",
+        "A[] (HarborDrone.magnetic_interference imply HarborDrone.altitude > INTERFERENCE_ALTITUDE)",
+        "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
+        "A<> HarborDrone.AtBase"
+      ],
+      "timing": 51.410210847854614,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
+        "A[] (!HarborDrone.via_corridor)",
+        "A[] (magnetic_interference imply HarborDrone.altitude > INTERFERENCE_ALTITUDE)",
+        "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
+        "A[] (HarborDrone.AtBase imply !on_patrol)"
+      ],
+      "timing": 1.41855788230896,
+      "tokens": 3671
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "A[] (on_patrol && !magnetic_interference imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE))",
+        "A[] (HarborDrone.via_corridor imply !corridor_restricted)",
+        "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE",
+        "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
+        "HarborDrone.ReturningToBase --> HarborDrone.AtBase"
+      ],
+      "timing": 39.608497858047485,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "A[] ((HarborDrone.Filming || HarborDrone.Uploading || HarborDrone.TransitToNextSection || HarborDrone.ReturningToBase) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE))",
+        "A[] (HarborDrone.via_corridor imply !corridor_restricted)",
+        "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE",
+        "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
+        "A<> HarborDrone.AtBase"
+      ],
+      "timing": 35.570422649383545,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
+        "A[] !HarborDrone.via_corridor",
+        "magnetic_interference --> HarborDrone.altitude >= INTERFERENCE_ALTITUDE",
+        "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
+        "A<> HarborDrone.AtBase"
+      ],
+      "timing": 18.914727210998535,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
+        "A[] (HarborDrone.via_corridor imply !corridor_restricted)",
+        "magnetic_interference --> (HarborDrone.HoldingHighAltitude || HarborDrone.Ascending)",
+        "HarborDrone.Filming --> HarborDrone.footage_uploaded",
+        "on_patrol --> HarborDrone.AtBase"
+      ],
+      "timing": 4.891823768615723,
+      "tokens": 4109
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] ((HarborDrone.Filming or HarborDrone.Uploading or HarborDrone.TransitToNextSection) imply (HarborDrone.altitude >= MIN_ALTITUDE and HarborDrone.altitude <= MAX_ALTITUDE))",
+        "A[] (HarborDrone.via_corridor imply !corridor_restricted)",
+        "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE",
+        "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
+        "(HarborDrone.Uploading and HarborDrone.section == NUM_SECTIONS - 1) --> HarborDrone.AtBase"
+      ],
+      "timing": 23.464658498764038,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (on_patrol and not magnetic_interference imply HarborDrone.altitude >= MIN_ALTITUDE and HarborDrone.altitude <= MAX_ALTITUDE)",
+        "A[] (corridor_restricted imply not HarborDrone.via_corridor)",
+        "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE",
+        "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
+        "A<> HarborDrone.AtBase"
+      ],
+      "timing": 41.521321058273315,
+      "tokens": 0
+    }
+  ]
+}

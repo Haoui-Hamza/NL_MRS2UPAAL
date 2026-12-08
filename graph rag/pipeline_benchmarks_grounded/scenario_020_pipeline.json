@@ -1,0 +1,1136 @@
+{
+  "id": "scenario_020",
+  "domain": "space",
+  "prompt": "An external repair drone fixes solar panels, while an inspection bot verifies alignment. at some point repair drone have to to reach a safe shutdown state. If misalignment persists for over 60 seconds we must switch inspection bot to emergency stop.",
+  "robots": [
+    "RepairDrone",
+    "InspectBot"
+  ],
+  "constraints": [
+    "At some point RepairDrone have to reach a safe shutdown state",
+    "If misalignment persists for 60 seconds,InspectBot apply emergency stop triggers"
+  ],
+  "reference_properties": [
+    "A<> RepairDrone.SafeShutdown",
+    "A[] InspectBot.MisalignmentDetected imply InspectBot.misalign_time <= MISALIGN_LIMIT"
+  ],
+  "uppaal_model": "scenario_020.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "At some point RepairDrone have to reach a safe shutdown state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.911684513092041,
+            "tokens": 1926,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"will\", \"must complete\", \"finish\", \"at some point has to\", \"must eventually\", \"always possible to reach\"],\n  \"cues\": [\"at some point has to\", \"must eventually\"],\n  \"trigger_text/response_text\": \"RepairDrone have to reach a safe shutdown state\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.4003121852874756,
+            "tokens": 2184,
+            "prompt_chars": 7740,
+            "raw_text": "{\n  \"query\": \"A<> RepairDrone.SafeShutdown\",\n  \"explanation\": \"The constraint specifies that the RepairDrone must eventually reach a safe shutdown state. In the UPPAAL model, the location 'SafeShutdown' in the RepairDrone template represents this state. The pattern 'eventual_completion' is used to express that something must eventually happen, which aligns with the requirement that the RepairDrone must eventually reach the 'SafeShutdown' state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> RepairDrone.SafeShutdown",
+              "explanation": "The constraint specifies that the RepairDrone must eventually reach a safe shutdown state. In the UPPAAL model, the location 'SafeShutdown' in the RepairDrone template represents this state. The pattern 'eventual_completion' is used to express that something must eventually happen, which aligns with the requirement that the RepairDrone must eventually reach the 'SafeShutdown' state.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> RepairDrone.SafeShutdown"
+          },
+          "total_time": 2.349886178970337,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If misalignment persists for 60 seconds,InspectBot apply emergency stop triggers",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1076853275299072,
+            "tokens": 1935,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"within X time\", \"no more than\", \"at most\", \"at least\", \"for X seconds\", \"every X\", \"timeout\"],\n  \"cues\": [\"if\", \"for\", \"seconds\"],\n  \"trigger_text\": \"misalignment persists for 60 seconds\",\n  \"response_text\": \"InspectBot apply emergency stop triggers\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.7786011695861816,
+            "tokens": 2469,
+            "prompt_chars": 8801,
+            "raw_text": "{\n  \"query\": \"A[] (InspectBot.MisalignmentDetected imply InspectBot.misalign_time <= MISALIGN_LIMIT)\",\n  \"explanation\": \"The query ensures that if the InspectBot is in the MisalignmentDetected state, the misalignment time does not exceed the MISALIGN_LIMIT, which is 60 seconds. This matches the constraint that if misalignment persists for 60 seconds, the emergency stop should be triggered.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (InspectBot.MisalignmentDetected imply InspectBot.misalign_time <= MISALIGN_LIMIT)",
+              "explanation": "The query ensures that if the InspectBot is in the MisalignmentDetected state, the misalignment time does not exceed the MISALIGN_LIMIT, which is 60 seconds. This matches the constraint that if misalignment persists for 60 seconds, the emergency stop should be triggered.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (InspectBot.MisalignmentDetected imply InspectBot.misalign_time <= MISALIGN_LIMIT)"
+          },
+          "total_time": 2.9212849140167236,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "At some point RepairDrone have to reach a safe shutdown state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.6043801307678223,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"at some point\",\"have to\",\"reach\",\"safe shutdown\",\"eventually\"],\"cues\":[\"at some point\",\"have to\"],\"trigger_text\":null,\"response_text\":\"RepairDrone in safe shutdown state\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.0981080532073975,
+            "tokens": 0,
+            "prompt_chars": 7664,
+            "raw_text": "{\"query\":\"A<> RepairDrone.SafeShutdown\",\"explanation\":\"The constraint says that at some point the RepairDrone has to reach a safe shutdown state, which is a liveness requirement that the SafeShutdown location must eventually be reached on all executions. The RepairDrone template has a location named SafeShutdown, so we use the eventual-completion pattern A<> with that location: A<> RepairDrone.SafeShutdown.\",\"confidence\":0.93,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> RepairDrone.SafeShutdown",
+              "explanation": "The constraint says that at some point the RepairDrone has to reach a safe shutdown state, which is a liveness requirement that the SafeShutdown location must eventually be reached on all executions. The RepairDrone template has a location named SafeShutdown, so we use the eventual-completion pattern A<> with that location: A<> RepairDrone.SafeShutdown.",
+              "confidence": 0.93,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> RepairDrone.SafeShutdown"
+          },
+          "total_time": 3.745088577270508,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If misalignment persists for 60 seconds,InspectBot apply emergency stop triggers",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.9784765243530273,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\"within\",\"no more than\",\"at most\",\"for 60 seconds\",\"timeout\",\"persists\"],\"cues\":[\"if\",\"for\",\"seconds\"],\"trigger_text\":\"misalignment persists\",\"response_text\":\"InspectBot apply emergency stop triggers\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.035171985626221,
+            "tokens": 0,
+            "prompt_chars": 8766,
+            "raw_text": "{\"query\":\"A[] (InspectBot.MisalignmentDetected imply InspectBot.misalign_time <= MISALIGN_LIMIT)\",\"explanation\":\"\\\"Misalignment persists\\\" corresponds to InspectBot being in location MisalignmentDetected. The model uses the local clock misalign_time with invariant misalign_time <= MISALIGN_LIMIT and guard misalign_time >= MISALIGN_LIMIT to trigger emergency_stop. The constraint that if misalignment persists for 60 seconds then emergency stop must be applied is captured by requiring that, whenever InspectBot is in MisalignmentDetected, the elapsed misalignment_time never exceeds the limit MISALIGN_LIMIT (60 seconds). The emergency stop transition is already forced at that bound by the model; this property asserts the time-bounded safety condition on that state.\",\"confidence\":0.84,\"pattern_used\":\"time_bounded_constraint\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (InspectBot.MisalignmentDetected imply InspectBot.misalign_time <= MISALIGN_LIMIT)",
+              "explanation": "\"Misalignment persists\" corresponds to InspectBot being in location MisalignmentDetected. The model uses the local clock misalign_time with invariant misalign_time <= MISALIGN_LIMIT and guard misalign_time >= MISALIGN_LIMIT to trigger emergency_stop. The constraint that if misalignment persists for 60 seconds then emergency stop must be applied is captured by requiring that, whenever InspectBot is in MisalignmentDetected, the elapsed misalignment_time never exceeds the limit MISALIGN_LIMIT (60 seconds). The emergency stop transition is already forced at that bound by the model; this property asserts the time-bounded safety condition on that state.",
+              "confidence": 0.84,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (InspectBot.MisalignmentDetected imply InspectBot.misalign_time <= MISALIGN_LIMIT)"
+          },
+          "total_time": 7.0486650466918945,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "At some point RepairDrone have to reach a safe shutdown state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.862640142440796,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"eventual_completion\", \"keywords\": [\"at some point\", \"has to\", \"reach\", \"eventually\", \"safe shutdown\"], \"cues\": [\"at some point\", \"has to\"], \"response_text\": \"RepairDrone reaches a safe shutdown state (RepairDrone.SafeShutdown)\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.2642803192138672,
+            "tokens": 0,
+            "prompt_chars": 7696,
+            "raw_text": "{\"query\": \"A<> RepairDrone.SafeShutdown\", \"explanation\": \"The constraint states that the RepairDrone must at some point reach a safe shutdown state. SafeShutdown is a named location of the RepairDrone template, so the liveness property is expressed with the A<> operator: on all paths, eventually RepairDrone.SafeShutdown holds.\", \"confidence\": 0.95, \"pattern_used\": \"eventual_completion\", \"operator_used\": [\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> RepairDrone.SafeShutdown",
+              "explanation": "The constraint states that the RepairDrone must at some point reach a safe shutdown state. SafeShutdown is a named location of the RepairDrone template, so the liveness property is expressed with the A<> operator: on all paths, eventually RepairDrone.SafeShutdown holds.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> RepairDrone.SafeShutdown"
+          },
+          "total_time": 3.155463933944702,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If misalignment persists for 60 seconds,InspectBot apply emergency stop triggers",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.1244382858276367,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"misalignment\",\"persists\",\"60 seconds\",\"emergency stop\",\"triggers\",\"immediate stop\",\"abort\"],\"cues\":[\"if\",\"for 60 seconds\",\"when\"],\"trigger_text\":\"misalignment persists for 60 seconds\",\"response_text\":\"InspectBot apply emergency stop triggers\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.322975397109985,
+            "tokens": 0,
+            "prompt_chars": 10438,
+            "raw_text": "{\"query\":\"A[] ((InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT) imply InspectBot.EmergencyStop)\",\"explanation\":\"The query encodes that if InspectBot has detected a misalignment and that misalignment has persisted up to the model's 60-second limit (MISALIGN_LIMIT), then InspectBot must be in the EmergencyStop location. This matches the immediate emergency-stop response pattern using a same-state safety invariant.\",\"confidence\":0.82,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] ((InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT) imply InspectBot.EmergencyStop)",
+              "explanation": "The query encodes that if InspectBot has detected a misalignment and that misalignment has persisted up to the model's 60-second limit (MISALIGN_LIMIT), then InspectBot must be in the EmergencyStop location. This matches the immediate emergency-stop response pattern using a same-state safety invariant.",
+              "confidence": 0.82,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] ((InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT) imply InspectBot.EmergencyStop)"
+          },
+          "total_time": 16.48507308959961,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "At some point RepairDrone have to reach a safe shutdown state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1692509651184082,
+            "tokens": 2141,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"at some point\", \"have to\", \"reach\", \"safe shutdown state\"],\n  \"cues\": [\"at some point\", \"have to\", \"eventually\"],\n  \"trigger_text\": null,\n  \"response_text\": \"RepairDrone reaches safe shutdown state\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.3253331184387207,
+            "tokens": 2570,
+            "prompt_chars": 7675,
+            "raw_text": "```json\n{\n  \"query\": \"A<> RepairDrone.SafeShutdown\",\n  \"explanation\": \"The constraint states 'At some point RepairDrone have to reach a safe shutdown state', which is a liveness property expressing that something must eventually happen. The keywords 'at some point' and 'have to' align with the eventual_completion pattern. The A<> operator is used to express that it is always possible (and must eventually occur) for RepairDrone to reach its SafeShutdown location. This matches the pattern template A<> final_state and the decision rule for 'eventually' and 'must' keywords.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> RepairDrone.SafeShutdown",
+              "explanation": "The constraint states 'At some point RepairDrone have to reach a safe shutdown state', which is a liveness property expressing that something must eventually happen. The keywords 'at some point' and 'have to' align with the eventual_completion pattern. The A<> operator is used to express that it is always possible (and must eventually occur) for RepairDrone to reach its SafeShutdown location. This matches the pattern template A<> final_state and the decision rule for 'eventually' and 'must' keywords.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> RepairDrone.SafeShutdown"
+          },
+          "total_time": 3.5196707248687744,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If misalignment persists for 60 seconds,InspectBot apply emergency stop triggers",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1099328994750977,
+            "tokens": 2149,
+            "raw_text": "```json\n{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"persists\", \"emergency stop\", \"triggers\"],\n  \"cues\": [\"if\", \"for 60 seconds\"],\n  \"trigger_text\": \"misalignment persists for 60 seconds\",\n  \"response_text\": \"InspectBot apply emergency stop triggers\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.1584787368774414,
+            "tokens": 2890,
+            "prompt_chars": 8576,
+            "raw_text": "```json\n{\n  \"query\": \"(InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT) --> InspectBot.EmergencyStop\",\n  \"explanation\": \"The constraint specifies a conditional_response pattern: 'If misalignment persists for 60 seconds, InspectBot apply emergency stop triggers'. The condition is that misalignment persists for 60 seconds (MISALIGN_LIMIT), which is represented by InspectBot being in the MisalignmentDetected location with its misalign_time clock reaching the MISALIGN_LIMIT threshold. The response is that InspectBot transitions to EmergencyStop state to trigger emergency stop. The '-->' operator is used because the emergency stop response must eventually follow the persistent misalignment condition after the time threshold is reached. This is a top-level temporal implication matching the pattern template.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}\n```",
+            "uppaal_result": {
+              "query": "(InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT) --> InspectBot.EmergencyStop",
+              "explanation": "The constraint specifies a conditional_response pattern: 'If misalignment persists for 60 seconds, InspectBot apply emergency stop triggers'. The condition is that misalignment persists for 60 seconds (MISALIGN_LIMIT), which is represented by InspectBot being in the MisalignmentDetected location with its misalign_time clock reaching the MISALIGN_LIMIT threshold. The response is that InspectBot transitions to EmergencyStop state to trigger emergency stop. The '-->' operator is used because the emergency stop response must eventually follow the persistent misalignment condition after the time threshold is reached. This is a top-level temporal implication matching the pattern template.",
+              "confidence": 0.92,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT) --> InspectBot.EmergencyStop"
+          },
+          "total_time": 4.303324937820435,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "At some point RepairDrone have to reach a safe shutdown state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2529003620147705,
+            "tokens": 2867,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"at some point\", \"have to\", \"reach\", \"safe shutdown state\", \"RepairDrone\", \"liveness\"],\n  \"cues\": [\"at some point\", \"have to\", \"reach\"],\n  \"trigger_text\": \"\",\n  \"response_text\": \"RepairDrone reaches a safe shutdown state\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.408156156539917,
+            "tokens": 3228,
+            "prompt_chars": 7695,
+            "raw_text": "{\n  \"query\": \"A<> RepairDrone.SafeShutdown\",\n  \"explanation\": \"The constraint says RepairDrone must eventually reach a safe shutdown state. This is a liveness property, so the eventual_completion template A<> applies. The model's location RepairDrone.SafeShutdown is the safe shutdown state.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> RepairDrone.SafeShutdown",
+              "explanation": "The constraint says RepairDrone must eventually reach a safe shutdown state. This is a liveness property, so the eventual_completion template A<> applies. The model's location RepairDrone.SafeShutdown is the safe shutdown state.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> RepairDrone.SafeShutdown"
+          },
+          "total_time": 2.7008216381073,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If misalignment persists for 60 seconds,InspectBot apply emergency stop triggers",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.8248581886291504,
+            "tokens": 3217,
+            "raw_text": "The constraint reads: \"If misalignment persists for 60 seconds, InspectBot applies emergency stop.\" It has a time threshold (60 seconds) in the condition, and the response is an emergency stop.\n\nTwo patterns are plausible:\n\n- **time_bounded_constraint** fits the \"60 seconds\" wording, but here the duration is part of the trigger condition, not a maximum allowed time for a response.\n- **safety_immediate_response** fits because an emergency stop is a stop or mode-switch reaction. The pattern definition says stop, halt and abort reactions belong here, and conditional_response explicitly excludes them.\n\nThe condition is \"misalignment persists for 60 seconds\", which would be modeled as a clock reaching a limit while in the Misaligned location. The required state at that moment is that InspectBot is in an EmergencyStop state. That is a same-state invariant of the form A[] (cond imply state), so safety_immediate_response is the best match.\n\n```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"misalignment\", \"persists\", \"60 seconds\", \"emergency stop\", \"InspectBot\", \"triggers\"],\n  \"cues\": [\"if\", \"persists\", \"60 seconds\", \"emergency stop\", \"triggers\"],\n  \"trigger_text\": \"misalignment persists for 60 seconds\",\n  \"response_text\": \"InspectBot applies emergency stop\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.047875165939331,
+            "tokens": 4465,
+            "prompt_chars": 10428,
+            "raw_text": "{\n  \"query\": \"A[] (InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT) imply InspectBot.EmergencyStop\",\n  \"explanation\": \"The constraint says that once misalignment has persisted for 60 seconds (MISALIGN_LIMIT), InspectBot applies the emergency stop immediately. The trigger is InspectBot being in MisalignmentDetected with its misalign_time clock at or above MISALIGN_LIMIT. The required same-state response is InspectBot being in EmergencyStop. The query follows the safety_immediate_response template A[] (condition imply required_state). One caveat: the invariant misalign_time <= MISALIGN_LIMIT on MisalignmentDetected means the clock can reach 60 only at the instant the emergency_stop transition fires, so the state where both hold may not be a stable one. The query is still the direct encoding of the stated rule.\",\n  \"confidence\": 0.72,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT) imply InspectBot.EmergencyStop",
+              "explanation": "The constraint says that once misalignment has persisted for 60 seconds (MISALIGN_LIMIT), InspectBot applies the emergency stop immediately. The trigger is InspectBot being in MisalignmentDetected with its misalign_time clock at or above MISALIGN_LIMIT. The required same-state response is InspectBot being in EmergencyStop. The query follows the safety_immediate_response template A[] (condition imply required_state). One caveat: the invariant misalign_time <= MISALIGN_LIMIT on MisalignmentDetected means the clock can reach 60 only at the instant the emergency_stop transition fires, so the state where both hold may not be a stable one. The query is still the direct encoding of the stated rule.",
+              "confidence": 0.72,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT) imply InspectBot.EmergencyStop"
+          },
+          "total_time": 6.913506031036377,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "At some point RepairDrone have to reach a safe shutdown state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.025937557220459,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"at some point\", \"have to\", \"reach\"],\n  \"cues\": [\"at some point\", \"have to\", \"reach\"],\n  \"trigger_text\": \"RepairDrone have to reach\",\n  \"response_text\": \"safe shutdown state\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.340286731719971,
+            "tokens": 0,
+            "prompt_chars": 7648,
+            "raw_text": "{\n  \"query\": \"A<> RepairDrone.SafeShutdown\",\n  \"explanation\": \"Matches eventual_completion pattern: 'at some point ... have to reach' maps directly to A<> target location RepairDrone.SafeShutdown per decision rules and examples.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> RepairDrone.SafeShutdown",
+              "explanation": "Matches eventual_completion pattern: 'at some point ... have to reach' maps directly to A<> target location RepairDrone.SafeShutdown per decision rules and examples.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> RepairDrone.SafeShutdown"
+          },
+          "total_time": 7.405245065689087,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If misalignment persists for 60 seconds,InspectBot apply emergency stop triggers",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.51262354850769,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"if\", \"persists\", \"stop\", \"triggers\"],\n  \"cues\": [\"if\", \"when\", \"stop\"],\n  \"trigger_text\": \"misalignment persists for 60 seconds\",\n  \"response_text\": \"InspectBot apply emergency stop triggers\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.401973247528076,
+            "tokens": 0,
+            "prompt_chars": 10368,
+            "raw_text": "{\n  \"query\": \"A[] (InspectBot.misalign_time >= MISALIGN_LIMIT imply InspectBot.EmergencyStop)\",\n  \"explanation\": \"Matches safety_immediate_response: when misalignment persists 60s (clock reaches limit in MisalignmentDetected), InspectBot must enter EmergencyStop state at the same time (A[] condition imply required_state).\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (InspectBot.misalign_time >= MISALIGN_LIMIT imply InspectBot.EmergencyStop)",
+              "explanation": "Matches safety_immediate_response: when misalignment persists 60s (clock reaches limit in MisalignmentDetected), InspectBot must enter EmergencyStop state at the same time (A[] condition imply required_state).",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (InspectBot.misalign_time >= MISALIGN_LIMIT imply InspectBot.EmergencyStop)"
+          },
+          "total_time": 16.953217267990112,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "At some point RepairDrone have to reach a safe shutdown state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.959235429763794,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"at some point\",\n    \"have to reach\"\n  ],\n  \"cues\": [\n    \"at some point\",\n    \"have to\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.6962506771087646,
+            "tokens": 0,
+            "prompt_chars": 7600,
+            "raw_text": "```json\n{\n  \"query\": \"A<> RepairDrone.SafeShutdown\",\n  \"explanation\": \"The constraint 'At some point RepairDrone have to reach a safe shutdown state' indicates a liveness property where a specific state must eventually be reached. This aligns perfectly with the 'eventual_completion' pattern, which uses the 'A<>' operator. The target state, 'safe shutdown state', directly maps to the 'SafeShutdown' location within the 'RepairDrone' template in the provided UPPAAL model.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> RepairDrone.SafeShutdown",
+              "explanation": "The constraint 'At some point RepairDrone have to reach a safe shutdown state' indicates a liveness property where a specific state must eventually be reached. This aligns perfectly with the 'eventual_completion' pattern, which uses the 'A<>' operator. The target state, 'safe shutdown state', directly maps to the 'SafeShutdown' location within the 'RepairDrone' template in the provided UPPAAL model.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> RepairDrone.SafeShutdown"
+          },
+          "total_time": 9.695657014846802,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If misalignment persists for 60 seconds,InspectBot apply emergency stop triggers",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.200297832489014,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"if\",\n    \"persists for\",\n    \"emergency stop triggers\"\n  ],\n  \"cues\": [\n    \"If\",\n    \"for\",\n    \"seconds\",\n    \"apply\",\n    \"emergency stop\"\n  ],\n  \"trigger_text\": \"misalignment persists for 60 seconds\",\n  \"response_text\": \"InspectBot apply emergency stop triggers\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 41.73847198486328,
+            "tokens": 0,
+            "prompt_chars": 10387,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT imply InspectBot.EmergencyStop)\",\n  \"explanation\": \"The constraint 'If misalignment persists for 60 seconds, InspectBot apply emergency stop triggers' describes an immediate safety response to a persistent condition. This aligns with the 'safety_immediate_response' pattern and its template `A[] (condition imply required_state)`.\\n- The 'condition' is 'misalignment persists for 60 seconds', which is modeled by InspectBot being in its `MisalignmentDetected` location (where misalignment is monitored) and its clock `misalign_time` reaching or exceeding the `MISALIGN_LIMIT` (60 seconds). This translates to `InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT`.\\n- The 'required_state' is 'InspectBot apply emergency stop triggers', which is represented by the `InspectBot.EmergencyStop` location in the model.\\n- The `imply` operator asserts that whenever the condition holds, the required state must hold at the same instant, capturing the 'immediate response'.\\n- The `A[]` operator ensures this property holds universally, at all times.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT imply InspectBot.EmergencyStop)",
+              "explanation": "The constraint 'If misalignment persists for 60 seconds, InspectBot apply emergency stop triggers' describes an immediate safety response to a persistent condition. This aligns with the 'safety_immediate_response' pattern and its template `A[] (condition imply required_state)`.\n- The 'condition' is 'misalignment persists for 60 seconds', which is modeled by InspectBot being in its `MisalignmentDetected` location (where misalignment is monitored) and its clock `misalign_time` reaching or exceeding the `MISALIGN_LIMIT` (60 seconds). This translates to `InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT`.\n- The 'required_state' is 'InspectBot apply emergency stop triggers', which is represented by the `InspectBot.EmergencyStop` location in the model.\n- The `imply` operator asserts that whenever the condition holds, the required state must hold at the same instant, capturing the 'immediate response'.\n- The `A[]` operator ensures this property holds universally, at all times.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT imply InspectBot.EmergencyStop)"
+          },
+          "total_time": 49.980228424072266,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "At some point RepairDrone have to reach a safe shutdown state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.399474620819092,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"have to\",\"must\",\"at some point\",\"will\",\"reach\"],\"cues\":[\"at some point\",\"have to\",\"reach\",\"safe\",\"shutdown\",\"eventually\",\"must\"],\"trigger_text\":null,\"response_text\":\"RepairDrone reaches SafeShutdown (eventually)\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.8410584926605225,
+            "tokens": 0,
+            "prompt_chars": 7764,
+            "raw_text": "{\"query\":\"A<> RepairDrone.SafeShutdown\",\"explanation\":\"This is a liveness requirement stating that RepairDrone must eventually reach the SafeShutdown location. It follows the 'eventual_completion' pattern by using the universal eventuality operator A<> over the specific model location RepairDrone.SafeShutdown.\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> RepairDrone.SafeShutdown",
+              "explanation": "This is a liveness requirement stating that RepairDrone must eventually reach the SafeShutdown location. It follows the 'eventual_completion' pattern by using the universal eventuality operator A<> over the specific model location RepairDrone.SafeShutdown.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> RepairDrone.SafeShutdown"
+          },
+          "total_time": 9.276763916015625,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If misalignment persists for 60 seconds,InspectBot apply emergency stop triggers",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 13.968696117401123,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"if\",\"persists\",\"60 seconds\",\"emergency stop\",\"apply\",\"triggers\",\"stop\"],\"cues\":[\"if\",\"when\",\"persists\",\"60 seconds\",\"emergency\",\"stop\",\"apply\",\"triggers\"],\"trigger_text\":\"misalignment persists for 60 seconds\",\"response_text\":\"InspectBot applies emergency stop triggers (enter emergency-stop mode)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.907142877578735,
+            "tokens": 0,
+            "prompt_chars": 10499,
+            "raw_text": "{\"query\":\"A[] (InspectBot.misalign_time >= MISALIGN_LIMIT imply InspectBot.EmergencyStop)\",\"explanation\":\"The natural-language constraint requires that whenever a misalignment has persisted for 60 seconds it must immediately trigger InspectBot entering emergency-stop mode. In the model the persistence for 60s is InspectBot.misalign_time >= MISALIGN_LIMIT and the emergency-stop location is InspectBot.EmergencyStop. The safety-immediate-response pattern is encoded as a global invariant A[] (condition imply required_state).\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (InspectBot.misalign_time >= MISALIGN_LIMIT imply InspectBot.EmergencyStop)",
+              "explanation": "The natural-language constraint requires that whenever a misalignment has persisted for 60 seconds it must immediately trigger InspectBot entering emergency-stop mode. In the model the persistence for 60s is InspectBot.misalign_time >= MISALIGN_LIMIT and the emergency-stop location is InspectBot.EmergencyStop. The safety-immediate-response pattern is encoded as a global invariant A[] (condition imply required_state).",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (InspectBot.misalign_time >= MISALIGN_LIMIT imply InspectBot.EmergencyStop)"
+          },
+          "total_time": 27.913520336151123,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "At some point RepairDrone have to reach a safe shutdown state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.467220783233643,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"must\",\"reach\"],\"cues\":[\"eventually\",\"must\",\"reach\"],\"trigger_text\":\"At some point\",\"response_text\":\"SafeShutdown\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.961293697357178,
+            "tokens": 0,
+            "prompt_chars": 7617,
+            "raw_text": "{\"query\":\"A<> RepairDrone.SafeShutdown\",\"explanation\":\"The constraint requires that RepairDrone must eventually reach the SafeShutdown location. This is a liveness property (eventual completion) expressed in UPPAAL as A<><process>.<location> where SafeShutdown is a location in the RepairDrone template.\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> RepairDrone.SafeShutdown",
+              "explanation": "The constraint requires that RepairDrone must eventually reach the SafeShutdown location. This is a liveness property (eventual completion) expressed in UPPAAL as A<><process>.<location> where SafeShutdown is a location in the RepairDrone template.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> RepairDrone.SafeShutdown"
+          },
+          "total_time": 15.464349746704102,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If misalignment persists for 60 seconds,InspectBot apply emergency stop triggers",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.465766429901123,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"misalignment\",\"60 seconds\",\"emergency stop\",\"stop\",\"persist\",\"trigger\"],\"cues\":[\"when\",\"for\",\"seconds\",\"misalignment persists\",\"emergency stop\",\"trigger\",\"C\"],\"trigger_text\":\"misalignment persists for 60 seconds\",\"response_text\":\"apply emergency stop triggers\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 21.62014865875244,
+            "tokens": 0,
+            "prompt_chars": 10460,
+            "raw_text": "{\"query\":\"A[] (InspectBot.misalign_time >= MISALIGN_LIMIT imply InspectBot.EmergencyStop)\", \"explanation\":\"This encodes the immediate safety response: when the misalignment time reaches or exceeds the limit (60 seconds), the model must be in the EmergencyStop location, i.e., the emergency_stop trigger occurs and the InspectBot transitions to EmergencyStop.\", \"confidence\":0.85, \"pattern_used\":\"safety_immediate_response\", \"operator_used\":[\"imply\",\"A[]\"]}",
+            "uppaal_result": {
+              "query": "A[] (InspectBot.misalign_time >= MISALIGN_LIMIT imply InspectBot.EmergencyStop)",
+              "explanation": "This encodes the immediate safety response: when the misalignment time reaches or exceeds the limit (60 seconds), the model must be in the EmergencyStop location, i.e., the emergency_stop trigger occurs and the InspectBot transitions to EmergencyStop.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "imply",
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (InspectBot.misalign_time >= MISALIGN_LIMIT imply InspectBot.EmergencyStop)"
+          },
+          "total_time": 29.123502016067505,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "At some point RepairDrone have to reach a safe shutdown state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 15.555146217346191,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"universal_reachability\",\n  \"keywords\": [\n    \"at some point\",\n    \"have to reach\"\n  ],\n  \"cues\": [\n    \"must\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.80962872505188,
+            "tokens": 0,
+            "prompt_chars": 7724,
+            "raw_text": "```json\n{\n  \"query\": \"A<> RepairDrone.SafeShutdown\",\n  \"explanation\": \"The constraint requires that the RepairDrone must eventually reach a specific state. The phrase 'At some point... have to reach' corresponds to a universal reachability property, which is expressed using the 'A<>' (for all paths, eventually) operator in UPPAAL. The target state 'safe shutdown state' is explicitly modeled in the RepairDrone template as the location named 'SafeShutdown'. Therefore, the query checks if, from any state, all possible future paths will eventually lead to the RepairDrone being in its SafeShutdown location.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"universal_reachability\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> RepairDrone.SafeShutdown",
+              "explanation": "The constraint requires that the RepairDrone must eventually reach a specific state. The phrase 'At some point... have to reach' corresponds to a universal reachability property, which is expressed using the 'A<>' (for all paths, eventually) operator in UPPAAL. The target state 'safe shutdown state' is explicitly modeled in the RepairDrone template as the location named 'SafeShutdown'. Therefore, the query checks if, from any state, all possible future paths will eventually lead to the RepairDrone being in its SafeShutdown location.",
+              "confidence": 1.0,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> RepairDrone.SafeShutdown"
+          },
+          "total_time": 26.401294231414795,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If misalignment persists for 60 seconds,InspectBot apply emergency stop triggers",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 18.531386613845825,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\n    \"for 60 seconds\"\n  ],\n  \"cues\": [\n    \"If\",\n    \"for\"\n  ],\n  \"trigger_text\": \"misalignment persists for 60 seconds\",\n  \"response_text\": \"InspectBot apply emergency stop triggers\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 27.64701247215271,
+            "tokens": 0,
+            "prompt_chars": 8713,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (InspectBot.MisalignmentDetected imply InspectBot.misalign_time <= MISALIGN_LIMIT)\",\n  \"explanation\": \"The constraint requires that an emergency stop is triggered if a misalignment persists for 60 seconds. In the model, the `InspectBot` enters the `MisalignmentDetected` state when a misalignment is found, and its local clock `misalign_time` begins to measure the duration. This query verifies the safety property that it is always true (`A[]`) that if the system is in the `InspectBot.MisalignmentDetected` state, the time spent there (`misalign_time`) is less than or equal to the defined `MISALIGN_LIMIT` (60). Because the model's only exit from this state at the time limit is the transition to `EmergencyStop`, verifying this time bound effectively confirms that the emergency stop is triggered on time.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (InspectBot.MisalignmentDetected imply InspectBot.misalign_time <= MISALIGN_LIMIT)",
+              "explanation": "The constraint requires that an emergency stop is triggered if a misalignment persists for 60 seconds. In the model, the `InspectBot` enters the `MisalignmentDetected` state when a misalignment is found, and its local clock `misalign_time` begins to measure the duration. This query verifies the safety property that it is always true (`A[]`) that if the system is in the `InspectBot.MisalignmentDetected` state, the time spent there (`misalign_time`) is less than or equal to the defined `MISALIGN_LIMIT` (60). Because the model's only exit from this state at the time limit is the transition to `EmergencyStop`, verifying this time bound effectively confirms that the emergency stop is triggered on time.",
+              "confidence": 0.95,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (InspectBot.MisalignmentDetected imply InspectBot.misalign_time <= MISALIGN_LIMIT)"
+          },
+          "total_time": 46.21651744842529,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "At some point RepairDrone have to reach a safe shutdown state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 14.715946674346924,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"at some point has to\", \"must eventually\"],\n  \"cues\": [\"at some point\", \"have to\", \"reach\"]\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.8593525886535645,
+            "tokens": 0,
+            "prompt_chars": 7618,
+            "raw_text": "{\n  \"query\": \"A<> RepairDrone.SafeShutdown\",\n  \"explanation\": \"The constraint specifies that RepairDrone must eventually (at some point has to) reach safe shutdown, matching the eventual_completion pattern which uses A<> for liveness properties where the target state must be reached.\",\n  \"confidence\": 85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> RepairDrone.SafeShutdown",
+              "explanation": "The constraint specifies that RepairDrone must eventually (at some point has to) reach safe shutdown, matching the eventual_completion pattern which uses A<> for liveness properties where the target state must be reached.",
+              "confidence": 85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> RepairDrone.SafeShutdown"
+          },
+          "total_time": 20.609603881835938,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If misalignment persists for 60 seconds,InspectBot apply emergency stop triggers",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 28.2123703956604,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"when\", \"if\"],\n  \"cues\": [\"If\", \"for 60 seconds\", \"apply\", \"stop\", \"triggers\"],\n  \"trigger_text\": \"misalignment persists for 60 seconds\",\n  \"response_text\": \"InspectBot apply emergency stop triggers\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 30.266385316848755,
+            "tokens": 0,
+            "prompt_chars": 10347,
+            "raw_text": "{\n  \"query\": \"A[] (InspectBot.misalign_time >= MISALIGN_LIMIT imply InspectBot.EmergencyStop)\",\n  \"explanation\": \"The constraint specifies an immediate reaction where the condition of misalignment persisting for 60s (modeled by the clock reaching the named limit in the MisalignmentDetected location) requires the InspectBot to apply emergency stop (represented by the EmergencyStop location). This matches the safety_immediate_response pattern using a same-state invariant A[] (condition imply required_state) per the decision rules for mode switches and immediate stops.\",\n  \"confidence\": 0.65,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (InspectBot.misalign_time >= MISALIGN_LIMIT imply InspectBot.EmergencyStop)",
+              "explanation": "The constraint specifies an immediate reaction where the condition of misalignment persisting for 60s (modeled by the clock reaching the named limit in the MisalignmentDetected location) requires the InspectBot to apply emergency stop (represented by the EmergencyStop location). This matches the safety_immediate_response pattern using a same-state invariant A[] (condition imply required_state) per the decision rules for mode switches and immediate stops.",
+              "confidence": 0.65,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (InspectBot.misalign_time >= MISALIGN_LIMIT imply InspectBot.EmergencyStop)"
+          },
+          "total_time": 58.51851773262024,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "At some point RepairDrone have to reach a safe shutdown state",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 18.08278250694275,
+            "tokens": 2337,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"at some point\", \"have to\", \"reach\", \"safe shutdown state\"],\n  \"cues\": [\"at some point\", \"have to\", \"reach\"],\n  \"trigger_text\": \"At some point RepairDrone have to\",\n  \"response_text\": \"reach a safe shutdown state\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.245072841644287,
+            "tokens": 2515,
+            "prompt_chars": 7687,
+            "raw_text": "{\n  \"query\": \"A<> RepairDrone.SafeShutdown\",\n  \"explanation\": \"The constraint says RepairDrone must eventually reach a safe shutdown state. In the model, RepairDrone has a named location SafeShutdown, so the eventual completion property is expressed as A<> RepairDrone.SafeShutdown.\",\n  \"confidence\": 0.98,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> RepairDrone.SafeShutdown",
+              "explanation": "The constraint says RepairDrone must eventually reach a safe shutdown state. In the model, RepairDrone has a named location SafeShutdown, so the eventual completion property is expressed as A<> RepairDrone.SafeShutdown.",
+              "confidence": 0.98,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> RepairDrone.SafeShutdown"
+          },
+          "total_time": 27.373597621917725,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If misalignment persists for 60 seconds,InspectBot apply emergency stop triggers",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 67.2052595615387,
+            "tokens": 3510,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"emergency stop\",\n    \"stop\",\n    \"triggers\",\n    \"misalignment\",\n    \"persists\",\n    \"60 seconds\"\n  ],\n  \"cues\": [\n    \"if\",\n    \"persists\",\n    \"for\",\n    \"60 seconds\",\n    \"apply\",\n    \"emergency stop\",\n    \"triggers\"\n  ],\n  \"trigger_text\": \"misalignment persists for 60 seconds\",\n  \"response_text\": \"InspectBot apply emergency stop triggers\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 540.7956688404083,
+            "tokens": 15788,
+            "prompt_chars": 10466,
+            "raw_text": "{\n  \"query\": \"A[] ((InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT) imply InspectBot.EmergencyStop)\",\n  \"explanation\": \"The condition is that InspectBot is in MisalignmentDetected and its local clock misalign_time has reached MISALIGN_LIMIT (60 seconds). The required immediate state is InspectBot.EmergencyStop, representing that InspectBot has applied the emergency stop trigger. The A[] imply form enforces this as a same-state safety invariant.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] ((InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT) imply InspectBot.EmergencyStop)",
+              "explanation": "The condition is that InspectBot is in MisalignmentDetected and its local clock misalign_time has reached MISALIGN_LIMIT (60 seconds). The required immediate state is InspectBot.EmergencyStop, representing that InspectBot has applied the emergency stop trigger. The A[] imply form enforces this as a same-state safety invariant.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] ((InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT) imply InspectBot.EmergencyStop)"
+          },
+          "total_time": 608.0402104854584,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

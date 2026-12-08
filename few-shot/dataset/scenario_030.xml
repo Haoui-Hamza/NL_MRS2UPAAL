@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: seconds
+const int NUM_ZONES = 3;
+const int TOTAL_SURVIVORS = 2;
+const int SURVIVOR_ZONE_1 = 0, SURVIVOR_ZONE_2 = 2;
+const int MAP_TIME = 10;
+const int SEARCH_TIME = 8;
+const int AID_TIME = 6;
+const int TRANSPORT_TIME = 8;
+
+bool zone_claimed[NUM_ZONES];    // a zone is searched by exactly one SearchBot
+int claims = 0;
+int survivors_found = 0;
+int survivors_aided = 0;
+int survivors_rescued = 0;
+
+broadcast chan map_ready;
+// urgent broadcast with no receivers: makes an edge fire as soon as its data guard holds
+urgent broadcast chan asap;</declaration>
+	<template>
+		<name>SurveyDrone</name>
+		<declaration>clock x;</declaration>
+		<location id="id0" x="0" y="-120">
+			<name x="-10" y="-154">Mapping</name>
+			<label kind="invariant" x="-10" y="-103">x &lt;= MAP_TIME</label>
+		</location>
+		<location id="id1" x="0" y="120">
+			<name x="-10" y="86">MapReady</name>
+		</location>
+		<init ref="id0"/>
+		<transition id="id2">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="guard" x="6" y="0">x &gt;= 5</label>
+			<label kind="synchronisation" x="6" y="17">map_ready!</label>
+		</transition>
+	</template>
+	<template>
+		<name>SearchBot1</name>
+		<declaration>clock y;
+int zone = -1;</declaration>
+		<location id="id3" x="0" y="-120">
+			<name x="-10" y="-154">WaitingForMap</name>
+		</location>
+		<location id="id4" x="120" y="0">
+			<name x="110" y="-34">ChoosingZone</name>
+			<urgent/>
+		</location>
+		<location id="id5" x="0" y="120">
+			<name x="-10" y="86">Searching</name>
+			<label kind="invariant" x="-10" y="137">y &lt;= SEARCH_TIME</label>
+		</location>
+		<location id="id6" x="-120" y="0">
+			<name x="-130" y="-34">Done</name>
+		</location>
+		<init ref="id3"/>
+		<transition id="id7">
+			<source ref="id3"/>
+			<target ref="id4"/>
+			<label kind="synchronisation" x="66" y="-60">map_ready?</label>
+		</transition>
+		<transition id="id8">
+			<source ref="id4"/>
+			<target ref="id5"/>
+			<label kind="select" x="66" y="60">s : int[0, NUM_ZONES - 1]</label>
+			<label kind="guard" x="66" y="77">!zone_claimed[s]</label>
+			<label kind="assignment" x="66" y="94">zone_claimed[s] = true, claims++, zone = s, y = 0</label>
+		</transition>
+		<transition id="id9">
+			<source ref="id4"/>
+			<target ref="id6"/>
+			<label kind="guard" x="6" y="0">claims == NUM_ZONES</label>
+			<label kind="assignment" x="6" y="17">zone = -1</label>
+		</transition>
+		<transition id="id10">
+			<source ref="id5"/>
+			<target ref="id4"/>
+			<label kind="guard" x="66" y="60">y &gt;= 4 &amp;&amp; (zone == SURVIVOR_ZONE_1 || zone == SURVIVOR_ZONE_2)</label>
+			<label kind="assignment" x="66" y="77">survivors_found++</label>
+		</transition>
+		<transition id="id11">
+			<source ref="id5"/>
+			<target ref="id4"/>
+			<label kind="guard" x="66" y="60">y &gt;= 4 &amp;&amp; zone != SURVIVOR_ZONE_1 &amp;&amp; zone != SURVIVOR_ZONE_2</label>
+		</transition>
+	</template>
+	<template>
+		<name>SearchBot2</name>
+		<declaration>clock y;
+int zone = -1;</declaration>
+		<location id="id12" x="0" y="-120">
+			<name x="-10" y="-154">WaitingForMap</name>
+		</location>
+		<location id="id13" x="120" y="0">
+			<name x="110" y="-34">ChoosingZone</name>
+			<urgent/>
+		</location>
+		<location id="id14" x="0" y="120">
+			<name x="-10" y="86">Searching</name>
+			<label kind="invariant" x="-10" y="137">y &lt;= SEARCH_TIME</label>
+		</location>
+		<location id="id15" x="-120" y="0">
+			<name x="-130" y="-34">Done</name>
+		</location>
+		<init ref="id12"/>
+		<transition id="id16">
+			<source ref="id12"/>
+			<target ref="id13"/>
+			<label kind="synchronisation" x="66" y="-60">map_ready?</label>
+		</transition>
+		<transition id="id17">
+			<source ref="id13"/>
+			<target ref="id14"/>
+			<label kind="select" x="66" y="60">s : int[0, NUM_ZONES - 1]</label>
+			<label kind="guard" x="66" y="77">!zone_claimed[s]</label>
+			<label kind="assignment" x="66" y="94">zone_claimed[s] = true, claims++, zone = s, y = 0</label>
+		</transition>
+		<transition id="id18">
+			<source ref="id13"/>
+			<target ref="id15"/>
+			<label kind="guard" x="6" y="0">claims == NUM_ZONES</label>
+			<label kind="assignment" x="6" y="17">zone = -1</label>
+		</transition>
+		<transition id="id19">
+			<source ref="id14"/>
+			<target ref="id13"/>
+			<label kind="guard" x="66" y="60">y &gt;= 4 &amp;&amp; (zone == SURVIVOR_ZONE_1 || zone == SURVIVOR_ZONE_2)</label>
+			<label kind="assignment" x="66" y="77">survivors_found++</label>
+		</transition>
+		<transition id="id20">
+			<source ref="id14"/>
+			<target ref="id13"/>
+			<label kind="guard" x="66" y="60">y &gt;= 4 &amp;&amp; zone != SURVIVOR_ZONE_1 &amp;&amp; zone != SURVIVOR_ZONE_2</label>
+		</transition>
+	</template>
+	<template>
+		<name>MedicalBot</name>
+		<declaration>clock m;</declaration>
+		<location id="id21" x="0" y="-120">
+			<name x="-10" y="-154">WaitingForConfirmation</name>
+		</location>
+		<location id="id22" x="104" y="60">
+			<name x="94" y="26">DeliveringAid</name>
+			<label kind="invariant" x="94" y="77">m &lt;= AID_TIME</label>
+		</location>
+		<location id="id23" x="-104" y="60">
+			<name x="-114" y="26">Done</name>
+		</location>
+		<init ref="id21"/>
+		<transition id="id24">
+			<source ref="id21"/>
+			<target ref="id22"/>
+			<label kind="guard" x="58" y="-30">survivors_aided &lt; survivors_found</label>
+			<label kind="synchronisation" x="58" y="-13">asap!</label>
+			<label kind="assignment" x="58" y="4">m = 0</label>
+		</transition>
+		<transition id="id25">
+			<source ref="id22"/>
+			<target ref="id21"/>
+			<label kind="guard" x="58" y="-30">m &gt;= 3 &amp;&amp; survivors_aided + 1 &lt; TOTAL_SURVIVORS</label>
+			<label kind="assignment" x="58" y="-13">survivors_aided++</label>
+		</transition>
+		<transition id="id26">
+			<source ref="id22"/>
+			<target ref="id23"/>
+			<label kind="guard" x="6" y="60">m &gt;= 3 &amp;&amp; survivors_aided + 1 == TOTAL_SURVIVORS</label>
+			<label kind="assignment" x="6" y="77">survivors_aided++</label>
+		</transition>
+	</template>
+	<template>
+		<name>TransportAMR</name>
+		<declaration>clock t;</declaration>
+		<location id="id27" x="0" y="-120">
+			<name x="-10" y="-154">Waiting</name>
+		</location>
+		<location id="id28" x="0" y="120">
+			<name x="-10" y="86">Transporting</name>
+			<label kind="invariant" x="-10" y="137">t &lt;= TRANSPORT_TIME</label>
+		</location>
+		<init ref="id27"/>
+		<transition id="id29">
+			<source ref="id27"/>
+			<target ref="id28"/>
+			<label kind="guard" x="6" y="0">survivors_aided == TOTAL_SURVIVORS &amp;&amp; survivors_rescued &lt; TOTAL_SURVIVORS</label>
+			<label kind="synchronisation" x="6" y="17">asap!</label>
+			<label kind="assignment" x="6" y="34">t = 0</label>
+		</transition>
+		<transition id="id30">
+			<source ref="id28"/>
+			<target ref="id27"/>
+			<label kind="guard" x="6" y="0">t &gt;= 4</label>
+			<label kind="assignment" x="6" y="17">survivors_rescued++</label>
+		</transition>
+	</template>
+	<system>system SurveyDrone, SearchBot1, SearchBot2, MedicalBot, TransportAMR;</system>
+	<queries>
+		<option key="--diagnostic" value="0"/>
+		<query>
+			<formula>A[] not (SearchBot1.Searching &amp;&amp; SearchBot2.Searching &amp;&amp; SearchBot1.zone == SearchBot2.zone)</formula>
+			<comment>SearchBot1 and SearchBot2 must not enter overlapping zones</comment>
+		</query>
+		<query>
+			<formula>A[] MedicalBot.DeliveringAid imply survivors_found &gt; 0</formula>
+			<comment>MedicalBot delivers aid only after confirmation from at least one SearchBot</comment>
+		</query>
+		<query>
+			<formula>A[] TransportAMR.Transporting imply MedicalBot.Done</formula>
+			<comment>TransportAMR starts only after MedicalBot finishes aid delivery</comment>
+		</query>
+		<query>
+			<formula>A&lt;&gt; survivors_rescued == TOTAL_SURVIVORS</formula>
+			<comment>Always possible to reach a state where all survivors are rescued</comment>
+		</query>
+	</queries>
+</nta>

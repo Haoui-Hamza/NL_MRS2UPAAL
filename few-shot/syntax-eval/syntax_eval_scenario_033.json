@@ -1,0 +1,692 @@
+{
+  "evaluation": "syntax (verifyta type-check against the scenario model)",
+  "evaluation_date": "2026-11-26T09:09:17+00:00",
+  "scenario_id": "scenario_033",
+  "uppaal_model": "scenario_033.xml",
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectDrone.Inspecting imply InspectDrone.section_time <= MAX_SECTION_TIME)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (InspectDrone.temperature > MAX_TEMP imply InspectDrone.ThermalProtection)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (InspectDrone.temperature > MAX_TEMP imply InspectDrone.sections_done > 0)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "InspectDrone.localization_lost --> InspectDrone.Mapping",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (InspectDrone.sections_done == NUM_SECTIONS imply InspectDrone.Landing or InspectDrone.LandedAtDock or InspectDrone.LogsUploaded)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A[] (InspectDrone.LogsUploaded imply InspectDrone.LandedAtDock)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "E<> InspectDrone.LandedAtDock",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectDrone.Inspecting imply section_time <= MAX_SECTION_TIME)",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: section_time."
+        },
+        {
+          "index": 1,
+          "text": "temperature > MAX_TEMP --> InspectDrone.ThermalProtection",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: temperature."
+        },
+        {
+          "index": 2,
+          "text": "InspectDrone.ThermalProtection --> InspectDrone.Transit",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "localization_lost --> InspectDrone.Mapping",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: localization_lost."
+        },
+        {
+          "index": 4,
+          "text": "sections_done == NUM_SECTIONS --> InspectDrone.Landing",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: sections_done."
+        },
+        {
+          "index": 5,
+          "text": "InspectDrone.LandedAtDock --> InspectDrone.LogsUploaded",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "E<> InspectDrone.LogsUploaded",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 0,
+        "grounding": 4,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectDrone.Inspecting imply InspectDrone.section_time <= MAX_SECTION_TIME)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (InspectDrone.temperature > MAX_TEMP imply InspectDrone.ThermalProtection)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] ((InspectDrone.temperature > MAX_TEMP && InspectDrone.sections_done < NUM_SECTIONS) imply InspectDrone.ThermalProtection)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "InspectDrone.localization_lost --> InspectDrone.Mapping",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "(InspectDrone.sections_done == NUM_SECTIONS) --> InspectDrone.Landing",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "InspectDrone.LandedAtDock --> InspectDrone.LogsUploaded",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "E<> InspectDrone.LandedAtDock",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectDrone.Inspecting imply InspectDrone.section_time <= MAX_SECTION_TIME)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "InspectDrone.temperature > MAX_TEMP --> InspectDrone.ThermalProtection",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (InspectDrone.Inspecting imply InspectDrone.temperature <= MAX_TEMP)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "InspectDrone.localization_lost --> InspectDrone.Mapping",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "InspectDrone.sections_done == NUM_SECTIONS --> InspectDrone.Landing",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "InspectDrone.Landing --> InspectDrone.LogsUploaded",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "E<> InspectDrone.LandedAtDock",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectDrone.Inspecting imply section_time <= MAX_SECTION_TIME)",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: section_time."
+        },
+        {
+          "index": 1,
+          "text": "InspectDrone.temperature > 60 --> InspectDrone.ThermalProtection",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (InspectDrone.Inspecting imply temperature <= MAX_TEMP)",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: temperature."
+        },
+        {
+          "index": 3,
+          "text": "InspectDrone.localization_lost --> InspectDrone.Mapping",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (InspectDrone.sections_done == NUM_SECTIONS imply InspectDrone.Landing)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "InspectDrone.Landing --> InspectDrone.LogsUploaded",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "E<> InspectDrone.LandedAtDock",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 5,
+        "syntax": 0,
+        "grounding": 2,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectDrone.Inspecting imply section_time <= MAX_SECTION_TIME)",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: section_time."
+        },
+        {
+          "index": 1,
+          "text": "A[] (temperature > MAX_TEMP imply InspectDrone.ThermalProtection)",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: temperature."
+        },
+        {
+          "index": 2,
+          "text": "A[] (InspectDrone.ThermalProtection imply temperature > MAX_TEMP)",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: temperature."
+        },
+        {
+          "index": 3,
+          "text": "A[] (localization_lost imply InspectDrone.Mapping)",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: localization_lost."
+        },
+        {
+          "index": 4,
+          "text": "InspectDrone.LogsUploaded --> InspectDrone.LandedAtDock",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "InspectDrone.LandedAtDock --> InspectDrone.LogsUploaded",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "E<> InspectDrone.LandedAtDock",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 0,
+        "grounding": 4,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectDrone.Inspecting imply InspectDrone.section_time <= MAX_SECTION_TIME)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (InspectDrone.temperature > MAX_TEMP imply InspectDrone.ThermalProtection)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (InspectDrone.Inspecting imply InspectDrone.temperature <= MAX_TEMP)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (InspectDrone.localization_lost imply InspectDrone.Mapping)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "InspectDrone.Landing --> InspectDrone.LandedAtDock",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "InspectDrone.LandedAtDock --> InspectDrone.LogsUploaded",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "E<> InspectDrone.LandedAtDock",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectDrone.Inspecting imply InspectDrone.section_time <= MAX_SECTION_TIME)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "InspectDrone.temperature > MAX_TEMP --> InspectDrone.ThermalProtection",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (InspectDrone.temperature > MAX_TEMP imply !InspectDrone.Inspecting)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "InspectDrone.localization_lost --> InspectDrone.Mapping",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "(InspectDrone.sections_done == NUM_SECTIONS && !InspectDrone.LogsUploaded) --> InspectDrone.LandedAtDock",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "InspectDrone.LandedAtDock --> InspectDrone.LogsUploaded",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "E<> InspectDrone.LandedAtDock",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectDrone.Inspecting imply InspectDrone.section_time <= MAX_SECTION_TIME)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (InspectDrone.temperature > MAX_TEMP imply InspectDrone.ThermalProtection)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (InspectDrone.ThermalProtection imply InspectDrone.temperature > MAX_TEMP)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (InspectDrone.localization_lost imply InspectDrone.Mapping)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "InspectDrone.sections_done == NUM_SECTIONS --> InspectDrone.LandedAtDock",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "InspectDrone.LandedAtDock --> InspectDrone.LogsUploaded",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "E<> InspectDrone.LandedAtDock",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] InspectDrone.Inspecting imply InspectDrone.section_time <= MAX_SECTION_TIME",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "InspectDrone.ThermalProtection imply InspectDrone.temperature > MAX_TEMP",
+          "syntax_status": "syntax",
+          "syntax_error": "syntax error: unexpected '\\n'."
+        },
+        {
+          "index": 2,
+          "text": "InspectDrone.ThermalProtection imply InspectDrone.sections_done > 0",
+          "syntax_status": "syntax",
+          "syntax_error": "syntax error: unexpected '\\n'."
+        },
+        {
+          "index": 3,
+          "text": "InspectDrone.Mapping imply InspectDrone.localization_lost",
+          "syntax_status": "syntax",
+          "syntax_error": "syntax error: unexpected '\\n'."
+        },
+        {
+          "index": 4,
+          "text": "InspectDrone.LandedAtDock imply InspectDrone.sections_done == NUM_SECTIONS",
+          "syntax_status": "syntax",
+          "syntax_error": "syntax error: unexpected '\\n'."
+        },
+        {
+          "index": 5,
+          "text": "InspectDrone.LogsUploaded imply InspectDrone.LandedAtDock",
+          "syntax_status": "syntax",
+          "syntax_error": "syntax error: unexpected '\\n'."
+        },
+        {
+          "index": 6,
+          "text": "E<> InspectDrone.LandedAtDock",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 2,
+        "syntax": 5,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectDrone.Inspecting imply InspectDrone.section_time &lt;= MAX_SECTION_TIME)",
+          "syntax_status": "syntax",
+          "syntax_error": "Unknown identifier: lt.; syntax error: unexpected ';'."
+        },
+        {
+          "index": 1,
+          "text": "A[] (InspectDrone.temperature &gt; MAX_TEMP imply InspectDrone.ThermalProtection)",
+          "syntax_status": "syntax",
+          "syntax_error": "Unknown identifier: gt.; syntax error: unexpected ';'."
+        },
+        {
+          "index": 2,
+          "text": "A[] (InspectDrone.temperature &gt; MAX_TEMP imply not InspectDrone.Inspecting)",
+          "syntax_status": "syntax",
+          "syntax_error": "Unknown identifier: gt.; syntax error: unexpected ';'."
+        },
+        {
+          "index": 3,
+          "text": "A[] (InspectDrone.localization_lost imply InspectDrone.Mapping)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "InspectDrone.sections_done == NUM_SECTIONS --> InspectDrone.Landing",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "InspectDrone.Landing --> InspectDrone.LogsUploaded",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "E&lt;&gt; InspectDrone.LandedAtDock",
+          "syntax_status": "syntax",
+          "syntax_error": "Unknown identifier: E.; Unknown identifier: lt.; syntax error: unexpected ';'."
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 4,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectDrone.Inspecting imply InspectDrone.section_time <= MAX_SECTION_TIME)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "(InspectDrone.temperature > MAX_TEMP) --> InspectDrone.ThermalProtection",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (InspectDrone.Inspecting imply InspectDrone.temperature <= MAX_TEMP)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "InspectDrone.localization_lost --> InspectDrone.Mapping",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "(InspectDrone.sections_done == NUM_SECTIONS) --> InspectDrone.LandedAtDock",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "InspectDrone.LandedAtDock --> InspectDrone.LogsUploaded",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> InspectDrone.LogsUploaded",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    }
+  ]
+}

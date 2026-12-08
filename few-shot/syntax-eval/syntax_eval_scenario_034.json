@@ -1,0 +1,692 @@
+{
+  "evaluation": "syntax (verifyta type-check against the scenario model)",
+  "evaluation_date": "2026-11-26T09:09:17+00:00",
+  "scenario_id": "scenario_034",
+  "uppaal_model": "scenario_034.xml",
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (PickerBot.Aborting imply PickerBot.item_weight > MAX_PAYLOAD)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (HumanDetector.HumanNear imply speed == REDUCED_SPEED)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "PickerBot.blocked_time >= HELP_TIMEOUT --> PickerBot.RequestingAssistance",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (PickerBot.Transporting imply item_weight <= MAX_PAYLOAD)",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: item_weight."
+        },
+        {
+          "index": 2,
+          "text": "PickerBot.Aborting --> PickerBot.NotifyingSupervisor",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (speed == REDUCED_SPEED imply human_distance < SAFE_HUMAN_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "PickerBot.Blocked && blocked_time >= HELP_TIMEOUT --> PickerBot.RequestingAssistance",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: blocked_time."
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.orders_done == NUM_ORDERS",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 5,
+        "syntax": 0,
+        "grounding": 2,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] ((PickerBot.item_weight > MAX_PAYLOAD) imply PickerBot.Aborting)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "E<> (PickerBot.item_weight > MAX_PAYLOAD and PickerBot.NotifyingSupervisor)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] ((human_distance < SAFE_HUMAN_DISTANCE) imply speed == REDUCED_SPEED)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] ((PickerBot.Blocked and PickerBot.blocked_time >= HELP_TIMEOUT) imply PickerBot.RequestingAssistance)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.Aborting",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "human_distance < SAFE_HUMAN_DISTANCE --> speed == REDUCED_SPEED",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "(PickerBot.Blocked && PickerBot.blocked_time >= HELP_TIMEOUT) --> PickerBot.RequestingAssistance",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.Aborting",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "HumanDetector.HumanNear --> speed == REDUCED_SPEED",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "PickerBot.Blocked && blocked_time >= HELP_TIMEOUT --> PickerBot.RequestingAssistance",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: blocked_time."
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 1,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (PickerBot.Aborting imply PickerBot.item_weight > MAX_PAYLOAD)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (PickerBot.NotifyingSupervisor imply PickerBot.item_weight > MAX_PAYLOAD)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "PickerBot.Blocked --> PickerBot.RequestingAssistance",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (PickerBot.Aborting imply PickerBot.item_weight > MAX_PAYLOAD)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "(PickerBot.item_weight > MAX_PAYLOAD) --> PickerBot.NotifyingSupervisor",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "(PickerBot.Blocked && PickerBot.blocked_time >= HELP_TIMEOUT) --> PickerBot.RequestingAssistance",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.Aborting",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "PickerBot.blocked_time > HELP_TIMEOUT --> PickerBot.RequestingAssistance",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (PickerBot.Aborting imply PickerBot.item_weight > MAX_PAYLOAD)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "PickerBot.Aborting --> PickerBot.NotifyingSupervisor",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (PickerBot.RequestingAssistance imply PickerBot.blocked_time >= HELP_TIMEOUT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.Aborting",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "PickerBot.blocked_time >= HELP_TIMEOUT --> PickerBot.RequestingAssistance",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> (PickerBot.Aborting or PickerBot.NotifyingSupervisor)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "(PickerBot.Blocked && PickerBot.blocked_time >= HELP_TIMEOUT) --> PickerBot.RequestingAssistance",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (PickerBot.Transporting imply PickerBot.item_weight <= MAX_PAYLOAD)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "PickerBot.Aborting --> PickerBot.NotifyingSupervisor",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "(PickerBot.Blocked and PickerBot.blocked_time >= HELP_TIMEOUT) --> PickerBot.RequestingAssistance",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> PickerBot.AllOrdersDone",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> PickerBot.ReportSent",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    }
+  ]
+}

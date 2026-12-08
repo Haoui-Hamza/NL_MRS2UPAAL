@@ -1,0 +1,132 @@
+{
+  "id": "scenario_010",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A[] (Drone.Scanning imply Amr.Idle or Amr.SignalingIdle or Amr.Done)",
+        "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (Amr.Stopped or Amr.Idle or Amr.SignalingIdle or Amr.Done))",
+        "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (Drone.Stopped or Drone.Idle or Drone.Done))"
+      ],
+      "timing": 3.004302740097046,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "A[] (Drone.Scanning imply Amr.Idle)",
+        "A[] ((obstacle_distance <= OBSTACLE_THRESHOLD) imply (Amr.Stopped || Drone.Stopped))"
+      ],
+      "timing": 1.1366047859191895,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A[] (Drone.Scanning imply Amr.Idle)",
+        "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (Amr.Stopped && Drone.Stopped))"
+      ],
+      "timing": 1.6197271347045898,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "A[] (Drone.Scanning imply Amr.Idle)",
+        "(obstacle_distance <= OBSTACLE_THRESHOLD) --> (Amr.Stopped && Drone.Stopped)"
+      ],
+      "timing": 9.794675350189209,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "A[] (Drone.Scanning imply Amr.Idle)",
+        "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (Drone.Stopped && Amr.Stopped))"
+      ],
+      "timing": 29.529436588287354,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "A[] (Drone.Scanning imply Amr.Idle)",
+        "A[] (Amr.Stopped imply obstacle_distance <= OBSTACLE_THRESHOLD)",
+        "A[] (Drone.Stopped imply obstacle_distance <= OBSTACLE_THRESHOLD)"
+      ],
+      "timing": 1.2415554523468018,
+      "tokens": 4398
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "A[] (Drone.Scanning imply Amr.Idle)",
+        "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning))"
+      ],
+      "timing": 105.97541975975037,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "A[] (Drone.Scanning imply Amr.Idle)",
+        "obstacle_distance <= OBSTACLE_THRESHOLD --> Amr.Stopped && Drone.Stopped"
+      ],
+      "timing": 12.753056049346924,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (Drone.Scanning imply Amr.Idle)",
+        "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (Amr.Stopped && Drone.Stopped))"
+      ],
+      "timing": 22.75717520713806,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "A[] (Drone.Scanning imply Amr.Idle)",
+        "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (Amr.Stopped && Drone.Stopped))"
+      ],
+      "timing": 2.640010356903076,
+      "tokens": 5129
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (Drone.Scanning imply Amr.Idle)",
+        "(obstacle_distance <= OBSTACLE_THRESHOLD) --> (Amr.Stopped and Drone.Stopped)"
+      ],
+      "timing": 7.060953140258789,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (Drone.Scanning imply Amr.Idle)",
+        "A[] ((Amr.MovingToShelf or Amr.Restocking or Drone.Scanning) imply obstacle_distance > OBSTACLE_THRESHOLD)"
+      ],
+      "timing": 35.509230613708496,
+      "tokens": 0
+    }
+  ]
+}

@@ -1,0 +1,620 @@
+{
+  "evaluation": "syntax (verifyta type-check against the scenario model)",
+  "evaluation_date": "2026-11-26T09:09:21+00:00",
+  "scenario_id": "scenario_040",
+  "uppaal_model": "scenario_040.xml",
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE imply CleanBot.Paused)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (debris_full imply (CleanBot.ReturningToDepot or CleanBot.AtDepot or CleanBot.ResumingRoute or CleanBot.Cleaning or CleanBot.AllRoutesCleaned or CleanBot.Sheltering))",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: debris_full."
+        },
+        {
+          "index": 2,
+          "text": "A[] (CleanBot.ResumingRoute imply load == 0)",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: load."
+        },
+        {
+          "index": 3,
+          "text": "A[] (rain_intensity > MAX_RAIN imply (CleanBot.MovingToShelter or CleanBot.Sheltering or CleanBot.AtDepot))",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (rain_intensity > MAX_RAIN imply (CleanBot.Sheltering or CleanBot.MovingToShelter or CleanBot.AtDepot))",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> CleanBot.AllRoutesCleaned",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 4,
+        "syntax": 0,
+        "grounding": 2,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE imply CleanBot.Paused)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (CleanBot.debris_full imply CleanBot.ReturningToDepot)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "CleanBot.AtDepot --> CleanBot.ResumingRoute",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (rain_intensity > MAX_RAIN imply CleanBot.Sheltering)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (rain_intensity > MAX_RAIN imply CleanBot.Sheltering)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> CleanBot.AllRoutesCleaned",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE imply CleanBot.Paused)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (CleanBot.debris_full imply (CleanBot.ReturningToDepot or CleanBot.AtDepot))",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "(CleanBot.AtDepot and !CleanBot.debris_full) --> CleanBot.ResumingRoute",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (rain_intensity > MAX_RAIN imply (CleanBot.MovingToShelter or CleanBot.Sheltering))",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (CleanBot.Sheltering imply rain_intensity > MAX_RAIN)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> CleanBot.AllRoutesCleaned",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE --> CleanBot.Paused",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "debris_full --> CleanBot.ReturningToDepot",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: debris_full."
+        },
+        {
+          "index": 2,
+          "text": "CleanBot.AtDepot && debris_full == false --> CleanBot.ResumingRoute",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: debris_full."
+        },
+        {
+          "index": 3,
+          "text": "rain_intensity > MAX_RAIN --> CleanBot.Sheltering",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (rain_intensity > MAX_RAIN imply CleanBot.Sheltering)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> CleanBot.AllRoutesCleaned",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 4,
+        "syntax": 0,
+        "grounding": 2,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE --> CleanBot.Paused",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "debris_full --> CleanBot.ReturningToDepot",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: debris_full."
+        },
+        {
+          "index": 2,
+          "text": "AtDepot --> CleanBot.ResumingRoute",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: AtDepot."
+        },
+        {
+          "index": 3,
+          "text": "rain_intensity > MAX_RAIN --> CleanBot.Sheltering",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (CleanBot.Sheltering imply rain_intensity > MAX_RAIN)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> AllRoutesCleaned",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: AllRoutesCleaned."
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 0,
+        "grounding": 3,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (CleanBot.Paused imply pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (CleanBot.ReturningToDepot imply debris_full)",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: debris_full."
+        },
+        {
+          "index": 2,
+          "text": "CleanBot.AtDepot --> CleanBot.ResumingRoute",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (CleanBot.MovingToShelter imply rain_intensity > MAX_RAIN)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (CleanBot.Sheltering imply rain_intensity > MAX_RAIN)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> CleanBot.AllRoutesCleaned",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 5,
+        "syntax": 0,
+        "grounding": 1,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE imply CleanBot.Paused)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "CleanBot.debris_full --> CleanBot.AtDepot",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "CleanBot.AtDepot --> CleanBot.ResumingRoute",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (rain_intensity > MAX_RAIN imply !CleanBot.Cleaning)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (rain_intensity > MAX_RAIN imply CleanBot.Sheltering)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> CleanBot.AllRoutesCleaned",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE --> CleanBot.Paused",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "CleanBot.debris_full --> CleanBot.AtDepot",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "CleanBot.AtDepot --> CleanBot.ResumingRoute",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "rain_intensity > MAX_RAIN --> (CleanBot.MovingToShelter || CleanBot.Sheltering)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "rain_intensity > MAX_RAIN --> CleanBot.Sheltering",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> CleanBot.AllRoutesCleaned",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE imply CleanBot.Paused)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "CleanBot.debris_full --> CleanBot.AtDepot",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "CleanBot.AtDepot --> CleanBot.Cleaning",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (rain_intensity > MAX_RAIN imply !CleanBot.Cleaning)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (rain_intensity > MAX_RAIN imply CleanBot.Sheltering)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> CleanBot.AllRoutesCleaned",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE imply CleanBot.Paused)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "CleanBot.debris_full --> CleanBot.AtDepot",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "CleanBot.AtDepot --> CleanBot.Cleaning",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "rain_intensity > MAX_RAIN --> CleanBot.SHELTERING",
+          "syntax_status": "grounding",
+          "syntax_error": "has no member named SHELTERING.; Type error."
+        },
+        {
+          "index": 4,
+          "text": "rain_intensity > MAX_RAIN --> CleanBot.SHELTERING",
+          "syntax_status": "grounding",
+          "syntax_error": "has no member named SHELTERING.; Type error."
+        },
+        {
+          "index": 5,
+          "text": "A<> CleanBot.AllRoutesCleaned",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 4,
+        "syntax": 0,
+        "grounding": 2,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "Pedestrians.Near --> CleanBot.Paused",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (CleanBot.debris_full imply (CleanBot.ReturningToDepot or CleanBot.AtDepot or CleanBot.Sheltering))",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "CleanBot.AtDepot --> CleanBot.ResumingRoute",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (rain_intensity > MAX_RAIN imply !(CleanBot.Cleaning or CleanBot.ReturningToDepot or CleanBot.ResumingRoute))",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "rain_intensity > MAX_RAIN --> CleanBot.Sheltering",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> CleanBot.AllRoutesCleaned",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE --> CleanBot.Paused",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "CleanBot.debris_full --> CleanBot.ReturningToDepot",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "CleanBot.AtDepot --> CleanBot.ResumingRoute",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (rain_intensity > MAX_RAIN imply not CleanBot.Cleaning)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "rain_intensity > MAX_RAIN --> CleanBot.Sheltering",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> CleanBot.AllRoutesCleaned",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "id": "scenario_019",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A[] (MediBot.WaitingForElevator imply elevator_busy)",
+        "Hospital.RequestPending --> MediBot.RequestFulfilled",
+        "A[] (MediBot.zone != RESTRICTED_ZONE)"
+      ],
+      "timing": 1.9302828311920166,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "A[] (MediBot.AtElevator and elevator_busy imply MediBot.WaitingForElevator)",
+        "Hospital.RequestPending --> MediBot.RequestFulfilled",
+        "A[] (MediBot.zone imply MediBot.zone != RESTRICTED_ZONE)"
+      ],
+      "timing": 1.3057985305786133,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A[] (MediBot.AtElevator && elevator_busy imply MediBot.WaitingForElevator)",
+        "Hospital.RequestPending --> MediBot.RequestFulfilled",
+        "A[] (MediBot.zone != RESTRICTED_ZONE)"
+      ],
+      "timing": 2.354719638824463,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "(MediBot.AtElevator && elevator_busy) --> MediBot.WaitingForElevator",
+        "Hospital.RequestPending --> MediBot.RequestFulfilled",
+        "A[] (MediBot.zone != RESTRICTED_ZONE)"
+      ],
+      "timing": 11.454079866409302,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "elevator_busy --> MediBot.WaitingForElevator",
+        "Hospital.RequestPending --> MediBot.RequestFulfilled",
+        "A[] MediBot.zone != RESTRICTED_ZONE"
+      ],
+      "timing": 26.14326286315918,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "A[] (MediBot.WaitingForElevator imply elevator_busy)",
+        "A<> MediBot.RequestFulfilled",
+        "A[] (MediBot.zone != RESTRICTED_ZONE)"
+      ],
+      "timing": 1.2063794136047363,
+      "tokens": 2623
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "(MediBot.AtElevator && elevator_busy) --> MediBot.WaitingForElevator",
+        "Hospital.RequestPending --> MediBot.RequestFulfilled",
+        "A[] (MediBot.zone != RESTRICTED_ZONE)"
+      ],
+      "timing": 30.90859317779541,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "A[] (MediBot.RidingElevator imply !elevator_busy)",
+        "Hospital.RequestPending --> MediBot.RequestFulfilled",
+        "A[] (MediBot.zone != RESTRICTED_ZONE)"
+      ],
+      "timing": 48.14117074012756,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (MediBot.WaitingForElevator imply elevator_busy)",
+        "Hospital.RequestPending --> MediBot.RequestFulfilled",
+        "A[] (MediBot.zone != RESTRICTED_ZONE)"
+      ],
+      "timing": 16.246284246444702,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "A[] (elevator_busy imply MediBot.WaitingForElevator)",
+        "MediBot.Idle --> MediBot.RequestFulfilled",
+        "A[] (MediBot.zone != 0 && MediBot.zone != 1 && MediBot.zone != 2 imply false)"
+      ],
+      "timing": 3.0871596336364746,
+      "tokens": 2946
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "MediBot.AtElevator && elevator_busy --> MediBot.WaitingForElevator",
+        "MediBot.TravelingToElevator --> MediBot.RequestFulfilled",
+        "A[] (MediBot.zone != RESTRICTED_ZONE)"
+      ],
+      "timing": 13.190372228622437,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "(MediBot.AtElevator and elevator_busy) --> MediBot.WaitingForElevator",
+        "MediBot.TravelingToElevator --> MediBot.RequestFulfilled",
+        "A[] (MediBot.zone != RESTRICTED_ZONE)"
+      ],
+      "timing": 18.853017807006836,
+      "tokens": 0
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "id": "scenario_003",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A[] (InspectorBot.battery_level < LOW_BATTERY imply (InspectorBot.Returning || InspectorBot.Charging))",
+        "A[] (CollectorAMR.Collecting imply InspectorBot.Done || InspectorBot.Charging || InspectorBot.Returning)",
+        "A[] (InspectorBot.Scanning imply distance_to_human >= SAFE_DISTANCE)",
+        "A[] (InspectorBot.Scanning imply distance_to_robot >= SAFE_DISTANCE)",
+        "A[] (CollectorAMR.Collecting imply distance_to_human >= SAFE_DISTANCE)",
+        "A[] (CollectorAMR.Collecting imply distance_to_robot >= SAFE_DISTANCE)",
+        "A[] (InspectorBot.Rerouting imply InspectorBot.reroute_timer <= REROUTE_LIMIT)",
+        "A[] (CollectorAMR.Rerouting imply CollectorAMR.reroute_timer <= REROUTE_LIMIT)"
+      ],
+      "timing": 4.079205513000488,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "InspectorBot.battery_level < LOW_BATTERY --> InspectorBot.Returning",
+        "InspectorBot.Done --> CollectorAMR.Collecting",
+        "A[] (InspectorBot.Scanning imply distance_to_human >= SAFE_DISTANCE)",
+        "A[] (InspectorBot.Scanning imply distance_to_robot >= SAFE_DISTANCE)",
+        "A[] (CollectorAMR.Collecting imply distance_to_human >= SAFE_DISTANCE)",
+        "A[] (CollectorAMR.Collecting imply distance_to_robot >= SAFE_DISTANCE)",
+        "InspectorBot.path_blocked --> InspectorBot.Rerouting",
+        "CollectorAMR.path_blocked --> CollectorAMR.Rerouting"
+      ],
+      "timing": 1.9416136741638184,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A[] (InspectorBot.battery_level < LOW_BATTERY imply InspectorBot.Returning)",
+        "InspectorBot.Done --> CollectorAMR.Collecting",
+        "A[] (distance_to_human >= SAFE_DISTANCE)",
+        "A[] (distance_to_robot >= SAFE_DISTANCE)",
+        "A[] (distance_to_human >= SAFE_DISTANCE)",
+        "A[] (distance_to_robot >= SAFE_DISTANCE)",
+        "A[] (InspectorBot.Rerouting imply InspectorBot.reroute_timer <= REROUTE_LIMIT)",
+        "A[] (CollectorAMR.Rerouting imply CollectorAMR.reroute_timer <= REROUTE_LIMIT)"
+      ],
+      "timing": 2.190828323364258,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "InspectorBot.battery_level < LOW_BATTERY --> InspectorBot.Charging",
+        "InspectorBot.Done --> CollectorAMR.Collecting",
+        "A[] (distance_to_human >= SAFE_DISTANCE)",
+        "A[] (distance_to_robot >= SAFE_DISTANCE)",
+        "A[] (distance_to_human >= SAFE_DISTANCE)",
+        "A[] (distance_to_robot >= SAFE_DISTANCE)",
+        "InspectorBot.Rerouting --> InspectorBot.Scanning",
+        "CollectorAMR.Rerouting --> CollectorAMR.Collecting"
+      ],
+      "timing": 21.885456323623657,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "InspectorBot.battery_level < LOW_BATTERY --> InspectorBot.Charging",
+        "InspectorBot.Done --> CollectorAMR.Collecting",
+        "A[] (distance_to_human >= SAFE_DISTANCE)",
+        "A[] (distance_to_robot >= SAFE_DISTANCE)",
+        "A[] (distance_to_human >= SAFE_DISTANCE)",
+        "A[] (distance_to_robot >= SAFE_DISTANCE)",
+        "path_blocked? --> InspectorBot.Rerouting",
+        "path_blocked? --> CollectorAMR.Rerouting"
+      ],
+      "timing": 45.75408935546875,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "A[] (InspectorBot.battery_level < LOW_BATTERY imply InspectorBot.Returning)",
+        "InspectorBot.Done --> CollectorAMR.Collecting",
+        "A[] (distance_to_human >= SAFE_DISTANCE)",
+        "A[] (distance_to_robot >= SAFE_DISTANCE)",
+        "A[] (distance_to_human >= SAFE_DISTANCE)",
+        "A[] (distance_to_robot >= SAFE_DISTANCE)",
+        "A[] (InspectorBot.Rerouting imply InspectorBot.reroute_timer <= REROUTE_LIMIT)",
+        "A[] (CollectorAMR.Rerouting imply CollectorAMR.reroute_timer <= REROUTE_LIMIT)"
+      ],
+      "timing": 2.641479969024658,
+      "tokens": 4350
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "InspectorBot.battery_level < LOW_BATTERY --> InspectorBot.Charging",
+        "InspectorBot.Done --> CollectorAMR.Collecting",
+        "A[] ((InspectorBot.Scanning || InspectorBot.Rerouting || InspectorBot.Returning) imply distance_to_human >= SAFE_DISTANCE)",
+        "A[] ((InspectorBot.Scanning || InspectorBot.Rerouting || InspectorBot.Returning) imply distance_to_robot >= SAFE_DISTANCE)",
+        "A[] ((CollectorAMR.Collecting || CollectorAMR.Rerouting) imply distance_to_human >= SAFE_DISTANCE)",
+        "A[] ((CollectorAMR.Collecting || CollectorAMR.Rerouting) imply distance_to_robot >= SAFE_DISTANCE)",
+        "A[] (InspectorBot.Rerouting imply InspectorBot.reroute_timer <= REROUTE_LIMIT)",
+        "A[] (CollectorAMR.Rerouting imply CollectorAMR.reroute_timer <= REROUTE_LIMIT)"
+      ],
+      "timing": 110.89557981491089,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "InspectorBot.battery_level < LOW_BATTERY --> InspectorBot.Charging",
+        "InspectorBot.Done --> CollectorAMR.Collecting",
+        "A[] (distance_to_human < SAFE_DISTANCE imply InspectorBot.Stopped)",
+        "A[] (distance_to_robot < SAFE_DISTANCE imply InspectorBot.Stopped)",
+        "A[] (distance_to_human < SAFE_DISTANCE imply CollectorAMR.Stopped)",
+        "A[] (distance_to_robot < SAFE_DISTANCE imply CollectorAMR.Stopped)",
+        "A[] (InspectorBot.Rerouting imply InspectorBot.reroute_timer <= REROUTE_LIMIT)",
+        "A[] (CollectorAMR.Rerouting imply CollectorAMR.reroute_timer <= REROUTE_LIMIT)"
+      ],
+      "timing": 68.69270777702332,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "InspectorBot.battery_level < LOW_BATTERY --> InspectorBot.Charging",
+        "InspectorBot.Done --> CollectorAMR.Collecting",
+        "A[] (InspectorBot.Scanning imply distance_to_human >= SAFE_DISTANCE && distance_to_robot >= SAFE_DISTANCE)",
+        "A[] (InspectorBot.Scanning imply distance_to_human >= SAFE_DISTANCE && distance_to_robot >= SAFE_DISTANCE)",
+        "A[] (CollectorAMR.Collecting imply distance_to_human >= SAFE_DISTANCE && distance_to_robot >= SAFE_DISTANCE)",
+        "A[] (CollectorAMR.Collecting imply distance_to_human >= SAFE_DISTANCE && distance_to_robot >= SAFE_DISTANCE)",
+        "A[] (InspectorBot.Rerouting imply InspectorBot.reroute_timer <= REROUTE_LIMIT)",
+        "A[] (CollectorAMR.Rerouting imply CollectorAMR.reroute_timer <= REROUTE_LIMIT)"
+      ],
+      "timing": 21.36058211326599,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "A[] (InspectorBot.battery_level < LOW_BATTERY imply InspectorBot.Returning)",
+        "A[] (CollectorAMR.Collecting imply InspectorBot.Done)",
+        "A[] (InspectorBot.Scanning imply distance_to_human >= SAFE_DISTANCE)",
+        "A[] (InspectorBot.Scanning imply distance_to_robot >= SAFE_DISTANCE)",
+        "A[] (CollectorAMR.Collecting imply distance_to_human >= SAFE_DISTANCE)",
+        "A[] (CollectorAMR.Collecting imply distance_to_robot >= SAFE_DISTANCE)",
+        "A[] (InspectorBot.Rerouting imply InspectorBot.reroute_timer <= REROUTE_LIMIT)",
+        "A[] (CollectorAMR.Rerouting imply CollectorAMR.reroute_timer <= REROUTE_LIMIT)"
+      ],
+      "timing": 7.457119941711426,
+      "tokens": 4963
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "InspectorBot.battery_level < LOW_BATTERY --> InspectorBot.Charging",
+        "InspectorBot.Done --> CollectorAMR.Collecting",
+        "A[] ((InspectorBot.Scanning or InspectorBot.Rerouting or InspectorBot.Returning) imply distance_to_human >= SAFE_DISTANCE)",
+        "A[] ((InspectorBot.Scanning or InspectorBot.Rerouting or InspectorBot.Returning) imply distance_to_robot >= SAFE_DISTANCE)",
+        "A[] ((CollectorAMR.Collecting or CollectorAMR.Rerouting) imply distance_to_human >= SAFE_DISTANCE)",
+        "A[] ((CollectorAMR.Collecting or CollectorAMR.Rerouting) imply distance_to_robot >= SAFE_DISTANCE)",
+        "A[] (InspectorBot.Rerouting imply InspectorBot.reroute_timer <= REROUTE_LIMIT)",
+        "A[] (CollectorAMR.Rerouting imply CollectorAMR.reroute_timer <= REROUTE_LIMIT)"
+      ],
+      "timing": 17.611353397369385,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "(InspectorBot.battery_level < LOW_BATTERY) --> InspectorBot.Returning",
+        "A[] (CollectorAMR.Collecting imply InspectorBot.Done)",
+        "A[] ((InspectorBot.Scanning or InspectorBot.Rerouting or InspectorBot.Returning) imply distance_to_human >= SAFE_DISTANCE)",
+        "A[] ((InspectorBot.Scanning or InspectorBot.Rerouting or InspectorBot.Returning) imply distance_to_robot >= SAFE_DISTANCE)",
+        "A[] ((CollectorAMR.Collecting or CollectorAMR.Rerouting) imply distance_to_human >= SAFE_DISTANCE)",
+        "A[] ((CollectorAMR.Collecting or CollectorAMR.Rerouting) imply distance_to_robot >= SAFE_DISTANCE)",
+        "A[] (InspectorBot.Rerouting imply InspectorBot.reroute_timer <= REROUTE_LIMIT)",
+        "A[] (CollectorAMR.Rerouting imply CollectorAMR.reroute_timer <= REROUTE_LIMIT)"
+      ],
+      "timing": 40.45722579956055,
+      "tokens": 0
+    }
+  ]
+}

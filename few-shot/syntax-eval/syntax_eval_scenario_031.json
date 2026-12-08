@@ -1,0 +1,620 @@
+{
+  "evaluation": "syntax (verifyta type-check against the scenario model)",
+  "evaluation_date": "2026-11-26T09:09:15+00:00",
+  "scenario_id": "scenario_031",
+  "uppaal_model": "scenario_031.xml",
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "MaintenanceRover.VentilationMode and gas_level < GAS_CLEAR --> not MaintenanceRover.VentilationMode",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (MaintenanceRover.battery < LOW_BATTERY imply (MaintenanceRover.ReturningToDock or MaintenanceRover.Charging or MaintenanceRover.ReturningToZone))",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (MaintenanceRover.anomaly_pending imply (MaintenanceRover.RecordingAnomaly or MaintenanceRover.VentilationMode))",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> MaintenanceRover.ReportsUploaded",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "gas_level < GAS_CLEAR --> MaintenanceRover.Inspecting",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (MaintenanceRover.battery < LOW_BATTERY imply MaintenanceRover.ReturningToDock)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (MaintenanceRover.RecordingAnomaly imply MaintenanceRover.anomaly_pending)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> MaintenanceRover.ReportsUploaded",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (MaintenanceRover.VentilationMode imply gas_level > GAS_CLEAR)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (MaintenanceRover.ReturningToDock imply MaintenanceRover.battery < LOW_BATTERY)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> MaintenanceRover.ReportsUploaded",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "gas_level > GAS_ALARM --> MaintenanceRover.VentilationMode",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "(MaintenanceRover.VentilationMode && gas_level < GAS_CLEAR) --> !MaintenanceRover.VentilationMode",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "MaintenanceRover.battery < LOW_BATTERY --> MaintenanceRover.ReturningToDock",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> MaintenanceRover.ReportsUploaded",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MaintenanceRover.MovingToNextZone imply zone_inspected)",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: zone_inspected."
+        },
+        {
+          "index": 1,
+          "text": "gas_level > GAS_ALARM --> MaintenanceRover.VentilationMode",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "gas_level < GAS_CLEAR --> MaintenanceRover.Inspecting",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "battery < LOW_BATTERY --> MaintenanceRover.Charging",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: battery."
+        },
+        {
+          "index": 4,
+          "text": "anomaly_found --> MaintenanceRover.RecordingAnomaly",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: anomaly_found."
+        },
+        {
+          "index": 5,
+          "text": "A<> MaintenanceRover.ReportsUploaded",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 3,
+        "syntax": 0,
+        "grounding": 3,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (MaintenanceRover.VentilationMode imply gas_level < GAS_CLEAR)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (MaintenanceRover.battery < LOW_BATTERY imply MaintenanceRover.ReturningToDock)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (MaintenanceRover.Inspecting imply !MaintenanceRover.anomaly_pending)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> MaintenanceRover.ReportsUploaded",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "(MaintenanceRover.VentilationMode && gas_level < GAS_CLEAR) --> !MaintenanceRover.VentilationMode",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "MaintenanceRover.battery < LOW_BATTERY --> MaintenanceRover.Charging",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> MaintenanceRover.ReportsUploaded",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "gas_level > GAS_ALARM --> MaintenanceRover.VentilationMode",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "MaintenanceRover.VentilationMode && gas_level < GAS_CLEAR --> not MaintenanceRover.VentilationMode",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "MaintenanceRover.battery < LOW_BATTERY --> MaintenanceRover.Charging",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] ((MaintenanceRover.MovingToNextZone || MaintenanceRover.UploadingReports) imply not MaintenanceRover.anomaly_pending)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> MaintenanceRover.ReportsUploaded",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "gas_level > GAS_ALARM --> MaintenanceRover.VentilationMode",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (MaintenanceRover.VentilationMode imply gas_level >= GAS_CLEAR)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "MaintenanceRover.MovingToNextZone && MaintenanceRover.battery - MOVE_COST < LOW_BATTERY --> MaintenanceRover.ReturningToDock",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> MaintenanceRover.ReportsUploaded",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "gas_level > GAS_ALARM --> MaintenanceRover.VentilationMode",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "MaintenanceRover.VentilationMode --> gas_level < GAS_CLEAR",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "MaintenanceRover.battery < LOW_BATTERY --> MaintenanceRover.ReturningToDock",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (MaintenanceRover.anomaly_pending imply MaintenanceRover.RecordingAnomaly)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> MaintenanceRover.ReportsUploaded",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "(MaintenanceRover.VentilationMode and gas_level < GAS_CLEAR) --> !MaintenanceRover.VentilationMode",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "MaintenanceRover.battery < LOW_BATTERY --> MaintenanceRover.ReturningToDock",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] ((MaintenanceRover.MovingToNextZone or MaintenanceRover.UploadingReports) imply !MaintenanceRover.anomaly_pending)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> MaintenanceRover.ReportsUploaded",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "(gas_level > GAS_ALARM) --> MaintenanceRover.VentilationMode",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "(MaintenanceRover.VentilationMode and gas_level < GAS_CLEAR) --> not MaintenanceRover.VentilationMode",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "(MaintenanceRover.battery < LOW_BATTERY) --> MaintenanceRover.Charging",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] ((MaintenanceRover.MovingToNextZone or MaintenanceRover.UploadingReports) imply not MaintenanceRover.anomaly_pending)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> MaintenanceRover.ReportsUploaded",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    }
+  ]
+}

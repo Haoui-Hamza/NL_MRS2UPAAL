@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: meters, km/h, battery in %, time in seconds
+const int MIN_ALTITUDE = 40;
+const int CRUISE_ALTITUDE = 60;
+const int CALIBRATION_ALTITUDE = 20;
+const int SAFE_ALTITUDE = 80;
+const int MAX_WIND = 35;
+const int LOW_BATTERY = 20;
+const int RETURN_LIMIT = 60;
+const int NUM_ZONES = 10;
+const int ZONE_COST = 10;
+const int SCAN_TIME = 30;
+const int CAL_TIME = 10;
+const int CLIMB_TIME = 10;
+const int CHARGE_TIME = 60;
+const int TRANSMIT_TIME = 20;
+const int CAL_ZONE_1 = 3, CAL_ZONE_2 = 7;   // designated calibration points
+const int MAX_GUSTS = 2;
+
+int wind_speed = 10;
+bool in_survey = true;
+
+broadcast chan gust;
+// urgent broadcast with no receivers: makes an edge fire as soon as its data guard holds
+urgent broadcast chan asap;</declaration>
+	<template>
+		<name>AgroDrone</name>
+		<declaration>clock x, return_time;
+int altitude = CRUISE_ALTITUDE;
+int battery = 100;
+int zones_scanned = 0;</declaration>
+		<location id="id0" x="0" y="-178">
+			<name x="-10" y="-212">Surveying</name>
+			<label kind="invariant" x="-10" y="-161">x &lt;= SCAN_TIME</label>
+		</location>
+		<location id="id1" x="126" y="-126">
+			<name x="116" y="-160">Calibrating</name>
+			<label kind="invariant" x="116" y="-109">x &lt;= CAL_TIME</label>
+		</location>
+		<location id="id2" x="178" y="0">
+			<name x="168" y="-34">ClimbingToSafeAltitude</name>
+			<label kind="invariant" x="168" y="17">x &lt;= CLIMB_TIME</label>
+		</location>
+		<location id="id3" x="126" y="126">
+			<name x="116" y="92">Hovering</name>
+		</location>
+		<location id="id4" x="0" y="178">
+			<name x="-10" y="144">ReturningToBase</name>
+			<label kind="invariant" x="-10" y="195">return_time &lt;= RETURN_LIMIT</label>
+		</location>
+		<location id="id5" x="-126" y="126">
+			<name x="-136" y="92">AtBase</name>
+			<label kind="invariant" x="-136" y="143">x &lt;= CHARGE_TIME</label>
+		</location>
+		<location id="id6" x="-178" y="0">
+			<name x="-188" y="-34">Transmitting</name>
+			<label kind="invariant" x="-188" y="17">x &lt;= TRANSMIT_TIME</label>
+		</location>
+		<location id="id7" x="-126" y="-126">
+			<name x="-136" y="-160">DataTransmitted</name>
+		</location>
+		<init ref="id0"/>
+		<transition id="id8">
+			<source ref="id0"/>
+			<target ref="id0"/>
+			<label kind="guard" x="3" y="-238">x &gt;= 20 &amp;&amp; zones_scanned + 1 &lt; NUM_ZONES &amp;&amp; battery - ZONE_COST &gt;= LOW_BATTERY &amp;&amp; !(zones_scanned + 1 == CAL_ZONE_1 || zones_scanned + 1 == CAL_ZONE_2)</label>
+			<label kind="assignment" x="3" y="-221">zones_scanned++, battery = battery - ZONE_COST, x = 0</label>
+			<nail x="-36" y="-226"/>
+			<nail x="3" y="-238"/>
+		</transition>
+		<transition id="id9">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="guard" x="69" y="-152">x &gt;= 20 &amp;&amp; zones_scanned + 1 &lt; NUM_ZONES &amp;&amp; battery - ZONE_COST &gt;= LOW_BATTERY &amp;&amp; (zones_scanned + 1 == CAL_ZONE_1 || zones_scanned + 1 == CAL_ZONE_2)</label>
+			<label kind="assignment" x="69" y="-135">zones_scanned++, battery = battery - ZONE_COST, altitude = CALIBRATION_ALTITUDE, x = 0</label>
+		</transition>
+		<transition id="id10">
+			<source ref="id0"/>
+			<target ref="id4"/>
+			<label kind="guard" x="6" y="0">x &gt;= 20 &amp;&amp; battery - ZONE_COST &lt; LOW_BATTERY</label>
+			<label kind="assignment" x="6" y="17">zones_scanned++, battery = battery - ZONE_COST, return_time = 0, in_survey = false</label>
+		</transition>
+		<transition id="id11">
+			<source ref="id0"/>
+			<target ref="id6"/>
+			<label kind="guard" x="-83" y="-89">x &gt;= 20 &amp;&amp; zones_scanned + 1 == NUM_ZONES &amp;&amp; battery - ZONE_COST &gt;= LOW_BATTERY</label>
+			<label kind="assignment" x="-83" y="-72">zones_scanned++, battery = battery - ZONE_COST, in_survey = false, x = 0</label>
+		</transition>
+		<transition id="id12">
+			<source ref="id1"/>
+			<target ref="id0"/>
+			<label kind="guard" x="69" y="-152">x &gt;= 5</label>
+			<label kind="assignment" x="69" y="-135">altitude = CRUISE_ALTITUDE, x = 0</label>
+		</transition>
+		<transition id="id13">
+			<source ref="id0"/>
+			<target ref="id2"/>
+			<label kind="synchronisation" x="95" y="-89">gust?</label>
+			<label kind="assignment" x="95" y="-72">x = 0</label>
+		</transition>
+		<transition id="id14">
+			<source ref="id1"/>
+			<target ref="id2"/>
+			<label kind="synchronisation" x="158" y="-63">gust?</label>
+			<label kind="assignment" x="158" y="-46">altitude = CRUISE_ALTITUDE, x = 0</label>
+		</transition>
+		<transition id="id15">
+			<source ref="id2"/>
+			<target ref="id3"/>
+			<label kind="guard" x="158" y="63">x &gt;= 3</label>
+			<label kind="assignment" x="158" y="80">altitude = SAFE_ALTITUDE</label>
+		</transition>
+		<transition id="id16">
+			<source ref="id3"/>
+			<target ref="id0"/>
+			<label kind="guard" x="69" y="-26">wind_speed &lt;= MAX_WIND</label>
+			<label kind="synchronisation" x="69" y="-9">asap!</label>
+			<label kind="assignment" x="69" y="8">altitude = CRUISE_ALTITUDE, x = 0</label>
+		</transition>
+		<transition id="id17">
+			<source ref="id4"/>
+			<target ref="id5"/>
+			<label kind="guard" x="-57" y="152">return_time &gt;= 10</label>
+			<label kind="assignment" x="-57" y="169">altitude = 0, x = 0</label>
+		</transition>
+		<transition id="id18">
+			<source ref="id5"/>
+			<target ref="id0"/>
+			<label kind="guard" x="-57" y="-26">x &gt;= 30 &amp;&amp; zones_scanned &lt; NUM_ZONES &amp;&amp; !(zones_scanned == CAL_ZONE_1 || zones_scanned == CAL_ZONE_2)</label>
+			<label kind="assignment" x="-57" y="-9">battery = 100, altitude = CRUISE_ALTITUDE, in_survey = true, x = 0</label>
+		</transition>
+		<transition id="id19">
+			<source ref="id5"/>
+			<target ref="id1"/>
+			<label kind="guard" x="6" y="0">x &gt;= 30 &amp;&amp; zones_scanned &lt; NUM_ZONES &amp;&amp; (zones_scanned == CAL_ZONE_1 || zones_scanned == CAL_ZONE_2)</label>
+			<label kind="assignment" x="6" y="17">battery = 100, altitude = CALIBRATION_ALTITUDE, in_survey = true, x = 0</label>
+		</transition>
+		<transition id="id20">
+			<source ref="id5"/>
+			<target ref="id6"/>
+			<label kind="guard" x="-146" y="63">x &gt;= 30 &amp;&amp; zones_scanned == NUM_ZONES</label>
+			<label kind="assignment" x="-146" y="80">battery = 100, altitude = CRUISE_ALTITUDE, x = 0</label>
+		</transition>
+		<transition id="id21">
+			<source ref="id6"/>
+			<target ref="id7"/>
+			<label kind="guard" x="-146" y="-63">x &gt;= 10</label>
+		</transition>
+	</template>
+	<template>
+		<name>Weather</name>
+		<declaration>clock t;
+int gusts = 0;</declaration>
+		<location id="id22" x="0" y="-120">
+			<name x="-10" y="-154">Calm</name>
+		</location>
+		<location id="id23" x="0" y="120">
+			<name x="-10" y="86">Windy</name>
+			<label kind="invariant" x="-10" y="137">t &lt;= 60</label>
+		</location>
+		<init ref="id22"/>
+		<transition id="id24">
+			<source ref="id22"/>
+			<target ref="id23"/>
+			<label kind="select" x="6" y="0">v : int[36, 45]</label>
+			<label kind="guard" x="6" y="17">t &gt;= 1 &amp;&amp; gusts &lt; MAX_GUSTS &amp;&amp; in_survey</label>
+			<label kind="synchronisation" x="6" y="34">gust!</label>
+			<label kind="assignment" x="6" y="51">wind_speed = v, gusts++, t = 0</label>
+		</transition>
+		<transition id="id25">
+			<source ref="id23"/>
+			<target ref="id22"/>
+			<label kind="guard" x="6" y="0">t &gt;= 10</label>
+			<label kind="assignment" x="6" y="17">wind_speed = 20, t = 0</label>
+		</transition>
+	</template>
+	<system>system AgroDrone, Weather;</system>
+	<queries>
+		<option key="--diagnostic" value="0"/>
+		<query>
+			<formula>A[] AgroDrone.altitude &lt; MIN_ALTITUDE imply (AgroDrone.Calibrating || AgroDrone.AtBase)</formula>
+			<comment>AgroDrone maintains altitude ≥ 40 m except during calibration</comment>
+		</query>
+		<query>
+			<formula>wind_speed &gt; MAX_WIND --&gt; AgroDrone.altitude &gt;= SAFE_ALTITUDE</formula>
+			<comment>AgroDrone climbs to safe altitude when wind speed &gt; 35 km/h</comment>
+		</query>
+		<query>
+			<formula>A[] (wind_speed &gt; MAX_WIND &amp;&amp; AgroDrone.altitude &gt;= SAFE_ALTITUDE) imply AgroDrone.Hovering</formula>
+			<comment>AgroDrone when wind speed &gt; 35 km/h and AgroDrone is in a safe altitude, it must hover</comment>
+		</query>
+		<query>
+			<formula>(AgroDrone.Hovering &amp;&amp; wind_speed &lt;= MAX_WIND) --&gt; AgroDrone.Surveying</formula>
+			<comment>AgroDrone when hovering, it resumes survey when wind speed ≤ 35 km/h</comment>
+		</query>
+		<query>
+			<formula>A[] AgroDrone.battery &lt; LOW_BATTERY imply ((AgroDrone.ReturningToBase &amp;&amp; AgroDrone.return_time &lt;= RETURN_LIMIT) || AgroDrone.AtBase)</formula>
+			<comment>AgroDrone returns to base within 60 seconds when battery &lt; 20%</comment>
+		</query>
+		<query>
+			<formula>A&lt;&gt; AgroDrone.DataTransmitted</formula>
+			<comment>Eventually all data transmitted to control center</comment>
+		</query>
+		<query>
+			<formula>A&lt;&gt; AgroDrone.zones_scanned == NUM_ZONES</formula>
+			<comment>Eventually AgroDrone must scan all ten sub-zones</comment>
+		</query>
+	</queries>
+</nta>

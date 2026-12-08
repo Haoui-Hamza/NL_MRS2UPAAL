@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: °C, seconds
+const int WARMUP_TIME = 30;
+const int STANDBY_TEMP = -25;
+const int RESUME_TEMP = -15;
+const int NORMAL_TEMP = -20;
+const int NUM_MOTORS = 3;
+const int HEAT_STEP = 5;
+const int MAX_COLD_SNAPS = 2;
+
+int temperature = NORMAL_TEMP;
+
+broadcast chan cold_snap;
+// urgent broadcast with no receivers: makes an edge fire as soon as its data guard holds
+urgent broadcast chan asap;</declaration>
+	<template>
+		<name>FrostBot</name>
+		<declaration>clock x, warmup_time;
+int motors_analysed = 0;
+bool anomaly_pending = false;</declaration>
+		<location id="id0" x="0" y="-134">
+			<name x="-10" y="-168">WarmingUp</name>
+			<label kind="invariant" x="-10" y="-117">warmup_time &lt;= WARMUP_TIME + 5</label>
+		</location>
+		<location id="id1" x="116" y="-67">
+			<name x="106" y="-101">Measuring</name>
+			<label kind="invariant" x="106" y="-50">x &lt;= 10</label>
+		</location>
+		<location id="id2" x="116" y="67">
+			<name x="106" y="33">VibrationAnalysis</name>
+			<label kind="invariant" x="106" y="84">x &lt;= 5</label>
+		</location>
+		<location id="id3" x="0" y="134">
+			<name x="-10" y="100">LoggingAnomaly</name>
+			<label kind="invariant" x="-10" y="151">x &lt;= 3</label>
+		</location>
+		<location id="id4" x="-116" y="67">
+			<name x="-126" y="33">MovingToNextMotor</name>
+			<label kind="invariant" x="-126" y="84">x &lt;= 10</label>
+		</location>
+		<location id="id5" x="-116" y="-67">
+			<name x="-126" y="-101">Standby</name>
+			<label kind="invariant" x="-126" y="-50">x &lt;= HEAT_STEP</label>
+		</location>
+		<init ref="id0"/>
+		<transition id="id6">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="guard" x="64" y="-101">warmup_time &gt;= WARMUP_TIME</label>
+			<label kind="assignment" x="64" y="-84">x = 0</label>
+		</transition>
+		<transition id="id7">
+			<source ref="id1"/>
+			<target ref="id2"/>
+			<label kind="guard" x="122" y="0">x &gt;= 3</label>
+			<label kind="assignment" x="122" y="17">x = 0</label>
+		</transition>
+		<transition id="id8">
+			<source ref="id2"/>
+			<target ref="id3"/>
+			<label kind="guard" x="64" y="100">x &gt;= 1</label>
+			<label kind="assignment" x="64" y="117">anomaly_pending = true, x = 0</label>
+		</transition>
+		<transition id="id9">
+			<source ref="id2"/>
+			<target ref="id4"/>
+			<label kind="guard" x="6" y="67">x &gt;= 1</label>
+			<label kind="assignment" x="6" y="84">motors_analysed++, x = 0</label>
+		</transition>
+		<transition id="id10">
+			<source ref="id3"/>
+			<target ref="id4"/>
+			<label kind="guard" x="-52" y="100">x &gt;= 1</label>
+			<label kind="assignment" x="-52" y="117">anomaly_pending = false, motors_analysed++, x = 0</label>
+		</transition>
+		<transition id="id11">
+			<source ref="id4"/>
+			<target ref="id0"/>
+			<label kind="guard" x="-52" y="-34">x &gt;= 2 &amp;&amp; motors_analysed &lt; NUM_MOTORS</label>
+			<label kind="assignment" x="-52" y="-17">warmup_time = 0</label>
+		</transition>
+		<transition id="id12">
+			<source ref="id4"/>
+			<target ref="id0"/>
+			<label kind="guard" x="-52" y="-34">x &gt;= 2 &amp;&amp; motors_analysed == NUM_MOTORS</label>
+			<label kind="assignment" x="-52" y="-17">motors_analysed = 0, warmup_time = 0</label>
+		</transition>
+		<transition id="id13">
+			<source ref="id0"/>
+			<target ref="id5"/>
+			<label kind="synchronisation" x="-52" y="-101">cold_snap?</label>
+			<label kind="assignment" x="-52" y="-84">x = 0</label>
+		</transition>
+		<transition id="id14">
+			<source ref="id1"/>
+			<target ref="id5"/>
+			<label kind="synchronisation" x="6" y="-67">cold_snap?</label>
+			<label kind="assignment" x="6" y="-50">x = 0</label>
+		</transition>
+		<transition id="id15">
+			<source ref="id2"/>
+			<target ref="id5"/>
+			<label kind="synchronisation" x="6" y="0">cold_snap?</label>
+			<label kind="assignment" x="6" y="17">x = 0</label>
+		</transition>
+		<transition id="id16">
+			<source ref="id3"/>
+			<target ref="id5"/>
+			<label kind="synchronisation" x="-52" y="33">cold_snap?</label>
+			<label kind="assignment" x="-52" y="50">x = 0</label>
+		</transition>
+		<transition id="id17">
+			<source ref="id4"/>
+			<target ref="id5"/>
+			<label kind="synchronisation" x="-110" y="0">cold_snap?</label>
+			<label kind="assignment" x="-110" y="17">x = 0</label>
+		</transition>
+		<transition id="id18">
+			<source ref="id5"/>
+			<target ref="id5"/>
+			<label kind="guard" x="-166" y="-100">x &gt;= HEAT_STEP &amp;&amp; temperature &lt;= RESUME_TEMP</label>
+			<label kind="assignment" x="-166" y="-83">temperature = temperature + 5, x = 0</label>
+			<nail x="-176" y="-59"/>
+			<nail x="-166" y="-100"/>
+		</transition>
+		<transition id="id19">
+			<source ref="id5"/>
+			<target ref="id0"/>
+			<label kind="guard" x="-52" y="-101">temperature &gt; RESUME_TEMP &amp;&amp; !anomaly_pending</label>
+			<label kind="synchronisation" x="-52" y="-84">asap!</label>
+			<label kind="assignment" x="-52" y="-67">warmup_time = 0</label>
+		</transition>
+		<transition id="id20">
+			<source ref="id5"/>
+			<target ref="id3"/>
+			<label kind="guard" x="-52" y="33">temperature &gt; RESUME_TEMP &amp;&amp; anomaly_pending</label>
+			<label kind="synchronisation" x="-52" y="50">asap!</label>
+			<label kind="assignment" x="-52" y="67">x = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>Freezer</name>
+		<declaration>clock t;
+int snaps = 0;</declaration>
+		<location id="id21" x="0" y="-120">
+			<name x="-10" y="-154">Stable</name>
+		</location>
+		<init ref="id21"/>
+		<transition id="id22">
+			<source ref="id21"/>
+			<target ref="id21"/>
+			<label kind="select" x="3" y="-180">v : int[26, 30]</label>
+			<label kind="guard" x="3" y="-163">t &gt;= 10 &amp;&amp; snaps &lt; MAX_COLD_SNAPS</label>
+			<label kind="synchronisation" x="3" y="-146">cold_snap!</label>
+			<label kind="assignment" x="3" y="-129">temperature = -v, snaps++, t = 0</label>
+			<nail x="-36" y="-168"/>
+			<nail x="3" y="-180"/>
+		</transition>
+	</template>
+	<system>system FrostBot, Freezer;</system>
+	<queries>
+		<option key="--diagnostic" value="0"/>
+		<query>
+			<formula>A[] FrostBot.Measuring imply FrostBot.warmup_time &gt;= WARMUP_TIME</formula>
+			<comment>FrostBot warms sensors for 30 s before measurements</comment>
+		</query>
+		<query>
+			<formula>A[] temperature &lt; STANDBY_TEMP imply FrostBot.Standby</formula>
+			<comment>FrostBot enters standby when temperature &lt; −25°C</comment>
+		</query>
+		<query>
+			<formula>(FrostBot.Standby &amp;&amp; temperature &gt; RESUME_TEMP) --&gt; (FrostBot.WarmingUp || FrostBot.LoggingAnomaly)</formula>
+			<comment>FrostBot resumes when temperature &gt; −15°C</comment>
+		</query>
+		<query>
+			<formula>A&lt;&gt; FrostBot.motors_analysed == NUM_MOTORS</formula>
+			<comment>FrostBot performs vibration analysis for each motor</comment>
+		</query>
+		<query>
+			<formula>A[] FrostBot.MovingToNextMotor imply !FrostBot.anomaly_pending</formula>
+			<comment>FrostBot logs anomalies for each motor</comment>
+		</query>
+		<query>
+			<formula>FrostBot.Standby --&gt; (FrostBot.WarmingUp || FrostBot.LoggingAnomaly)</formula>
+			<comment>Always possible to recover from standby to active</comment>
+		</query>
+	</queries>
+</nta>

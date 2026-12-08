@@ -1,0 +1,680 @@
+{
+  "evaluation": "syntax (verifyta type-check against the scenario model)",
+  "evaluation_date": "2026-11-26T09:09:18+00:00",
+  "scenario_id": "scenario_035",
+  "uppaal_model": "scenario_035.xml",
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (ExploroRover.distance_since_sample == SAMPLE_INTERVAL imply ExploroRover.CollectingData)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE or ExploroRover.Detouring)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (ExploroRover.tx_failures == MAX_TX_FAILURES imply ExploroRover.LoggingFailure)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "ExploroRover.tx_failures == MAX_TX_FAILURES --> (ExploroRover.PlanningStep or ExploroRover.Driving or ExploroRover.CollectingData)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> ExploroRover.checkpoints_reached == NUM_CHECKPOINTS",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> ExploroRover.packets_sent * 100 >= NUM_CHECKPOINTS * MIN_SUCCESS_RATE",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.LoggingFailure",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A<> ExploroRover.checkpoints_reached == NUM_CHECKPOINTS",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A<> (ExploroRover.packets_sent * 100 >= NUM_CHECKPOINTS * MIN_SUCCESS_RATE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 5,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (ExploroRover.Driving imply distance_since_sample < SAMPLE_INTERVAL)",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: distance_since_sample."
+        },
+        {
+          "index": 1,
+          "text": "A[] (distance_to_lava >= MIN_LAVA_DISTANCE)",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: distance_to_lava."
+        },
+        {
+          "index": 2,
+          "text": "A[] (slope > MAX_SLOPE imply stabilizers_on)",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: slope.; Unknown identifier: stabilizers_on."
+        },
+        {
+          "index": 3,
+          "text": "A[] (tx_failures == MAX_TX_FAILURES imply ExploroRover.LoggingFailure)",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: tx_failures."
+        },
+        {
+          "index": 4,
+          "text": "(tx_failures == MAX_TX_FAILURES) --> (ExploroRover.PlanningStep or ExploroRover.Driving or ExploroRover.Detouring or ExploroRover.ActivatingStabilizers or ExploroRover.CollectingData or ExploroRover.Transmitting or ExploroRover.MissionComplete)",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: tx_failures."
+        },
+        {
+          "index": 5,
+          "text": "A<> (checkpoints_reached == NUM_CHECKPOINTS)",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: checkpoints_reached."
+        },
+        {
+          "index": 6,
+          "text": "A<> (100 * (packets_sent - tx_failures) >= MIN_SUCCESS_RATE * packets_sent)",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: packets_sent.; Unknown identifier: tx_failures.; Unknown identifier: packets_sent."
+        }
+      ],
+      "syntax_summary": {
+        "valid": 0,
+        "syntax": 0,
+        "grounding": 7,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (ExploroRover.CollectingData imply ExploroRover.distance_since_sample == SAMPLE_INTERVAL)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "ExploroRover.slope > MAX_SLOPE --> ExploroRover.stabilizers_on",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.LoggingFailure",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "ExploroRover.tx_failures == MAX_TX_FAILURES --> (ExploroRover.PlanningStep or ExploroRover.MissionComplete)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> (ExploroRover.checkpoints_reached == NUM_CHECKPOINTS)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> (ExploroRover.packets_sent * 100 >= ExploroRover.checkpoints_reached * MIN_SUCCESS_RATE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "ExploroRover.distance_since_sample == SAMPLE_INTERVAL --> ExploroRover.CollectingData",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "ExploroRover.slope > MAX_SLOPE --> ExploroRover.ActivatingStabilizers",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.LoggingFailure",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.Driving",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> (ExploroRover.checkpoints_reached == NUM_CHECKPOINTS)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> (ExploroRover.packets_sent >= MIN_SUCCESS_RATE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (ExploroRover.distance_since_sample == SAMPLE_INTERVAL imply ExploroRover.CollectingData)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (ExploroRover.tx_failures == MAX_TX_FAILURES imply ExploroRover.LoggingFailure)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "ExploroRover.LoggingFailure --> ExploroRover.PlanningStep",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> (ExploroRover.checkpoints_reached == NUM_CHECKPOINTS)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> (100 * ExploroRover.packets_sent / (ExploroRover.checkpoints_reached * SAMPLE_INTERVAL / DRIVE_STEP) >= MIN_SUCCESS_RATE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (ExploroRover.CollectingData imply ExploroRover.distance_since_sample == SAMPLE_INTERVAL)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (ExploroRover.LoggingFailure imply ExploroRover.tx_failures == MAX_TX_FAILURES)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "ExploroRover.LoggingFailure --> (ExploroRover.PlanningStep || ExploroRover.MissionComplete)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> (ExploroRover.checkpoints_reached == NUM_CHECKPOINTS)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> (ExploroRover.checkpoints_reached == NUM_CHECKPOINTS && ExploroRover.packets_sent * 100 >= ExploroRover.checkpoints_reached * MIN_SUCCESS_RATE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "ExploroRover.distance_since_sample == SAMPLE_INTERVAL --> ExploroRover.CollectingData",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.LoggingFailure",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.PlanningStep || ExploroRover.MissionComplete",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> ExploroRover.checkpoints_reached == NUM_CHECKPOINTS",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> ExploroRover.packets_sent * 100 >= MIN_SUCCESS_RATE * NUM_CHECKPOINTS",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (ExploroRover.CollectingData imply ExploroRover.distance_since_sample == SAMPLE_INTERVAL)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (ExploroRover.distance_to_lava < MIN_LAVA_DISTANCE imply ExploroRover.Detouring)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (ExploroRover.ActivatingStabilizers imply ExploroRover.next_slope > MAX_SLOPE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (ExploroRover.LoggingFailure imply ExploroRover.tx_failures == MAX_TX_FAILURES)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "ExploroRover.LoggingFailure --> ExploroRover.PlanningStep",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> ExploroRover.checkpoints_reached == NUM_CHECKPOINTS",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> ExploroRover.MissionComplete",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (ExploroRover.CollectingData imply ExploroRover.distance_since_sample == SAMPLE_INTERVAL)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (ExploroRover.Detouring imply ExploroRover.distance_to_lava < MIN_LAVA_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (ExploroRover.ActivatingStabilizers imply ExploroRover.slope > MAX_SLOPE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.LoggingFailure",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "ExploroRover.tx_failures == MAX_TX_FAILURES --> A[] (ExploroRover.tx_failures < MAX_TX_FAILURES)",
+          "syntax_status": "syntax",
+          "syntax_error": "syntax error: unexpected T_AG."
+        },
+        {
+          "index": 5,
+          "text": "A<> ExploroRover.checkpoints_reached == NUM_CHECKPOINTS",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> (ExploroRover.packets_sent * 100 / (ExploroRover.checkpoints_reached > 0 ? ExploroRover.checkpoints_reached : 1) >= MIN_SUCCESS_RATE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 1,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "(ExploroRover.Driving && ExploroRover.distance_since_sample + DRIVE_STEP == SAMPLE_INTERVAL) --> ExploroRover.CollectingData",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "(ExploroRover.Transmitting && ExploroRover.tx_failures == MAX_TX_FAILURES - 1) --> ExploroRover.LoggingFailure",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "ExploroRover.LoggingFailure --> (ExploroRover.PlanningStep || ExploroRover.MissionComplete)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> (ExploroRover.checkpoints_reached == NUM_CHECKPOINTS)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> ((ExploroRover.packets_sent * 100) / NUM_CHECKPOINTS >= MIN_SUCCESS_RATE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (ExploroRover.CollectingData imply ExploroRover.distance_since_sample == SAMPLE_INTERVAL)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (ExploroRover.Driving and ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.LoggingFailure",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "ExploroRover.LoggingFailure --> (ExploroRover.PlanningStep or ExploroRover.MissionComplete)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A<> ExploroRover.MissionComplete",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A<> (ExploroRover.MissionComplete and ExploroRover.packets_sent * 100 / NUM_CHECKPOINTS >= MIN_SUCCESS_RATE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 7,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    }
+  ]
+}

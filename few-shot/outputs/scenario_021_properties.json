@@ -1,0 +1,143 @@
+{
+  "id": "scenario_021",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A[] (posA - posB >= -MAX_RANGE && posA - posB <= MAX_RANGE)",
+        "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+        "visibility < MIN_VISIBILITY --> (SubDroneA.Returning || SubDroneA.Surfaced)",
+        "visibility < MIN_VISIBILITY --> (SubDroneB.Returning || SubDroneB.Surfaced)"
+      ],
+      "timing": 2.9302785396575928,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "A[] (posA + 1 - posB <= MAX_RANGE || posB + 1 - posA <= MAX_RANGE || SubDroneA.AllSectionsDone || SubDroneB.AllSectionsDone || SubDroneA.Returning || SubDroneA.Surfaced || SubDroneB.Returning || SubDroneB.Surfaced)",
+        "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+        "visibility < MIN_VISIBILITY --> (SubDroneA.Returning || SubDroneA.Surfaced) && (SubDroneB.Returning || SubDroneB.Surfaced)"
+      ],
+      "timing": 2.1550254821777344,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)",
+        "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+        "A[] (visibility < MIN_VISIBILITY imply (SubDroneA.Returning && SubDroneB.Returning))"
+      ],
+      "timing": 2.019282579421997,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)",
+        "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+        "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)"
+      ],
+      "timing": 11.267268180847168,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)",
+        "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+        "visibility < MIN_VISIBILITY --> (SubDroneA.Returning && SubDroneB.Returning)"
+      ],
+      "timing": 32.48934006690979,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "A[] (abs(posA - posB) <= MAX_RANGE)",
+        "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+        "A[] (visibility < MIN_VISIBILITY imply (SubDroneA.Returning && SubDroneB.Returning))"
+      ],
+      "timing": 1.4239466190338135,
+      "tokens": 3960
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)",
+        "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+        "visibility < MIN_VISIBILITY --> ((SubDroneA.Returning || SubDroneA.Surfaced) && (SubDroneB.Returning || SubDroneB.Surfaced))"
+      ],
+      "timing": 184.30705404281616,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)",
+        "A<> (SubDroneA.finished && SubDroneB.finished)",
+        "visibility < MIN_VISIBILITY --> SubDroneA.Returning && SubDroneB.Returning"
+      ],
+      "timing": 16.46771812438965,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (!SubDroneA.WaitingForPartner && !SubDroneB.WaitingForPartner)",
+        "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+        "visibility < MIN_VISIBILITY --> (SubDroneA.Returning && SubDroneB.Returning)"
+      ],
+      "timing": 8.209437131881714,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "A[] (abs(posA - posB) <= MAX_RANGE)",
+        "A[] (SubDroneA.AllSectionsDone and SubDroneB.AllSectionsDone)",
+        "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning and SubDroneB.Returning)"
+      ],
+      "timing": 3.5000758171081543,
+      "tokens": 4461
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (abs(posA - posB) <= MAX_RANGE)",
+        "A<> (SubDroneA.finished && SubDroneB.finished)",
+        "visibility < MIN_VISIBILITY --> (SubDroneA.Returning && SubDroneB.Returning)"
+      ],
+      "timing": 11.554311275482178,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (posA - posB <= MAX_RANGE and posB - posA <= MAX_RANGE)",
+        "A<> (SubDroneA.AllSectionsDone and SubDroneB.AllSectionsDone)",
+        "visibility < MIN_VISIBILITY --> (SubDroneA.Returning and SubDroneB.Returning)"
+      ],
+      "timing": 18.206154823303223,
+      "tokens": 0
+    }
+  ]
+}

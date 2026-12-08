@@ -1,0 +1,2181 @@
+{
+  "id": "scenario_025",
+  "domain": "harbor",
+  "prompt": "Three AMRs operate at a dock. At any time, at least one must be charging. Eventually, they can operate again after recharging.",
+  "robots": [
+    "DockAMR1",
+    "DockAMR2",
+    "DockAMR3"
+  ],
+  "constraints": [
+    "At least one AMR must always be charging",
+    "DockAMR1 can operate after DockAMR1 has recharged",
+    "DockAMR2 can operate after DockAMR2 has recharged",
+    "DockAMR3 can operate after DockAMR3 has recharged"
+  ],
+  "reference_properties": [
+    "A[] (DockAMR1.Charging || DockAMR2.Charging || DockAMR3.Charging)",
+    "DockAMR1.Charging --> DockAMR1.Operating",
+    "DockAMR2.Charging --> DockAMR2.Operating",
+    "DockAMR3.Charging --> DockAMR3.Operating"
+  ],
+  "uppaal_model": "scenario_025.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "At least one AMR must always be charging",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.881664514541626,
+            "tokens": 1904,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\", \"cannot\", \"must not\", \"prohibited\"],\n  \"cues\": [\"never\", \"must\", \"always\"],\n  \"trigger_text/response_text\": \"At least one AMR must always be charging\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.381911039352417,
+            "tokens": 2511,
+            "prompt_chars": 8529,
+            "raw_text": "{\n  \"query\": \"A[] not (charging_count == 0)\",\n  \"explanation\": \"The constraint specifies that at least one AMR must always be charging. In the UPPAAL model, the variable 'charging_count' tracks the number of AMRs currently charging. Therefore, the query ensures that 'charging_count' is never zero, meaning there is always at least one AMR charging.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[] not(...)\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (charging_count == 0)",
+              "explanation": "The constraint specifies that at least one AMR must always be charging. In the UPPAAL model, the variable 'charging_count' tracks the number of AMRs currently charging. Therefore, the query ensures that 'charging_count' is never zero, meaning there is always at least one AMR charging.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[] not(...)"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (charging_count == 0)"
+          },
+          "total_time": 2.299075126647949,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR1 can operate after DockAMR1 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2225456237792969,
+            "tokens": 1920,
+            "raw_text": "{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\"after\", \"can operate\"],\n  \"cues\": [\"after\", \"can operate\"],\n  \"trigger_text/response_text\": {\n    \"trigger_text\": \"DockAMR1 has recharged\",\n    \"response_text\": \"DockAMR1 can operate\"\n  }\n}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.385103464126587,
+            "tokens": 2615,
+            "prompt_chars": 8936,
+            "raw_text": "{\n  \"query\": \"DockAMR1.Charging --> DockAMR1.Operating\",\n  \"explanation\": \"The constraint specifies that DockAMR1 can operate after it has recharged. In the UPPAAL model, 'Charging' represents the recharging state and 'Operating' represents the state where DockAMR1 can operate. The 'sequential_workflow' pattern is used here to express that once DockAMR1 is done charging, it must eventually transition to operating.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "DockAMR1.Charging --> DockAMR1.Operating",
+              "explanation": "The constraint specifies that DockAMR1 can operate after it has recharged. In the UPPAAL model, 'Charging' represents the recharging state and 'Operating' represents the state where DockAMR1 can operate. The 'sequential_workflow' pattern is used here to express that once DockAMR1 is done charging, it must eventually transition to operating.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "DockAMR1.Charging --> DockAMR1.Operating"
+          },
+          "total_time": 2.6386642456054688,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR2 can operate after DockAMR2 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.8566532135009766,
+            "tokens": 1908,
+            "raw_text": "{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\"after\", \"can operate\"],\n  \"cues\": [\"after\", \"can\"],\n  \"trigger_text\": \"DockAMR2 has recharged\",\n  \"response_text\": \"DockAMR2 can operate\"\n}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.5098822116851807,
+            "tokens": 2658,
+            "prompt_chars": 8962,
+            "raw_text": "{\n  \"query\": \"DockAMR2.Charging --> DockAMR2.Operating\",\n  \"explanation\": \"The constraint specifies that DockAMR2 can operate after it has recharged. In the UPPAAL model, 'Charging' represents the state where DockAMR2 is recharging, and 'Operating' represents the state where it can operate. The 'sequential_workflow' pattern is used here, which is appropriate for obligations that must eventually follow an event. The '-->' operator is used to express that once DockAMR2 is in the 'Charging' state, it must eventually transition to the 'Operating' state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "DockAMR2.Charging --> DockAMR2.Operating",
+              "explanation": "The constraint specifies that DockAMR2 can operate after it has recharged. In the UPPAAL model, 'Charging' represents the state where DockAMR2 is recharging, and 'Operating' represents the state where it can operate. The 'sequential_workflow' pattern is used here, which is appropriate for obligations that must eventually follow an event. The '-->' operator is used to express that once DockAMR2 is in the 'Charging' state, it must eventually transition to the 'Operating' state.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "DockAMR2.Charging --> DockAMR2.Operating"
+          },
+          "total_time": 2.4044084548950195,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR3 can operate after DockAMR3 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.8727450370788574,
+            "tokens": 1908,
+            "raw_text": "{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\"after\", \"can operate\"],\n  \"cues\": [\"after\", \"can\"],\n  \"trigger_text\": \"DockAMR3 has recharged\",\n  \"response_text\": \"DockAMR3 can operate\"\n}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.4309642314910889,
+            "tokens": 2635,
+            "prompt_chars": 8962,
+            "raw_text": "{\n  \"query\": \"DockAMR3.Charging --> DockAMR3.Operating\",\n  \"explanation\": \"The constraint specifies that DockAMR3 can operate after it has recharged. In the UPPAAL model, 'Charging' represents the recharging state and 'Operating' represents the state where DockAMR3 can operate. The 'sequential_workflow' pattern is used here to express that once DockAMR3 is in the 'Charging' state, it must eventually transition to the 'Operating' state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "DockAMR3.Charging --> DockAMR3.Operating",
+              "explanation": "The constraint specifies that DockAMR3 can operate after it has recharged. In the UPPAAL model, 'Charging' represents the recharging state and 'Operating' represents the state where DockAMR3 can operate. The 'sequential_workflow' pattern is used here to express that once DockAMR3 is in the 'Charging' state, it must eventually transition to the 'Operating' state.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "DockAMR3.Charging --> DockAMR3.Operating"
+          },
+          "total_time": 2.3342201709747314,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "At least one AMR must always be charging",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.755157709121704,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"at least one\",\"must\",\"always\",\"charging\",\"never none charging\"],\"cues\":[\"at least\",\"must\",\"always\"],\"trigger_text\":null,\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.6120643615722656,
+            "tokens": 0,
+            "prompt_chars": 8556,
+            "raw_text": "{\"query\":\"A[] not (charging_count == 0)\",\"explanation\":\"The constraint says that at least one AMR must always be charging, which is equivalent to saying the system must never be in a state where zero AMRs are charging. The global variable `charging_count` tracks how many AMRs are at the charger. Therefore we forbid the state `charging_count == 0` using the forbidden-state safety pattern: `A[] not (charging_count == 0)`.\",\"confidence\":0.93,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\",\"==\"]}",
+            "uppaal_result": {
+              "query": "A[] not (charging_count == 0)",
+              "explanation": "The constraint says that at least one AMR must always be charging, which is equivalent to saying the system must never be in a state where zero AMRs are charging. The global variable `charging_count` tracks how many AMRs are at the charger. Therefore we forbid the state `charging_count == 0` using the forbidden-state safety pattern: `A[] not (charging_count == 0)`.",
+              "confidence": 0.93,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "=="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (charging_count == 0)"
+          },
+          "total_time": 5.400595664978027,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR1 can operate after DockAMR1 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.631941795349121,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"can operate after\",\"after\",\"recharged\"],\"cues\":[\"after\",\"can\"],\"trigger_text\":\"DockAMR1 has recharged\",\"response_text\":\"DockAMR1 can operate\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.5719852447509766,
+            "tokens": 0,
+            "prompt_chars": 8981,
+            "raw_text": "{\"query\":\"DockAMR1.Charging --> DockAMR1.Operating\",\"explanation\":\"The constraint says that DockAMR1 can operate after it has recharged. In the model, recharging is captured by DockAMR1 being in location Charging until it reaches full charge, and operating corresponds to location Operating. The sequential_workflow pattern A_done --> B is instantiated as DockAMR1.Charging --> DockAMR1.Operating, meaning: whenever a state where DockAMR1 is (has been) recharging occurs, it is required that a state where DockAMR1 is operating will eventually follow.\",\"confidence\":0.82,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "DockAMR1.Charging --> DockAMR1.Operating",
+              "explanation": "The constraint says that DockAMR1 can operate after it has recharged. In the model, recharging is captured by DockAMR1 being in location Charging until it reaches full charge, and operating corresponds to location Operating. The sequential_workflow pattern A_done --> B is instantiated as DockAMR1.Charging --> DockAMR1.Operating, meaning: whenever a state where DockAMR1 is (has been) recharging occurs, it is required that a state where DockAMR1 is operating will eventually follow.",
+              "confidence": 0.82,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "DockAMR1.Charging --> DockAMR1.Operating"
+          },
+          "total_time": 5.240879058837891,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR2 can operate after DockAMR2 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.290677309036255,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"can\",\"operate after\",\"after\",\"recharged\"],\"cues\":[\"after\",\"can\"],\"trigger_text\":\"DockAMR2 has recharged\",\"response_text\":\"DockAMR2 can operate\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.5410776138305664,
+            "tokens": 0,
+            "prompt_chars": 8984,
+            "raw_text": "{\"query\":\"DockAMR2.Charging --> DockAMR2.Operating\",\"explanation\":\"The constraint says that after DockAMR2 has recharged, it can operate. In the model, recharging is represented by the location DockAMR2.Charging, and operating is represented by DockAMR2.Operating. Using the sequential workflow pattern A --> B, the query DockAMR2.Charging --> DockAMR2.Operating states that whenever DockAMR2 is in its Charging location (i.e., recharging has occurred), it is obliged to eventually reach its Operating location afterwards.\",\"confidence\":0.86,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "DockAMR2.Charging --> DockAMR2.Operating",
+              "explanation": "The constraint says that after DockAMR2 has recharged, it can operate. In the model, recharging is represented by the location DockAMR2.Charging, and operating is represented by DockAMR2.Operating. Using the sequential workflow pattern A --> B, the query DockAMR2.Charging --> DockAMR2.Operating states that whenever DockAMR2 is in its Charging location (i.e., recharging has occurred), it is obliged to eventually reach its Operating location afterwards.",
+              "confidence": 0.86,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "DockAMR2.Charging --> DockAMR2.Operating"
+          },
+          "total_time": 4.8702232837677,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR3 can operate after DockAMR3 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.05196475982666,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"can operate after\",\"after\",\"operate\",\"recharged\"],\"cues\":[\"after\",\"can\"],\"trigger_text\":\"DockAMR3 has recharged\",\"response_text\":\"DockAMR3 can operate\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.4762380123138428,
+            "tokens": 0,
+            "prompt_chars": 8992,
+            "raw_text": "{\"query\":\"DockAMR3.Charging --> DockAMR3.Operating\",\"explanation\":\"The constraint says that once DockAMR3 has recharged, it can operate. In the model, recharging corresponds to being in location `Charging` and operating corresponds to location `Operating` of process `DockAMR3`. The sequential_workflow pattern A_done --> B is instantiated as `DockAMR3.Charging --> DockAMR3.Operating`, meaning: whenever DockAMR3 is (has been) in Charging, it is required that it will eventually reach Operating afterward.\",\"confidence\":0.86,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "DockAMR3.Charging --> DockAMR3.Operating",
+              "explanation": "The constraint says that once DockAMR3 has recharged, it can operate. In the model, recharging corresponds to being in location `Charging` and operating corresponds to location `Operating` of process `DockAMR3`. The sequential_workflow pattern A_done --> B is instantiated as `DockAMR3.Charging --> DockAMR3.Operating`, meaning: whenever DockAMR3 is (has been) in Charging, it is required that it will eventually reach Operating afterward.",
+              "confidence": 0.86,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "DockAMR3.Charging --> DockAMR3.Operating"
+          },
+          "total_time": 4.560291290283203,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "At least one AMR must always be charging",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.8514065742492676,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"forbidden_state\", \"keywords\": [\"at least one\", \"always\", \"must\", \"charging\", \"never\", \"invariant\", \"no AMR charging\"], \"cues\": [\"must\", \"always\", \"at least one\", \"never\"], \"trigger_text\": \"at all times / always\", \"response_text\": \"at least one AMR is charging\", \"notes\": \"Invariant that the system never enters a state where no AMR is charging: A[] not (for all amr: !amr.Charging), i.e. at least one AMR remains in Charging at every moment.\"}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.4814271926879883,
+            "tokens": 0,
+            "prompt_chars": 8625,
+            "raw_text": "{\"query\": \"A[] not (charging_count < 1)\", \"explanation\": \"The constraint requires that at all times / always at least one AMR is charging (a forbidden-state / safety invariant). In the model, the global variable charging_count is incremented whenever an AMR enters its Charging location and decremented only when an AMR leaves charging while charging_count > 1, so it exactly tracks the number of AMRs currently charging. Forbidding states where charging_count < 1 (i.e. zero AMRs charging) with A[] not (...) expresses 'at least one AMR must always be charging'.\", \"confidence\": 0.9, \"pattern_used\": \"forbidden_state\", \"operator_used\": [\"A[]\", \"not\"]}",
+            "uppaal_result": {
+              "query": "A[] not (charging_count < 1)",
+              "explanation": "The constraint requires that at all times / always at least one AMR is charging (a forbidden-state / safety invariant). In the model, the global variable charging_count is incremented whenever an AMR enters its Charging location and decremented only when an AMR leaves charging while charging_count > 1, so it exactly tracks the number of AMRs currently charging. Forbidding states where charging_count < 1 (i.e. zero AMRs charging) with A[] not (...) expresses 'at least one AMR must always be charging'.",
+              "confidence": 0.9,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (charging_count < 1)"
+          },
+          "total_time": 5.365497350692749,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR1 can operate after DockAMR1 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.922083854675293,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"sequential_workflow\", \"keywords\": [\"can operate after\", \"after\", \"recharged\", \"operate\"], \"cues\": [\"after\", \"can\"], \"trigger_text\": \"DockAMR1 has recharged\", \"response_text\": \"DockAMR1 can operate\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.4670426845550537,
+            "tokens": 0,
+            "prompt_chars": 8992,
+            "raw_text": "{\n  \"query\": \"DockAMR1.Charging --> DockAMR1.Operating\",\n  \"explanation\": \"The constraint is a sequential-workflow obligation: once DockAMR1 has recharged (i.e., it is/was in its Charging location), it must eventually be able to operate, represented by the Operating location of the same process. The top-level '-->' lead-to operator captures exactly this 'B after A' progress obligation, following the pattern A_done --> B (cf. ex[c020]: Robot.charging_complete --> Robot.operating). No extra guards or conjuncts are added.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "DockAMR1.Charging --> DockAMR1.Operating",
+              "explanation": "The constraint is a sequential-workflow obligation: once DockAMR1 has recharged (i.e., it is/was in its Charging location), it must eventually be able to operate, represented by the Operating location of the same process. The top-level '-->' lead-to operator captures exactly this 'B after A' progress obligation, following the pattern A_done --> B (cf. ex[c020]: Robot.charging_complete --> Robot.operating). No extra guards or conjuncts are added.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "DockAMR1.Charging --> DockAMR1.Operating"
+          },
+          "total_time": 4.424758195877075,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR2 can operate after DockAMR2 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.6831080913543701,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"sequential_workflow\", \"keywords\": [\"after\", \"can operate after\", \"once\", \"recharged\", \"operate\"], \"cues\": [\"after\", \"can\"], \"trigger_text\": \"DockAMR2 has recharged\", \"response_text\": \"DockAMR2 can operate\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.997405767440796,
+            "tokens": 0,
+            "prompt_chars": 9012,
+            "raw_text": "{\n  \"query\": \"DockAMR2.Charging --> DockAMR2.Operating\",\n  \"explanation\": \"The constraint is a sequential-workflow progress obligation: after DockAMR2 has recharged (the Charging location, where level is built up to FULL_CHARGE and the recharge loop completes), it must eventually be able to operate. In the template, the only location representing 'operating' is DockAMR2.Operating, and 'recharged' corresponds to being in DockAMR2.Charging until the level == FULL_CHARGE guard fires the exiting transition. The top-level lead-to operator '-->' from the sequential_workflow pattern expresses exactly this 'B after A' obligation: whenever DockAMR2 is charging (recharging), it eventually reaches Operating.\",\n  \"confidence\": 0.83,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "DockAMR2.Charging --> DockAMR2.Operating",
+              "explanation": "The constraint is a sequential-workflow progress obligation: after DockAMR2 has recharged (the Charging location, where level is built up to FULL_CHARGE and the recharge loop completes), it must eventually be able to operate. In the template, the only location representing 'operating' is DockAMR2.Operating, and 'recharged' corresponds to being in DockAMR2.Charging until the level == FULL_CHARGE guard fires the exiting transition. The top-level lead-to operator '-->' from the sequential_workflow pattern expresses exactly this 'B after A' obligation: whenever DockAMR2 is charging (recharging), it eventually reaches Operating.",
+              "confidence": 0.83,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "DockAMR2.Charging --> DockAMR2.Operating"
+          },
+          "total_time": 4.715800762176514,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR3 can operate after DockAMR3 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.6625564098358154,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"after\",\"can operate\",\"recharged\",\"then\",\"eventually\"],\"cues\":[\"after\",\"can\"],\"trigger_text\":\"DockAMR3 has recharged\",\"response_text\":\"DockAMR3 can operate\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 18.03408908843994,
+            "tokens": 0,
+            "prompt_chars": 8997,
+            "raw_text": "{\"query\":\"DockAMR3.Charging --> DockAMR3.Operating\",\"explanation\":\"This uses the sequential-workflow progress obligation: once DockAMR3 is in its recharge/charging phase, it must eventually reach the Operating location, i.e. after recharging it can operate.\",\"confidence\":0.85,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "DockAMR3.Charging --> DockAMR3.Operating",
+              "explanation": "This uses the sequential-workflow progress obligation: once DockAMR3 is in its recharge/charging phase, it must eventually reach the Operating location, i.e. after recharging it can operate.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "DockAMR3.Charging --> DockAMR3.Operating"
+          },
+          "total_time": 19.737860202789307,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "At least one AMR must always be charging",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1996333599090576,
+            "tokens": 2134,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"always\", \"charging\", \"at least one\"],\n  \"cues\": [\"always\", \"must\"],\n  \"trigger_text\": \"At least one AMR must always be charging\",\n  \"response_text\": \"not (all AMRs are not charging)\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.1038262844085693,
+            "tokens": 2935,
+            "prompt_chars": 8576,
+            "raw_text": "```json\n{\n  \"query\": \"A[] charging_count > 0\",\n  \"explanation\": \"The constraint 'At least one AMR must always be charging' requires that at all times, the number of AMRs currently charging (tracked by the global variable charging_count) is strictly greater than 0. This is a safety property (A[]) that forbids the state where charging_count <= 0, ensuring at least one AMR is always at the charger. The variable charging_count is incremented when any AMR enters a Charging location and decremented when it leaves to Operating, making it a direct measure of how many AMRs are charging.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] charging_count > 0",
+              "explanation": "The constraint 'At least one AMR must always be charging' requires that at all times, the number of AMRs currently charging (tracked by the global variable charging_count) is strictly greater than 0. This is a safety property (A[]) that forbids the state where charging_count <= 0, ensuring at least one AMR is always at the charger. The variable charging_count is incremented when any AMR enters a Charging location and decremented when it leaves to Operating, making it a direct measure of how many AMRs are charging.",
+              "confidence": 0.92,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] charging_count > 0"
+          },
+          "total_time": 3.3361666202545166,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR1 can operate after DockAMR1 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1773731708526611,
+            "tokens": 2151,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"can operate after\", \"recharged\", \"precondition\"],\n  \"cues\": [\"after\", \"can\"],\n  \"trigger_text\": \"DockAMR1 has recharged\",\n  \"response_text\": \"DockAMR1 can operate\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.8878283500671387,
+            "tokens": 3676,
+            "prompt_chars": 11024,
+            "raw_text": "```json\n{\n  \"query\": \"A[] DockAMR1.Operating imply DockAMR1.level == FULL_CHARGE\",\n  \"explanation\": \"This is a precedence constraint: 'DockAMR1 can operate after DockAMR1 has recharged' means DockAMR1 may only be in its Operating state when it has fully recharged (level == FULL_CHARGE). The constraint uses the safety_immediate_response pattern with the imply operator. The left side (DockAMR1.Operating) is the restricted activity location; the right side (DockAMR1.level == FULL_CHARGE) is the completion condition that must hold at the same time. This ensures that whenever DockAMR1 operates, it has already been recharged to full capacity.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] DockAMR1.Operating imply DockAMR1.level == FULL_CHARGE",
+              "explanation": "This is a precedence constraint: 'DockAMR1 can operate after DockAMR1 has recharged' means DockAMR1 may only be in its Operating state when it has fully recharged (level == FULL_CHARGE). The constraint uses the safety_immediate_response pattern with the imply operator. The left side (DockAMR1.Operating) is the restricted activity location; the right side (DockAMR1.level == FULL_CHARGE) is the completion condition that must hold at the same time. This ensures that whenever DockAMR1 operates, it has already been recharged to full capacity.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] DockAMR1.Operating imply DockAMR1.level == FULL_CHARGE"
+          },
+          "total_time": 4.102295160293579,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR2 can operate after DockAMR2 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.127936840057373,
+            "tokens": 2146,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"can operate after\", \"recharged\"],\n  \"cues\": [\"after\", \"can\"],\n  \"trigger_text\": \"DockAMR2 has recharged\",\n  \"response_text\": \"DockAMR2 can operate\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.861191987991333,
+            "tokens": 3672,
+            "prompt_chars": 11008,
+            "raw_text": "```json\n{\n  \"query\": \"A[] DockAMR2.Operating imply DockAMR2.level == FULL_CHARGE\",\n  \"explanation\": \"The constraint 'DockAMR2 can operate after DockAMR2 has recharged' is a precedence requirement: DockAMR2 must have completed recharging (level == FULL_CHARGE) before it can be in the Operating state. This is a same-state invariant where the left side is DockAMR2's Operating location (where the activity happens) and the right side is the completion condition of recharging (level == FULL_CHARGE). The pattern safety_immediate_response with template A[] (condition imply required_state) applies: whenever DockAMR2 is Operating, it must have been fully recharged.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] DockAMR2.Operating imply DockAMR2.level == FULL_CHARGE",
+              "explanation": "The constraint 'DockAMR2 can operate after DockAMR2 has recharged' is a precedence requirement: DockAMR2 must have completed recharging (level == FULL_CHARGE) before it can be in the Operating state. This is a same-state invariant where the left side is DockAMR2's Operating location (where the activity happens) and the right side is the completion condition of recharging (level == FULL_CHARGE). The pattern safety_immediate_response with template A[] (condition imply required_state) applies: whenever DockAMR2 is Operating, it must have been fully recharged.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] DockAMR2.Operating imply DockAMR2.level == FULL_CHARGE"
+          },
+          "total_time": 4.027566909790039,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR3 can operate after DockAMR3 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1830823421478271,
+            "tokens": 2152,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"can operate after\", \"recharged\", \"start precondition\"],\n  \"cues\": [\"after\", \"can\"],\n  \"trigger_text\": \"DockAMR3 has recharged\",\n  \"response_text\": \"DockAMR3 can operate\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.2646195888519287,
+            "tokens": 3690,
+            "prompt_chars": 11030,
+            "raw_text": "```json\n{\n  \"query\": \"A[] DockAMR3.Operating imply DockAMR3.level == FULL_CHARGE\",\n  \"explanation\": \"This is a precedence/start precondition constraint: 'DockAMR3 can operate after DockAMR3 has recharged'. The pattern is safety_immediate_response with imply. DockAMR3 should only be in its Operating location when it has fully recharged (level == FULL_CHARGE). The condition 'has recharged' is represented by level == FULL_CHARGE (the state after charging completes). The required state is DockAMR3.Operating (where the robot performs its operation). This follows the precedence rule: A[] B_doing_state imply A_done_state, where Operating is the restricted activity and full charge is the completion condition that must hold simultaneously.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] DockAMR3.Operating imply DockAMR3.level == FULL_CHARGE",
+              "explanation": "This is a precedence/start precondition constraint: 'DockAMR3 can operate after DockAMR3 has recharged'. The pattern is safety_immediate_response with imply. DockAMR3 should only be in its Operating location when it has fully recharged (level == FULL_CHARGE). The condition 'has recharged' is represented by level == FULL_CHARGE (the state after charging completes). The required state is DockAMR3.Operating (where the robot performs its operation). This follows the precedence rule: A[] B_doing_state imply A_done_state, where Operating is the restricted activity and full charge is the completion condition that must hold simultaneously.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] DockAMR3.Operating imply DockAMR3.level == FULL_CHARGE"
+          },
+          "total_time": 4.481562852859497,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "At least one AMR must always be charging",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.275264263153076,
+            "tokens": 3104,
+            "raw_text": "Reading \"At least one AMR must always be charging\" as a plain invariant over the system: some AMR is in a charging state at every moment. It has no time limit and no triggering condition, and it does not describe an eventual outcome, so it is not time_bounded_constraint, conditional_response or eventual_completion.\n\nThe closest fit in the graph is safety_immediate_response, whose rule for \"maintains / keeps <condition>\" allows the plain invariant form A[] condition when the text says the condition holds at all times. Here that gives A[] (AMR1.Charging || AMR2.Charging || ...).\n\nforbidden_state could also be argued, since the invariant can be phrased as \"never are all AMRs not charging\". But the constraint is stated positively as something that must hold, so safety_immediate_response is the better match.\n\n```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"at least one\", \"AMR\", \"always\", \"charging\", \"invariant\", \"must\"],\n  \"cues\": [\"at least\", \"must\", \"always\"],\n  \"trigger_text\": \"always\",\n  \"response_text\": \"at least one AMR is charging\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.2541143894195557,
+            "tokens": 4650,
+            "prompt_chars": 11058,
+            "raw_text": "{\n  \"query\": \"A[] (DockAMR1.Charging || DockAMR2.Charging || DockAMR3.Charging)\",\n  \"explanation\": \"The constraint says at least one AMR must be charging at all times, which is a plain invariant over every reachable state. The 'always' wording means there is no separate trigger condition, so no imply is needed. The query is a disjunction of the Charging locations of DockAMR1, DockAMR2 and DockAMR3, so at least one of them is in Charging in every state. The model's charging_count variable could have been used, but the location-based form states the requirement directly.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"||\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (DockAMR1.Charging || DockAMR2.Charging || DockAMR3.Charging)",
+              "explanation": "The constraint says at least one AMR must be charging at all times, which is a plain invariant over every reachable state. The 'always' wording means there is no separate trigger condition, so no imply is needed. The query is a disjunction of the Charging locations of DockAMR1, DockAMR2 and DockAMR3, so at least one of them is in Charging in every state. The model's charging_count variable could have been used, but the location-based form states the requirement directly.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "||"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (DockAMR1.Charging || DockAMR2.Charging || DockAMR3.Charging)"
+          },
+          "total_time": 5.566242456436157,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR1 can operate after DockAMR1 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2751433849334717,
+            "tokens": 2842,
+            "raw_text": "{\"pattern\": \"sequential_workflow\", \"keywords\": [\"can operate after\", \"recharged\", \"DockAMR1\", \"after\"], \"cues\": [\"after\", \"can\"], \"trigger_text\": \"DockAMR1 has recharged\", \"response_text\": \"DockAMR1 can operate\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.719243049621582,
+            "tokens": 4143,
+            "prompt_chars": 8993,
+            "raw_text": "{\n  \"query\": \"DockAMR1.level == FULL_CHARGE --> DockAMR1.Operating\",\n  \"explanation\": \"This is a sequential-workflow obligation. 'DockAMR1 has recharged' is the state where its battery level has reached FULL_CHARGE (DockAMR1.level == FULL_CHARGE), and 'DockAMR1 can operate' is the DockAMR1.Operating location. The leads-to operator --> states that once the recharged condition holds, DockAMR1 must eventually be in Operating. It is used at top level only, with no nesting.\",\n  \"confidence\": 0.82,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "DockAMR1.level == FULL_CHARGE --> DockAMR1.Operating",
+              "explanation": "This is a sequential-workflow obligation. 'DockAMR1 has recharged' is the state where its battery level has reached FULL_CHARGE (DockAMR1.level == FULL_CHARGE), and 'DockAMR1 can operate' is the DockAMR1.Operating location. The leads-to operator --> states that once the recharged condition holds, DockAMR1 must eventually be in Operating. It is used at top level only, with no nesting.",
+              "confidence": 0.82,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "DockAMR1.level == FULL_CHARGE --> DockAMR1.Operating"
+          },
+          "total_time": 5.030027627944946,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR2 can operate after DockAMR2 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2008659839630127,
+            "tokens": 2834,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"can operate after\",\"recharged\",\"DockAMR2\",\"after\"],\"cues\":[\"after\",\"can\"],\"trigger_text\":\"DockAMR2 has recharged\",\"response_text\":\"DockAMR2 can operate\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.421502113342285,
+            "tokens": 4098,
+            "prompt_chars": 8993,
+            "raw_text": "{\n  \"query\": \"DockAMR2.Charging && DockAMR2.level == FULL_CHARGE --> DockAMR2.Operating\",\n  \"explanation\": \"This is a sequential-workflow progress obligation: once DockAMR2 has recharged, it must eventually operate. In the model, 'recharged' means DockAMR2 is in Charging with level == FULL_CHARGE. 'Can operate' is read as reaching DockAMR2.Operating. Both sides are combined with the top-level --> operator, with no nested temporal operators and no extra conjuncts.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "DockAMR2.Charging && DockAMR2.level == FULL_CHARGE --> DockAMR2.Operating",
+              "explanation": "This is a sequential-workflow progress obligation: once DockAMR2 has recharged, it must eventually operate. In the model, 'recharged' means DockAMR2 is in Charging with level == FULL_CHARGE. 'Can operate' is read as reaching DockAMR2.Operating. Both sides are combined with the top-level --> operator, with no nested temporal operators and no extra conjuncts.",
+              "confidence": 0.8,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "DockAMR2.Charging && DockAMR2.level == FULL_CHARGE --> DockAMR2.Operating"
+          },
+          "total_time": 4.659239292144775,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR3 can operate after DockAMR3 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2534613609313965,
+            "tokens": 2834,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"can operate after\",\"recharged\",\"DockAMR3\",\"after\"],\"cues\":[\"after\",\"can\"],\"trigger_text\":\"DockAMR3 has recharged\",\"response_text\":\"DockAMR3 can operate\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.111775636672974,
+            "tokens": 4223,
+            "prompt_chars": 8993,
+            "raw_text": "Reading the constraint \"DockAMR3 can operate after DockAMR3 has recharged\" as a progress obligation fits the sequential_workflow pattern, so the template is A_done --> B.\n\nThe model has no dedicated \"recharged\" location. The nearest representation is DockAMR3 in Charging with level == FULL_CHARGE. The response \"can operate\" maps to DockAMR3.Operating.\n\nThe trigger is therefore DockAMR3.Charging && DockAMR3.level == FULL_CHARGE, and the query is:\n\nDockAMR3.Charging && DockAMR3.level == FULL_CHARGE --> DockAMR3.Operating\n\nWhether this holds in the model: DockAMR3 leaves Charging for Operating only when charging_count > 1. If charging_count is 1, DockAMR3 could stay fully charged in Charging indefinitely. The invariant x <= CHARGE_STEP is not a problem, because the self-loop edge id16 resets x. The query may therefore fail, but it still expresses the constraint as stated.\n\n```json\n{\n  \"query\": \"DockAMR3.Charging && DockAMR3.level == FULL_CHARGE --> DockAMR3.Operating\",\n  \"explanation\": \"'Can operate after has recharged' is a progress obligation (sequential_workflow, A --> B). The model has no dedicated 'recharged' location, so 'recharged' is represented as DockAMR3 being in Charging with level == FULL_CHARGE. Once that holds, DockAMR3 must eventually reach Operating. The leads-to operator is used at top level only.\",\n  \"confidence\": 0.82,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}\n```",
+            "uppaal_result": {
+              "query": "DockAMR3.Charging && DockAMR3.level == FULL_CHARGE --> DockAMR3.Operating",
+              "explanation": "'Can operate after has recharged' is a progress obligation (sequential_workflow, A --> B). The model has no dedicated 'recharged' location, so 'recharged' is represented as DockAMR3 being in Charging with level == FULL_CHARGE. Once that holds, DockAMR3 must eventually reach Operating. The leads-to operator is used at top level only.",
+              "confidence": 0.82,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "DockAMR3.Charging && DockAMR3.level == FULL_CHARGE --> DockAMR3.Operating"
+          },
+          "total_time": 5.401917219161987,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "At least one AMR must always be charging",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.7237558364868164,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"always\", \"must\"],\n  \"cues\": [\"always\", \"must\"],\n  \"trigger_text\": null,\n  \"response_text\": \"at least one AMR charging\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.3107311725616455,
+            "tokens": 0,
+            "prompt_chars": 10993,
+            "raw_text": "{\n  \"query\": \"A[] (charging_count >= 1)\",\n  \"explanation\": \"The constraint 'at least one AMR must always be charging' is a global same-state invariant that must hold at all times; the model already tracks this via the global variable charging_count, so the safety pattern directly yields the plain A[] invariant with no implication needed.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (charging_count >= 1)",
+              "explanation": "The constraint 'at least one AMR must always be charging' is a global same-state invariant that must hold at all times; the model already tracks this via the global variable charging_count, so the safety pattern directly yields the plain A[] invariant with no implication needed.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (charging_count >= 1)"
+          },
+          "total_time": 9.072264432907104,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR1 can operate after DockAMR1 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.506988048553467,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"after\", \"can operate\"],\n  \"cues\": [\"after\"],\n  \"trigger_text\": \"has recharged\",\n  \"response_text\": \"can operate\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.553107500076294,
+            "tokens": 0,
+            "prompt_chars": 10989,
+            "raw_text": "{\n  \"query\": \"A[] DockAMR1.Operating imply DockAMR1.level == FULL_CHARGE\",\n  \"explanation\": \"Precedence constraint: DockAMR1.Operating (the activity) may hold only when DockAMR1 has reached FULL_CHARGE (recharged state). Matches safety_immediate_response template A[] (B_active imply A_done) using the model's level flag.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] DockAMR1.Operating imply DockAMR1.level == FULL_CHARGE",
+              "explanation": "Precedence constraint: DockAMR1.Operating (the activity) may hold only when DockAMR1 has reached FULL_CHARGE (recharged state). Matches safety_immediate_response template A[] (B_active imply A_done) using the model's level flag.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] DockAMR1.Operating imply DockAMR1.level == FULL_CHARGE"
+          },
+          "total_time": 12.098454475402832,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR2 can operate after DockAMR2 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.837508201599121,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\"can operate after\", \"after\"],\n  \"cues\": [\"after\", \"can\"],\n  \"trigger_text\": \"DockAMR2 has recharged\",\n  \"response_text\": \"DockAMR2 can operate\"\n}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.234774827957153,
+            "tokens": 0,
+            "prompt_chars": 8968,
+            "raw_text": "{\n  \"query\": \"DockAMR2.Charging --> DockAMR2.Operating\",\n  \"explanation\": \"Matches sequential_workflow with A_done (recharged=Charging) --> B (operate=Operating) as a top-level response obligation; uses model's exact process and location names.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "DockAMR2.Charging --> DockAMR2.Operating",
+              "explanation": "Matches sequential_workflow with A_done (recharged=Charging) --> B (operate=Operating) as a top-level response obligation; uses model's exact process and location names.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "DockAMR2.Charging --> DockAMR2.Operating"
+          },
+          "total_time": 16.113229274749756,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR3 can operate after DockAMR3 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.413829803466797,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"after\", \"can operate\"],\n  \"cues\": [\"after\", \"can\"],\n  \"trigger_text\": \"DockAMR3 has recharged\",\n  \"response_text\": \"DockAMR3 can operate\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.893383264541626,
+            "tokens": 0,
+            "prompt_chars": 11014,
+            "raw_text": "{\n  \"query\": \"A[] DockAMR3.Operating imply DockAMR3.level == FULL_CHARGE\",\n  \"explanation\": \"Precedence constraint: DockAMR3.Operating (B doing) only when recharged (A done, i.e. level==FULL_CHARGE after charging loops). Matches safety_immediate_response template A[] (condition imply required_state) using imply for same-state restriction.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] DockAMR3.Operating imply DockAMR3.level == FULL_CHARGE",
+              "explanation": "Precedence constraint: DockAMR3.Operating (B doing) only when recharged (A done, i.e. level==FULL_CHARGE after charging loops). Matches safety_immediate_response template A[] (condition imply required_state) using imply for same-state restriction.",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] DockAMR3.Operating imply DockAMR3.level == FULL_CHARGE"
+          },
+          "total_time": 19.345534086227417,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "At least one AMR must always be charging",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.616846799850464,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"always\",\n    \"must\"\n  ],\n  \"cues\": [\n    \"must\",\n    \"always\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.6507627964019775,
+            "tokens": 0,
+            "prompt_chars": 10972,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (charging_count >= 1)\",\n  \"explanation\": \"The constraint \\\"At least one AMR must always be charging\\\" expresses a system-wide invariant that must hold continuously. The global variable `charging_count` in the UPPAAL model directly represents the number of AMRs currently charging. Therefore, the query `A[] (charging_count >= 1)` asserts that this count must always be greater than or equal to 1. This aligns with the 'safety_immediate_response' pattern's rule for expressing conditions that must hold at all times (a 'plain invariant'). The model's transitions for leaving the 'Charging' state (`id5`, `id11`, `id17`) include a guard `charging_count > 1`, which prevents the last AMR from leaving the charger, ensuring this invariant is maintained.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (charging_count >= 1)",
+              "explanation": "The constraint \"At least one AMR must always be charging\" expresses a system-wide invariant that must hold continuously. The global variable `charging_count` in the UPPAAL model directly represents the number of AMRs currently charging. Therefore, the query `A[] (charging_count >= 1)` asserts that this count must always be greater than or equal to 1. This aligns with the 'safety_immediate_response' pattern's rule for expressing conditions that must hold at all times (a 'plain invariant'). The model's transitions for leaving the 'Charging' state (`id5`, `id11`, `id17`) include a guard `charging_count > 1`, which prevents the last AMR from leaving the charger, ensuring this invariant is maintained.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (charging_count >= 1)"
+          },
+          "total_time": 13.30805516242981,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR1 can operate after DockAMR1 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 12.968008518218994,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [],\n  \"cues\": [\n    \"can\",\n    \"after\"\n  ],\n  \"trigger_text\": \"DockAMR1 has recharged\",\n  \"response_text\": \"DockAMR1 can operate\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.535192251205444,
+            "tokens": 0,
+            "prompt_chars": 10976,
+            "raw_text": "```json\n{\n  \"query\": \"A[] DockAMR1.Operating imply DockAMR1.level == FULL_CHARGE\",\n  \"explanation\": \"The constraint 'DockAMR1 can operate after DockAMR1 has recharged' is an immediate precedence condition. It means that for DockAMR1 to be in an 'Operating' state, it must have already completed its 'recharged' state. According to the `safety_immediate_response` pattern, precedence constraints 'B starts/does X (only) after A finishes Y' are translated as 'A[] B.DoingX imply A.Done'. Here, 'B.DoingX' maps to `DockAMR1.Operating` (the location where DockAMR1 performs its operating activity). 'A.Done' maps to the condition `DockAMR1.level == FULL_CHARGE`, which represents DockAMR1 having fully recharged. Therefore, the query states that it is always true that if DockAMR1 is operating, its charge level must be full.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] DockAMR1.Operating imply DockAMR1.level == FULL_CHARGE",
+              "explanation": "The constraint 'DockAMR1 can operate after DockAMR1 has recharged' is an immediate precedence condition. It means that for DockAMR1 to be in an 'Operating' state, it must have already completed its 'recharged' state. According to the `safety_immediate_response` pattern, precedence constraints 'B starts/does X (only) after A finishes Y' are translated as 'A[] B.DoingX imply A.Done'. Here, 'B.DoingX' maps to `DockAMR1.Operating` (the location where DockAMR1 performs its operating activity). 'A.Done' maps to the condition `DockAMR1.level == FULL_CHARGE`, which represents DockAMR1 having fully recharged. Therefore, the query states that it is always true that if DockAMR1 is operating, its charge level must be full.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] DockAMR1.Operating imply DockAMR1.level == FULL_CHARGE"
+          },
+          "total_time": 17.615532159805298,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR2 can operate after DockAMR2 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.275951147079468,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"can operate after\",\n    \"recharged\"\n  ],\n  \"cues\": [\n    \"can\",\n    \"after\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.056175231933594,
+            "tokens": 0,
+            "prompt_chars": 10974,
+            "raw_text": "```json\n{\n  \"query\": \"A[] DockAMR2.Operating imply DockAMR2.level == FULL_CHARGE\",\n  \"explanation\": \"The constraint 'DockAMR2 can operate after DockAMR2 has recharged' is a precedence-type safety requirement. It states that for DockAMR2 to be in the 'Operating' state, it must have previously reached the 'recharged' state. Following the 'safety_immediate_response' pattern for precedence ('A[] B.DoingX imply A.Done'), we identify 'DockAMR2.Operating' as the active state (B.DoingX) and 'DockAMR2.level == FULL_CHARGE' as the completed state of recharging (A.Done). Thus, the query asserts that at any time (A[]), if DockAMR2 is operating, then its charge level must be full.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] DockAMR2.Operating imply DockAMR2.level == FULL_CHARGE",
+              "explanation": "The constraint 'DockAMR2 can operate after DockAMR2 has recharged' is a precedence-type safety requirement. It states that for DockAMR2 to be in the 'Operating' state, it must have previously reached the 'recharged' state. Following the 'safety_immediate_response' pattern for precedence ('A[] B.DoingX imply A.Done'), we identify 'DockAMR2.Operating' as the active state (B.DoingX) and 'DockAMR2.level == FULL_CHARGE' as the completed state of recharging (A.Done). Thus, the query asserts that at any time (A[]), if DockAMR2 is operating, then its charge level must be full.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] DockAMR2.Operating imply DockAMR2.level == FULL_CHARGE"
+          },
+          "total_time": 16.371989250183105,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR3 can operate after DockAMR3 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 14.092958450317383,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"after\",\n    \"can operate\"\n  ],\n  \"cues\": [\n    \"can\",\n    \"after\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.673791170120239,
+            "tokens": 0,
+            "prompt_chars": 10980,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (DockAMR3.Operating imply DockAMR3.level == FULL_CHARGE)\",\n  \"explanation\": \"The constraint \\\"DockAMR3 can operate after DockAMR3 has recharged\\\" expresses a precedence condition: DockAMR3's operating is conditional on its recharging state. This falls under the 'safety_immediate_response' pattern, specifically the 'precedence / start preconditions' category. The rule for such constraints is `A[] B.DoingX imply A.Done`.\\n\\nHere:\\n-   `B.DoingX` (the activity being restricted) is DockAMR3 operating, represented by the location `DockAMR3.Operating`.\\n-   `A.Done` (the required completed state) is DockAMR3 having recharged. In the model, the `level` variable tracks the charge, and `FULL_CHARGE` is a constant indicating full capacity. Therefore, `DockAMR3.level == FULL_CHARGE` represents the state of being fully recharged.\\n\\nThe query `A[] (DockAMR3.Operating imply DockAMR3.level == FULL_CHARGE)` asserts that it is always the case that if DockAMR3 is in its 'Operating' location, then its charge level must be at `FULL_CHARGE`. This correctly captures the immediate precondition for operating.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (DockAMR3.Operating imply DockAMR3.level == FULL_CHARGE)",
+              "explanation": "The constraint \"DockAMR3 can operate after DockAMR3 has recharged\" expresses a precedence condition: DockAMR3's operating is conditional on its recharging state. This falls under the 'safety_immediate_response' pattern, specifically the 'precedence / start preconditions' category. The rule for such constraints is `A[] B.DoingX imply A.Done`.\n\nHere:\n-   `B.DoingX` (the activity being restricted) is DockAMR3 operating, represented by the location `DockAMR3.Operating`.\n-   `A.Done` (the required completed state) is DockAMR3 having recharged. In the model, the `level` variable tracks the charge, and `FULL_CHARGE` is a constant indicating full capacity. Therefore, `DockAMR3.level == FULL_CHARGE` represents the state of being fully recharged.\n\nThe query `A[] (DockAMR3.Operating imply DockAMR3.level == FULL_CHARGE)` asserts that it is always the case that if DockAMR3 is in its 'Operating' location, then its charge level must be at `FULL_CHARGE`. This correctly captures the immediate precondition for operating.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (DockAMR3.Operating imply DockAMR3.level == FULL_CHARGE)"
+          },
+          "total_time": 21.805570602416992,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "At least one AMR must always be charging",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.444302082061768,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"must\",\"always\",\"at least one\",\"maintains\",\"keeps\",\"charging\"],\"cues\":[\"always\",\"must\",\"at least one\",\"charging\"],\"trigger_text\":null,\"response_text\":\"exists AMR.Charging\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.188508749008179,
+            "tokens": 0,
+            "prompt_chars": 11065,
+            "raw_text": "{\"query\":\"A[] (DockAMR1.Charging || DockAMR2.Charging || DockAMR3.Charging)\",\"explanation\":\"The property enforces that in every reachable global state at least one of the three AMR processes is in its Charging location. This directly captures \u201cat least one AMR must always be charging\u201d by asserting the disjunction of the template locations DockAMR1.Charging, DockAMR2.Charging and DockAMR3.Charging holds always (A[]).\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"||\"]}",
+            "uppaal_result": {
+              "query": "A[] (DockAMR1.Charging || DockAMR2.Charging || DockAMR3.Charging)",
+              "explanation": "The property enforces that in every reachable global state at least one of the three AMR processes is in its Charging location. This directly captures \u201cat least one AMR must always be charging\u201d by asserting the disjunction of the template locations DockAMR1.Charging, DockAMR2.Charging and DockAMR3.Charging holds always (A[]).",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "||"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (DockAMR1.Charging || DockAMR2.Charging || DockAMR3.Charging)"
+          },
+          "total_time": 16.674404621124268,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR1 can operate after DockAMR1 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.604917287826538,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"existential_reachability\",\"keywords\":[\"can\",\"able to\",\"possible\",\"might\"],\"cues\":[\"can\",\"after\",\"operate\",\"recharged\"],\"trigger_text\":\"DockAMR1 has recharged\",\"response_text\":\"DockAMR1 operates\"}"
+          },
+          "graph_context": {
+            "pattern": "existential_reachability",
+            "operators_count": 1,
+            "examples_count": 2
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 16.48283100128174,
+            "tokens": 0,
+            "prompt_chars": 8487,
+            "raw_text": "{\"query\":\"E<> (DockAMR1.Operating && DockAMR1.level == FULL_CHARGE)\",\"explanation\":\"The natural-language constraint asks whether it is possible for DockAMR1 to operate after it has recharged. This query searches for an existentially reachable state where DockAMR1 is in the Operating location while its local variable level equals FULL_CHARGE (indicating it has finished charging). If such a state can be reached, then DockAMR1 can operate after being recharged.\",\"confidence\":0.85,\"pattern_used\":\"existential_reachability\",\"operator_used\":[\"E<>\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "E<> (DockAMR1.Operating && DockAMR1.level == FULL_CHARGE)",
+              "explanation": "The natural-language constraint asks whether it is possible for DockAMR1 to operate after it has recharged. This query searches for an existentially reachable state where DockAMR1 is in the Operating location while its local variable level equals FULL_CHARGE (indicating it has finished charging). If such a state can be reached, then DockAMR1 can operate after being recharged.",
+              "confidence": 0.85,
+              "pattern_used": "existential_reachability",
+              "operator_used": [
+                "E<>",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "E<> (DockAMR1.Operating && DockAMR1.level == FULL_CHARGE)"
+          },
+          "total_time": 27.12903642654419,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR2 can operate after DockAMR2 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.843496561050415,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"existential_reachability\",\"keywords\":[\"can\",\"after\",\"operate\",\"recharged\"],\"cues\":[\"can\",\"after\",\"operate\",\"recharged\",\"has\"],\"trigger_text\":\"DockAMR2 has recharged\",\"response_text\":\"DockAMR2 can operate\"}"
+          },
+          "graph_context": {
+            "pattern": "existential_reachability",
+            "operators_count": 1,
+            "examples_count": 2
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 14.935708045959473,
+            "tokens": 0,
+            "prompt_chars": 8498,
+            "raw_text": "{\"query\":\"E<> (DockAMR2.Operating && DockAMR2.level == FULL_CHARGE)\",\"explanation\":\"This existential reachability query checks that there exists a reachable state where DockAMR2 is in its Operating location while its local variable level equals FULL_CHARGE. A state with level == FULL_CHARGE represents that DockAMR2 has finished recharging; reaching Operating with that level therefore shows DockAMR2 can operate after being recharged.\",\"confidence\":0.85,\"pattern_used\":\"existential_reachability\",\"operator_used\":[\"E<>\",\"&&\",\"==\"]}",
+            "uppaal_result": {
+              "query": "E<> (DockAMR2.Operating && DockAMR2.level == FULL_CHARGE)",
+              "explanation": "This existential reachability query checks that there exists a reachable state where DockAMR2 is in its Operating location while its local variable level equals FULL_CHARGE. A state with level == FULL_CHARGE represents that DockAMR2 has finished recharging; reaching Operating with that level therefore shows DockAMR2 can operate after being recharged.",
+              "confidence": 0.85,
+              "pattern_used": "existential_reachability",
+              "operator_used": [
+                "E<>",
+                "&&",
+                "=="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "E<> (DockAMR2.Operating && DockAMR2.level == FULL_CHARGE)"
+          },
+          "total_time": 22.81984043121338,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR3 can operate after DockAMR3 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.469787359237671,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"existential_reachability\",\"keywords\":[\"can\",\"after\",\"operate\",\"recharged\"],\"cues\":[\"can\",\"after\",\"operate\",\"recharged\"],\"trigger_text\":\"DockAMR3 has recharged\",\"response_text\":\"DockAMR3 can operate\"}"
+          },
+          "graph_context": {
+            "pattern": "existential_reachability",
+            "operators_count": 1,
+            "examples_count": 2
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.852649688720703,
+            "tokens": 0,
+            "prompt_chars": 8491,
+            "raw_text": "{\"query\":\"E<> (DockAMR3.Operating && DockAMR3.level == FULL_CHARGE)\",\"explanation\":\"The natural-language constraint asks whether DockAMR3 can be operating after it has recharged. In the model, recharged is represented by DockAMR3.level == FULL_CHARGE and operating by the location DockAMR3.Operating. The existential reachability query E<> (DockAMR3.Operating && DockAMR3.level == FULL_CHARGE) checks that there exists a reachable state where DockAMR3 is operating while having a full charge, which matches \u201ccan operate after ... has recharged.\u201d\",\"confidence\":0.85,\"pattern_used\":\"existential_reachability\",\"operator_used\":[\"E<>\"]}",
+            "uppaal_result": {
+              "query": "E<> (DockAMR3.Operating && DockAMR3.level == FULL_CHARGE)",
+              "explanation": "The natural-language constraint asks whether DockAMR3 can be operating after it has recharged. In the model, recharged is represented by DockAMR3.level == FULL_CHARGE and operating by the location DockAMR3.Operating. The existential reachability query E<> (DockAMR3.Operating && DockAMR3.level == FULL_CHARGE) checks that there exists a reachable state where DockAMR3 is operating while having a full charge, which matches \u201ccan operate after ... has recharged.\u201d",
+              "confidence": 0.85,
+              "pattern_used": "existential_reachability",
+              "operator_used": [
+                "E<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "E<> (DockAMR3.Operating && DockAMR3.level == FULL_CHARGE)"
+          },
+          "total_time": 19.359654426574707,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "At least one AMR must always be charging",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.198212623596191,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"must\",\"always\",\"at least\",\"charging\"],\"cues\":[\"must\",\"always\",\"at least\",\"charging\",\"AMR\"],\"trigger_text\":null,\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 16.025176763534546,
+            "tokens": 0,
+            "prompt_chars": 8548,
+            "raw_text": "{\"query\":\"A[] not ( !DockAMR1.Charging && !DockAMR2.Charging && !DockAMR3.Charging )\",\"explanation\":\"Constraint: At least one AMR must always be charging. This is a safety property preventing the system from entering a state where none of the AMRs is charging. The bad_state is when all three are not in the Charging location: !DockAMR1.Charging && !DockAMR2.Charging && !DockAMR3.Charging. Using the forbidden_state pattern, we require A[] not(bad_state), i.e., always at least one DockAMR is in Charging.\",\"confidence\":0.85,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"not\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A[] not ( !DockAMR1.Charging && !DockAMR2.Charging && !DockAMR3.Charging )",
+              "explanation": "Constraint: At least one AMR must always be charging. This is a safety property preventing the system from entering a state where none of the AMRs is charging. The bad_state is when all three are not in the Charging location: !DockAMR1.Charging && !DockAMR2.Charging && !DockAMR3.Charging. Using the forbidden_state pattern, we require A[] not(bad_state), i.e., always at least one DockAMR is in Charging.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "not",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not ( !DockAMR1.Charging && !DockAMR2.Charging && !DockAMR3.Charging )"
+          },
+          "total_time": 23.26011300086975,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR1 can operate after DockAMR1 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.266275405883789,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"after\",\"once\",\"then\",\"eventually\",\"can operate after\"],\"cues\":[\"after\",\"once\",\"then\",\"eventually\",\"can operate after\"],\"trigger_text\":null,\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 33.370311975479126,
+            "tokens": 0,
+            "prompt_chars": 9002,
+            "raw_text": "{\"query\":\"DockAMR1.Charging --> DockAMR1.Operating\",\"explanation\":\"The constraint says DockAMR1 can operate after it has recharged. In the model, recharging cycles culminate in the DockAMR1 state Charging, after which it can transition to Operating. Using the sequential_workflow pattern, A_done is DockAMR1.Charging and B is DockAMR1.Operating, so the query DockAMR1.Charging --> DockAMR1.Operating expresses that once charging is completed, operating will eventually follow.\",\"confidence\":0.85,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "DockAMR1.Charging --> DockAMR1.Operating",
+              "explanation": "The constraint says DockAMR1 can operate after it has recharged. In the model, recharging cycles culminate in the DockAMR1 state Charging, after which it can transition to Operating. Using the sequential_workflow pattern, A_done is DockAMR1.Charging and B is DockAMR1.Operating, so the query DockAMR1.Charging --> DockAMR1.Operating expresses that once charging is completed, operating will eventually follow.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "DockAMR1.Charging --> DockAMR1.Operating"
+          },
+          "total_time": 38.67410469055176,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR2 can operate after DockAMR2 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.916928291320801,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"after\",\"once\",\"then\",\"eventually\",\"can operate after\"],\"cues\":[\"after\",\"then\",\"once\",\"eventually\",\"can operate after\"],\"trigger_text\":null,\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 14.656484365463257,
+            "tokens": 0,
+            "prompt_chars": 9002,
+            "raw_text": "{\"query\":\"DockAMR2.Charging && level == FULL_CHARGE --> DockAMR2.Operating\",\"explanation\":\"Pattern: sequential_workflow. A_done is the completion of recharging for DockAMR2, represented by being in the Charging location with level == FULL_CHARGE; after this A occurs, DockAMR2 can operate, represented by the DockAMR2.Operating location. This uses the top-level p --> q form to express that after A happens, B will eventually follow.\",\"confidence\":0.8,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "DockAMR2.Charging && level == FULL_CHARGE --> DockAMR2.Operating",
+              "explanation": "Pattern: sequential_workflow. A_done is the completion of recharging for DockAMR2, represented by being in the Charging location with level == FULL_CHARGE; after this A occurs, DockAMR2 can operate, represented by the DockAMR2.Operating location. This uses the top-level p --> q form to express that after A happens, B will eventually follow.",
+              "confidence": 0.8,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": false,
+            "error": "Unknown identifier: level.",
+            "query": "DockAMR2.Charging && level == FULL_CHARGE --> DockAMR2.Operating"
+          },
+          "total_time": 18.61154317855835,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR3 can operate after DockAMR3 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.158859729766846,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"after\",\"then\",\"eventually\",\"is followed by\",\"can operate after\",\"once\",\"resumes after\"],\"cues\":[\"after\",\"has recharged\",\"operate\",\"can operate after\",\"then\",\"eventually\",\"is followed by\"],\"trigger_text\":\"DockAMR3 has recharged\",\"response_text\":\"DockAMR3 can operate\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 27.95185685157776,
+            "tokens": 0,
+            "prompt_chars": 9109,
+            "raw_text": "{\"query\":\"DockAMR3.Charging --> DockAMR3.Operating\",\"explanation\":\"In the model, DockAMR3 recharges in the Charging location and, once recharge is complete, transitions to Operating. This expresses that after the recharge (A), DockAMR3 will eventually operate (B) in the same process, matching the sequential_workflow pattern A_done --> B.\",\"confidence\":0.75,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "DockAMR3.Charging --> DockAMR3.Operating",
+              "explanation": "In the model, DockAMR3 recharges in the Charging location and, once recharge is complete, transitions to Operating. This expresses that after the recharge (A), DockAMR3 will eventually operate (B) in the same process, matching the sequential_workflow pattern A_done --> B.",
+              "confidence": 0.75,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "DockAMR3.Charging --> DockAMR3.Operating"
+          },
+          "total_time": 34.148781299591064,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "At least one AMR must always be charging",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.410939931869507,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\n    \"always\"\n  ],\n  \"cues\": [\n    \"must\",\n    \"always\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 15.934934377670288,
+            "tokens": 0,
+            "prompt_chars": 8485,
+            "raw_text": "```json\n{\n  \"query\": \"A[] not (charging_count < 1)\",\n  \"explanation\": \"The constraint requires that at least one AMR must always be in a charging state. The UPPAAL model uses a global integer variable `charging_count` to track the number of AMRs that are currently in their respective `Charging` locations. The condition \\\"at least one AMR is charging\\\" is therefore equivalent to the expression `charging_count >= 1`. The pattern for a property that must always hold is `A[]`, and to express it as a forbidden state, we negate the violation. The violation of the condition is `charging_count < 1`. Therefore, the query `A[] not (charging_count < 1)` asserts that the system must never reach a state where the number of charging AMRs is less than one, which directly corresponds to the original constraint.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\n    \"A[]\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not (charging_count < 1)",
+              "explanation": "The constraint requires that at least one AMR must always be in a charging state. The UPPAAL model uses a global integer variable `charging_count` to track the number of AMRs that are currently in their respective `Charging` locations. The condition \"at least one AMR is charging\" is therefore equivalent to the expression `charging_count >= 1`. The pattern for a property that must always hold is `A[]`, and to express it as a forbidden state, we negate the violation. The violation of the condition is `charging_count < 1`. Therefore, the query `A[] not (charging_count < 1)` asserts that the system must never reach a state where the number of charging AMRs is less than one, which directly corresponds to the original constraint.",
+              "confidence": 1.0,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (charging_count < 1)"
+          },
+          "total_time": 26.38804316520691,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR1 can operate after DockAMR1 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 21.562469005584717,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"can operate after\"\n  ],\n  \"cues\": [\n    \"can\",\n    \"after\"\n  ],\n  \"trigger_text\": \"DockAMR1 can operate\",\n  \"response_text\": \"DockAMR1 has recharged\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.928967475891113,
+            "tokens": 0,
+            "prompt_chars": 10995,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (DockAMR1.Operating imply DockAMR1.level == FULL_CHARGE)\",\n  \"explanation\": \"The constraint \\\"DockAMR1 can operate after DockAMR1 has recharged\\\" is a safety property that defines a precondition for an activity. It follows the `safety_immediate_response` pattern for precedence: `A[] (B.Active imply A.Done)`. Here, `B.Active` (DockAMR1 operating) is represented by the location `DockAMR1.Operating`. `A.Done` (DockAMR1 has recharged) is represented by the condition `DockAMR1.level == FULL_CHARGE`. The query thus asserts that it must always be true that if DockAMR1 is in its `Operating` location, its battery level must be equal to `FULL_CHARGE`.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (DockAMR1.Operating imply DockAMR1.level == FULL_CHARGE)",
+              "explanation": "The constraint \"DockAMR1 can operate after DockAMR1 has recharged\" is a safety property that defines a precondition for an activity. It follows the `safety_immediate_response` pattern for precedence: `A[] (B.Active imply A.Done)`. Here, `B.Active` (DockAMR1 operating) is represented by the location `DockAMR1.Operating`. `A.Done` (DockAMR1 has recharged) is represented by the condition `DockAMR1.level == FULL_CHARGE`. The query thus asserts that it must always be true that if DockAMR1 is in its `Operating` location, its battery level must be equal to `FULL_CHARGE`.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (DockAMR1.Operating imply DockAMR1.level == FULL_CHARGE)"
+          },
+          "total_time": 32.532604932785034,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR2 can operate after DockAMR2 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 21.311466932296753,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"can operate after\",\n    \"after\"\n  ],\n  \"cues\": [\n    \"can\",\n    \"after\"\n  ],\n  \"trigger_text\": \"DockAMR2 can operate\",\n  \"response_text\": \"DockAMR2 has recharged\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 17.41474676132202,
+            "tokens": 0,
+            "prompt_chars": 11020,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (DockAMR2.Operating imply DockAMR2.level == FULL_CHARGE)\",\n  \"explanation\": \"The constraint \\\"DockAMR2 can operate after DockAMR2 has recharged\\\" establishes a precondition for the 'operate' activity. This is a safety property that must always hold. The pattern for such precedence constraints is `A[] (activity_state imply precondition)`. The query checks that it is always (`A[]`) true that if `DockAMR2` is in its `Operating` location, then its battery `level` must be `FULL_CHARGE`. This correctly models that being fully recharged is a necessary condition for operating.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (DockAMR2.Operating imply DockAMR2.level == FULL_CHARGE)",
+              "explanation": "The constraint \"DockAMR2 can operate after DockAMR2 has recharged\" establishes a precondition for the 'operate' activity. This is a safety property that must always hold. The pattern for such precedence constraints is `A[] (activity_state imply precondition)`. The query checks that it is always (`A[]`) true that if `DockAMR2` is in its `Operating` location, then its battery `level` must be `FULL_CHARGE`. This correctly models that being fully recharged is a necessary condition for operating.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (DockAMR2.Operating imply DockAMR2.level == FULL_CHARGE)"
+          },
+          "total_time": 38.77155661582947,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR3 can operate after DockAMR3 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 17.456739902496338,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\n    \"can operate after\"\n  ],\n  \"cues\": [\n    \"can\",\n    \"after\"\n  ],\n  \"trigger_text\": \"DockAMR3 has recharged\",\n  \"response_text\": \"DockAMR3 can operate\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 23.237289905548096,
+            "tokens": 0,
+            "prompt_chars": 8959,
+            "raw_text": "```json\n{\n  \"query\": \"(DockAMR3.level == FULL_CHARGE) --> DockAMR3.Operating\",\n  \"explanation\": \"The constraint 'DockAMR3 can operate after DockAMR3 has recharged' describes a sequential workflow where one state must eventually follow another. This is a progress property modeled with the 'leads to' (`-->`) operator. The trigger condition 'DockAMR3 has recharged' is represented by its battery level being full (`DockAMR3.level == FULL_CHARGE`). The response 'DockAMR3 can operate' corresponds to the robot being in its `Operating` location. The query thus checks if the state of being fully charged always leads to the state of operating.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\n    \"-->\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "(DockAMR3.level == FULL_CHARGE) --> DockAMR3.Operating",
+              "explanation": "The constraint 'DockAMR3 can operate after DockAMR3 has recharged' describes a sequential workflow where one state must eventually follow another. This is a progress property modeled with the 'leads to' (`-->`) operator. The trigger condition 'DockAMR3 has recharged' is represented by its battery level being full (`DockAMR3.level == FULL_CHARGE`). The response 'DockAMR3 can operate' corresponds to the robot being in its `Operating` location. The query thus checks if the state of being fully charged always leads to the state of operating.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(DockAMR3.level == FULL_CHARGE) --> DockAMR3.Operating"
+          },
+          "total_time": 40.73698115348816,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "At least one AMR must always be charging",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.014244079589844,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"always\", \"must\"],\n  \"cues\": [\"always\", \"must\"]\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 17.39972186088562,
+            "tokens": 0,
+            "prompt_chars": 10972,
+            "raw_text": "{\n  \"query\": \"A[] (charging_count >= 1)\",\n  \"explanation\": \"The constraint requires that at least one AMR is charging at all times with no additional condition. This matches the plain invariant form of the safety_immediate_response pattern for properties that must hold at all times, directly using the model's global charging_count variable (which tracks AMRs at the charger) as the required_state.\",\n  \"confidence\": 0.75,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (charging_count >= 1)",
+              "explanation": "The constraint requires that at least one AMR is charging at all times with no additional condition. This matches the plain invariant form of the safety_immediate_response pattern for properties that must hold at all times, directly using the model's global charging_count variable (which tracks AMRs at the charger) as the required_state.",
+              "confidence": 0.75,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (charging_count >= 1)"
+          },
+          "total_time": 28.452241897583008,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR1 can operate after DockAMR1 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.538416147232056,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": \"can operate after\",\n  \"cues\": [\"can\", \"operate\", \"after\", \"has\"],\n  \"trigger_text\": \"DockAMR1 has recharged\",\n  \"response_text\": \"DockAMR1 can operate\"\n}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.765008211135864,
+            "tokens": 0,
+            "prompt_chars": 8973,
+            "raw_text": "{\n  \"query\": \"DockAMR1.Charging --> DockAMR1.Operating\",\n  \"explanation\": \"The sequential_workflow pattern uses A_done --> B for obligations where B (can operate = Operating location) must eventually follow A (has recharged, best represented by Charging location per model and similar examples like Printer.Refilling --> Printer.Printing). This matches the 'can operate after has recharged' phrasing exactly as a progress obligation using top-level --> without extra conjuncts.\",\n  \"confidence\": 0.75,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "DockAMR1.Charging --> DockAMR1.Operating",
+              "explanation": "The sequential_workflow pattern uses A_done --> B for obligations where B (can operate = Operating location) must eventually follow A (has recharged, best represented by Charging location per model and similar examples like Printer.Refilling --> Printer.Printing). This matches the 'can operate after has recharged' phrasing exactly as a progress obligation using top-level --> without extra conjuncts.",
+              "confidence": 0.75,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "DockAMR1.Charging --> DockAMR1.Operating"
+          },
+          "total_time": 24.341331005096436,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR2 can operate after DockAMR2 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 17.472179412841797,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\"can operate after\"],\n  \"cues\": [\"can\", \"after\"],\n  \"trigger_text\": \"has recharged\",\n  \"response_text\": \"can operate\"\n}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 25.630096197128296,
+            "tokens": 0,
+            "prompt_chars": 8941,
+            "raw_text": "{\n  \"query\": \"DockAMR2.Charging --> DockAMR2.Operating\",\n  \"explanation\": \"The sequential_workflow pattern for 'can operate after has recharged' maps to A_done --> B per examples (e.g. Refilling --> Printing for 'can print after refilled'; Charging completes --> operating). Uses exact model locations Charging (best match for recharged) and Operating for DockAMR2; --> is top-level only.\",\n  \"confidence\": 0.75,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "DockAMR2.Charging --> DockAMR2.Operating",
+              "explanation": "The sequential_workflow pattern for 'can operate after has recharged' maps to A_done --> B per examples (e.g. Refilling --> Printing for 'can print after refilled'; Charging completes --> operating). Uses exact model locations Charging (best match for recharged) and Operating for DockAMR2; --> is top-level only.",
+              "confidence": 0.75,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "DockAMR2.Charging --> DockAMR2.Operating"
+          },
+          "total_time": 43.140069007873535,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR3 can operate after DockAMR3 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 14.88005256652832,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\"can operate after\"],\n  \"cues\": [\"can\", \"after\"],\n  \"trigger_text\": \"has recharged\",\n  \"response_text\": \"can operate\"\n}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 19.24540138244629,
+            "tokens": 0,
+            "prompt_chars": 8941,
+            "raw_text": "{\n  \"query\": \"DockAMR3.Charging --> DockAMR3.Operating\",\n  \"explanation\": \"Constraint matches sequential_workflow pattern for 'B after A' obligation ('can operate after has recharged'); uses Charging (best match for recharged state) leads to Operating (can operate), per examples like Refilling --> Printing and charging_complete --> operating. Follows all grounding, top-level --> and no-invention rules.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "DockAMR3.Charging --> DockAMR3.Operating",
+              "explanation": "Constraint matches sequential_workflow pattern for 'B after A' obligation ('can operate after has recharged'); uses Charging (best match for recharged state) leads to Operating (can operate), per examples like Refilling --> Printing and charging_complete --> operating. Follows all grounding, top-level --> and no-invention rules.",
+              "confidence": 0.8,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "DockAMR3.Charging --> DockAMR3.Operating"
+          },
+          "total_time": 34.16549277305603,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "At least one AMR must always be charging",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 43.571199893951416,
+            "tokens": 2899,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"always\",\n    \"must\",\n    \"charging\",\n    \"at least one\"\n  ],\n  \"cues\": [\n    \"always\",\n    \"must\",\n    \"charging\"\n  ],\n  \"trigger_text\": \"At least one AMR\",\n  \"response_text\": \"charging\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 255.49352073669434,
+            "tokens": 8949,
+            "prompt_chars": 11028,
+            "raw_text": "{\n  \"query\": \"A[] (DockAMR1.Charging || DockAMR2.Charging || DockAMR3.Charging)\",\n  \"explanation\": \"The constraint is an unconditional safety invariant: in every reachable state, at least one of the three AMR processes must be in its Charging location. The disjunction over DockAMR1.Charging, DockAMR2.Charging, and DockAMR3.Charging expresses 'at least one AMR is charging', and A[] requires this to hold always.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (DockAMR1.Charging || DockAMR2.Charging || DockAMR3.Charging)",
+              "explanation": "The constraint is an unconditional safety invariant: in every reachable state, at least one of the three AMR processes must be in its Charging location. The disjunction over DockAMR1.Charging, DockAMR2.Charging, and DockAMR3.Charging expresses 'at least one AMR is charging', and A[] requires this to hold always.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (DockAMR1.Charging || DockAMR2.Charging || DockAMR3.Charging)"
+          },
+          "total_time": 299.1114454269409,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR1 can operate after DockAMR1 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 26.784669399261475,
+            "tokens": 2523,
+            "raw_text": "{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\"after\", \"can operate\", \"recharged\"],\n  \"cues\": [\"after\", \"can\"],\n  \"trigger_text\": \"DockAMR1 has recharged\",\n  \"response_text\": \"DockAMR1 can operate\"\n}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 386.6132402420044,
+            "tokens": 12069,
+            "prompt_chars": 8975,
+            "raw_text": "{\n  \"query\": \"(DockAMR1.Charging && DockAMR1.level == FULL_CHARGE) --> DockAMR1.Operating\",\n  \"explanation\": \"DockAMR1 has recharged is represented by DockAMR1 being in its Charging location with its local charge level equal to the model constant FULL_CHARGE. DockAMR1 can operate is represented by reaching DockAMR1.Operating. The top-level --> operator encodes the sequential obligation that the operating state must eventually follow the recharged state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "(DockAMR1.Charging && DockAMR1.level == FULL_CHARGE) --> DockAMR1.Operating",
+              "explanation": "DockAMR1 has recharged is represented by DockAMR1 being in its Charging location with its local charge level equal to the model constant FULL_CHARGE. DockAMR1 can operate is represented by reaching DockAMR1.Operating. The top-level --> operator encodes the sequential obligation that the operating state must eventually follow the recharged state.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(DockAMR1.Charging && DockAMR1.level == FULL_CHARGE) --> DockAMR1.Operating"
+          },
+          "total_time": 413.44510197639465,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR2 can operate after DockAMR2 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 44.955893993377686,
+            "tokens": 2956,
+            "raw_text": "{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\n    \"can operate after\",\n    \"after\",\n    \"recharged\",\n    \"operate\"\n  ],\n  \"cues\": [\n    \"can\",\n    \"after\",\n    \"operate\",\n    \"recharged\"\n  ],\n  \"trigger_text\": \"DockAMR2 has recharged\",\n  \"response_text\": \"DockAMR2 can operate\"\n}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 306.39461183547974,
+            "tokens": 9237,
+            "prompt_chars": 9016,
+            "raw_text": "{\n  \"query\": \"(DockAMR2.Charging && DockAMR2.level == FULL_CHARGE) --> DockAMR2.Operating\",\n  \"explanation\": \"The model has no explicit Recharged location; DockAMR2 has recharged when it is in Charging with level == FULL_CHARGE. The sequential_workflow pattern uses top-level --> to state that Operating follows that recharged state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "(DockAMR2.Charging && DockAMR2.level == FULL_CHARGE) --> DockAMR2.Operating",
+              "explanation": "The model has no explicit Recharged location; DockAMR2 has recharged when it is in Charging with level == FULL_CHARGE. The sequential_workflow pattern uses top-level --> to state that Operating follows that recharged state.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(DockAMR2.Charging && DockAMR2.level == FULL_CHARGE) --> DockAMR2.Operating"
+          },
+          "total_time": 351.3923599720001,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "DockAMR3 can operate after DockAMR3 has recharged",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 88.21187567710876,
+            "tokens": 3836,
+            "raw_text": "{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\n    \"can operate after\",\n    \"after\",\n    \"recharged\",\n    \"operate\"\n  ],\n  \"cues\": [\n    \"can\",\n    \"after\",\n    \"operate\",\n    \"recharged\"\n  ],\n  \"trigger_text\": \"DockAMR3 has recharged\",\n  \"response_text\": \"DockAMR3 can operate\"\n}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 190.56587052345276,
+            "tokens": 7235,
+            "prompt_chars": 9016,
+            "raw_text": "{\n  \"query\": \"(DockAMR3.Charging && DockAMR3.level == FULL_CHARGE) --> DockAMR3.Operating\",\n  \"explanation\": \"The model has no explicit Recharged location for DockAMR3. The best grounded representation of 'DockAMR3 has recharged' is DockAMR3 being in its Charging location with its local level equal to FULL_CHARGE. The sequential_workflow pattern maps the obligation 'can operate after recharged' to a top-level reachability obligation from that recharged state to DockAMR3.Operating.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "(DockAMR3.Charging && DockAMR3.level == FULL_CHARGE) --> DockAMR3.Operating",
+              "explanation": "The model has no explicit Recharged location for DockAMR3. The best grounded representation of 'DockAMR3 has recharged' is DockAMR3 being in its Charging location with its local level equal to FULL_CHARGE. The sequential_workflow pattern maps the obligation 'can operate after recharged' to a top-level reachability obligation from that recharged state to DockAMR3.Operating.",
+              "confidence": 0.9,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(DockAMR3.Charging && DockAMR3.level == FULL_CHARGE) --> DockAMR3.Operating"
+          },
+          "total_time": 278.81970262527466,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

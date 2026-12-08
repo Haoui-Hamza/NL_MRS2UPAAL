@@ -1,0 +1,2193 @@
+{
+  "id": "scenario_001",
+  "domain": "harbor_logistics",
+  "prompt": "A drone scans container stacks. Once scanning is finished, a UGV moves to collect the container. The forklift then loads the container onto the truck.",
+  "robots": [
+    "Drone",
+    "UGV",
+    "Forklift"
+  ],
+  "constraints": [
+    "deadlock never happend",
+    "UGV starts only after Drone finishes scanning",
+    "Forklift loads only after UGV arrives",
+    "mission eventually completes"
+  ],
+  "reference_properties": [
+    "A[] not deadlock",
+    "A[] Ugv.Moving imply Drone.Done",
+    "A[] Forklift.Loading imply Ugv.Done",
+    "A<> Controller.Complete"
+  ],
+  "uppaal_model": "scenario_001.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "deadlock never happend",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.8005926609039307,
+            "tokens": 1889,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\", \"cannot\", \"must not\", \"prohibited\"],\n  \"cues\": [\"never\"],\n  \"trigger_text/response_text\": \"deadlock never happens\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.643493413925171,
+            "tokens": 2226,
+            "prompt_chars": 7902,
+            "raw_text": "{\n  \"query\": \"A[] not deadlock\",\n  \"explanation\": \"The constraint specifies that a deadlock must never happen in the system. The UPPAAL query 'A[] not deadlock' is used to ensure that the system is always free from deadlocks, which aligns with the forbidden_state pattern where a certain state (in this case, deadlock) must never occur.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[] not(...)\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not deadlock",
+              "explanation": "The constraint specifies that a deadlock must never happen in the system. The UPPAAL query 'A[] not deadlock' is used to ensure that the system is always free from deadlocks, which aligns with the forbidden_state pattern where a certain state (in this case, deadlock) must never occur.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[] not(...)"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not deadlock"
+          },
+          "total_time": 2.618314504623413,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "UGV starts only after Drone finishes scanning",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.8534772396087646,
+            "tokens": 1916,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts\", \"finishes\"],\n  \"cues\": [\"only after\", \"starts\", \"finishes\"],\n  \"trigger_text/response_text\": {\n    \"trigger_text\": \"Drone finishes scanning\",\n    \"response_text\": \"UGV starts\"\n  }\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.335137128829956,
+            "tokens": 2846,
+            "prompt_chars": 10417,
+            "raw_text": "{\n  \"query\": \"A[] Ugv.Moving imply Drone.Done\",\n  \"explanation\": \"The constraint 'UGV starts only after Drone finishes scanning' is a precedence requirement. According to the pattern, we use the 'safety_immediate_response' template where the left side of the implication is the location where UGV performs the restricted activity (Moving), and the right side is the completed state of Drone (Done). This ensures that UGV can only start moving after the Drone has completed its scanning.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] Ugv.Moving imply Drone.Done",
+              "explanation": "The constraint 'UGV starts only after Drone finishes scanning' is a precedence requirement. According to the pattern, we use the 'safety_immediate_response' template where the left side of the implication is the location where UGV performs the restricted activity (Moving), and the right side is the completed state of Drone (Done). This ensures that UGV can only start moving after the Drone has completed its scanning.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Ugv.Moving imply Drone.Done"
+          },
+          "total_time": 2.2299067974090576,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Forklift loads only after UGV arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.915647029876709,
+            "tokens": 1897,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"arrives\"],\n  \"cues\": [\"only after\", \"arrives\"],\n  \"trigger_text/response_text\": \"Forklift loads only after UGV arrives\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.3258888721466064,
+            "tokens": 2832,
+            "prompt_chars": 10371,
+            "raw_text": "{\n  \"query\": \"A[] Forklift.Loading imply Ugv.Done\",\n  \"explanation\": \"The constraint 'Forklift loads only after UGV arrives' is a precedence constraint where the Forklift can only be in the Loading state if the UGV has completed its task, represented by the Done state. According to the pattern, the Forklift's Loading state is on the left side of the implication, and the UGV's Done state is on the right side.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] Forklift.Loading imply Ugv.Done",
+              "explanation": "The constraint 'Forklift loads only after UGV arrives' is a precedence constraint where the Forklift can only be in the Loading state if the UGV has completed its task, represented by the Done state. According to the pattern, the Forklift's Loading state is on the left side of the implication, and the UGV's Done state is on the right side.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Forklift.Loading imply Ugv.Done"
+          },
+          "total_time": 2.2721774578094482,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "mission eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.8345479965209961,
+            "tokens": 1887,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"will\", \"must complete\", \"finish\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text/response_text\": \"mission eventually completes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.1615946292877197,
+            "tokens": 2180,
+            "prompt_chars": 7752,
+            "raw_text": "{\n  \"query\": \"A<> Controller.Complete\",\n  \"explanation\": \"The constraint 'mission eventually completes' aligns with the 'eventual_completion' pattern, which requires that a certain state must eventually be reached. In the UPPAAL model, the 'Complete' location in the 'Controller' template represents the completion of the mission. Therefore, the query 'A<> Controller.Complete' ensures that the system will eventually reach the 'Complete' state, satisfying the constraint.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> Controller.Complete",
+              "explanation": "The constraint 'mission eventually completes' aligns with the 'eventual_completion' pattern, which requires that a certain state must eventually be reached. In the UPPAAL model, the 'Complete' location in the 'Controller' template represents the completion of the mission. Therefore, the query 'A<> Controller.Complete' ensures that the system will eventually reach the 'Complete' state, satisfying the constraint.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> Controller.Complete"
+          },
+          "total_time": 2.025160074234009,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "deadlock never happend",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.014528751373291,
+            "tokens": 2107,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\", \"deadlock\"],\n  \"cues\": [\"never\"],\n  \"trigger_text\": null,\n  \"response_text\": \"deadlock\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.9855659008026123,
+            "tokens": 2577,
+            "prompt_chars": 7904,
+            "raw_text": "```json\n{\n  \"query\": \"A[] not deadlock\",\n  \"explanation\": \"The constraint states that 'deadlock never happened', which is a forbidden state property. The keyword 'never' combined with 'deadlock' directly maps to the forbidden_state pattern template. The UPPAAL query A[] not deadlock checks that the system is never in a deadlock state at any point in any execution path, which is the standard way to verify deadlock freedom in UPPAAL.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\", \"not\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not deadlock",
+              "explanation": "The constraint states that 'deadlock never happened', which is a forbidden state property. The keyword 'never' combined with 'deadlock' directly maps to the forbidden_state pattern template. The UPPAAL query A[] not deadlock checks that the system is never in a deadlock state at any point in any execution path, which is the standard way to verify deadlock freedom in UPPAAL.",
+              "confidence": 0.95,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not deadlock"
+          },
+          "total_time": 3.1730873584747314,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "UGV starts only after Drone finishes scanning",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1009118556976318,
+            "tokens": 2132,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\", \"finishes\"],\n  \"cues\": [\"only after\", \"starts\", \"finishes\"],\n  \"trigger_text\": \"Drone finishes scanning\",\n  \"response_text\": \"UGV starts\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.8996083736419678,
+            "tokens": 3341,
+            "prompt_chars": 10436,
+            "raw_text": "```json\n{\n  \"query\": \"A[] Ugv.Moving imply Drone.Done\",\n  \"explanation\": \"This is a precedence constraint: 'UGV starts only after Drone finishes scanning'. The pattern safety_immediate_response with 'imply' operator captures same-state requirements. The constraint restricts WHEN the UGV may start its activity (Moving is the working state where UGV performs collection after scan); it may only do so when the Drone has finished scanning (Done is Drone's completed state after emitting scan_done!). The left side of imply is Ugv.Moving (the UGV's working location), and the right side is Drone.Done (the Drone's completed state). This prevents UGV from moving until Drone transitions to Done.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] Ugv.Moving imply Drone.Done",
+              "explanation": "This is a precedence constraint: 'UGV starts only after Drone finishes scanning'. The pattern safety_immediate_response with 'imply' operator captures same-state requirements. The constraint restricts WHEN the UGV may start its activity (Moving is the working state where UGV performs collection after scan); it may only do so when the Drone has finished scanning (Done is Drone's completed state after emitting scan_done!). The left side of imply is Ugv.Moving (the UGV's working location), and the right side is Drone.Done (the Drone's completed state). This prevents UGV from moving until Drone transitions to Done.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Ugv.Moving imply Drone.Done"
+          },
+          "total_time": 4.030184507369995,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Forklift loads only after UGV arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0728602409362793,
+            "tokens": 2126,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"loads\", \"only after\", \"arrives\"],\n  \"cues\": [\"only after\"],\n  \"trigger_text\": \"UGV arrives\",\n  \"response_text\": \"Forklift loads\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.145165205001831,
+            "tokens": 3358,
+            "prompt_chars": 10386,
+            "raw_text": "```json\n{\n  \"query\": \"A[] Forklift.Loading imply Ugv.Done\",\n  \"explanation\": \"The constraint 'Forklift loads only after UGV arrives' is a precedence requirement: the Forklift's loading activity (Loading state) must only occur after the UGV has completed its arrival/collection (Done state). This matches the safety_immediate_response pattern for precedence: 'B starts/does X (only) after A finishes Y'. The left side of the implication is Forklift.Loading (where Forklift performs the restricted activity of loading), and the right side is Ugv.Done (the state UGV is in after completing its mission, which represents 'arrival' in the workflow). The query enforces that whenever the Forklift is in the Loading state, the UGV must simultaneously be in the Done state.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] Forklift.Loading imply Ugv.Done",
+              "explanation": "The constraint 'Forklift loads only after UGV arrives' is a precedence requirement: the Forklift's loading activity (Loading state) must only occur after the UGV has completed its arrival/collection (Done state). This matches the safety_immediate_response pattern for precedence: 'B starts/does X (only) after A finishes Y'. The left side of the implication is Forklift.Loading (where Forklift performs the restricted activity of loading), and the right side is Ugv.Done (the state UGV is in after completing its mission, which represents 'arrival' in the workflow). The query enforces that whenever the Forklift is in the Loading state, the UGV must simultaneously be in the Done state.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Forklift.Loading imply Ugv.Done"
+          },
+          "total_time": 4.254744052886963,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "mission eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1329731941223145,
+            "tokens": 2110,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\"],\n  \"cues\": [\"eventually\", \"must\"],\n  \"trigger_text\": null,\n  \"response_text\": \"mission completes\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.1748697757720947,
+            "tokens": 2501,
+            "prompt_chars": 7699,
+            "raw_text": "```json\n{\n  \"query\": \"A<> Controller.Complete\",\n  \"explanation\": \"The constraint 'mission eventually completes' is a liveness property requiring that the mission must reach completion. In the model, the Controller process represents the mission orchestrator, and its 'Complete' location represents the mission's completion state. The A<> operator (for all paths, eventually) ensures that from any reachable state, the system must eventually reach the Complete state, satisfying the 'eventually completes' requirement.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> Controller.Complete",
+              "explanation": "The constraint 'mission eventually completes' is a liveness property requiring that the mission must reach completion. In the model, the Controller process represents the mission orchestrator, and its 'Complete' location represents the mission's completion state. The A<> operator (for all paths, eventually) ensures that from any reachable state, the system must eventually reach the Complete state, satisfying the 'eventually completes' requirement.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> Controller.Complete"
+          },
+          "total_time": 3.34326171875,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "deadlock never happend",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.259535312652588,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"never\",\"deadlock\",\"must not\",\"cannot\",\"prohibited\",\"forbidden\"],\"cues\":[\"never\"],\"trigger_text\":\"deadlock\",\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.2675580978393555,
+            "tokens": 0,
+            "prompt_chars": 7931,
+            "raw_text": "{\"query\": \"A[] not deadlock\", \"explanation\": \"The constraint states that deadlock never happens, which is a forbidden-state/safety property. In UPPAAL this is expressed directly with the always operator over the negation of the deadlock predicate: A[] not deadlock, meaning no reachable state is a deadlock state.\", \"confidence\": 0.97, \"pattern_used\": \"forbidden_state\", \"operator_used\": [\"A[]\", \"not\"]}",
+            "uppaal_result": {
+              "query": "A[] not deadlock",
+              "explanation": "The constraint states that deadlock never happens, which is a forbidden-state/safety property. In UPPAAL this is expressed directly with the always operator over the negation of the deadlock predicate: A[] not deadlock, meaning no reachable state is a deadlock state.",
+              "confidence": 0.97,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not deadlock"
+          },
+          "total_time": 2.5922303199768066,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "UGV starts only after Drone finishes scanning",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.4830076694488525,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"safety_immediate_response\", \"keywords\": [\"only after\", \"starts after\", \"precedence\", \"starts only after\", \"finishes\"], \"cues\": [\"only after\", \"starts\", \"after\"], \"trigger_text\": \"Drone finishes scanning\", \"response_text\": \"UGV starts\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.458874225616455,
+            "tokens": 0,
+            "prompt_chars": 10477,
+            "raw_text": "{\"query\": \"A[] Ugv.Moving imply Drone.Done\", \"explanation\": \"The constraint is a precedence requirement: the UGV may only begin its activity (Moving, which it enters exactly when the Drone's scan_done signal arrives) after the Drone has finished scanning. Following the safety_immediate_response pattern, the left side of the implication is the UGV's location where the restricted activity is actually performed (Ugv.Moving), and the right side is the Drone's completed state (Drone.Done), so any state in which the UGV is moving must simultaneously be a state in which the Drone has already finished scanning.\", \"confidence\": 0.9, \"pattern_used\": \"safety_immediate_response\", \"operator_used\": [\"A[]\", \"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] Ugv.Moving imply Drone.Done",
+              "explanation": "The constraint is a precedence requirement: the UGV may only begin its activity (Moving, which it enters exactly when the Drone's scan_done signal arrives) after the Drone has finished scanning. Following the safety_immediate_response pattern, the left side of the implication is the UGV's location where the restricted activity is actually performed (Ugv.Moving), and the right side is the Drone's completed state (Drone.Done), so any state in which the UGV is moving must simultaneously be a state in which the Drone has already finished scanning.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Ugv.Moving imply Drone.Done"
+          },
+          "total_time": 3.9746885299682617,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Forklift loads only after UGV arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.6010336875915527,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"loads\",\"arrives\",\"starts after\",\"precedence\"],\"cues\":[\"only after\",\"after\"],\"trigger_text\":\"UGV arrives\",\"response_text\":\"Forklift loads\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.932351112365723,
+            "tokens": 0,
+            "prompt_chars": 10425,
+            "raw_text": "{\"query\": \"A[] Forklift.Loading imply (Ugv.Collecting || Ugv.Done)\", \"explanation\": \"The constraint is a precedence requirement ('Forklift loads only after UGV arrives'), so per the safety_immediate_response pattern it becomes a same-state invariant with imply inside A[]. The left side is the location where the restricted activity actually happens: Forklift.Loading (the state in which the forklift performs the load, not its Idle/WaitingForCollection states). The right side is the UGV's arrived state: the Ugv template reaches Collecting exactly when it arrives at the site (Moving -> Collecting), and Done is its state after collection completes, so both represent 'UGV has arrived'. Hence in every state where the forklift is loading, the UGV must already have arrived. The implication is not reversed, and no eventual operator is used because precedence must hold at the same moment.\", \"confidence\": 0.82, \"pattern_used\": \"safety_immediate_response\", \"operator_used\": [\"A[]\", \"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] Forklift.Loading imply (Ugv.Collecting || Ugv.Done)",
+              "explanation": "The constraint is a precedence requirement ('Forklift loads only after UGV arrives'), so per the safety_immediate_response pattern it becomes a same-state invariant with imply inside A[]. The left side is the location where the restricted activity actually happens: Forklift.Loading (the state in which the forklift performs the load, not its Idle/WaitingForCollection states). The right side is the UGV's arrived state: the Ugv template reaches Collecting exactly when it arrives at the site (Moving -> Collecting), and Done is its state after collection completes, so both represent 'UGV has arrived'. Hence in every state where the forklift is loading, the UGV must already have arrived. The implication is not reversed, and no eventual operator is used because precedence must hold at the same moment.",
+              "confidence": 0.82,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Forklift.Loading imply (Ugv.Collecting || Ugv.Done)"
+          },
+          "total_time": 7.562991142272949,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "mission eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.203627586364746,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"completes\",\"mission\",\"final_state\"],\"cues\":[\"eventually\"],\"trigger_text\":\"mission\",\"response_text\":\"mission completes\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.0150535106658936,
+            "tokens": 0,
+            "prompt_chars": 7720,
+            "raw_text": "{\"query\": \"A<> Controller.Complete\", \"explanation\": \"The constraint 'mission eventually completes' is a liveness property requiring that, along every execution path, the system at some point reaches mission completion. In the model, the Controller template has a committed location 'Complete' which it enters when the Forklift signals load_done and which it leaves only by broadcasting mission_ended to reset all robots. Therefore A<> Controller.Complete expresses that the mission must eventually complete, following the eventual_completion template A<> final_state.\", \"confidence\": 0.92, \"pattern_used\": \"eventual_completion\", \"operator_used\": [\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> Controller.Complete",
+              "explanation": "The constraint 'mission eventually completes' is a liveness property requiring that, along every execution path, the system at some point reaches mission completion. In the model, the Controller template has a committed location 'Complete' which it enters when the Forklift signals load_done and which it leaves only by broadcasting mission_ended to reset all robots. Therefore A<> Controller.Complete expresses that the mission must eventually complete, following the eventual_completion template A<> final_state.",
+              "confidence": 0.92,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> Controller.Complete"
+          },
+          "total_time": 3.248981475830078,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "deadlock never happend",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.11248779296875,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"never\",\"cannot\",\"must not\",\"prohibited\",\"deadlock\"],\"cues\":[\"never\"],\"trigger_text\":null,\"response_text\":\"not deadlock\"}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.9345703125,
+            "tokens": 0,
+            "prompt_chars": 7922,
+            "raw_text": "{\"query\":\"A[] not deadlock\",\"explanation\":\"The constraint says that deadlock must never happen. In UPPAAL, the forbidden-state pattern for this is exactly expressed as `A[] not deadlock`, which asserts that in all reachable states of all runs, the system is never in a deadlocked state.\",\"confidence\":0.99,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\"]}",
+            "uppaal_result": {
+              "query": "A[] not deadlock",
+              "explanation": "The constraint says that deadlock must never happen. In UPPAAL, the forbidden-state pattern for this is exactly expressed as `A[] not deadlock`, which asserts that in all reachable states of all runs, the system is never in a deadlocked state.",
+              "confidence": 0.99,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not deadlock"
+          },
+          "total_time": 4.119123458862305,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "UGV starts only after Drone finishes scanning",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.5658047199249268,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"starts only after\",\"only after\",\"finishes\"],\"cues\":[\"only after\",\"after\"],\"trigger_text\":\"UGV starts\",\"response_text\":\"Drone finishes scanning\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.346163511276245,
+            "tokens": 0,
+            "prompt_chars": 10437,
+            "raw_text": "{\"query\":\"A[] Ugv.WaitingFroScan imply Drone.Done\",\"explanation\":\"The constraint is a precedence of the form \\\"B starts only after A finishes\\\". According to the pattern, we must restrict the state where B is actually performing or has begun the relevant activity, and require that A be in a completed state at the same time. In this model, the UGV moves from Idle to WaitingFroScan on start_mission?, meaning its mission has started and it is waiting for the scan to be done before moving. The Drone finishes scanning when it reaches its Done location after emitting scan_done!. Therefore the safety property is that whenever the UGV is in its post-start state WaitingFroScan (representing that its mission has started), the Drone must already be in its Done state. This encodes \\\"UGV starts only after Drone finishes scanning\\\" as a same-state invariant: A[] (UGV started \u21d2 Drone finished).\",\"confidence\":0.68,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] Ugv.WaitingFroScan imply Drone.Done",
+              "explanation": "The constraint is a precedence of the form \"B starts only after A finishes\". According to the pattern, we must restrict the state where B is actually performing or has begun the relevant activity, and require that A be in a completed state at the same time. In this model, the UGV moves from Idle to WaitingFroScan on start_mission?, meaning its mission has started and it is waiting for the scan to be done before moving. The Drone finishes scanning when it reaches its Done location after emitting scan_done!. Therefore the safety property is that whenever the UGV is in its post-start state WaitingFroScan (representing that its mission has started), the Drone must already be in its Done state. This encodes \"UGV starts only after Drone finishes scanning\" as a same-state invariant: A[] (UGV started \u21d2 Drone finished).",
+              "confidence": 0.68,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Ugv.WaitingFroScan imply Drone.Done"
+          },
+          "total_time": 4.945016145706177,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Forklift loads only after UGV arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.7411608695983887,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"arrives\",\"loads\"],\"cues\":[\"only after\"],\"trigger_text\":\"Forklift loads\",\"response_text\":\"UGV arrives\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.412330389022827,
+            "tokens": 0,
+            "prompt_chars": 10386,
+            "raw_text": "{\"query\":\"A[] Forklift.Loading imply Ugv.Collecting\",\"explanation\":\"The constraint says the Forklift may load only after the UGV has arrived. In the given model, the Forklift performs loading in location `Forklift.Loading`, and the UGV\u2019s arrival/completion of its movement is best represented by `Ugv.Collecting` (it has moved and reached the collection point). Using the safety_immediate_response pattern for precedence, we express that whenever the Forklift is loading, the UGV must already be in its arrived/collecting state: `A[] Forklift.Loading imply Ugv.Collecting`. This forbids any state where loading occurs before the UGV has arrived.\",\"confidence\":0.78,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] Forklift.Loading imply Ugv.Collecting",
+              "explanation": "The constraint says the Forklift may load only after the UGV has arrived. In the given model, the Forklift performs loading in location `Forklift.Loading`, and the UGV\u2019s arrival/completion of its movement is best represented by `Ugv.Collecting` (it has moved and reached the collection point). Using the safety_immediate_response pattern for precedence, we express that whenever the Forklift is loading, the UGV must already be in its arrived/collecting state: `A[] Forklift.Loading imply Ugv.Collecting`. This forbids any state where loading occurs before the UGV has arrived.",
+              "confidence": 0.78,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Forklift.Loading imply Ugv.Collecting"
+          },
+          "total_time": 6.188061714172363,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "mission eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.26836895942688,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"completes\",\"must eventually complete\"],\"cues\":[\"eventually\"],\"trigger_text\":null,\"response_text\":\"mission completes\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.4380266666412354,
+            "tokens": 0,
+            "prompt_chars": 7719,
+            "raw_text": "{\"query\":\"A<> Controller.Complete\",\"explanation\":\"The constraint says that the mission must eventually complete. In the model, mission completion is represented by the Controller reaching its location \\\"Complete\\\". Using the eventual-completion liveness pattern, this becomes the UPPAAL property that on all paths, at some point, the system reaches Controller.Complete.\",\"confidence\":0.95,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> Controller.Complete",
+              "explanation": "The constraint says that the mission must eventually complete. In the model, mission completion is represented by the Controller reaching its location \"Complete\". Using the eventual-completion liveness pattern, this becomes the UPPAAL property that on all paths, at some point, the system reaches Controller.Complete.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> Controller.Complete"
+          },
+          "total_time": 4.737100839614868,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "deadlock never happend",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3635566234588623,
+            "tokens": 2813,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"deadlock\",\"never\",\"happen\",\"forbidden state\",\"safety\"],\"cues\":[\"never\"],\"trigger_text\":\"\",\"response_text\":\"deadlock never happens (A[] not deadlock)\"}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.3609583377838135,
+            "tokens": 3200,
+            "prompt_chars": 7972,
+            "raw_text": "{\n  \"query\": \"A[] not deadlock\",\n  \"explanation\": \"The constraint says deadlock never happens. This is a forbidden_state safety property, and UPPAAL's built-in 'deadlock' keyword denotes a deadlocked state, so the query is A[] not deadlock. It needs no extra conjuncts or model identifiers.\",\n  \"confidence\": 0.97,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\", \"not\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not deadlock",
+              "explanation": "The constraint says deadlock never happens. This is a forbidden_state safety property, and UPPAAL's built-in 'deadlock' keyword denotes a deadlocked state, so the query is A[] not deadlock. It needs no extra conjuncts or model identifiers.",
+              "confidence": 0.97,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not deadlock"
+          },
+          "total_time": 2.8988425731658936,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "UGV starts only after Drone finishes scanning",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8903532028198242,
+            "tokens": 2877,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\", \"finishes\", \"precedence\", \"start precondition\", \"UGV\", \"Drone\", \"scanning\"],\n  \"cues\": [\"only after\", \"starts\", \"finishes\"],\n  \"trigger_text\": \"UGV starts (moving)\",\n  \"response_text\": \"Drone has finished scanning (Drone.Scanned)\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.822610378265381,
+            "tokens": 4586,
+            "prompt_chars": 10556,
+            "raw_text": "The constraint is a precedence: the UGV may only be in its working state once the Drone has finished scanning.\n\n- **UGV side:** the classifier's trigger text is \"UGV starts (moving)\". The UGV's working location is `Ugv.Moving`. `Ugv.WaitingFroScan` is a waiting location, so it is not used. The model spells it \"WaitingFroScan\", but it is not needed here.\n- **Drone side:** the Drone's completed state is `Drone.Done`. It is entered via `scan_done!` and is the only location after scanning. The classifier's \"Drone.Scanned\" does not exist in the model, so `Drone.Done` is the best match.\n- **Check against the model:** `Ugv.Moving` is only reachable after `scan_done?`, which is synchronised with the Drone's `scan_done!`. That moves the Drone to `Done`. The Drone stays in `Done` until `mission_ended`, and the UGV reaches `Done` and returns to `Idle` only through its own transitions. While the UGV is in `Moving`, the Drone is therefore in `Done`, so the property should hold.\n\nThe pattern template for this is `A[] B.DoingX imply A.Done`.\n\n```json\n{\n  \"query\": \"A[] Ugv.Moving imply Drone.Done\",\n  \"explanation\": \"Precedence 'UGV starts only after Drone finishes scanning' is a same-state invariant: whenever the UGV is in its working location Ugv.Moving, the Drone must already be in its completed location Drone.Done (reached after scan_done!). The model has no location named Scanned, so Drone.Done is used as the post-scan state.\",\n  \"confidence\": 0.88,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] Ugv.Moving imply Drone.Done",
+              "explanation": "Precedence 'UGV starts only after Drone finishes scanning' is a same-state invariant: whenever the UGV is in its working location Ugv.Moving, the Drone must already be in its completed location Drone.Done (reached after scan_done!). The model has no location named Scanned, so Drone.Done is used as the post-scan state.",
+              "confidence": 0.88,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Ugv.Moving imply Drone.Done"
+          },
+          "total_time": 6.743308067321777,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Forklift loads only after UGV arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.4804010391235352,
+            "tokens": 2859,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"loads only after\", \"precedence\", \"start precondition\", \"Forklift\", \"UGV\", \"arrives\"],\n  \"cues\": [\"only after\"],\n  \"trigger_text\": \"Forklift loads\",\n  \"response_text\": \"UGV arrives (UGV is in its Arrived state)\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.729924917221069,
+            "tokens": 4758,
+            "prompt_chars": 10468,
+            "raw_text": "{\n  \"query\": \"A[] Forklift.Loading imply (Ugv.Collecting || Ugv.Done)\",\n  \"explanation\": \"This is a precedence (start precondition) constraint, so the query has the form A[] (B working state imply A arrived state). Forklift performs its loading activity in Forklift.Loading, so that goes on the left. The Ugv template has no location named Arrived. The UGV reaches the site on the Moving -> Collecting transition, so 'arrived' is represented by Ugv.Collecting or Ugv.Done, the locations where it has already arrived. The reverse implication is not used, and neither is -->, because the constraint only restricts the Forklift.\",\n  \"confidence\": 0.7,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] Forklift.Loading imply (Ugv.Collecting || Ugv.Done)",
+              "explanation": "This is a precedence (start precondition) constraint, so the query has the form A[] (B working state imply A arrived state). Forklift performs its loading activity in Forklift.Loading, so that goes on the left. The Ugv template has no location named Arrived. The UGV reaches the site on the Moving -> Collecting transition, so 'arrived' is represented by Ugv.Collecting or Ugv.Done, the locations where it has already arrived. The reverse implication is not used, and neither is -->, because the constraint only restricts the Forklift.",
+              "confidence": 0.7,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Forklift.Loading imply (Ugv.Collecting || Ugv.Done)"
+          },
+          "total_time": 8.248632192611694,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "mission eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3000218868255615,
+            "tokens": 2820,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"mission\", \"eventually\", \"completes\", \"liveness\", \"A<>\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": null,\n  \"response_text\": \"mission completes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.0448131561279297,
+            "tokens": 3240,
+            "prompt_chars": 7721,
+            "raw_text": "I chose Controller.Complete as the \"mission completes\" state. It is the location the Controller enters when load_done is received, and it then emits mission_ended. The other candidates are the robots' Done locations, but Controller.Complete is the one that represents the whole mission finishing.\n\nComplete is a committed location. UPPAAL can still evaluate a state predicate on it, and the controller passes through it on every mission. The liveness query is therefore A<> Controller.Complete.\n\n```json\n{\n  \"query\": \"A<> Controller.Complete\",\n  \"explanation\": \"The constraint 'mission eventually completes' is a liveness property, so it uses the eventual_completion pattern A<> final_state. The Controller enters its Complete location once the Forklift's load_done is received, which marks mission completion. A<> Controller.Complete requires every execution path to eventually reach that location.\",\n  \"confidence\": 0.88,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> Controller.Complete",
+              "explanation": "The constraint 'mission eventually completes' is a liveness property, so it uses the eventual_completion pattern A<> final_state. The Controller enters its Complete location once the Forklift's load_done is received, which marks mission completion. A<> Controller.Complete requires every execution path to eventually reach that location.",
+              "confidence": 0.88,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> Controller.Complete"
+          },
+          "total_time": 4.3749048709869385,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "deadlock never happend",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.8909764289855957,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\n    \"never\"\n  ],\n  \"cues\": [\n    \"never\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.1938624382019043,
+            "tokens": 0,
+            "prompt_chars": 7888,
+            "raw_text": "```json\n{\n  \"query\": \"A[] not deadlock\",\n  \"explanation\": \"The constraint 'deadlock never happened' uses the keyword 'never', which directly maps to the `forbidden_state` pattern and its template `A[] not (bad_state)`. In UPPAAL, 'deadlock' is a reserved keyword representing a state where no further transitions are possible. Therefore, `A[] not deadlock` expresses that a deadlock state should never be reached in any possible execution path.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not deadlock",
+              "explanation": "The constraint 'deadlock never happened' uses the keyword 'never', which directly maps to the `forbidden_state` pattern and its template `A[] not (bad_state)`. In UPPAAL, 'deadlock' is a reserved keyword representing a state where no further transitions are possible. Therefore, `A[] not deadlock` expresses that a deadlock state should never be reached in any possible execution path.",
+              "confidence": 1.0,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not deadlock"
+          },
+          "total_time": 6.1524481773376465,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "UGV starts only after Drone finishes scanning",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.284995794296265,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only after\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"UGV starts\",\n  \"response_text\": \"Drone finishes scanning\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.776015281677246,
+            "tokens": 0,
+            "prompt_chars": 10382,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (Ugv.Moving imply Drone.Done)\",\n  \"explanation\": \"The constraint 'UGV starts only after Drone finishes scanning' is a precedence safety property, meaning the UGV's activity is conditioned on the Drone's completion. This falls under the `safety_immediate_response` pattern, which uses the `A[] (condition imply required_state)` template for such restrictions. According to the decision rules for precedence, 'B starts (only) after A finishes Y' translates to `A[] B.DoingX imply A.Done`. Here, 'B' is the `Ugv` and its 'start' of activity is best represented by its `Moving` location (`Ugv.Moving`), which is the first active state after potentially waiting for a scan. 'A' is the `Drone`, and 'finishes scanning' is represented by the `Drone.Done` location, which it enters upon completing its scan. Thus, the query asserts that it must always be true that if the UGV is in its Moving state, then the Drone must already be in its Done state, ensuring the UGV only proceeds after the Drone's task is complete.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (Ugv.Moving imply Drone.Done)",
+              "explanation": "The constraint 'UGV starts only after Drone finishes scanning' is a precedence safety property, meaning the UGV's activity is conditioned on the Drone's completion. This falls under the `safety_immediate_response` pattern, which uses the `A[] (condition imply required_state)` template for such restrictions. According to the decision rules for precedence, 'B starts (only) after A finishes Y' translates to `A[] B.DoingX imply A.Done`. Here, 'B' is the `Ugv` and its 'start' of activity is best represented by its `Moving` location (`Ugv.Moving`), which is the first active state after potentially waiting for a scan. 'A' is the `Drone`, and 'finishes scanning' is represented by the `Drone.Done` location, which it enters upon completing its scan. Thus, the query asserts that it must always be true that if the UGV is in its Moving state, then the Drone must already be in its Done state, ensuring the UGV only proceeds after the Drone's task is complete.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Ugv.Moving imply Drone.Done)"
+          },
+          "total_time": 17.096781969070435,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Forklift loads only after UGV arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.024594068527222,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only after\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"Forklift loads\",\n  \"response_text\": \"UGV arrives\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.534751176834106,
+            "tokens": 0,
+            "prompt_chars": 10366,
+            "raw_text": "```json\n{\n  \"query\": \"A[] Forklift.Loading imply Ugv.Done\",\n  \"explanation\": \"The constraint 'Forklift loads only after UGV arrives' is a precedence requirement. According to the `safety_immediate_response` pattern and its decision rules for precedence, when an activity 'B' (Forklift loads) is restricted to occur 'only after' another activity 'A' (UGV arrives) has finished, the query takes the form `A[] B.DoingX imply A.Done`. Here, 'B.DoingX' (Forklift loading) is represented by the `Forklift.Loading` location. 'A.Done' (UGV arrives) is represented by the `Ugv.Done` location, which signifies the completion of the UGV's task (collecting) by emitting `collect_done!` before entering this state.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] Forklift.Loading imply Ugv.Done",
+              "explanation": "The constraint 'Forklift loads only after UGV arrives' is a precedence requirement. According to the `safety_immediate_response` pattern and its decision rules for precedence, when an activity 'B' (Forklift loads) is restricted to occur 'only after' another activity 'A' (UGV arrives) has finished, the query takes the form `A[] B.DoingX imply A.Done`. Here, 'B.DoingX' (Forklift loading) is represented by the `Forklift.Loading` location. 'A.Done' (UGV arrives) is represented by the `Ugv.Done` location, which signifies the completion of the UGV's task (collecting) by emitting `collect_done!` before entering this state.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Forklift.Loading imply Ugv.Done"
+          },
+          "total_time": 15.599906921386719,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "mission eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.5325136184692383,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\",\n    \"completes\"\n  ],\n  \"cues\": [\n    \"eventually\"\n  ],\n  \"response_text\": \"mission completes\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.429956674575806,
+            "tokens": 0,
+            "prompt_chars": 7691,
+            "raw_text": "```json\n{\n  \"query\": \"A<> Controller.Complete\",\n  \"explanation\": \"The constraint 'mission eventually completes' directly matches the 'eventual_completion' pattern. The keyword 'eventually' maps to the 'A<>' temporal operator, which asserts that a state must eventually be reached. The state 'mission completes' is best represented by the `Controller.Complete` location in the UPPAAL model. This location is reached when `load_done?` occurs, signifying the final step in the mission sequence as coordinated by the Controller.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> Controller.Complete",
+              "explanation": "The constraint 'mission eventually completes' directly matches the 'eventual_completion' pattern. The keyword 'eventually' maps to the 'A<>' temporal operator, which asserts that a state must eventually be reached. The state 'mission completes' is best represented by the `Controller.Complete` location in the UPPAAL model. This location is reached when `load_done?` occurs, signifying the final step in the mission sequence as coordinated by the Controller.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> Controller.Complete"
+          },
+          "total_time": 13.988389730453491,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "deadlock never happend",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.330293416976929,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"never\",\"must not\",\"cannot\",\"prohibited\",\"deadlock\"],\"cues\":[\"never\",\"deadlock\",\"must\",\"cannot\"],\"trigger_text\":null,\"response_text\":\"deadlock must not occur\"}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.360544443130493,
+            "tokens": 0,
+            "prompt_chars": 7963,
+            "raw_text": "{\"query\":\"A[] not deadlock\",\"explanation\":\"The natural-language constraint forbids any deadlock. The UPPAAL safety property A[] not deadlock states that in all reachable states a deadlock does not occur, which directly matches \u201cdeadlock never happened.\u201d It uses the universal safety operator A[] with negation to forbid the deadlock condition.\",\"confidence\":0.85,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\",\"deadlock\"]}",
+            "uppaal_result": {
+              "query": "A[] not deadlock",
+              "explanation": "The natural-language constraint forbids any deadlock. The UPPAAL safety property A[] not deadlock states that in all reachable states a deadlock does not occur, which directly matches \u201cdeadlock never happened.\u201d It uses the universal safety operator A[] with negation to forbid the deadlock condition.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not",
+                "deadlock"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not deadlock"
+          },
+          "total_time": 9.768631935119629,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "UGV starts only after Drone finishes scanning",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.224454641342163,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts\",\"finishes\",\"after\"],\"cues\":[\"only after\",\"starts\",\"after\",\"finishes\",\"only\",\"when\"],\"trigger_text\":\"UGV.Starting\",\"response_text\":\"Drone.ScanningDone\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.889447927474976,
+            "tokens": 0,
+            "prompt_chars": 10473,
+            "raw_text": "{\"query\":\"A[] (Ugv.Moving imply Drone.Done)\",\"explanation\":\"The requirement \\\"UGV starts only after Drone finishes scanning\\\" is a precedence/safety constraint. We encode it as a global invariant: whenever the Ugv is in its Moving location (the state where it has started moving), the Drone must already be in its Done location (the state reached after emitting scan_done!). Thus A[] (Ugv.Moving imply Drone.Done) enforces that UGV cannot be in Moving unless Drone has finished scanning.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (Ugv.Moving imply Drone.Done)",
+              "explanation": "The requirement \"UGV starts only after Drone finishes scanning\" is a precedence/safety constraint. We encode it as a global invariant: whenever the Ugv is in its Moving location (the state where it has started moving), the Drone must already be in its Done location (the state reached after emitting scan_done!). Thus A[] (Ugv.Moving imply Drone.Done) enforces that UGV cannot be in Moving unless Drone has finished scanning.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Ugv.Moving imply Drone.Done)"
+          },
+          "total_time": 17.143197774887085,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Forklift loads only after UGV arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.349992752075195,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"only\",\"after\",\"arrives\",\"loads\"],\"cues\":[\"only after\",\"after\",\"only\",\"arrives\",\"loads\"],\"trigger_text\":\"Forklift loads\",\"response_text\":\"UGV has arrived\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.903517961502075,
+            "tokens": 0,
+            "prompt_chars": 10440,
+            "raw_text": "{\"query\":\"A[] (Forklift.Loading imply Ugv.Done)\",\"explanation\":\"The requirement 'Forklift loads only after UGV arrives' is a precedence/safety constraint: whenever the Forklift is in its Loading location (Forklift.Loading, representing 'loads'), the Ugv must already be in its completed/arrived location (Ugv.Done). This uses a global invariant (A[]) with an implication to enforce the immediate/ same-state requirement.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (Forklift.Loading imply Ugv.Done)",
+              "explanation": "The requirement 'Forklift loads only after UGV arrives' is a precedence/safety constraint: whenever the Forklift is in its Loading location (Forklift.Loading, representing 'loads'), the Ugv must already be in its completed/arrived location (Ugv.Done). This uses a global invariant (A[]) with an implication to enforce the immediate/ same-state requirement.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Forklift.Loading imply Ugv.Done)"
+          },
+          "total_time": 18.284624814987183,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "mission eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.2087438106536865,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"completes\",\"mission\",\"must\",\"finish\"],\"cues\":[\"eventually\",\"must\",\"completes\",\"finish\"],\"trigger_text\":null,\"response_text\":\"mission completes\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.222520351409912,
+            "tokens": 0,
+            "prompt_chars": 7751,
+            "raw_text": "{\"query\":\"A<> Controller.Complete\",\"explanation\":\"The property states that on all runs the mission will eventually complete. In the model the Controller's location 'Complete' represents the mission-completed state (the Controller synchronises on load_done? to enter Complete), so A<> Controller.Complete asserts that the system inevitably reaches that completed state in every execution (eventual_completion pattern).\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> Controller.Complete",
+              "explanation": "The property states that on all runs the mission will eventually complete. In the model the Controller's location 'Complete' represents the mission-completed state (the Controller synchronises on load_done? to enter Complete), so A<> Controller.Complete asserts that the system inevitably reaches that completed state in every execution (eventual_completion pattern).",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> Controller.Complete"
+          },
+          "total_time": 14.45763897895813,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "deadlock never happend",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.016817331314087,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\", \"deadlock\"],\n  \"cues\": [\"never\"],\n  \"trigger_text\": \"deadlock never happend\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.414412498474121,
+            "tokens": 0,
+            "prompt_chars": 7918,
+            "raw_text": "{\n  \"query\": \"A[] not deadlock\",\n  \"explanation\": \"Matches forbidden_state pattern with 'never' keyword and deadlock example; directly encodes that deadlock must never occur in the system.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[]\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not deadlock",
+              "explanation": "Matches forbidden_state pattern with 'never' keyword and deadlock example; directly encodes that deadlock must never occur in the system.",
+              "confidence": 0.9,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not deadlock"
+          },
+          "total_time": 9.502259969711304,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "UGV starts only after Drone finishes scanning",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.078015565872192,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts after\"],\n  \"cues\": [\"only after\", \"after\"],\n  \"trigger_text\": \"Drone finishes scanning\",\n  \"response_text\": \"UGV starts\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.702842235565186,
+            "tokens": 0,
+            "prompt_chars": 10407,
+            "raw_text": "{\n  \"query\": \"A[] Ugv.Moving imply Drone.Done\",\n  \"explanation\": \"Precedence constraint 'UGV starts only after Drone finishes scanning' maps to A[] B.Moving imply A.Done using safety_immediate_response pattern; Ugv.Moving is the working location after scan_done, Drone.Done is the completed state after emitting scan_done.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] Ugv.Moving imply Drone.Done",
+              "explanation": "Precedence constraint 'UGV starts only after Drone finishes scanning' maps to A[] B.Moving imply A.Done using safety_immediate_response pattern; Ugv.Moving is the working location after scan_done, Drone.Done is the completed state after emitting scan_done.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Ugv.Moving imply Drone.Done"
+          },
+          "total_time": 16.813076972961426,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Forklift loads only after UGV arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.730472564697266,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\"],\n  \"cues\": [\"only after\", \"after\"],\n  \"trigger_text\": \"Forklift loads\",\n  \"response_text\": \"UGV arrives\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.834511041641235,
+            "tokens": 0,
+            "prompt_chars": 10375,
+            "raw_text": "{\n  \"query\": \"A[] Forklift.Loading imply Ugv.Done\",\n  \"explanation\": \"Precedence constraint: Forklift.Loading (B doing state) only after Ugv has completed arrival/collect (A.Done state) using A[] imply per safety_immediate_response pattern rules\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] Forklift.Loading imply Ugv.Done",
+              "explanation": "Precedence constraint: Forklift.Loading (B doing state) only after Ugv has completed arrival/collect (A.Done state) using A[] imply per safety_immediate_response pattern rules",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Forklift.Loading imply Ugv.Done"
+          },
+          "total_time": 18.600565195083618,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "mission eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.456445693969727,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"mission\",\n  \"response_text\": \"completes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.953831195831299,
+            "tokens": 0,
+            "prompt_chars": 7686,
+            "raw_text": "{\n  \"query\": \"A<> Controller.Complete\",\n  \"explanation\": \"The constraint 'mission eventually completes' directly matches the eventual_completion pattern using A<> to assert that the Controller process must reach its Complete location (the final state after load_done).\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> Controller.Complete",
+              "explanation": "The constraint 'mission eventually completes' directly matches the eventual_completion pattern using A<> to assert that the Controller process must reach its Complete location (the final state after load_done).",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> Controller.Complete"
+          },
+          "total_time": 13.439223289489746,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "deadlock never happend",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.3923256397247314,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\"],\n  \"cues\": [\"never\"],\n  \"trigger_text\": \"deadlock\",\n  \"response_text\": null\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.59743356704712,
+            "tokens": 0,
+            "prompt_chars": 7892,
+            "raw_text": "{\n  \"query\": \"A[] not deadlock\",\n  \"explanation\": \"The constraint 'deadlock never happend' directly maps to the forbidden_state pattern (A[] not (bad_state)) using the provided example for 'System never deadlocks'. This uses the built-in UPPAAL 'deadlock' keyword to ensure the composed system (Drone, Ugv, Forklift, Controller) never reaches a state with no enabled transitions.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[] not\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not deadlock",
+              "explanation": "The constraint 'deadlock never happend' directly maps to the forbidden_state pattern (A[] not (bad_state)) using the provided example for 'System never deadlocks'. This uses the built-in UPPAAL 'deadlock' keyword to ensure the composed system (Drone, Ugv, Forklift, Controller) never reaches a state with no enabled transitions.",
+              "confidence": 0.9,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[] not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not deadlock"
+          },
+          "total_time": 15.06989312171936,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "UGV starts only after Drone finishes scanning",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.390897989273071,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\", \"finishes scanning\"],\n  \"cues\": [\"only after\", \"after\", \"starts\", \"finishes\"],\n  \"trigger_text\": \"UGV starts\",\n  \"response_text\": \"Drone finishes scanning\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 31.484353065490723,
+            "tokens": 0,
+            "prompt_chars": 10441,
+            "raw_text": "{\n  \"query\": \"A[] ((Ugv.Moving || Ugv.Collecting) imply Drone.Done)\",\n  \"explanation\": \"This matches the safety_immediate_response pattern for a precedence constraint ('B starts only after A finishes'): A[] (B's working locations imply A's completed location). Ugv.Moving and Ugv.Collecting are the locations where UGV performs its post-start activity; Drone.Done is the state after it finishes scanning and emits scan_done. The query uses same-state implication to ensure the condition holds exactly when required, per the decision rules.\",\n  \"confidence\": 0.75,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] ((Ugv.Moving || Ugv.Collecting) imply Drone.Done)",
+              "explanation": "This matches the safety_immediate_response pattern for a precedence constraint ('B starts only after A finishes'): A[] (B's working locations imply A's completed location). Ugv.Moving and Ugv.Collecting are the locations where UGV performs its post-start activity; Drone.Done is the state after it finishes scanning and emits scan_done. The query uses same-state implication to ensure the condition holds exactly when required, per the decision rules.",
+              "confidence": 0.75,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] ((Ugv.Moving || Ugv.Collecting) imply Drone.Done)"
+          },
+          "total_time": 36.911330699920654,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Forklift loads only after UGV arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.559326887130737,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": \"only after\",\n  \"cues\": [\"only after\", \"after\"],\n  \"trigger_text\": \"Forklift loads\",\n  \"response_text\": \"UGV arrives\",\n  \"confidence\": 85\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 18.786813020706177,
+            "tokens": 0,
+            "prompt_chars": 10371,
+            "raw_text": "{\n  \"query\": \"A[] (Forklift.Loading imply Ugv.Done)\",\n  \"explanation\": \"The constraint is a precedence ('Forklift loads only after UGV arrives') encoded as same-state safety per the pattern: A[] B.DoingX imply A.Done. Forklift.Loading is the working location where loading occurs; Ugv.Done is the completed state after UGV emits collect_done (representing arrival/completion). This uses the exact decision rule for 'B only after A' without reversing or using -->.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (Forklift.Loading imply Ugv.Done)",
+              "explanation": "The constraint is a precedence ('Forklift loads only after UGV arrives') encoded as same-state safety per the pattern: A[] B.DoingX imply A.Done. Forklift.Loading is the working location where loading occurs; Ugv.Done is the completed state after UGV emits collect_done (representing arrival/completion). This uses the exact decision rule for 'B only after A' without reversing or using -->.",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Forklift.Loading imply Ugv.Done)"
+          },
+          "total_time": 30.380264043807983,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "mission eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.841061592102051,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\"],\n  \"cues\": [\"eventually\"]\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.087764024734497,
+            "tokens": 0,
+            "prompt_chars": 7678,
+            "raw_text": "{\n  \"query\": \"A<> Controller.Complete\",\n  \"explanation\": \"The eventual_completion pattern maps 'mission eventually completes' to the liveness query A<> final_state. Controller.Complete is the model's location representing mission completion (reached after load_done and before broadcasting mission_ended), directly matching the constraint and pattern decision rules without added conjuncts.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> Controller.Complete",
+              "explanation": "The eventual_completion pattern maps 'mission eventually completes' to the liveness query A<> final_state. Controller.Complete is the model's location representing mission completion (reached after load_done and before broadcasting mission_ended), directly matching the constraint and pattern decision rules without added conjuncts.",
+              "confidence": 0.8,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> Controller.Complete"
+          },
+          "total_time": 14.962218761444092,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "deadlock never happend",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.1372230052948,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"never\",\"cannot\",\"must not\",\"prohibited\"],\"cues\":[\"never\",\"deadlock\"],\"trigger_text\":null,\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.816064834594727,
+            "tokens": 0,
+            "prompt_chars": 7914,
+            "raw_text": "{\"query\":\"A[] not deadlock\",\"explanation\":\"The natural-language constraint states that a deadlock must never happen. The UPPAAL property A[] not deadlock enforces that the system can never reach a deadlock state in any reachable state, matching the forbidden_state pattern for 'never deadlock'.\",\"confidence\":0.85,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[] not deadlock\"]}",
+            "uppaal_result": {
+              "query": "A[] not deadlock",
+              "explanation": "The natural-language constraint states that a deadlock must never happen. The UPPAAL property A[] not deadlock enforces that the system can never reach a deadlock state in any reachable state, matching the forbidden_state pattern for 'never deadlock'.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[] not deadlock"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not deadlock"
+          },
+          "total_time": 10.025891542434692,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "UGV starts only after Drone finishes scanning",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.878934860229492,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts after\",\"finishes\",\"drone finishes scanning\",\"scanning\",\"after\"],\"cues\":[\"only after\",\"before\",\"when\",\"after\",\"then\",\"eventually\",\"never\",\"must\",\"can\",\"<\",\">\",\"starts after\",\"finishes\"],\"trigger_text\":\"Drone finishes scanning\",\"response_text\":\"UGV starts\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 21.034931898117065,
+            "tokens": 0,
+            "prompt_chars": 10585,
+            "raw_text": "{\"query\":\"A[] Ugv.WaitingFroScan imply Drone.Done\",\"explanation\":\"This encodes that whenever the UGV is in the WaitingFroScan state (i.e., about to start), the Drone must already be in the Done state (finished scanning). This matches the constraint \u201cUGV starts only after Drone finishes scanning\u201d by enforcing the start condition of the UGV to be contingent on the Drone having completed scanning.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] Ugv.WaitingFroScan imply Drone.Done",
+              "explanation": "This encodes that whenever the UGV is in the WaitingFroScan state (i.e., about to start), the Drone must already be in the Done state (finished scanning). This matches the constraint \u201cUGV starts only after Drone finishes scanning\u201d by enforcing the start condition of the UGV to be contingent on the Drone having completed scanning.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Ugv.WaitingFroScan imply Drone.Done"
+          },
+          "total_time": 28.94346261024475,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Forklift loads only after UGV arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 12.697716236114502,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"sequential_workflow\",\"after\",\"then\",\"eventually\",\"loads\",\"arrives\"],\"cues\":[\"after\",\"then\",\"eventually\",\"loads\",\"arrives\"],\"trigger_text\":\"UGV arrives\",\"response_text\":\"Forklift loads\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 28.309276819229126,
+            "tokens": 0,
+            "prompt_chars": 8427,
+            "raw_text": "{\"query\":\"Ugv.Done --> Forklift.Loading\",\"explanation\":\"This expresses a sequential workflow: after the UGV finishes its task (arrives, i.e., reaches the Done state), the Forklift will eventually begin loading (enter the Loading state). This matches the constraint \u201cForklift loads only after UGV arrives\u201d by constraining loading to occur only after the UGV has arrived.\",\"confidence\":0.85,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "Ugv.Done --> Forklift.Loading",
+              "explanation": "This expresses a sequential workflow: after the UGV finishes its task (arrives, i.e., reaches the Done state), the Forklift will eventually begin loading (enter the Loading state). This matches the constraint \u201cForklift loads only after UGV arrives\u201d by constraining loading to occur only after the UGV has arrived.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "Ugv.Done --> Forklift.Loading"
+          },
+          "total_time": 41.039788484573364,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "mission eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.352164268493652,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"will\",\"must complete\",\"finish\"],\"cues\":[\"eventually\",\"must\",\"complete\",\"finish\",\"will\"],\"trigger_text\":null,\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 27.378922939300537,
+            "tokens": 0,
+            "prompt_chars": 7790,
+            "raw_text": "{\"query\":\"A<> (Drone.Done && Ugv.Done && Forklift.Done)\",\"explanation\":\"The constraint \u201cmission eventually completes\u201d is modeled as all three vehicles reaching a final \u201cDone\u201d state (each vehicle finishes its part of the mission). The UPPAAL query A<> (Drone.Done && Ugv.Done && Forklift.Done) asserts that, on all possible runs, there exists a future time when Drone is in Done, Ugv is in Done, and Forklift is in Done simultaneously, i.e., the mission has completed.\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A<> (Drone.Done && Ugv.Done && Forklift.Done)",
+              "explanation": "The constraint \u201cmission eventually completes\u201d is modeled as all three vehicles reaching a final \u201cDone\u201d state (each vehicle finishes its part of the mission). The UPPAAL query A<> (Drone.Done && Ugv.Done && Forklift.Done) asserts that, on all possible runs, there exists a future time when Drone is in Done, Ugv is in Done, and Forklift is in Done simultaneously, i.e., the mission has completed.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (Drone.Done && Ugv.Done && Forklift.Done)"
+          },
+          "total_time": 31.763846397399902,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "deadlock never happend",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.770405530929565,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\n    \"never\"\n  ],\n  \"cues\": [\n    \"never\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 22.296442985534668,
+            "tokens": 0,
+            "prompt_chars": 7888,
+            "raw_text": "```json\n{\n  \"query\": \"A[] not deadlock\",\n  \"explanation\": \"The constraint requires that the system never enters a deadlock state. The UPPAAL query `A[] not deadlock` uses the 'always' operator `A[]` to check all reachable states and the built-in `deadlock` keyword to identify states where no progress is possible. The `not` ensures that such states are forbidden.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\n    \"A[]\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] not deadlock",
+              "explanation": "The constraint requires that the system never enters a deadlock state. The UPPAAL query `A[] not deadlock` uses the 'always' operator `A[]` to check all reachable states and the built-in `deadlock` keyword to identify states where no progress is possible. The `not` ensures that such states are forbidden.",
+              "confidence": 1.0,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not deadlock"
+          },
+          "total_time": 29.143579483032227,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "UGV starts only after Drone finishes scanning",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 16.460859537124634,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": \"only after, starts after\",\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"UGV starts\",\n  \"response_text\": \"Drone finishes scanning\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 24.596683263778687,
+            "tokens": 0,
+            "prompt_chars": 10392,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (Ugv.Moving or Ugv.Collecting) imply Drone.Done\",\n  \"explanation\": \"The constraint \\\"UGV starts only after Drone finishes scanning\\\" is a safety precedence property. The `safety_immediate_response` pattern `A[] (condition imply required_state)` is used. It states that at any point in time (`A[]`), if the UGV has started its main activity (represented by its `Moving` or `Collecting` locations), then it must be that the Drone has already finished its task (is in the `Drone.Done` location). This correctly captures that the UGV's active phase can only happen when the Drone's scanning is complete.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (Ugv.Moving or Ugv.Collecting) imply Drone.Done",
+              "explanation": "The constraint \"UGV starts only after Drone finishes scanning\" is a safety precedence property. The `safety_immediate_response` pattern `A[] (condition imply required_state)` is used. It states that at any point in time (`A[]`), if the UGV has started its main activity (represented by its `Moving` or `Collecting` locations), then it must be that the Drone has already finished its task (is in the `Drone.Done` location). This correctly captures that the UGV's active phase can only happen when the Drone's scanning is complete.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Ugv.Moving or Ugv.Collecting) imply Drone.Done"
+          },
+          "total_time": 41.15642309188843,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Forklift loads only after UGV arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 19.001206398010254,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only after\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"Forklift loads\",\n  \"response_text\": \"UGV arrives\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.69768476486206,
+            "tokens": 0,
+            "prompt_chars": 10366,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (Forklift.Loading imply Ugv.Done)\",\n  \"explanation\": \"The query enforces a safety property using A[] (globally). It states that whenever the 'Forklift' process is in its 'Loading' location (the trigger_text 'Forklift loads'), the 'Ugv' process must be in its 'Done' location (representing the response_text 'UGV arrives' and completes its collection task). This directly translates the 'only after' precedence constraint, as specified by the safety_immediate_response pattern's rule: A[] B_doing_state imply A_done_state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (Forklift.Loading imply Ugv.Done)",
+              "explanation": "The query enforces a safety property using A[] (globally). It states that whenever the 'Forklift' process is in its 'Loading' location (the trigger_text 'Forklift loads'), the 'Ugv' process must be in its 'Done' location (representing the response_text 'UGV arrives' and completes its collection task). This directly translates the 'only after' precedence constraint, as specified by the safety_immediate_response pattern's rule: A[] B_doing_state imply A_done_state.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Forklift.Loading imply Ugv.Done)"
+          },
+          "total_time": 30.73271632194519,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "mission eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.583336591720581,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\",\n    \"completes\"\n  ],\n  \"cues\": [\n    \"eventually\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.298977613449097,
+            "tokens": 0,
+            "prompt_chars": 7678,
+            "raw_text": "```json\n{\n  \"query\": \"A<> Controller.Complete\",\n  \"explanation\": \"The constraint \\\"mission eventually completes\\\" is a liveness property, requiring the system to always reach a state where the mission is finished. The `A<>` operator checks for all paths if a state is eventually reached. In the model, the `Controller` process manages the mission's lifecycle, and its `Complete` location signifies the successful completion of the mission. Therefore, the query checks if the system always eventually reaches the `Controller.Complete` state.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> Controller.Complete",
+              "explanation": "The constraint \"mission eventually completes\" is a liveness property, requiring the system to always reach a state where the mission is finished. The `A<>` operator checks for all paths if a state is eventually reached. In the model, the `Controller` process manages the mission's lifecycle, and its `Complete` location signifies the successful completion of the mission. Therefore, the query checks if the system always eventually reaches the `Controller.Complete` state.",
+              "confidence": 1.0,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> Controller.Complete"
+          },
+          "total_time": 19.912185192108154,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "deadlock never happend",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.570493459701538,
+            "tokens": 2172,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\", \"deadlock\"],\n  \"cues\": [\"never\"],\n  \"trigger_text\": \"deadlock\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.085592985153198,
+            "tokens": 2714,
+            "prompt_chars": 7904,
+            "raw_text": "{\n  \"query\": \"A[] not deadlock\",\n  \"explanation\": \"The constraint states that deadlock must never happen. This is a forbidden-state safety property, so it is expressed with the universal invariant A[] and negation of the UPPAAL built-in deadlock state.\",\n  \"confidence\": 0.98,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\n    \"A[]\",\n    \"not\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] not deadlock",
+              "explanation": "The constraint states that deadlock must never happen. This is a forbidden-state safety property, so it is expressed with the universal invariant A[] and negation of the UPPAAL built-in deadlock state.",
+              "confidence": 0.98,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not deadlock"
+          },
+          "total_time": 23.733474493026733,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "UGV starts only after Drone finishes scanning",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 18.496925354003906,
+            "tokens": 2365,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts\", \"finishes\", \"scanning\"],\n  \"cues\": [\"only after\", \"starts\", \"finishes\", \"scanning\"],\n  \"trigger_text\": \"UGV starts\",\n  \"response_text\": \"Drone finishes scanning\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 82.88478946685791,
+            "tokens": 4643,
+            "prompt_chars": 10466,
+            "raw_text": "{\n  \"query\": \"A[] Ugv.Moving imply Drone.Done\",\n  \"explanation\": \"The constraint says UGV may start its post-scan activity only after Drone has finished scanning. In the model, Ugv.Moving is the first active UGV state after the scan, and Drone.Done is the state reached after Drone emits scan_done. The invariant checks that whenever UGV is moving, Drone is already in its completed scanning state.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] Ugv.Moving imply Drone.Done",
+              "explanation": "The constraint says UGV may start its post-scan activity only after Drone has finished scanning. In the model, Ugv.Moving is the first active UGV state after the scan, and Drone.Done is the state reached after Drone emits scan_done. The invariant checks that whenever UGV is moving, Drone is already in its completed scanning state.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Ugv.Moving imply Drone.Done"
+          },
+          "total_time": 101.4196617603302,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Forklift loads only after UGV arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 32.29525589942932,
+            "tokens": 2637,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"loads\", \"arrives\"],\n  \"cues\": [\"only after\", \"after\", \"loads\", \"arrives\"],\n  \"trigger_text\": \"Forklift loads\",\n  \"response_text\": \"UGV arrives\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 136.0639021396637,
+            "tokens": 6072,
+            "prompt_chars": 10415,
+            "raw_text": "{\n  \"query\": \"A[] Forklift.Loading imply Ugv.Done\",\n  \"explanation\": \"The constraint is a precedence safety property: Forklift may be loading only if UGV has already arrived/completed. In the model, UGV's completed post-arrival state is Ugv.Done, which is reached after emitting collect_done, the signal Forklift waits for before it can proceed to Loading. Therefore, whenever Forklift.Loading holds, Ugv.Done must hold at the same time.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] Forklift.Loading imply Ugv.Done",
+              "explanation": "The constraint is a precedence safety property: Forklift may be loading only if UGV has already arrived/completed. In the model, UGV's completed post-arrival state is Ugv.Done, which is reached after emitting collect_done, the signal Forklift waits for before it can proceed to Loading. Therefore, whenever Forklift.Loading holds, Ugv.Done must hold at the same time.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Forklift.Loading imply Ugv.Done"
+          },
+          "total_time": 168.39959168434143,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "mission eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.470962762832642,
+            "tokens": 2154,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\", \"mission\"],\n  \"cues\": [\"eventually\", \"completes\"],\n  \"trigger_text\": \"mission\",\n  \"response_text\": \"completes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 23.34449291229248,
+            "tokens": 2869,
+            "prompt_chars": 7710,
+            "raw_text": "{\n  \"query\": \"A<> Controller.Complete\",\n  \"explanation\": \"The constraint says the mission must eventually complete. In the model, the Controller's Complete location is the state that represents mission completion, so the liveness property is that this location is always eventually reachable.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A<> Controller.Complete",
+              "explanation": "The constraint says the mission must eventually complete. In the model, the Controller's Complete location is the state that represents mission completion, so the liveness property is that this location is always eventually reachable.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> Controller.Complete"
+          },
+          "total_time": 34.84387540817261,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

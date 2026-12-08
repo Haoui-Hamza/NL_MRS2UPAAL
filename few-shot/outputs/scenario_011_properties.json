@@ -1,0 +1,154 @@
+{
+  "id": "scenario_011",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A[] (distance <= MAX_SEPARATION imply distance <= FOLLOW_DISTANCE)",
+        "A[] (distance > MAX_SEPARATION imply Harvester.Stopped)",
+        "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)",
+        "A[] (Harvester.Stopped imply resync_clock <= RESYNC_LIMIT)"
+      ],
+      "timing": 2.1368775367736816,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "A[] (distance <= FOLLOW_DISTANCE imply distance <= 5)",
+        "distance > MAX_SEPARATION --> Harvester.Stopped",
+        "distance > MAX_SEPARATION --> TrailerBot.Stopped",
+        "(Harvester.Stopped && TrailerBot.Stopped) --> (resync_clock <= RESYNC_LIMIT imply A<> (Harvester.Harvesting && TrailerBot.Following))"
+      ],
+      "timing": 1.5750651359558105,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A[] (distance <= FOLLOW_DISTANCE)",
+        "A[] (distance > MAX_SEPARATION imply Harvester.Stopped)",
+        "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)",
+        "A[] (Harvester.Stopped and TrailerBot.Stopped imply resync_clock <= RESYNC_LIMIT)"
+      ],
+      "timing": 1.9927740097045898,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "A[] (distance <= FOLLOW_DISTANCE)",
+        "A[] (distance > MAX_SEPARATION imply Harvester.Stopped)",
+        "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)",
+        "(Harvester.Stopped && TrailerBot.Stopped) --> (Harvester.Harvesting && TrailerBot.Following && resync_clock <= RESYNC_LIMIT)"
+      ],
+      "timing": 12.3375883102417,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "A[] (distance <= FOLLOW_DISTANCE)",
+        "distance > MAX_SEPARATION --> Harvester.Stopped",
+        "distance > MAX_SEPARATION --> TrailerBot.Stopped",
+        "distance > MAX_SEPARATION --> E<> (Harvester.Harvesting && TrailerBot.Following && resync_clock <= RESYNC_LIMIT)"
+      ],
+      "timing": 77.09492921829224,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "A[] (distance <= FOLLOW_DISTANCE)",
+        "A[] (distance > MAX_SEPARATION imply Harvester.Stopped)",
+        "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)",
+        "A[] (Harvester.Stopped && TrailerBot.Stopped imply resync_clock <= RESYNC_LIMIT)"
+      ],
+      "timing": 1.31974196434021,
+      "tokens": 2013
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE)",
+        "A[] (distance > MAX_SEPARATION imply Harvester.Stopped)",
+        "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)",
+        "Harvester.Stopped --> (Harvester.Harvesting && TrailerBot.Following && resync_clock <= RESYNC_LIMIT)"
+      ],
+      "timing": 41.762701988220215,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE)",
+        "A[] (distance > MAX_SEPARATION imply Harvester.Stopped)",
+        "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)",
+        "(Harvester.Stopped && TrailerBot.Stopped) --> (Harvester.Harvesting && TrailerBot.Following && resync_clock <= RESYNC_LIMIT)"
+      ],
+      "timing": 43.5401976108551,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (distance <= FOLLOW_DISTANCE)",
+        "A[] (distance > MAX_SEPARATION imply Harvester.Stopped)",
+        "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)",
+        "Harvester.Stopped --> Harvester.Harvesting"
+      ],
+      "timing": 26.755518674850464,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE)",
+        "distance > MAX_SEPARATION --> Harvester.Stopped",
+        "distance > MAX_SEPARATION --> TrailerBot.Stopped",
+        "distance > MAX_SEPARATION --> resynced"
+      ],
+      "timing": 2.775946617126465,
+      "tokens": 2196
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE)",
+        "(distance > MAX_SEPARATION) --> Harvester.Stopped",
+        "(distance > MAX_SEPARATION) --> TrailerBot.Stopped",
+        "A[] not ((Harvester.Stopped and TrailerBot.Stopped) and resync_clock > RESYNC_LIMIT)"
+      ],
+      "timing": 23.076725006103516,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (distance <= FOLLOW_DISTANCE)",
+        "(distance > MAX_SEPARATION) --> Harvester.Stopped",
+        "(distance > MAX_SEPARATION) --> TrailerBot.Stopped",
+        "A[] ((Harvester.Stopped and TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT)"
+      ],
+      "timing": 27.93663191795349,
+      "tokens": 0
+    }
+  ]
+}

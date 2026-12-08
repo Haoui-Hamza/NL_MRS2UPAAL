@@ -1,0 +1,1568 @@
+{
+  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
+  "evaluation_date": "2026-11-26T09:14:47+00:00",
+  "scenario_id": "scenario_038",
+  "constraints": [
+    "MediRover checks elevator availability before entering",
+    "MediRover disinfects tray every 15 minutes",
+    "MediRover stops  when emergency alarm active",
+    "MediRover is stopped and emergency alarm is active, MediRover has to move to safe corridor ",
+    "MediRover stores pending deliveries locally if comm lost",
+    "Eventually all deliveries completed"
+  ],
+  "gold_properties": [
+    {
+      "index": 0,
+      "text": "A[] MediRover.InElevator imply MediRover.elevator_checked"
+    },
+    {
+      "index": 1,
+      "text": "A[] !MediRover.AllDeliveriesDone imply MediRover.tray_timer <= DISINFECT_PERIOD"
+    },
+    {
+      "index": 2,
+      "text": "A[] emergency_alarm imply (MediRover.Stopped || MediRover.MovingToSafeCorridor || MediRover.InSafeCorridor)"
+    },
+    {
+      "index": 3,
+      "text": "(MediRover.Stopped && emergency_alarm) --> MediRover.MovingToSafeCorridor"
+    },
+    {
+      "index": 4,
+      "text": "A[] comm_lost imply MediRover.pending_stored"
+    },
+    {
+      "index": 5,
+      "text": "A<> MediRover.AllDeliveriesDone"
+    }
+  ],
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MediRover.InElevator imply MediRover.elevator_checked)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (MediRover.tray_timer <= DISINFECT_PERIOD)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [1] only requires tray_timer <= DISINFECT_PERIOD while not in AllDeliveriesDone. The generated property drops that condition, so it also covers AllDeliveriesDone, where tray_timer grows without bound; it is strictly stronger."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (emergency_alarm imply MediRover.Stopped or MediRover.MovingToSafeCorridor or MediRover.InSafeCorridor)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "MediRover.Stopped and emergency_alarm --> MediRover.InSafeCorridor",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [3] requires reaching MovingToSafeCorridor, whereas the generated property targets InSafeCorridor, which is a different location. It is also a stronger requirement, since InSafeCorridor is only reached after MovingToSafeCorridor and that location has no invariant forcing progress."
+          }
+        },
+        {
+          "index": 4,
+          "text": "A[] (comm_lost imply MediRover.pending_stored)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        },
+        {
+          "index": 5,
+          "text": "A<> deliveries_complete",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 5,
+            "confidence": "high",
+            "reason": "deliveries_complete is set to true only on the edge into AllDeliveriesDone. That location is absorbing apart from comm self-loops, so the flag is true exactly when MediRover is in AllDeliveriesDone. A<> deliveries_complete therefore matches A<> MediRover.AllDeliveriesDone."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MediRover.CheckingElevator imply MediRover.elevator_checked)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [0] requires elevator_checked whenever the robot is InElevator, but the generated property checks it in the CheckingElevator location, a different state condition. CheckingElevator is entered with elevator_checked = true, so the generated property only says the flag is set at check time, not that it holds while in the elevator."
+          }
+        },
+        {
+          "index": 1,
+          "text": "A[] (MediRover.tray_timer >= DISINFECT_PERIOD imply MediRover.Disinfecting)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [1] requires tray_timer <= 15 whenever deliveries are not done. The generated property instead says that tray_timer >= 15 implies being in Disinfecting, which is a different requirement with a different condition and conclusion."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (emergency_alarm imply MediRover.Stopped)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property requires MediRover to be in Stopped whenever the alarm is active. Gold [2] also allows MovingToSafeCorridor or InSafeCorridor, so the generated property is strictly stronger and does not match."
+          }
+        },
+        {
+          "index": 3,
+          "text": "(MediRover.Stopped && emergency_alarm) --> MediRover.InSafeCorridor",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [3] requires reaching MovingToSafeCorridor, while the generated property requires reaching InSafeCorridor. The MovingToSafeCorridor -> InSafeCorridor edge has no guard and the location has invariant x<=1, so the generated property likely also holds, but it names a different target location and so expresses a different requirement."
+          }
+        },
+        {
+          "index": 4,
+          "text": "A[] (comm_lost imply MediRover.pending_stored)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        },
+        {
+          "index": 5,
+          "text": "A<> deliveries_complete",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 5,
+            "confidence": "high",
+            "reason": "deliveries_complete is set to true only on the edge into AllDeliveriesDone. That location is absorbing apart from comm self-loops, so the flag is true exactly when MediRover is in AllDeliveriesDone. A<> deliveries_complete therefore matches A<> MediRover.AllDeliveriesDone."
+          }
+        }
+      ],
+      "gold_covered": [
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MediRover.InElevator imply MediRover.elevator_checked)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (MediRover.tray_timer < DISINFECT_PERIOD)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses strict < and drops the !AllDeliveriesDone antecedent, so it is stronger than gold [1]. In AllDeliveriesDone the tray_timer grows unbounded, so the two properties differ."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (emergency_alarm imply MediRover.Stopped)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property requires MediRover to be in Stopped whenever the alarm is active. Gold [2] also allows MovingToSafeCorridor or InSafeCorridor, so the generated property is strictly stronger and does not match."
+          }
+        },
+        {
+          "index": 3,
+          "text": "(MediRover.Stopped && emergency_alarm) --> MediRover.InSafeCorridor",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [3] requires reaching MovingToSafeCorridor, while the generated property requires reaching InSafeCorridor. The MovingToSafeCorridor -> InSafeCorridor edge has no guard and the location has invariant x<=1, so the generated property likely also holds, but it names a different target location and so expresses a different requirement."
+          }
+        },
+        {
+          "index": 4,
+          "text": "A[] (comm_lost imply MediRover.pending_stored)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        },
+        {
+          "index": 5,
+          "text": "A<> deliveries_complete",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 5,
+            "confidence": "high",
+            "reason": "deliveries_complete is set to true only on the edge into AllDeliveriesDone. That location is absorbing apart from comm self-loops, so the flag is true exactly when MediRover is in AllDeliveriesDone. A<> deliveries_complete therefore matches A<> MediRover.AllDeliveriesDone."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MediRover.InElevator imply MediRover.elevator_checked)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "MediRover.tray_timer >= DISINFECT_PERIOD --> MediRover.Disinfecting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to liveness requirement (timer reaching the period eventually leads to Disinfecting). Gold [1] is a safety invariant bounding tray_timer <= DISINFECT_PERIOD whenever deliveries are not done, so the operators and meanings differ."
+          }
+        },
+        {
+          "index": 2,
+          "text": "emergency_alarm --> MediRover.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property says an active alarm always leads to the Stopped location, which matches none of the gold properties. Gold [2] is an A[] invariant allowing Stopped, MovingToSafeCorridor or InSafeCorridor, and gold [3] is a leads-to from (Stopped && alarm) to MovingToSafeCorridor."
+          }
+        },
+        {
+          "index": 3,
+          "text": "(MediRover.Stopped && emergency_alarm) --> MediRover.MovingToSafeCorridor",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "comm_lost --> MediRover.pending_stored",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property uses leads-to (-->), meaning pending_stored eventually holds after comm_lost. Gold [4] uses A[] imply, which requires pending_stored whenever comm_lost holds, so the temporal operators differ."
+          }
+        },
+        {
+          "index": 5,
+          "text": "A<> deliveries_complete",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 5,
+            "confidence": "high",
+            "reason": "deliveries_complete is set to true only on the edge into AllDeliveriesDone. That location is absorbing apart from comm self-loops, so the flag is true exactly when MediRover is in AllDeliveriesDone. A<> deliveries_complete therefore matches A<> MediRover.AllDeliveriesDone."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        3
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MediRover.robot_in_elevator imply MediRover.elevator_checked)",
+          "syntax_status": "grounding",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        },
+        {
+          "index": 1,
+          "text": "MediRover.tray_timer >= DISINFECT_PERIOD --> <> MediRover.Disinfecting",
+          "syntax_status": "syntax",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (MediRover.Stopped imply emergency_alarm)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property says that being Stopped implies the alarm is active. Gold [2] states the converse: an active alarm implies the rover is Stopped, MovingToSafeCorridor or InSafeCorridor. Gold [3] is a leads-to property, so no gold property expresses this requirement."
+          }
+        },
+        {
+          "index": 3,
+          "text": "(MediRover.Stopped && emergency_alarm) --> MediRover.MovingToSafeCorridor",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A[] (comm_lost imply MediRover.pending_stored)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        },
+        {
+          "index": 5,
+          "text": "A<> deliveries_complete",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 5,
+            "confidence": "high",
+            "reason": "deliveries_complete is set to true only on the edge into AllDeliveriesDone. That location is absorbing apart from comm self-loops, so the flag is true exactly when MediRover is in AllDeliveriesDone. A<> deliveries_complete therefore matches A<> MediRover.AllDeliveriesDone."
+          }
+        }
+      ],
+      "gold_covered": [
+        3,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MediRover.robot_in_elevator imply MediRover.elevator_checked)",
+          "syntax_status": "grounding",
+          "relations": null,
+          "label": "wrong",
+          "label_source": "auto: fails syntax check",
+          "gold_index": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (MediRover.tray_timer >= DISINFECT_PERIOD imply MediRover.Disinfecting)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [1] requires tray_timer <= 15 whenever deliveries are not done. The generated property instead says that tray_timer >= 15 implies being in Disinfecting, which is a different requirement with a different condition and conclusion."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (emergency_alarm imply MediRover.Stopped)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property requires MediRover to be in Stopped whenever the alarm is active. Gold [2] also allows MovingToSafeCorridor or InSafeCorridor, so the generated property is strictly stronger and does not match."
+          }
+        },
+        {
+          "index": 3,
+          "text": "MediRover.Stopped && emergency_alarm --> MediRover.MovingToSafeCorridor",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A[] (comm_lost imply MediRover.pending_stored)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        },
+        {
+          "index": 5,
+          "text": "A<> MediRover.AllDeliveriesDone",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 5
+        }
+      ],
+      "gold_covered": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MediRover.InElevator imply MediRover.elevator_checked)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "(MediRover.tray_timer >= DISINFECT_PERIOD) --> MediRover.Disinfecting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to stating that once tray_timer reaches 15 the rover eventually reaches Disinfecting. Gold [1] is an invariant (A[]) bounding tray_timer <= DISINFECT_PERIOD whenever deliveries are not done, so the operator and the requirement differ."
+          }
+        },
+        {
+          "index": 2,
+          "text": "emergency_alarm --> MediRover.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property says an active alarm always leads to the Stopped location, which matches none of the gold properties. Gold [2] is an A[] invariant allowing Stopped, MovingToSafeCorridor or InSafeCorridor, and gold [3] is a leads-to from (Stopped && alarm) to MovingToSafeCorridor."
+          }
+        },
+        {
+          "index": 3,
+          "text": "(MediRover.Stopped && emergency_alarm) --> MediRover.InSafeCorridor",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [3] requires reaching MovingToSafeCorridor, while the generated property requires reaching InSafeCorridor. The MovingToSafeCorridor -> InSafeCorridor edge has no guard and the location has invariant x<=1, so the generated property likely also holds, but it names a different target location and so expresses a different requirement."
+          }
+        },
+        {
+          "index": 4,
+          "text": "A[] (comm_lost imply MediRover.pending_stored)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        },
+        {
+          "index": 5,
+          "text": "A<> deliveries_complete",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 5,
+            "confidence": "high",
+            "reason": "deliveries_complete is set to true only on the edge into AllDeliveriesDone. That location is absorbing apart from comm self-loops, so the flag is true exactly when MediRover is in AllDeliveriesDone. A<> deliveries_complete therefore matches A<> MediRover.AllDeliveriesDone."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MediRover.InElevator imply MediRover.elevator_checked)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "MediRover.tray_timer >= DISINFECT_PERIOD --> MediRover.Disinfecting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to liveness requirement (timer reaching the period eventually leads to Disinfecting). Gold [1] is a safety invariant bounding tray_timer <= DISINFECT_PERIOD whenever deliveries are not done, so the operators and meanings differ."
+          }
+        },
+        {
+          "index": 2,
+          "text": "emergency_alarm --> MediRover.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property says an active alarm always leads to the Stopped location, which matches none of the gold properties. Gold [2] is an A[] invariant allowing Stopped, MovingToSafeCorridor or InSafeCorridor, and gold [3] is a leads-to from (Stopped && alarm) to MovingToSafeCorridor."
+          }
+        },
+        {
+          "index": 3,
+          "text": "(MediRover.Stopped && emergency_alarm) --> MediRover.InSafeCorridor",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [3] requires reaching MovingToSafeCorridor, while the generated property requires reaching InSafeCorridor. The MovingToSafeCorridor -> InSafeCorridor edge has no guard and the location has invariant x<=1, so the generated property likely also holds, but it names a different target location and so expresses a different requirement."
+          }
+        },
+        {
+          "index": 4,
+          "text": "A[] (comm_lost imply MediRover.pending_stored)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        },
+        {
+          "index": 5,
+          "text": "A<> deliveries_complete",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 5,
+            "confidence": "high",
+            "reason": "deliveries_complete is set to true only on the edge into AllDeliveriesDone. That location is absorbing apart from comm self-loops, so the flag is true exactly when MediRover is in AllDeliveriesDone. A<> deliveries_complete therefore matches A<> MediRover.AllDeliveriesDone."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MediRover.InElevator imply MediRover.elevator_checked)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (MediRover.tray_timer <= DISINFECT_PERIOD)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [1] only requires tray_timer <= DISINFECT_PERIOD while not in AllDeliveriesDone. The generated property drops that condition, so it also covers AllDeliveriesDone, where tray_timer grows without bound; it is strictly stronger."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (emergency_alarm imply MediRover.Stopped)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property requires MediRover to be in Stopped whenever the alarm is active. Gold [2] also allows MovingToSafeCorridor or InSafeCorridor, so the generated property is strictly stronger and does not match."
+          }
+        },
+        {
+          "index": 3,
+          "text": "MediRover.Stopped && emergency_alarm --> MediRover.MovingToSafeCorridor",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A[] (comm_lost imply MediRover.pending_stored)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        },
+        {
+          "index": 5,
+          "text": "A<> MediRover.AllDeliveriesDone",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 5
+        }
+      ],
+      "gold_covered": [
+        0,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MediRover.InElevator imply MediRover.elevator_checked)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (MediRover.tray_timer <= DISINFECT_PERIOD)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [1] only requires tray_timer <= DISINFECT_PERIOD while not in AllDeliveriesDone. The generated property drops that condition, so it also covers AllDeliveriesDone, where tray_timer grows without bound; it is strictly stronger."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (emergency_alarm imply MediRover.Stopped)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property requires MediRover to be in Stopped whenever the alarm is active. Gold [2] also allows MovingToSafeCorridor or InSafeCorridor, so the generated property is strictly stronger and does not match."
+          }
+        },
+        {
+          "index": 3,
+          "text": "MediRover.Stopped --> MediRover.InSafeCorridor",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [3] requires that Stopped together with emergency_alarm leads to MovingToSafeCorridor. The generated property drops the alarm condition and targets InSafeCorridor instead, so it states a different requirement."
+          }
+        },
+        {
+          "index": 4,
+          "text": "A[] (comm_lost imply MediRover.pending_stored)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        },
+        {
+          "index": 5,
+          "text": "A<> deliveries_complete",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 5,
+            "confidence": "high",
+            "reason": "deliveries_complete is set to true only on the edge into AllDeliveriesDone. That location is absorbing apart from comm self-loops, so the flag is true exactly when MediRover is in AllDeliveriesDone. A<> deliveries_complete therefore matches A<> MediRover.AllDeliveriesDone."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MediRover.InElevator imply MediRover.elevator_checked)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "(MediRover.tray_timer >= DISINFECT_PERIOD) --> MediRover.Disinfecting",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property is a leads-to stating that once tray_timer reaches 15 the rover eventually reaches Disinfecting. Gold [1] is an invariant (A[]) bounding tray_timer <= DISINFECT_PERIOD whenever deliveries are not done, so the operator and the requirement differ."
+          }
+        },
+        {
+          "index": 2,
+          "text": "emergency_alarm --> MediRover.Stopped",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "The generated property says an active alarm always leads to the Stopped location, which matches none of the gold properties. Gold [2] is an A[] invariant allowing Stopped, MovingToSafeCorridor or InSafeCorridor, and gold [3] is a leads-to from (Stopped && alarm) to MovingToSafeCorridor."
+          }
+        },
+        {
+          "index": 3,
+          "text": "(MediRover.Stopped and emergency_alarm) --> MediRover.MovingToSafeCorridor",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A[] (comm_lost imply MediRover.pending_stored)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        },
+        {
+          "index": 5,
+          "text": "A<> deliveries_complete",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 5,
+            "confidence": "high",
+            "reason": "deliveries_complete is set to true only on the edge into AllDeliveriesDone. That location is absorbing apart from comm self-loops, so the flag is true exactly when MediRover is in AllDeliveriesDone. A<> deliveries_complete therefore matches A<> MediRover.AllDeliveriesDone."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        3,
+        4
+      ]
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (MediRover.InElevator imply MediRover.elevator_checked)",
+          "syntax_status": "valid",
+          "relations": [
+            "equivalent",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (MediRover.tray_timer <= DISINFECT_PERIOD)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "stronger",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "llm judge (claude-opus-5-5)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "not_equivalent",
+            "gold_index": -1,
+            "confidence": "high",
+            "reason": "Gold [1] only requires tray_timer <= DISINFECT_PERIOD while not in AllDeliveriesDone. The generated property drops that condition, so it also covers AllDeliveriesDone, where tray_timer grows without bound; it is strictly stronger."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A[] (emergency_alarm imply (MediRover.Stopped or MediRover.MovingToSafeCorridor or MediRover.InSafeCorridor))",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 2
+        },
+        {
+          "index": 3,
+          "text": "(MediRover.Stopped and emergency_alarm) --> MediRover.MovingToSafeCorridor",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 3
+        },
+        {
+          "index": 4,
+          "text": "A[] (comm_lost imply MediRover.pending_stored)",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "auto: equivalent to gold",
+          "gold_index": 4
+        },
+        {
+          "index": 5,
+          "text": "A<> deliveries_complete",
+          "syntax_status": "valid",
+          "relations": [
+            "different",
+            "different",
+            "different",
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
+          "gold_index": null,
+          "llm_judge": {
+            "verdict": "equivalent",
+            "gold_index": 5,
+            "confidence": "high",
+            "reason": "deliveries_complete is set to true only on the edge into AllDeliveriesDone. That location is absorbing apart from comm self-loops, so the flag is true exactly when MediRover is in AllDeliveriesDone. A<> deliveries_complete therefore matches A<> MediRover.AllDeliveriesDone."
+          }
+        }
+      ],
+      "gold_covered": [
+        0,
+        2,
+        3,
+        4
+      ]
+    }
+  ]
+}

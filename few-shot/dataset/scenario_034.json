@@ -1,0 +1,31 @@
+{
+  "id": "scenario_034",
+  "domain": "logistics",
+  "prompt": "A mobile manipulator robot performs order picking in a warehouse. It identifies shelves via QR codes and must verify the item before grasping. If weight exceeds its maximum capacity, it must abort the pick and notify the supervisor. When humans are detected within 2 meters, speed is reduced to 0.3 m/s. If obstacle blocking persists longer than 10 seconds, the robot must request assistance. Eventually, all orders should be completed and reported.",
+  "robots": ["PickerBot"],
+  "constraints": [
+    "PickerBot verifies item via QR before grasping",
+    "PickerBot aborts pick  when load exceeds limit",
+    "when load exceeds limit PickerBot notifies supervisor",
+    "PickerBot reduces speed to 0.3 m/s when human < 2 m",
+    "PickerBot requests help if obstacle persists > 10 s",
+    "Eventually all orders completed",
+    "Eventually all orders reported"
+  ],
+  "reference_properties": [
+    "A[] PickerBot.Grasping imply PickerBot.item_verified",
+    "A[] PickerBot.Transporting imply PickerBot.item_weight <= MAX_PAYLOAD",
+    "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor",
+    "A[] human_distance < SAFE_HUMAN_DISTANCE imply speed <= REDUCED_SPEED",
+    "A[] PickerBot.Blocked imply PickerBot.blocked_time <= HELP_TIMEOUT",
+    "A<> PickerBot.AllOrdersDone",
+    "A<> PickerBot.ReportSent"
+  ],
+  "llm_output_properties": [],
+  "metadata": {
+    "annotator": "hamza_haoui",
+    "creation_date": "2025-11-10",
+    "validation_status": "validated"
+  },
+  "uppaal_model": "scenario_034.xml"
+}

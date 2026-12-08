@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: seconds
+const int NUM_ZONES = 3;
+const int SURVEY_TIME = 20;
+const int SAMPLE_TIME = 10;
+const int MAX_OUTAGE = 5;
+const int MAX_COMM_LOSSES = 2;
+
+int zones_inspected = 0;
+bool comm_lost = false;
+
+broadcast chan comm_down, comm_up;
+// urgent broadcast with no receivers: makes an edge fire as soon as its data guard holds
+urgent broadcast chan asap;</declaration>
+	<template>
+		<name>AgriDrone</name>
+		<declaration>clock x;</declaration>
+		<location id="id0" x="0" y="-120">
+			<name x="-10" y="-154">Surveying</name>
+			<label kind="invariant" x="-10" y="-103">x &lt;= SURVEY_TIME</label>
+		</location>
+		<location id="id1" x="120" y="0">
+			<name x="110" y="-34">ZoneFinished</name>
+			<committed/>
+		</location>
+		<location id="id2" x="0" y="120">
+			<name x="-10" y="86">Halted</name>
+		</location>
+		<location id="id3" x="-120" y="0">
+			<name x="-130" y="-34">Done</name>
+		</location>
+		<init ref="id0"/>
+		<transition id="id4">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="guard" x="66" y="-60">x &gt;= 10</label>
+			<label kind="assignment" x="66" y="-43">zones_inspected++</label>
+		</transition>
+		<transition id="id5">
+			<source ref="id1"/>
+			<target ref="id0"/>
+			<label kind="guard" x="66" y="-60">zones_inspected &lt; NUM_ZONES</label>
+			<label kind="assignment" x="66" y="-43">x = 0</label>
+		</transition>
+		<transition id="id6">
+			<source ref="id1"/>
+			<target ref="id3"/>
+			<label kind="guard" x="6" y="0">zones_inspected == NUM_ZONES</label>
+		</transition>
+		<transition id="id7">
+			<source ref="id0"/>
+			<target ref="id2"/>
+			<label kind="synchronisation" x="6" y="0">comm_down?</label>
+		</transition>
+		<transition id="id8">
+			<source ref="id2"/>
+			<target ref="id0"/>
+			<label kind="synchronisation" x="6" y="0">comm_up?</label>
+			<label kind="assignment" x="6" y="17">x = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>SoilRover</name>
+		<declaration>clock y;
+int zone = 0;</declaration>
+		<location id="id9" x="0" y="-120">
+			<name x="-10" y="-154">WaitingForZone</name>
+		</location>
+		<location id="id10" x="120" y="0">
+			<name x="110" y="-34">Sampling</name>
+			<label kind="invariant" x="110" y="17">y &lt;= SAMPLE_TIME</label>
+		</location>
+		<location id="id11" x="0" y="120">
+			<name x="-10" y="86">Halted</name>
+		</location>
+		<location id="id12" x="-120" y="0">
+			<name x="-130" y="-34">Done</name>
+		</location>
+		<init ref="id9"/>
+		<transition id="id13">
+			<source ref="id9"/>
+			<target ref="id10"/>
+			<label kind="guard" x="66" y="-60">zone &lt; zones_inspected &amp;&amp; !comm_lost</label>
+			<label kind="synchronisation" x="66" y="-43">asap!</label>
+			<label kind="assignment" x="66" y="-26">y = 0</label>
+		</transition>
+		<transition id="id14">
+			<source ref="id10"/>
+			<target ref="id9"/>
+			<label kind="guard" x="66" y="-60">y &gt;= 5</label>
+			<label kind="assignment" x="66" y="-43">zone++</label>
+		</transition>
+		<transition id="id15">
+			<source ref="id9"/>
+			<target ref="id12"/>
+			<label kind="guard" x="-54" y="-60">zone == NUM_ZONES</label>
+			<label kind="synchronisation" x="-54" y="-43">asap!</label>
+		</transition>
+		<transition id="id16">
+			<source ref="id10"/>
+			<target ref="id11"/>
+			<label kind="synchronisation" x="66" y="60">comm_down?</label>
+		</transition>
+		<transition id="id17">
+			<source ref="id11"/>
+			<target ref="id10"/>
+			<label kind="synchronisation" x="66" y="60">comm_up?</label>
+			<label kind="assignment" x="66" y="77">y = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>Environment</name>
+		<declaration>clock t;
+int losses = 0;</declaration>
+		<location id="id18" x="0" y="-120">
+			<name x="-10" y="-154">Connected</name>
+		</location>
+		<location id="id19" x="0" y="120">
+			<name x="-10" y="86">Lost</name>
+			<label kind="invariant" x="-10" y="137">t &lt;= MAX_OUTAGE</label>
+		</location>
+		<init ref="id18"/>
+		<transition id="id20">
+			<source ref="id18"/>
+			<target ref="id19"/>
+			<label kind="guard" x="6" y="0">t &gt;= 1 &amp;&amp; losses &lt; MAX_COMM_LOSSES</label>
+			<label kind="synchronisation" x="6" y="17">comm_down!</label>
+			<label kind="assignment" x="6" y="34">comm_lost = true, losses++, t = 0</label>
+		</transition>
+		<transition id="id21">
+			<source ref="id19"/>
+			<target ref="id18"/>
+			<label kind="guard" x="6" y="0">t &gt;= 1</label>
+			<label kind="synchronisation" x="6" y="17">comm_up!</label>
+			<label kind="assignment" x="6" y="34">comm_lost = false, t = 0</label>
+		</transition>
+	</template>
+	<system>system AgriDrone, SoilRover, Environment;</system>
+	<queries>
+		<option key="--diagnostic" value="0"/>
+		<query>
+			<formula>A&lt;&gt; zones_inspected == NUM_ZONES</formula>
+			<comment>Drone inspects all zones eventually</comment>
+		</query>
+		<query>
+			<formula>A[] SoilRover.Sampling imply SoilRover.zone &lt; zones_inspected</formula>
+			<comment>Rover samples only after drone finishes scanning zone</comment>
+		</query>
+		<query>
+			<formula>A[] comm_lost imply (!AgriDrone.Surveying &amp;&amp; !SoilRover.Sampling)</formula>
+			<comment>AgriDrone and SoilRover halt if communication lost</comment>
+		</query>
+	</queries>
+</nta>

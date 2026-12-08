@@ -1,0 +1,1657 @@
+{
+  "id": "scenario_018",
+  "domain": "construction",
+  "prompt": "A drone delivers bricks to the upper floor, and a lifting robot waits to stack them. If the drone battery drops below 15%, it must land for charging, but there exists a possible sequence where delivery still completes successfully.",
+  "robots": [
+    "DeliveryDrone",
+    "LiftBot"
+  ],
+  "constraints": [
+    "LiftBot stacks only after DeliveryDrone arrives",
+    "DeliveryDrone lands when battery < 15%",
+    "Delivery eventually completes"
+  ],
+  "reference_properties": [
+    "A[] LiftBot.Stacking imply DeliveryDrone.Delivered",
+    "A[] DeliveryDrone.battery < LOW_BATTERY imply (DeliveryDrone.Landing || DeliveryDrone.Charging)",
+    "A<> DeliveryDrone.Delivered"
+  ],
+  "uppaal_model": "scenario_018.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "LiftBot stacks only after DeliveryDrone arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.935983419418335,
+            "tokens": 1897,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"after\"],\n  \"cues\": [\"only after\", \"after\"],\n  \"trigger_text\": \"DeliveryDrone arrives\",\n  \"response_text\": \"LiftBot stacks\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.815990686416626,
+            "tokens": 2643,
+            "prompt_chars": 9612,
+            "raw_text": "{\n  \"query\": \"A[] LiftBot.Stacking imply DeliveryDrone.Delivered\",\n  \"explanation\": \"The query ensures that the LiftBot can only be in the Stacking state if the DeliveryDrone has reached the Delivered state. This matches the constraint 'LiftBot stacks only after DeliveryDrone arrives', where 'arrives' is represented by the DeliveryDrone being in the Delivered state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered",
+              "explanation": "The query ensures that the LiftBot can only be in the Stacking state if the DeliveryDrone has reached the Delivered state. This matches the constraint 'LiftBot stacks only after DeliveryDrone arrives', where 'arrives' is represented by the DeliveryDrone being in the Delivered state.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered"
+          },
+          "total_time": 2.7918758392333984,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "DeliveryDrone lands when battery < 15%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.9757506847381592,
+            "tokens": 1895,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"lands\", \"when\", \"<\"],\n  \"cues\": [\"when\", \"<\"],\n  \"trigger_text\": \"battery < 15%\",\n  \"response_text\": \"DeliveryDrone lands\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.458233118057251,
+            "tokens": 2250,
+            "prompt_chars": 7792,
+            "raw_text": "{\n  \"query\": \"DeliveryDrone.battery < LOW_BATTERY --> DeliveryDrone.Landing\",\n  \"explanation\": \"The constraint specifies that the DeliveryDrone should land when the battery is below 15%. In the UPPAAL model, the constant LOW_BATTERY is set to 15, and the Landing location represents the drone landing. The query uses the conditional_response pattern to express that when the battery level drops below LOW_BATTERY, the drone must eventually reach the Landing state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "DeliveryDrone.battery < LOW_BATTERY --> DeliveryDrone.Landing",
+              "explanation": "The constraint specifies that the DeliveryDrone should land when the battery is below 15%. In the UPPAAL model, the constant LOW_BATTERY is set to 15, and the Landing location represents the drone landing. The query uses the conditional_response pattern to express that when the battery level drops below LOW_BATTERY, the drone must eventually reach the Landing state.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "DeliveryDrone.battery < LOW_BATTERY --> DeliveryDrone.Landing"
+          },
+          "total_time": 2.4776723384857178,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Delivery eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.8994748592376709,
+            "tokens": 1887,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\"],\n  \"cues\": [\"eventually\", \"completes\"],\n  \"trigger_text/response_text\": \"Delivery eventually completes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.561584234237671,
+            "tokens": 1980,
+            "prompt_chars": 6884,
+            "raw_text": "{\n  \"query\": \"A<> DeliveryDrone.Delivered\",\n  \"explanation\": \"The constraint 'Delivery eventually completes' implies that the DeliveryDrone must eventually reach the 'Delivered' state. The 'eventual_completion' pattern is used here, which is suitable for liveness properties where something must eventually happen. The operator A<> is used to express that it is always possible to eventually reach the 'Delivered' state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> DeliveryDrone.Delivered",
+              "explanation": "The constraint 'Delivery eventually completes' implies that the DeliveryDrone must eventually reach the 'Delivered' state. The 'eventual_completion' pattern is used here, which is suitable for liveness properties where something must eventually happen. The operator A<> is used to express that it is always possible to eventually reach the 'Delivered' state.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> DeliveryDrone.Delivered"
+          },
+          "total_time": 2.502342462539673,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "LiftBot stacks only after DeliveryDrone arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.631096363067627,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"stacks\",\"arrives\"],\"cues\":[\"only after\"],\"trigger_text\":\"LiftBot stacks\",\"response_text\":\"DeliveryDrone arrives\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.309598922729492,
+            "tokens": 0,
+            "prompt_chars": 9599,
+            "raw_text": "{\"query\":\"A[] LiftBot.Stacking imply DeliveryDrone.Delivered\",\"explanation\":\"\\\"LiftBot stacks\\\" corresponds to the LiftBot being in its active working state, location `Stacking`. \\\"DeliveryDrone arrives\\\" is best represented by the drone having completed its delivery, location `Delivered`. The constraint \\\"only after\\\" is a precedence/safety condition: whenever LiftBot is stacking, the DeliveryDrone must already have arrived. Following the safety_immediate_response pattern for precedence, we encode this as a same-state invariant: `A[] B_working imply A_done`, giving `A[] LiftBot.Stacking imply DeliveryDrone.Delivered`.\",\"confidence\":0.93,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered",
+              "explanation": "\"LiftBot stacks\" corresponds to the LiftBot being in its active working state, location `Stacking`. \"DeliveryDrone arrives\" is best represented by the drone having completed its delivery, location `Delivered`. The constraint \"only after\" is a precedence/safety condition: whenever LiftBot is stacking, the DeliveryDrone must already have arrived. Following the safety_immediate_response pattern for precedence, we encode this as a same-state invariant: `A[] B_working imply A_done`, giving `A[] LiftBot.Stacking imply DeliveryDrone.Delivered`.",
+              "confidence": 0.93,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered"
+          },
+          "total_time": 4.967669486999512,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "DeliveryDrone lands when battery < 15%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.5395455360412598,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"lands\",\"when\",\"<\",\"battery < 15%\"],\"cues\":[\"when\",\"<\"],\"trigger_text\":\"battery < 15%\",\"response_text\":\"DeliveryDrone lands\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.9555766582489014,
+            "tokens": 0,
+            "prompt_chars": 9574,
+            "raw_text": "{\"query\":\"A[] (DeliveryDrone.battery < LOW_BATTERY imply DeliveryDrone.Landing)\",\"explanation\":\"The constraint says that whenever the DeliveryDrone\u2019s battery is below 15%, it must be in the process of landing at that same time. In the model, low battery is represented by DeliveryDrone.battery < LOW_BATTERY, and the landing behavior corresponds to the Landing location. Using the safety_immediate_response pattern, we encode this as an invariant: at all times, if the low-battery condition holds, then the drone is in its Landing state.\",\"confidence\":0.86,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"<\"]}",
+            "uppaal_result": {
+              "query": "A[] (DeliveryDrone.battery < LOW_BATTERY imply DeliveryDrone.Landing)",
+              "explanation": "The constraint says that whenever the DeliveryDrone\u2019s battery is below 15%, it must be in the process of landing at that same time. In the model, low battery is represented by DeliveryDrone.battery < LOW_BATTERY, and the landing behavior corresponds to the Landing location. Using the safety_immediate_response pattern, we encode this as an invariant: at all times, if the low-battery condition holds, then the drone is in its Landing state.",
+              "confidence": 0.86,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "<"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (DeliveryDrone.battery < LOW_BATTERY imply DeliveryDrone.Landing)"
+          },
+          "total_time": 5.530021905899048,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Delivery eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.9057483673095703,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"completes\",\"must eventually\",\"finish\"],\"cues\":[\"eventually\"],\"trigger_text\":null,\"response_text\":\"Delivery completes\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.06711483001709,
+            "tokens": 0,
+            "prompt_chars": 6914,
+            "raw_text": "{\"query\":\"A<> DeliveryDrone.Delivered\",\"explanation\":\"The constraint says that the delivery must eventually complete. In the model, completion of the delivery is represented by the DeliveryDrone being in its Delivered location. Using the eventual-completion liveness pattern, we express this as: on all paths, eventually the system reaches a state where DeliveryDrone is in Delivered, i.e., A<> DeliveryDrone.Delivered.\",\"confidence\":0.92,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> DeliveryDrone.Delivered",
+              "explanation": "The constraint says that the delivery must eventually complete. In the model, completion of the delivery is represented by the DeliveryDrone being in its Delivered location. Using the eventual-completion liveness pattern, we express this as: on all paths, eventually the system reaches a state where DeliveryDrone is in Delivered, i.e., A<> DeliveryDrone.Delivered.",
+              "confidence": 0.92,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> DeliveryDrone.Delivered"
+          },
+          "total_time": 4.001982927322388,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "LiftBot stacks only after DeliveryDrone arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.5624260902404785,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"safety_immediate_response\", \"keywords\": [\"only after\", \"stacks only after\", \"arrives\", \"precedence\", \"start precondition\"], \"cues\": [\"only after\", \"after\"], \"trigger_text\": \"DeliveryDrone arrives\", \"response_text\": \"LiftBot stacks\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.888681411743164,
+            "tokens": 0,
+            "prompt_chars": 9655,
+            "raw_text": "{\"query\":\"A[] LiftBot.Stacking imply DeliveryDrone.Delivered\",\"explanation\":\"This is a precedence constraint: LiftBot may be in its Stacking state only if DeliveryDrone has already completed its delivery and is in the Delivered state. The query uses the safety invariant form A[] (B_doing imply A_done), matching the safety_immediate_response pattern.\",\"confidence\":0.96,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered",
+              "explanation": "This is a precedence constraint: LiftBot may be in its Stacking state only if DeliveryDrone has already completed its delivery and is in the Delivered state. The query uses the safety invariant form A[] (B_doing imply A_done), matching the safety_immediate_response pattern.",
+              "confidence": 0.96,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered"
+          },
+          "total_time": 3.4804844856262207,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "DeliveryDrone lands when battery < 15%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2738628387451172,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"when\",\"battery\",\"lands\",\"condition\",\"response\",\"eventually\"],\"cues\":[\"when\",\"<\"],\"trigger_text\":\"battery < 15%\",\"response_text\":\"DeliveryDrone lands\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.389934539794922,
+            "tokens": 0,
+            "prompt_chars": 7837,
+            "raw_text": "{\"query\":\"(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing\",\"explanation\":\"The constraint is a conditional response: whenever the DeliveryDrone battery is below 15%, the drone must eventually land. In the model, the low-battery threshold is the named constant LOW_BATTERY, the local battery variable is DeliveryDrone.battery, and the landing state is DeliveryDrone.Landing. The response takes time, so the UPPAAL top-level '-->' operator is used.\",\"confidence\":0.95,\"pattern_used\":\"conditional_response\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing",
+              "explanation": "The constraint is a conditional response: whenever the DeliveryDrone battery is below 15%, the drone must eventually land. In the model, the low-battery threshold is the named constant LOW_BATTERY, the local battery variable is DeliveryDrone.battery, and the landing state is DeliveryDrone.Landing. The response takes time, so the UPPAAL top-level '-->' operator is used.",
+              "confidence": 0.95,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing"
+          },
+          "total_time": 3.703238010406494,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Delivery eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.996816873550415,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"delivery\",\"eventually\",\"completes\",\"task completion\",\"liveness\"],\"cues\":[\"eventually\",\"completes\",\"must\"],\"trigger_text\":\"Delivery\",\"response_text\":\"completes\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.5790116786956787,
+            "tokens": 0,
+            "prompt_chars": 6944,
+            "raw_text": "{\n  \"query\": \"A<> DeliveryDrone.Delivered\",\n  \"explanation\": \"The constraint is a liveness requirement that the delivery task must eventually complete. The DeliveryDrone template has a named location 'Delivered' which represents the completion of the delivery (entered after FLIGHT_STEPS steps and synchronising on bricks_delivered!). Using the eventual_completion pattern A<> final_state asserts that along every path the DeliveryDrone eventually reaches DeliveryDrone.Delivered.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> DeliveryDrone.Delivered",
+              "explanation": "The constraint is a liveness requirement that the delivery task must eventually complete. The DeliveryDrone template has a named location 'Delivered' which represents the completion of the delivery (entered after FLIGHT_STEPS steps and synchronising on bricks_delivered!). Using the eventual_completion pattern A<> final_state asserts that along every path the DeliveryDrone eventually reaches DeliveryDrone.Delivered.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> DeliveryDrone.Delivered"
+          },
+          "total_time": 4.611875057220459,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "LiftBot stacks only after DeliveryDrone arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1177263259887695,
+            "tokens": 2138,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"stacks\", \"arrives\", \"precedence\"],\n  \"cues\": [\"only after\", \"arrives\"],\n  \"trigger_text\": \"DeliveryDrone arrives\",\n  \"response_text\": \"LiftBot stacks\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.8609046936035156,
+            "tokens": 3170,
+            "prompt_chars": 9624,
+            "raw_text": "```json\n{\n  \"query\": \"A[] LiftBot.Stacking imply DeliveryDrone.Delivered\",\n  \"explanation\": \"The constraint 'LiftBot stacks only after DeliveryDrone arrives' is a precedence requirement: LiftBot's stacking activity (Stacking location) must only occur after DeliveryDrone has completed its delivery (Delivered location). This is a same-state invariant where the left side is LiftBot's working location (Stacking) and the right side is DeliveryDrone's completion state (Delivered). The synchronization channel 'bricks_delivered' ensures that LiftBot transitions to Stacking only after DeliveryDrone reaches Delivered, so this query verifies that whenever LiftBot is in the Stacking state, DeliveryDrone must be in the Delivered state.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered",
+              "explanation": "The constraint 'LiftBot stacks only after DeliveryDrone arrives' is a precedence requirement: LiftBot's stacking activity (Stacking location) must only occur after DeliveryDrone has completed its delivery (Delivered location). This is a same-state invariant where the left side is LiftBot's working location (Stacking) and the right side is DeliveryDrone's completion state (Delivered). The synchronization channel 'bricks_delivered' ensures that LiftBot transitions to Stacking only after DeliveryDrone reaches Delivered, so this query verifies that whenever LiftBot is in the Stacking state, DeliveryDrone must be in the Delivered state.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered"
+          },
+          "total_time": 4.008209466934204,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "DeliveryDrone lands when battery < 15%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0279145240783691,
+            "tokens": 2128,
+            "raw_text": "```json\n{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"lands\", \"when\", \"battery\"],\n  \"cues\": [\"when\", \"lands\"],\n  \"trigger_text\": \"battery < 15%\",\n  \"response_text\": \"DeliveryDrone lands\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.7567508220672607,
+            "tokens": 2640,
+            "prompt_chars": 7802,
+            "raw_text": "```json\n{\n  \"query\": \"(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing\",\n  \"explanation\": \"The constraint 'DeliveryDrone lands when battery < 15%' is a conditional_response pattern: a condition (battery < 15%) triggers a response (lands) that takes time. The --> operator is used because landing is a time-consuming action (LAND_TIME = 3). The condition is DeliveryDrone.battery < LOW_BATTERY (where LOW_BATTERY = 15 from the model), and the response is reaching the Landing location. This query verifies that whenever the battery drops below 15%, the DeliveryDrone will eventually transition to the Landing state.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}\n```",
+            "uppaal_result": {
+              "query": "(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing",
+              "explanation": "The constraint 'DeliveryDrone lands when battery < 15%' is a conditional_response pattern: a condition (battery < 15%) triggers a response (lands) that takes time. The --> operator is used because landing is a time-consuming action (LAND_TIME = 3). The condition is DeliveryDrone.battery < LOW_BATTERY (where LOW_BATTERY = 15 from the model), and the response is reaching the Landing location. This query verifies that whenever the battery drops below 15%, the DeliveryDrone will eventually transition to the Landing state.",
+              "confidence": 0.95,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing"
+          },
+          "total_time": 3.8145158290863037,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Delivery eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.905975341796875,
+            "tokens": 2112,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\"],\n  \"cues\": [\"eventually\", \"must\"],\n  \"trigger_text\": null,\n  \"response_text\": \"Delivery completes\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.265568971633911,
+            "tokens": 2355,
+            "prompt_chars": 6893,
+            "raw_text": "```json\n{\n  \"query\": \"A<> DeliveryDrone.Delivered\",\n  \"explanation\": \"The constraint 'Delivery eventually completes' expresses a liveness property: the delivery system must eventually reach a completed state. The DeliveryDrone process has a location named 'Delivered' (id4) that is reached when distance_flown == FLIGHT_STEPS and the bricks_delivered synchronization occurs. The A<> operator is appropriate here because it asserts that from all initial states, it is always possible to eventually reach the target state. This matches the 'eventual_completion' pattern template A<> final_state, where the final state is DeliveryDrone.Delivered.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> DeliveryDrone.Delivered",
+              "explanation": "The constraint 'Delivery eventually completes' expresses a liveness property: the delivery system must eventually reach a completed state. The DeliveryDrone process has a location named 'Delivered' (id4) that is reached when distance_flown == FLIGHT_STEPS and the bricks_delivered synchronization occurs. The A<> operator is appropriate here because it asserts that from all initial states, it is always possible to eventually reach the target state. This matches the 'eventual_completion' pattern template A<> final_state, where the final state is DeliveryDrone.Delivered.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> DeliveryDrone.Delivered"
+          },
+          "total_time": 3.214773178100586,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "LiftBot stacks only after DeliveryDrone arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3704047203063965,
+            "tokens": 2869,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stacks\", \"only after\", \"arrives\", \"precedence\", \"start precondition\", \"LiftBot\", \"DeliveryDrone\"],\n  \"cues\": [\"only after\"],\n  \"trigger_text\": \"LiftBot stacks\",\n  \"response_text\": \"DeliveryDrone arrives\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.618098497390747,
+            "tokens": 4094,
+            "prompt_chars": 9663,
+            "raw_text": "{\n  \"query\": \"A[] LiftBot.Stacking imply DeliveryDrone.Delivered\",\n  \"explanation\": \"This is a precedence constraint: LiftBot may stack only after DeliveryDrone has arrived. LiftBot performs the restricted activity in Stacking, so that location goes on the left. DeliveryDrone's completed state is Delivered, which it enters after emitting bricks_delivered!, so that location goes on the right. The query asserts that whenever LiftBot is Stacking, DeliveryDrone is already in Delivered. The model has no location named Arrived, so Delivered is the closest match.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered",
+              "explanation": "This is a precedence constraint: LiftBot may stack only after DeliveryDrone has arrived. LiftBot performs the restricted activity in Stacking, so that location goes on the left. DeliveryDrone's completed state is Delivered, which it enters after emitting bricks_delivered!, so that location goes on the right. The query asserts that whenever LiftBot is Stacking, DeliveryDrone is already in Delivered. The model has no location named Arrived, so Delivered is the closest match.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered"
+          },
+          "total_time": 4.020989656448364,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "DeliveryDrone lands when battery < 15%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.226442813873291,
+            "tokens": 2837,
+            "raw_text": "{\"pattern\": \"conditional_response\", \"keywords\": [\"lands\", \"when\", \"battery\", \"DeliveryDrone\", \"15%\"], \"cues\": [\"when\", \"<\", \"lands\"], \"trigger_text\": \"battery < 15%\", \"response_text\": \"DeliveryDrone lands\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.415799856185913,
+            "tokens": 3392,
+            "prompt_chars": 7831,
+            "raw_text": "{\n  \"query\": \"(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing\",\n  \"explanation\": \"This is a conditional_response: landing takes time, so the --> operator fits. The trigger is DeliveryDrone.battery < 15%, written with the model's constant LOW_BATTERY (15). The response is the DeliveryDrone.Landing location, which is where the drone lands. The query stays top-level and adds no extra conjuncts.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing",
+              "explanation": "This is a conditional_response: landing takes time, so the --> operator fits. The trigger is DeliveryDrone.battery < 15%, written with the model's constant LOW_BATTERY (15). The response is the DeliveryDrone.Landing location, which is where the drone lands. The query stays top-level and adds no extra conjuncts.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing"
+          },
+          "total_time": 3.6821558475494385,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Delivery eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2066545486450195,
+            "tokens": 2820,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\", \"delivery\", \"liveness\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": null,\n  \"response_text\": \"Delivery completes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.850940465927124,
+            "tokens": 2994,
+            "prompt_chars": 6909,
+            "raw_text": "{\n  \"query\": \"A<> DeliveryDrone.Delivered\",\n  \"explanation\": \"The constraint 'Delivery eventually completes' is a liveness property, so the eventual_completion template A<> final_state applies. In the model, delivery is complete when DeliveryDrone reaches its Delivered location, after it has flown FLIGHT_STEPS steps and signalled bricks_delivered. LiftBot.Done represents the later stacking completion, not the delivery, so it is not used.\",\n  \"confidence\": 0.88,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> DeliveryDrone.Delivered",
+              "explanation": "The constraint 'Delivery eventually completes' is a liveness property, so the eventual_completion template A<> final_state applies. In the model, delivery is complete when DeliveryDrone reaches its Delivered location, after it has flown FLIGHT_STEPS steps and signalled bricks_delivered. LiftBot.Done represents the later stacking completion, not the delivery, so it is not used.",
+              "confidence": 0.88,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> DeliveryDrone.Delivered"
+          },
+          "total_time": 3.0934290885925293,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "LiftBot stacks only after DeliveryDrone arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.385314702987671,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only after\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"DeliveryDrone arrives\",\n  \"response_text\": \"LiftBot stacks\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.859490156173706,
+            "tokens": 0,
+            "prompt_chars": 9578,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)\",\n  \"explanation\": \"The constraint 'LiftBot stacks only after DeliveryDrone arrives' is identified as a 'safety_immediate_response' pattern, specifically a precedence type ('B starts only after A finishes'). According to the pattern rules, this translates to an UPPAAL query of the form `A[] (B.DoingX imply A.Done)`. Here, 'B' is LiftBot and 'X' is 'stacks', which maps to the `LiftBot.Stacking` location in the model. 'A' is DeliveryDrone and 'Y' is 'arrives', which best maps to the `DeliveryDrone.Delivered` location, signifying that the drone has completed its flight and arrived at the destination. The `A[]` operator ensures that this condition must always hold, and `imply` expresses the immediate, same-state requirement: if LiftBot is in the 'Stacking' state, then DeliveryDrone must already be in the 'Delivered' state.\",\n  \"confidence\": 0.98,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)",
+              "explanation": "The constraint 'LiftBot stacks only after DeliveryDrone arrives' is identified as a 'safety_immediate_response' pattern, specifically a precedence type ('B starts only after A finishes'). According to the pattern rules, this translates to an UPPAAL query of the form `A[] (B.DoingX imply A.Done)`. Here, 'B' is LiftBot and 'X' is 'stacks', which maps to the `LiftBot.Stacking` location in the model. 'A' is DeliveryDrone and 'Y' is 'arrives', which best maps to the `DeliveryDrone.Delivered` location, signifying that the drone has completed its flight and arrived at the destination. The `A[]` operator ensures that this condition must always hold, and `imply` expresses the immediate, same-state requirement: if LiftBot is in the 'Stacking' state, then DeliveryDrone must already be in the 'Delivered' state.",
+              "confidence": 0.98,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)"
+          },
+          "total_time": 11.282641410827637,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "DeliveryDrone lands when battery < 15%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.318835973739624,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\n    \"lands\",\n    \"when\"\n  ],\n  \"cues\": [\n    \"when\",\n    \"<\"\n  ],\n  \"trigger_text\": \"battery < 15%\",\n  \"response_text\": \"DeliveryDrone lands\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.074037313461304,
+            "tokens": 0,
+            "prompt_chars": 7787,
+            "raw_text": "```json\n{\n  \"query\": \"DeliveryDrone.battery < LOW_BATTERY --> DeliveryDrone.Landing\",\n  \"explanation\": \"The constraint 'DeliveryDrone lands when battery < 15%' is a conditional response where a condition (battery < 15%) leads to an action (landing) that takes time. This directly maps to the 'conditional_response' pattern using the '-->' operator. The condition 'battery < 15%' is translated to `DeliveryDrone.battery < LOW_BATTERY`, utilizing the model's constant `LOW_BATTERY` and the `DeliveryDrone`'s local `battery` variable. The response 'DeliveryDrone lands' is mapped to the `DeliveryDrone.Landing` location, which represents the act of landing in the model.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}\n```",
+            "uppaal_result": {
+              "query": "DeliveryDrone.battery < LOW_BATTERY --> DeliveryDrone.Landing",
+              "explanation": "The constraint 'DeliveryDrone lands when battery < 15%' is a conditional response where a condition (battery < 15%) leads to an action (landing) that takes time. This directly maps to the 'conditional_response' pattern using the '-->' operator. The condition 'battery < 15%' is translated to `DeliveryDrone.battery < LOW_BATTERY`, utilizing the model's constant `LOW_BATTERY` and the `DeliveryDrone`'s local `battery` variable. The response 'DeliveryDrone lands' is mapped to the `DeliveryDrone.Landing` location, which represents the act of landing in the model.",
+              "confidence": 0.95,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "DeliveryDrone.battery < LOW_BATTERY --> DeliveryDrone.Landing"
+          },
+          "total_time": 11.434175252914429,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Delivery eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.679153919219971,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\",\n    \"completes\"\n  ],\n  \"cues\": [\n    \"eventually\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.121363878250122,
+            "tokens": 0,
+            "prompt_chars": 6871,
+            "raw_text": "```json\n{\n  \"query\": \"A<> LiftBot.Done\",\n  \"explanation\": \"The constraint 'Delivery eventually completes' is a liveness property requiring that the system eventually reaches a state where the delivery process is finished. The 'eventual_completion' pattern directly maps to the 'A<>' operator followed by a 'final_state'. In this UPPAAL model, the DeliveryDrone performs the initial delivery, but the LiftBot is responsible for processing the delivered bricks by stacking them. The LiftBot's 'Done' location signifies that it has completed stacking the bricks after they were delivered, representing the final stage of the overall 'delivery' process within the modeled system. Therefore, 'LiftBot.Done' is the most suitable 'final_state' for the entire delivery to be considered complete.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> LiftBot.Done",
+              "explanation": "The constraint 'Delivery eventually completes' is a liveness property requiring that the system eventually reaches a state where the delivery process is finished. The 'eventual_completion' pattern directly maps to the 'A<>' operator followed by a 'final_state'. In this UPPAAL model, the DeliveryDrone performs the initial delivery, but the LiftBot is responsible for processing the delivered bricks by stacking them. The LiftBot's 'Done' location signifies that it has completed stacking the bricks after they were delivered, representing the final stage of the overall 'delivery' process within the modeled system. Therefore, 'LiftBot.Done' is the most suitable 'final_state' for the entire delivery to be considered complete.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> LiftBot.Done"
+          },
+          "total_time": 15.839613199234009,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "LiftBot stacks only after DeliveryDrone arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.3203651905059814,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\"],\n  \"cues\": [\"only after\", \"after\"],\n  \"trigger_text\": \"DeliveryDrone arrives\",\n  \"response_text\": \"LiftBot stacks\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.2544846534729,
+            "tokens": 0,
+            "prompt_chars": 9587,
+            "raw_text": "{\n  \"query\": \"A[] LiftBot.Stacking imply DeliveryDrone.Delivered\",\n  \"explanation\": \"The constraint 'LiftBot stacks only after DeliveryDrone arrives' is a precedence requirement ('B only after A finishes'), so the safety_immediate_response template gives A[] B_doing_state imply A_done_state with LiftBot.Stacking on the left and DeliveryDrone.Delivered (the state reached on arrival and bricks_delivered!) on the right.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered",
+              "explanation": "The constraint 'LiftBot stacks only after DeliveryDrone arrives' is a precedence requirement ('B only after A finishes'), so the safety_immediate_response template gives A[] B_doing_state imply A_done_state with LiftBot.Stacking on the left and DeliveryDrone.Delivered (the state reached on arrival and bricks_delivered!) on the right.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered"
+          },
+          "total_time": 13.610714673995972,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "DeliveryDrone lands when battery < 15%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.2976906299591064,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"lands\", \"when\", \"battery\"],\n  \"cues\": [\"when\", \"<\"],\n  \"trigger_text\": \"battery < 15%\",\n  \"response_text\": \"lands\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.899290084838867,
+            "tokens": 0,
+            "prompt_chars": 7784,
+            "raw_text": "{\n  \"query\": \"(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing\",\n  \"explanation\": \"Matches conditional_response pattern with battery<15% trigger leading to lands response (Landing location reached after time-bounded transition); uses --> top-level as required for time-taking responses like lands.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing",
+              "explanation": "Matches conditional_response pattern with battery<15% trigger leading to lands response (Landing location reached after time-bounded transition); uses --> top-level as required for time-taking responses like lands.",
+              "confidence": 0.8,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing"
+          },
+          "total_time": 12.230008602142334,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Delivery eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.607837438583374,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"Delivery eventually completes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.766055107116699,
+            "tokens": 0,
+            "prompt_chars": 6896,
+            "raw_text": "{\n  \"query\": \"A<> DeliveryDrone.Delivered\",\n  \"explanation\": \"Matches eventual_completion pattern using A<> on the Delivered location which represents completion of the delivery task per the constraint and model locations.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> DeliveryDrone.Delivered",
+              "explanation": "Matches eventual_completion pattern using A<> on the Delivered location which represents completion of the delivery task per the constraint and model locations.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> DeliveryDrone.Delivered"
+          },
+          "total_time": 10.412033557891846,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "LiftBot stacks only after DeliveryDrone arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.011716365814209,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"only when\",\"after\",\"arrives\"],\"cues\":[\"only after\",\"after\",\"when\",\"only when\",\"arrives\"],\"trigger_text\":\"LiftBot stacks\",\"response_text\":\"DeliveryDrone has arrived\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.730039834976196,
+            "tokens": 0,
+            "prompt_chars": 9672,
+            "raw_text": "{\"query\":\"A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)\",\"explanation\":\"The requirement says LiftBot may start stacking only after the DeliveryDrone has arrived. In the model, LiftBot's stacking activity corresponds to the location LiftBot.Stacking, and DeliveryDrone's arrival is represented by the Delivered location. This is a same-state/precedence safety constraint: whenever LiftBot is in Stack\u00ading, DeliveryDrone must already be in Delivered. The safety_immediate_response pattern maps to A[] (condition imply required_state).\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)",
+              "explanation": "The requirement says LiftBot may start stacking only after the DeliveryDrone has arrived. In the model, LiftBot's stacking activity corresponds to the location LiftBot.Stacking, and DeliveryDrone's arrival is represented by the Delivered location. This is a same-state/precedence safety constraint: whenever LiftBot is in Stack\u00ading, DeliveryDrone must already be in Delivered. The safety_immediate_response pattern maps to A[] (condition imply required_state).",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)"
+          },
+          "total_time": 16.779062032699585,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "DeliveryDrone lands when battery < 15%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.449151277542114,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"lands\",\"when\",\"battery\",\"<\",\"15%\"],\"cues\":[\"when\",\"<\",\"lands\",\"battery\",\"15%\"],\"trigger_text\":\"battery < 15%\",\"response_text\":\"DeliveryDrone lands\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.975170135498047,
+            "tokens": 0,
+            "prompt_chars": 7837,
+            "raw_text": "{\"query\":\"(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing\",\"explanation\":\"Maps the natural-language trigger 'battery < 15%' to the model variable DeliveryDrone.battery < LOW_BATTERY, and the response 'lands' to the DeliveryDrone.Landing location. Uses the conditional_response operator '-->' to express that whenever the battery is below the low threshold, the drone must eventually reach the Landing location.\",\"confidence\":0.85,\"pattern_used\":\"conditional_response\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing",
+              "explanation": "Maps the natural-language trigger 'battery < 15%' to the model variable DeliveryDrone.battery < LOW_BATTERY, and the response 'lands' to the DeliveryDrone.Landing location. Uses the conditional_response operator '-->' to express that whenever the battery is below the low threshold, the drone must eventually reach the Landing location.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing"
+          },
+          "total_time": 20.463292360305786,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Delivery eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.264116048812866,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\",\n    \"completes\",\n    \"must complete\",\n    \"will\"\n  ],\n  \"cues\": [\n    \"eventually\",\n    \"completes\",\n    \"delivery\",\n    \"must\",\n    \"will\",\n    \"at some point\"\n  ],\n  \"trigger_text\": null,\n  \"response_text\": \"Delivery completes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.113018751144409,
+            "tokens": 0,
+            "prompt_chars": 7020,
+            "raw_text": "{\"query\":\"A<> DeliveryDrone.Delivered\",\"explanation\":\"The requirement states the delivery must eventually complete. Using the liveness pattern A<>, this query asserts that in all paths the DeliveryDrone will eventually reach its Delivered location (DeliveryDrone.Delivered).\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> DeliveryDrone.Delivered",
+              "explanation": "The requirement states the delivery must eventually complete. Using the liveness pattern A<>, this query asserts that in all paths the DeliveryDrone will eventually reach its Delivered location (DeliveryDrone.Delivered).",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> DeliveryDrone.Delivered"
+          },
+          "total_time": 9.41623067855835,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "LiftBot stacks only after DeliveryDrone arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.160275459289551,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\"],\"cues\":[\"only after\",\"arrives\",\"then\",\"after\"],\"trigger_text\":\"DeliveryDrone arrives\",\"response_text\":\"LiftBot stacks\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 19.008071422576904,
+            "tokens": 0,
+            "prompt_chars": 9606,
+            "raw_text": "{\"query\":\"A[] LiftBot.Stacking imply DeliveryDrone.Delivered\",\"explanation\":\"This encodes the safety property that LiftBot may be in the Stacking state only if the DeliveryDrone has arrived (i.e., is in the Delivered state). It uses the safety-immediate-response form with an A[] condition implying a required state.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"imply\",\"A[]\"]}",
+            "uppaal_result": {
+              "query": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered",
+              "explanation": "This encodes the safety property that LiftBot may be in the Stacking state only if the DeliveryDrone has arrived (i.e., is in the Delivered state). It uses the safety-immediate-response form with an A[] condition implying a required state.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "imply",
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered"
+          },
+          "total_time": 26.20327138900757,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "DeliveryDrone lands when battery < 15%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.584568500518799,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"when\",\"battery\",\"<\",\"15%\",\"lands\"],\"cues\":[\"when\",\"<\",\"lands\"],\"trigger_text\":\"battery < 15%\",\"response_text\":\"lands\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.689874172210693,
+            "tokens": 0,
+            "prompt_chars": 7805,
+            "raw_text": "{\"query\":\"(DeliveryDrone.battery < 15) --> DeliveryDrone.Landing\",\"explanation\":\"Pattern conditional_response: When the battery of the DeliveryDrone is below 15, the response is to land, i.e., move to the Landing location which represents the landing process (a time-taking transition). The query uses the left side as the condition and the right side as the time-consuming response location.\",\"confidence\":0.85,\"pattern_used\":\"conditional_response\",\"operator_used\":[\"->\"]}",
+            "uppaal_result": {
+              "query": "(DeliveryDrone.battery < 15) --> DeliveryDrone.Landing",
+              "explanation": "Pattern conditional_response: When the battery of the DeliveryDrone is below 15, the response is to land, i.e., move to the Landing location which represents the landing process (a time-taking transition). The query uses the left side as the condition and the right side as the time-consuming response location.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(DeliveryDrone.battery < 15) --> DeliveryDrone.Landing"
+          },
+          "total_time": 18.310259580612183,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Delivery eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.1068503856658936,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"completes\"],\"cues\":[\"eventually\",\"completes\"],\"trigger_text\":\"Delivery eventually completes\",\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.62087607383728,
+            "tokens": 0,
+            "prompt_chars": 6909,
+            "raw_text": "{\"query\":\"A<> DeliveryDrone.Delivered\",\"explanation\":\"The constraint states that the delivery must eventually complete. In the model, the DeliveryDrone reaches the Delivered location after a successful delivery (and synchronizes bricks_delivered!). Using A<> DeliveryDrone.Delivered expresses that on all executions, the drone will eventually reach the Delivered state.\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> DeliveryDrone.Delivered",
+              "explanation": "The constraint states that the delivery must eventually complete. In the model, the DeliveryDrone reaches the Delivered location after a successful delivery (and synchronizes bricks_delivered!). Using A<> DeliveryDrone.Delivered expresses that on all executions, the drone will eventually reach the Delivered state.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> DeliveryDrone.Delivered"
+          },
+          "total_time": 15.772252321243286,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "LiftBot stacks only after DeliveryDrone arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.453593492507935,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only after\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"LiftBot stacks\",\n  \"response_text\": \"DeliveryDrone arrives\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 14.04796576499939,
+            "tokens": 0,
+            "prompt_chars": 9578,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)\",\n  \"explanation\": \"The constraint \\\"LiftBot stacks only after DeliveryDrone arrives\\\" is a safety property establishing a precondition. It means that at any point in time, if the LiftBot is in its 'Stacking' location, then the DeliveryDrone must have already reached its 'Delivered' location. This is a classic precedence requirement, which is modeled using the 'imply' operator within an invariant scope 'A[]'. The formula `A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)` correctly enforces that the state `LiftBot.Stacking` is only allowed when the state `DeliveryDrone.Delivered` is also true.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)",
+              "explanation": "The constraint \"LiftBot stacks only after DeliveryDrone arrives\" is a safety property establishing a precondition. It means that at any point in time, if the LiftBot is in its 'Stacking' location, then the DeliveryDrone must have already reached its 'Delivered' location. This is a classic precedence requirement, which is modeled using the 'imply' operator within an invariant scope 'A[]'. The formula `A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)` correctly enforces that the state `LiftBot.Stacking` is only allowed when the state `DeliveryDrone.Delivered` is also true.",
+              "confidence": 1.0,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)"
+          },
+          "total_time": 24.54186463356018,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "DeliveryDrone lands when battery < 15%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.669684171676636,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\n    \"lands\",\n    \"when\"\n  ],\n  \"cues\": [\n    \"when\",\n    \"<\"\n  ],\n  \"trigger_text\": \"battery < 15%\",\n  \"response_text\": \"DeliveryDrone lands\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 61.87200665473938,
+            "tokens": 0,
+            "prompt_chars": 7787,
+            "raw_text": "```json\n{\n  \"query\": \"(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing\",\n  \"explanation\": \"The constraint 'DeliveryDrone lands when battery < 15%' is a conditional response. The pattern template is 'condition --> response'. The condition 'when battery < 15%' translates to the expression 'DeliveryDrone.battery < LOW_BATTERY', using the model's 'DeliveryDrone' template, its 'battery' variable, and the named constant 'LOW_BATTERY' for 15. The response 'DeliveryDrone lands' requires the drone to eventually be in its 'Landing' location, which is represented by 'DeliveryDrone.Landing'. The '-->' (leads to) operator is used because landing is a process that takes time, matching the 'conditional_response' pattern's guidelines.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\n    \"-->\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing",
+              "explanation": "The constraint 'DeliveryDrone lands when battery < 15%' is a conditional response. The pattern template is 'condition --> response'. The condition 'when battery < 15%' translates to the expression 'DeliveryDrone.battery < LOW_BATTERY', using the model's 'DeliveryDrone' template, its 'battery' variable, and the named constant 'LOW_BATTERY' for 15. The response 'DeliveryDrone lands' requires the drone to eventually be in its 'Landing' location, which is represented by 'DeliveryDrone.Landing'. The '-->' (leads to) operator is used because landing is a process that takes time, matching the 'conditional_response' pattern's guidelines.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing"
+          },
+          "total_time": 71.5822229385376,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Delivery eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.288855075836182,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\",\n    \"completes\"\n  ],\n  \"cues\": [\n    \"eventually\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.47022294998169,
+            "tokens": 0,
+            "prompt_chars": 6871,
+            "raw_text": "```json\n{\n  \"query\": \"A<> DeliveryDrone.Delivered\",\n  \"explanation\": \"The constraint requires that the delivery must \\\"eventually complete\\\". The 'eventual_completion' pattern is suitable here, which uses the `A<>` operator to express that a state must be reached in all possible futures. The state representing the completion of the delivery is the `Delivered` location within the `DeliveryDrone` process. Therefore, the query `A<> DeliveryDrone.Delivered` verifies that the system always eventually reaches a state where the drone has completed its delivery.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> DeliveryDrone.Delivered",
+              "explanation": "The constraint requires that the delivery must \"eventually complete\". The 'eventual_completion' pattern is suitable here, which uses the `A<>` operator to express that a state must be reached in all possible futures. The state representing the completion of the delivery is the `Delivered` location within the `DeliveryDrone` process. Therefore, the query `A<> DeliveryDrone.Delivered` verifies that the system always eventually reaches a state where the drone has completed its delivery.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> DeliveryDrone.Delivered"
+          },
+          "total_time": 18.799671173095703,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "LiftBot stacks only after DeliveryDrone arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.649812459945679,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"before\", \"starts after\"],\n  \"cues\": [\"only after\", \"after\"],\n  \"trigger_text\": \"LiftBot stacks\",\n  \"response_text\": \"DeliveryDrone arrives\",\n  \"confidence\": 85\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.047008752822876,
+            "tokens": 0,
+            "prompt_chars": 9622,
+            "raw_text": "{\n  \"query\": \"A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)\",\n  \"explanation\": \"Precedence constraint (LiftBot stacks only after DeliveryDrone arrives) matches safety_immediate_response decision rule for 'B starts only after A finishes': A[] B.working imply A.completed. LiftBot.Stacking is the working location (left); DeliveryDrone.Delivered is the completed/arrived location (right).\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)",
+              "explanation": "Precedence constraint (LiftBot stacks only after DeliveryDrone arrives) matches safety_immediate_response decision rule for 'B starts only after A finishes': A[] B.working imply A.completed. LiftBot.Stacking is the working location (left); DeliveryDrone.Delivered is the completed/arrived location (right).",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)"
+          },
+          "total_time": 19.73750329017639,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "DeliveryDrone lands when battery < 15%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.492458820343018,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"lands\", \"when\"],\n  \"cues\": [\"when\", \"<\", \"lands\"],\n  \"trigger_text\": \"battery < 15%\",\n  \"response_text\": \"lands\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.791743516921997,
+            "tokens": 0,
+            "prompt_chars": 7782,
+            "raw_text": "{\n  \"query\": \"(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing\",\n  \"explanation\": \"The conditional_response pattern maps the NL constraint directly to its template (condition --> response) for a timed 'lands' obligation. Trigger 'battery < 15%' grounds to model constant LOW_BATTERY and local var DeliveryDrone.battery; response 'lands' grounds to the model's Landing location (timed via invariant). Uses top-level --> operator per pattern rules with no added conjuncts.\",\n  \"confidence\": 0.75,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing",
+              "explanation": "The conditional_response pattern maps the NL constraint directly to its template (condition --> response) for a timed 'lands' obligation. Trigger 'battery < 15%' grounds to model constant LOW_BATTERY and local var DeliveryDrone.battery; response 'lands' grounds to the model's Landing location (timed via invariant). Uses top-level --> operator per pattern rules with no added conjuncts.",
+              "confidence": 0.75,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing"
+          },
+          "total_time": 18.32127594947815,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Delivery eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.07892632484436,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\"],\n  \"cues\": [\"eventually\"]\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 16.289032459259033,
+            "tokens": 0,
+            "prompt_chars": 6871,
+            "raw_text": "{\n  \"query\": \"A<> DeliveryDrone.Delivered\",\n  \"explanation\": \"The eventual_completion pattern for the liveness property 'Delivery eventually completes' maps directly to the A<> operator with the final state representing completion. DeliveryDrone.Delivered is the exact model location that best matches delivery completion (reached via the bricks_delivered synchronization), per the template A<> final_state and grounding rules.\",\n  \"confidence\": 0.7,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> DeliveryDrone.Delivered",
+              "explanation": "The eventual_completion pattern for the liveness property 'Delivery eventually completes' maps directly to the A<> operator with the final state representing completion. DeliveryDrone.Delivered is the exact model location that best matches delivery completion (reached via the bricks_delivered synchronization), per the template A<> final_state and grounding rules.",
+              "confidence": 0.7,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> DeliveryDrone.Delivered"
+          },
+          "total_time": 22.40734887123108,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "LiftBot stacks only after DeliveryDrone arrives",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 35.29174065589905,
+            "tokens": 2695,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"arrives\", \"stacks\"],\n  \"cues\": [\"only after\", \"after\", \"arrives\", \"stacks\"],\n  \"trigger_text\": \"LiftBot stacks\",\n  \"response_text\": \"DeliveryDrone arrives\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 35.36993670463562,
+            "tokens": 3530,
+            "prompt_chars": 9629,
+            "raw_text": "{\n  \"query\": \"A[] LiftBot.Stacking imply DeliveryDrone.Delivered\",\n  \"explanation\": \"The constraint is a precedence/safety condition: LiftBot may be in its Stacking state only if DeliveryDrone has already arrived. In the model, DeliveryDrone arrives by moving to the Delivered location after emitting bricks_delivered, and LiftBot performs stacking in the Stacking location. Therefore, whenever LiftBot.Stacking holds, DeliveryDrone.Delivered must hold at the same time.\",\n  \"confidence\": 0.97,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered",
+              "explanation": "The constraint is a precedence/safety condition: LiftBot may be in its Stacking state only if DeliveryDrone has already arrived. In the model, DeliveryDrone arrives by moving to the Delivered location after emitting bricks_delivered, and LiftBot performs stacking in the Stacking location. Therefore, whenever LiftBot.Stacking holds, DeliveryDrone.Delivered must hold at the same time.",
+              "confidence": 0.97,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered"
+          },
+          "total_time": 70.70084118843079,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "DeliveryDrone lands when battery < 15%",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 13.641323804855347,
+            "tokens": 2203,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"lands\", \"when\", \"battery\", \"<\", \"15%\"],\n  \"cues\": [\"when\", \"<\", \"lands\"],\n  \"trigger_text\": \"battery < 15%\",\n  \"response_text\": \"DeliveryDrone lands\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 91.33965182304382,
+            "tokens": 4403,
+            "prompt_chars": 7819,
+            "raw_text": "{\n  \"query\": \"(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing\",\n  \"explanation\": \"The constraint says that when the DeliveryDrone's battery is below the low-battery threshold, the drone lands. In the model, LOW_BATTERY is the named constant for 15%, battery is the DeliveryDrone variable, and the Landing location best represents the response 'lands'. The conditional_response pattern uses a top-level implication from the condition to the eventual response state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing",
+              "explanation": "The constraint says that when the DeliveryDrone's battery is below the low-battery threshold, the drone lands. In the model, LOW_BATTERY is the named constant for 15%, battery is the DeliveryDrone variable, and the Landing location best represents the response 'lands'. The conditional_response pattern uses a top-level implication from the condition to the eventual response state.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing"
+          },
+          "total_time": 105.02241492271423,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Delivery eventually completes",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.711641550064087,
+            "tokens": 2130,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"completes\", \"Delivery\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"Delivery\",\n  \"response_text\": \"completes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 28.973714590072632,
+            "tokens": 2671,
+            "prompt_chars": 6892,
+            "raw_text": "{\n  \"query\": \"A<> DeliveryDrone.Delivered\",\n  \"explanation\": \"The constraint requires that the delivery task eventually completes. In the model, DeliveryDrone.Delivered is the location reached when the drone has completed the required flight steps and signals bricks_delivered, so A<> DeliveryDrone.Delivered checks that this completion state is always eventually reachable.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A<> DeliveryDrone.Delivered",
+              "explanation": "The constraint requires that the delivery task eventually completes. In the model, DeliveryDrone.Delivered is the location reached when the drone has completed the required flight steps and signals bricks_delivered, so A<> DeliveryDrone.Delivered checks that this completion state is always eventually reachable.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> DeliveryDrone.Delivered"
+          },
+          "total_time": 39.724517583847046,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

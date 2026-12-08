@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: seconds
+const int HALT_TIME = 5;
+const int LIFT_TIME = 20;
+const int BOLT_TIME = 15;
+
+bool human_in_zone = false;
+clock human_timer;   // time since the human entered the safety zone
+
+broadcast chan human_enters, human_leaves;
+chan placement_confirmed;</declaration>
+	<template>
+		<name>CraneBot</name>
+		<declaration>clock x;</declaration>
+		<location id="id0" x="0" y="-120">
+			<name x="-10" y="-154">Idle</name>
+		</location>
+		<location id="id1" x="114" y="-37">
+			<name x="104" y="-71">Lifting</name>
+			<label kind="invariant" x="104" y="-20">x &lt;= LIFT_TIME</label>
+		</location>
+		<location id="id2" x="71" y="97">
+			<name x="61" y="63">Halting</name>
+			<label kind="invariant" x="61" y="114">human_timer &lt;= HALT_TIME</label>
+		</location>
+		<location id="id3" x="-71" y="97">
+			<name x="-81" y="63">Stopped</name>
+		</location>
+		<location id="id4" x="-114" y="-37">
+			<name x="-124" y="-71">PlacementConfirmed</name>
+		</location>
+		<init ref="id0" />
+		<transition id="id5">
+			<source ref="id0" />
+			<target ref="id1" />
+			<label kind="guard" x="63" y="-79">!human_in_zone</label>
+			<label kind="assignment" x="63" y="-62">x = 0</label>
+		</transition>
+		<transition id="id6">
+			<source ref="id1" />
+			<target ref="id2" />
+			<label kind="synchronisation" x="98" y="30">human_enters?</label>
+		</transition>
+		<transition id="id7">
+			<source ref="id2" />
+			<target ref="id3" />
+		</transition>
+		<transition id="id8">
+			<source ref="id3" />
+			<target ref="id1" />
+			<label kind="guard" x="27" y="30">!human_in_zone</label>
+			<label kind="assignment" x="27" y="47">x = 0</label>
+		</transition>
+		<transition id="id9">
+			<source ref="id1" />
+			<target ref="id4" />
+			<label kind="guard" x="6" y="-37">x &gt;= LIFT_TIME</label>
+			<label kind="synchronisation" x="6" y="-20">placement_confirmed!</label>
+		</transition>
+	</template>
+	<template>
+		<name>GroundBot</name>
+		<declaration>clock y;</declaration>
+		<location id="id10" x="0" y="-120">
+			<name x="-10" y="-154">WaitingForPlacement</name>
+		</location>
+		<location id="id11" x="114" y="-37">
+			<name x="104" y="-71">Bolting</name>
+			<label kind="invariant" x="104" y="-20">y &lt;= BOLT_TIME</label>
+		</location>
+		<location id="id12" x="71" y="97">
+			<name x="61" y="63">Halting</name>
+			<label kind="invariant" x="61" y="114">human_timer &lt;= HALT_TIME</label>
+		</location>
+		<location id="id13" x="-71" y="97">
+			<name x="-81" y="63">Stopped</name>
+		</location>
+		<location id="id14" x="-114" y="-37">
+			<name x="-124" y="-71">Done</name>
+		</location>
+		<init ref="id10" />
+		<transition id="id15">
+			<source ref="id10" />
+			<target ref="id11" />
+			<label kind="synchronisation" x="63" y="-79">placement_confirmed?</label>
+			<label kind="assignment" x="63" y="-62">y = 0</label>
+		</transition>
+		<transition id="id16">
+			<source ref="id11" />
+			<target ref="id12" />
+			<label kind="synchronisation" x="98" y="30">human_enters?</label>
+		</transition>
+		<transition id="id17">
+			<source ref="id12" />
+			<target ref="id13" />
+		</transition>
+		<transition id="id18">
+			<source ref="id13" />
+			<target ref="id11" />
+			<label kind="guard" x="27" y="30">!human_in_zone</label>
+			<label kind="assignment" x="27" y="47">y = 0</label>
+		</transition>
+		<transition id="id19">
+			<source ref="id11" />
+			<target ref="id14" />
+			<label kind="guard" x="6" y="-37">y &gt;= BOLT_TIME</label>
+		</transition>
+	</template>
+	<template>
+		<name>Environment</name>
+		<declaration>clock t;</declaration>
+		<location id="id20" x="0" y="-120">
+			<name x="-10" y="-154">Clear</name>
+		</location>
+		<location id="id21" x="0" y="120">
+			<name x="-10" y="86">HumanInZone</name>
+		</location>
+		<init ref="id20" />
+		<transition id="id22">
+			<source ref="id20" />
+			<target ref="id21" />
+			<label kind="guard" x="6" y="0">t &gt;= 1</label>
+			<label kind="synchronisation" x="6" y="17">human_enters!</label>
+			<label kind="assignment" x="6" y="34">human_in_zone = true, human_timer = 0, t = 0</label>
+		</transition>
+		<transition id="id23">
+			<source ref="id21" />
+			<target ref="id20" />
+			<label kind="guard" x="6" y="0">t &gt;= 1</label>
+			<label kind="synchronisation" x="6" y="17">human_leaves!</label>
+			<label kind="assignment" x="6" y="34">human_in_zone = false, t = 0</label>
+		</transition>
+	</template>
+	<system>system CraneBot, GroundBot, Environment;</system>
+	</nta>

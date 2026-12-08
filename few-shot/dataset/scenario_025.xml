@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: seconds
+const int OP_TIME = 20;
+const int CHARGE_STEP = 2;
+const int FULL_CHARGE = 3;
+
+int charging_count = 1;   // AMRs currently at the charger
+// urgent broadcast with no receivers: makes an edge fire as soon as its data guard holds
+urgent broadcast chan asap;</declaration>
+	<template>
+		<name>DockAMR1</name>
+		<declaration>clock x;
+int level = 0;</declaration>
+		<location id="id0" x="0" y="-120">
+			<name x="-10" y="-154">Charging</name>
+			<label kind="invariant" x="-10" y="-103">x &lt;= CHARGE_STEP</label>
+		</location>
+		<location id="id1" x="0" y="120">
+			<name x="-10" y="86">Operating</name>
+			<label kind="invariant" x="-10" y="137">x &lt;= OP_TIME</label>
+		</location>
+		<init ref="id0"/>
+		<transition id="id2">
+			<source ref="id1"/>
+			<target ref="id0"/>
+			<label kind="guard" x="6" y="0">x &gt;= 5</label>
+			<label kind="assignment" x="6" y="17">charging_count++, level = 0, x = 0</label>
+		</transition>
+		<transition id="id3">
+			<source ref="id0"/>
+			<target ref="id0"/>
+			<label kind="guard" x="3" y="-180">x &gt;= CHARGE_STEP &amp;&amp; level &lt; FULL_CHARGE</label>
+			<label kind="assignment" x="3" y="-163">level++, x = 0</label>
+			<nail x="-36" y="-168"/>
+			<nail x="3" y="-180"/>
+		</transition>
+		<transition id="id4">
+			<source ref="id0"/>
+			<target ref="id0"/>
+			<label kind="guard" x="51" y="-188">x &gt;= CHARGE_STEP &amp;&amp; level == FULL_CHARGE</label>
+			<label kind="assignment" x="51" y="-171">x = 0</label>
+			<nail x="-4" y="-205"/>
+			<nail x="51" y="-188"/>
+		</transition>
+		<transition id="id5">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="guard" x="6" y="0">level == FULL_CHARGE &amp;&amp; charging_count &gt; 1</label>
+			<label kind="synchronisation" x="6" y="17">asap!</label>
+			<label kind="assignment" x="6" y="34">charging_count--, x = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>DockAMR2</name>
+		<declaration>clock x;
+int level = FULL_CHARGE;</declaration>
+		<location id="id6" x="0" y="-120">
+			<name x="-10" y="-154">Operating</name>
+			<label kind="invariant" x="-10" y="-103">x &lt;= OP_TIME</label>
+		</location>
+		<location id="id7" x="0" y="120">
+			<name x="-10" y="86">Charging</name>
+			<label kind="invariant" x="-10" y="137">x &lt;= CHARGE_STEP</label>
+		</location>
+		<init ref="id6"/>
+		<transition id="id8">
+			<source ref="id6"/>
+			<target ref="id7"/>
+			<label kind="guard" x="6" y="0">x &gt;= 5</label>
+			<label kind="assignment" x="6" y="17">charging_count++, level = 0, x = 0</label>
+		</transition>
+		<transition id="id9">
+			<source ref="id7"/>
+			<target ref="id7"/>
+			<label kind="guard" x="-3" y="180">x &gt;= CHARGE_STEP &amp;&amp; level &lt; FULL_CHARGE</label>
+			<label kind="assignment" x="-3" y="197">level++, x = 0</label>
+			<nail x="36" y="168"/>
+			<nail x="-3" y="180"/>
+		</transition>
+		<transition id="id10">
+			<source ref="id7"/>
+			<target ref="id7"/>
+			<label kind="guard" x="-51" y="188">x &gt;= CHARGE_STEP &amp;&amp; level == FULL_CHARGE</label>
+			<label kind="assignment" x="-51" y="205">x = 0</label>
+			<nail x="4" y="205"/>
+			<nail x="-51" y="188"/>
+		</transition>
+		<transition id="id11">
+			<source ref="id7"/>
+			<target ref="id6"/>
+			<label kind="guard" x="6" y="0">level == FULL_CHARGE &amp;&amp; charging_count &gt; 1</label>
+			<label kind="synchronisation" x="6" y="17">asap!</label>
+			<label kind="assignment" x="6" y="34">charging_count--, x = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>DockAMR3</name>
+		<declaration>clock x;
+int level = FULL_CHARGE;</declaration>
+		<location id="id12" x="0" y="-120">
+			<name x="-10" y="-154">Operating</name>
+			<label kind="invariant" x="-10" y="-103">x &lt;= OP_TIME</label>
+		</location>
+		<location id="id13" x="0" y="120">
+			<name x="-10" y="86">Charging</name>
+			<label kind="invariant" x="-10" y="137">x &lt;= CHARGE_STEP</label>
+		</location>
+		<init ref="id12"/>
+		<transition id="id14">
+			<source ref="id12"/>
+			<target ref="id13"/>
+			<label kind="guard" x="6" y="0">x &gt;= 5</label>
+			<label kind="assignment" x="6" y="17">charging_count++, level = 0, x = 0</label>
+		</transition>
+		<transition id="id15">
+			<source ref="id13"/>
+			<target ref="id13"/>
+			<label kind="guard" x="-3" y="180">x &gt;= CHARGE_STEP &amp;&amp; level &lt; FULL_CHARGE</label>
+			<label kind="assignment" x="-3" y="197">level++, x = 0</label>
+			<nail x="36" y="168"/>
+			<nail x="-3" y="180"/>
+		</transition>
+		<transition id="id16">
+			<source ref="id13"/>
+			<target ref="id13"/>
+			<label kind="guard" x="-51" y="188">x &gt;= CHARGE_STEP &amp;&amp; level == FULL_CHARGE</label>
+			<label kind="assignment" x="-51" y="205">x = 0</label>
+			<nail x="4" y="205"/>
+			<nail x="-51" y="188"/>
+		</transition>
+		<transition id="id17">
+			<source ref="id13"/>
+			<target ref="id12"/>
+			<label kind="guard" x="6" y="0">level == FULL_CHARGE &amp;&amp; charging_count &gt; 1</label>
+			<label kind="synchronisation" x="6" y="17">asap!</label>
+			<label kind="assignment" x="6" y="34">charging_count--, x = 0</label>
+		</transition>
+	</template>
+	<system>system DockAMR1, DockAMR2, DockAMR3;</system>
+	<queries>
+		<option key="--diagnostic" value="0"/>
+		<query>
+			<formula>A[] (DockAMR1.Charging || DockAMR2.Charging || DockAMR3.Charging)</formula>
+			<comment>At least one AMR must always be charging</comment>
+		</query>
+		<query>
+			<formula>DockAMR1.Charging --&gt; DockAMR1.Operating</formula>
+			<comment>DockAMR1 can operate after DockAMR1 has recharged</comment>
+		</query>
+		<query>
+			<formula>DockAMR2.Charging --&gt; DockAMR2.Operating</formula>
+			<comment>DockAMR2 can operate after DockAMR2 has recharged</comment>
+		</query>
+		<query>
+			<formula>DockAMR3.Charging --&gt; DockAMR3.Operating</formula>
+			<comment>DockAMR3 can operate after DockAMR3 has recharged</comment>
+		</query>
+	</queries>
+</nta>

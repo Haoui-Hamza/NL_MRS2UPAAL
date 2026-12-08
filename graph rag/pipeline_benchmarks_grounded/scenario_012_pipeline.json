@@ -1,0 +1,1657 @@
+{
+  "id": "scenario_012",
+  "domain": "manufacturing",
+  "prompt": "A robotic arm assembles components while a vision robot checks alignment. The vision robot must verify after each assembly step. If misalignment > 2 mm, assembly halts until correction is confirmed.",
+  "robots": [
+    "ArmBot",
+    "VisionBot"
+  ],
+  "constraints": [
+    "VisionBot verifies alignment after each ArmBot assembly step",
+    "ArmBot stops if misalignment exceeds 2 mm",
+    "Assembly resumes after correction confirmation"
+  ],
+  "reference_properties": [
+    "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+    "A[] misalignment > MAX_MISALIGNMENT imply ArmBot.Halted",
+    "VisionBot.CorrectionConfirmed --> (ArmBot.Assembling || ArmBot.Done)"
+  ],
+  "uppaal_model": "scenario_012.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "VisionBot verifies alignment after each ArmBot assembly step",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.064821481704712,
+            "tokens": 1932,
+            "raw_text": "{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\"after each\", \"once\", \"then\", \"eventually\", \"is followed by\", \"resumes after\", \"uploads after\", \"verifies after\", \"can operate after\"],\n  \"cues\": [\"after\", \"each\"],\n  \"trigger_text\": \"after each ArmBot assembly step\",\n  \"response_text\": \"VisionBot verifies alignment\"\n}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.2928588390350342,
+            "tokens": 2392,
+            "prompt_chars": 8483,
+            "raw_text": "{\n  \"query\": \"ArmBot.AssemblyStepDone --> VisionBot.Verifying\",\n  \"explanation\": \"The query uses the 'sequential_workflow' pattern to express that after each assembly step completed by ArmBot (represented by the location 'AssemblyStepDone'), VisionBot must eventually verify the alignment (represented by the location 'Verifying'). This matches the constraint that VisionBot verifies alignment after each ArmBot assembly step.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+              "explanation": "The query uses the 'sequential_workflow' pattern to express that after each assembly step completed by ArmBot (represented by the location 'AssemblyStepDone'), VisionBot must eventually verify the alignment (represented by the location 'Verifying'). This matches the constraint that VisionBot verifies alignment after each ArmBot assembly step.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "ArmBot.AssemblyStepDone --> VisionBot.Verifying"
+          },
+          "total_time": 2.395272731781006,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmBot stops if misalignment exceeds 2 mm",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1290276050567627,
+            "tokens": 1913,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"if\"],\n  \"cues\": [\"stops\", \"if\"],\n  \"trigger_text/response_text\": {\n    \"trigger_text\": \"misalignment exceeds 2 mm\",\n    \"response_text\": \"ArmBot stops\"\n  }\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.610093593597412,
+            "tokens": 2873,
+            "prompt_chars": 10333,
+            "raw_text": "{\n  \"query\": \"A[] misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling\",\n  \"explanation\": \"The constraint specifies that ArmBot must stop if the misalignment exceeds 2 mm. In the UPPAAL model, the 'Assembling' location represents the active state of ArmBot. Therefore, the query uses the safety_immediate_response pattern to ensure that whenever the misalignment exceeds the maximum allowed value (MAX_MISALIGNMENT), ArmBot is not in the 'Assembling' location, effectively stopping its activity.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling",
+              "explanation": "The constraint specifies that ArmBot must stop if the misalignment exceeds 2 mm. In the UPPAAL model, the 'Assembling' location represents the active state of ArmBot. Therefore, the query uses the safety_immediate_response pattern to ensure that whenever the misalignment exceeds the maximum allowed value (MAX_MISALIGNMENT), ArmBot is not in the 'Assembling' location, effectively stopping its activity.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling"
+          },
+          "total_time": 2.769740581512451,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Assembly resumes after correction confirmation",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.359144926071167,
+            "tokens": 1916,
+            "raw_text": "{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\"resumes after\", \"once\", \"then\", \"eventually\", \"is followed by\"],\n  \"cues\": [\"resumes\", \"after\"],\n  \"trigger_text/response_text\": {\n    \"trigger_text\": \"correction confirmation\",\n    \"response_text\": \"Assembly resumes\"\n  }\n}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.9889192581176758,
+            "tokens": 2368,
+            "prompt_chars": 8351,
+            "raw_text": "{\n  \"query\": \"VisionBot.CorrectionConfirmed --> ArmBot.Assembling\",\n  \"explanation\": \"The constraint 'Assembly resumes after correction confirmation' implies that once the VisionBot confirms a correction, the ArmBot should eventually resume assembling. The UPPAAL query uses the 'sequential_workflow' pattern with the '-->' operator to express this obligation, ensuring that the ArmBot's 'Assembling' state follows the VisionBot's 'CorrectionConfirmed' state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling",
+              "explanation": "The constraint 'Assembly resumes after correction confirmation' implies that once the VisionBot confirms a correction, the ArmBot should eventually resume assembling. The UPPAAL query uses the 'sequential_workflow' pattern with the '-->' operator to express this obligation, ensuring that the ArmBot's 'Assembling' state follows the VisionBot's 'CorrectionConfirmed' state.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling"
+          },
+          "total_time": 3.377638578414917,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "VisionBot verifies alignment after each ArmBot assembly step",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.9465651512145996,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"verifies\",\"after each\",\"after\",\"step\",\"assembly\"],\"cues\":[\"after each\",\"after\"],\"trigger_text\":\"each ArmBot assembly step\",\"response_text\":\"VisionBot verifies alignment\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.9090373516082764,
+            "tokens": 0,
+            "prompt_chars": 8409,
+            "raw_text": "{\"query\":\"ArmBot.AssemblyStepDone --> VisionBot.Verifying\",\"explanation\":\"The constraint says that after each ArmBot assembly step, VisionBot must verify alignment. In the model, each assembly step completion corresponds to ArmBot entering the committed location AssemblyStepDone (which synchronizes via step_done! to trigger verification). VisionBot performs verification in location Verifying. Using the sequential_workflow pattern A_done --> B, we encode that whenever the system reaches a state where ArmBot is at AssemblyStepDone, it is obliged to eventually reach a state where VisionBot is in Verifying, capturing that every completed assembly step is followed by a verification phase.\",\"confidence\":0.88,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+              "explanation": "The constraint says that after each ArmBot assembly step, VisionBot must verify alignment. In the model, each assembly step completion corresponds to ArmBot entering the committed location AssemblyStepDone (which synchronizes via step_done! to trigger verification). VisionBot performs verification in location Verifying. Using the sequential_workflow pattern A_done --> B, we encode that whenever the system reaches a state where ArmBot is at AssemblyStepDone, it is obliged to eventually reach a state where VisionBot is in Verifying, capturing that every completed assembly step is followed by a verification phase.",
+              "confidence": 0.88,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "ArmBot.AssemblyStepDone --> VisionBot.Verifying"
+          },
+          "total_time": 4.891164779663086,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmBot stops if misalignment exceeds 2 mm",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8294179439544678,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stops\",\"if\",\"exceeds\"],\"cues\":[\"if\",\"stops\",\">\"],\"trigger_text\":\"misalignment exceeds 2 mm\",\"response_text\":\"ArmBot stops\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.2498157024383545,
+            "tokens": 0,
+            "prompt_chars": 10411,
+            "raw_text": "{\"query\":\"A[] (misalignment > MAX_MISALIGNMENT imply ArmBot.Halted)\",\"explanation\":\"The constraint says: whenever misalignment exceeds 2 mm, ArmBot stops. In the model, misalignment is a global int and MAX_MISALIGNMENT = 2, so \u201cexceeds 2 mm\u201d is misalignment > MAX_MISALIGNMENT. The ArmBot\u2019s stopped state is best represented by its Halted location. Using the safety_immediate_response pattern, we encode that in all reachable states, if misalignment is greater than the limit, ArmBot must be in its Halted location: A[] (condition imply required_state).\",\"confidence\":0.87,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (misalignment > MAX_MISALIGNMENT imply ArmBot.Halted)",
+              "explanation": "The constraint says: whenever misalignment exceeds 2 mm, ArmBot stops. In the model, misalignment is a global int and MAX_MISALIGNMENT = 2, so \u201cexceeds 2 mm\u201d is misalignment > MAX_MISALIGNMENT. The ArmBot\u2019s stopped state is best represented by its Halted location. Using the safety_immediate_response pattern, we encode that in all reachable states, if misalignment is greater than the limit, ArmBot must be in its Halted location: A[] (condition imply required_state).",
+              "confidence": 0.87,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (misalignment > MAX_MISALIGNMENT imply ArmBot.Halted)"
+          },
+          "total_time": 5.109669923782349,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Assembly resumes after correction confirmation",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.5299687385559082,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"resumes\",\"after\"],\"cues\":[\"after\"],\"trigger_text\":\"correction confirmation\",\"response_text\":\"assembly resumes\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.286161422729492,
+            "tokens": 0,
+            "prompt_chars": 8332,
+            "raw_text": "{\"query\":\"VisionBot.CorrectionConfirmed --> ArmBot.Assembling\",\"explanation\":\"The natural-language constraint says that assembly must resume after correction confirmation. In the model, VisionBot.CorrectionConfirmed represents that correction has been confirmed (correction_confirmed! is issued from there), and ArmBot.Assembling is the state where assembly is actively performed. Using the sequential workflow pattern A --> B, the query states that whenever the system reaches VisionBot.CorrectionConfirmed, it is required that the system will eventually reach ArmBot.Assembling, i.e., assembly resumes after correction confirmation.\",\"confidence\":0.9,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling",
+              "explanation": "The natural-language constraint says that assembly must resume after correction confirmation. In the model, VisionBot.CorrectionConfirmed represents that correction has been confirmed (correction_confirmed! is issued from there), and ArmBot.Assembling is the state where assembly is actively performed. Using the sequential workflow pattern A --> B, the query states that whenever the system reaches VisionBot.CorrectionConfirmed, it is required that the system will eventually reach ArmBot.Assembling, i.e., assembly resumes after correction confirmation.",
+              "confidence": 0.9,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling"
+          },
+          "total_time": 5.849529266357422,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "VisionBot verifies alignment after each ArmBot assembly step",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3862838745117188,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"sequential_workflow\", \"keywords\": [\"after each\", \"verifies\", \"assembly step\", \"then\", \"is followed by\"], \"cues\": [\"after each\"], \"trigger_text\": \"ArmBot completes an assembly step\", \"response_text\": \"VisionBot verifies alignment\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.4928019046783447,
+            "tokens": 0,
+            "prompt_chars": 8422,
+            "raw_text": "{\"query\":\"ArmBot.AssemblyStepDone --> VisionBot.Verifying\",\"explanation\":\"The constraint states that after each ArmBot assembly step, VisionBot verifies alignment. In the model, ArmBot.AssemblyStepDone represents completion of an assembly step, and VisionBot.Verifying is the state where VisionBot performs alignment verification. The top-level '-->' operator captures the required progress obligation that whenever an assembly step is completed, verification must eventually follow.\",\"confidence\":0.95,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+              "explanation": "The constraint states that after each ArmBot assembly step, VisionBot verifies alignment. In the model, ArmBot.AssemblyStepDone represents completion of an assembly step, and VisionBot.Verifying is the state where VisionBot performs alignment verification. The top-level '-->' operator captures the required progress obligation that whenever an assembly step is completed, verification must eventually follow.",
+              "confidence": 0.95,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "ArmBot.AssemblyStepDone --> VisionBot.Verifying"
+          },
+          "total_time": 3.908775806427002,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmBot stops if misalignment exceeds 2 mm",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.7226307392120361,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stops\",\"if\",\"exceeds\",\"misalignment\",\"immediate reaction\",\"halt activity\"],\"cues\":[\"if\",\"stops\",\">\"],\"trigger_text\":\"misalignment exceeds 2 mm\",\"response_text\":\"ArmBot stops\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.866337299346924,
+            "tokens": 0,
+            "prompt_chars": 10466,
+            "raw_text": "{\"query\": \"A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)\", \"explanation\": \"The constraint is an immediate stop reaction: whenever the misalignment exceeds 2 mm (the model constant MAX_MISALIGNMENT = 2), ArmBot must not be performing assembly. Following the safety_immediate_response pattern for 'X stops <activity> when C', the condition (misalignment > MAX_MISALIGNMENT) is the left side of the implication and the right side negates ArmBot's activity location Assembling, so no state exists in which the misalignment is over the limit while ArmBot keeps assembling. The literal 2 mm is expressed through the model's named constant MAX_MISALIGNMENT, and no particular halted location is required.\", \"confidence\": 0.88, \"pattern_used\": \"safety_immediate_response\", \"operator_used\": [\"A[]\", \"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)",
+              "explanation": "The constraint is an immediate stop reaction: whenever the misalignment exceeds 2 mm (the model constant MAX_MISALIGNMENT = 2), ArmBot must not be performing assembly. Following the safety_immediate_response pattern for 'X stops <activity> when C', the condition (misalignment > MAX_MISALIGNMENT) is the left side of the implication and the right side negates ArmBot's activity location Assembling, so no state exists in which the misalignment is over the limit while ArmBot keeps assembling. The literal 2 mm is expressed through the model's named constant MAX_MISALIGNMENT, and no particular halted location is required.",
+              "confidence": 0.88,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)"
+          },
+          "total_time": 4.625179052352905,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Assembly resumes after correction confirmation",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.84907865524292,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"resumes after\",\"after\",\"correction confirmation\",\"assembly resumes\",\"resumes\"],\"cues\":[\"after\",\"resumes\"],\"trigger_text\":\"correction confirmation\",\"response_text\":\"Assembly resumes\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.775146007537842,
+            "tokens": 0,
+            "prompt_chars": 8407,
+            "raw_text": "{\"query\":\"VisionBot.CorrectionConfirmed --> ArmBot.Assembling\",\"explanation\":\"The constraint expresses a sequential progress obligation: once correction confirmation is reached by VisionBot, ArmBot must eventually resume assembly. In the model, correction confirmation corresponds to VisionBot.CorrectionConfirmed, and assembly resumption corresponds to ArmBot.Assembling.\",\"confidence\":0.9,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling",
+              "explanation": "The constraint expresses a sequential progress obligation: once correction confirmation is reached by VisionBot, ArmBot must eventually resume assembly. In the model, correction confirmation corresponds to VisionBot.CorrectionConfirmed, and assembly resumption corresponds to ArmBot.Assembling.",
+              "confidence": 0.9,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling"
+          },
+          "total_time": 7.659343004226685,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "VisionBot verifies alignment after each ArmBot assembly step",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1447694301605225,
+            "tokens": 2135,
+            "raw_text": "```json\n{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\"after each\", \"verifies\", \"assembly step\"],\n  \"cues\": [\"after each\", \"then\"],\n  \"trigger_text\": \"ArmBot assembly step completes\",\n  \"response_text\": \"VisionBot verifies alignment\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.3320701122283936,
+            "tokens": 2750,
+            "prompt_chars": 8401,
+            "raw_text": "```json\n{\n  \"query\": \"ArmBot.AssemblyStepDone --> VisionBot.Verifying\",\n  \"explanation\": \"The constraint states that VisionBot verifies alignment after each ArmBot assembly step. This is a sequential workflow obligation: once ArmBot completes an assembly step (reaches AssemblyStepDone), VisionBot must eventually verify (enter Verifying state). The '-->' operator captures that VisionBot.Verifying must eventually follow ArmBot.AssemblyStepDone, allowing time for the verification process to occur. This matches the pattern template 'A_done --> B' where A is the assembly step completion and B is the verification response.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}\n```",
+            "uppaal_result": {
+              "query": "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+              "explanation": "The constraint states that VisionBot verifies alignment after each ArmBot assembly step. This is a sequential workflow obligation: once ArmBot completes an assembly step (reaches AssemblyStepDone), VisionBot must eventually verify (enter Verifying state). The '-->' operator captures that VisionBot.Verifying must eventually follow ArmBot.AssemblyStepDone, allowing time for the verification process to occur. This matches the pattern template 'A_done --> B' where A is the assembly step completion and B is the verification response.",
+              "confidence": 0.92,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "ArmBot.AssemblyStepDone --> VisionBot.Verifying"
+          },
+          "total_time": 3.507751703262329,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmBot stops if misalignment exceeds 2 mm",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2380754947662354,
+            "tokens": 2135,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"exceeds\"],\n  \"cues\": [\"stops\", \"when\", \"condition\"],\n  \"trigger_text\": \"misalignment exceeds 2 mm\",\n  \"response_text\": \"ArmBot stops\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.660370111465454,
+            "tokens": 3356,
+            "prompt_chars": 10415,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)\",\n  \"explanation\": \"The constraint 'ArmBot stops if misalignment exceeds 2 mm' is an immediate stop reaction: when the condition (misalignment > 2 mm, i.e., misalignment > MAX_MISALIGNMENT) becomes true, ArmBot must not be in its Assembling location (the location where it actively performs assembly work). The query enforces that whenever misalignment exceeds the threshold, ArmBot cannot be assembling\u2014it must have stopped. The Halted location is where ArmBot transitions when misaligned is received, representing the stopped state.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)",
+              "explanation": "The constraint 'ArmBot stops if misalignment exceeds 2 mm' is an immediate stop reaction: when the condition (misalignment > 2 mm, i.e., misalignment > MAX_MISALIGNMENT) becomes true, ArmBot must not be in its Assembling location (the location where it actively performs assembly work). The query enforces that whenever misalignment exceeds the threshold, ArmBot cannot be assembling\u2014it must have stopped. The Halted location is where ArmBot transitions when misaligned is received, representing the stopped state.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)"
+          },
+          "total_time": 3.930436134338379,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Assembly resumes after correction confirmation",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0694477558135986,
+            "tokens": 2115,
+            "raw_text": "```json\n{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\"resumes\", \"after\"],\n  \"cues\": [\"after\", \"resumes\"],\n  \"trigger_text\": \"correction confirmation\",\n  \"response_text\": \"Assembly resumes\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.926447629928589,
+            "tokens": 2745,
+            "prompt_chars": 8343,
+            "raw_text": "```json\n{\n  \"query\": \"VisionBot.CorrectionConfirmed --> ArmBot.Assembling\",\n  \"explanation\": \"The constraint 'Assembly resumes after correction confirmation' follows the sequential_workflow pattern. It states that after correction confirmation (VisionBot.CorrectionConfirmed, the response_text trigger), Assembly must eventually resume (ArmBot.Assembling, the response_text). The '-->' operator captures the obligation that Assembly resumes as a time-taking response following correction confirmation. VisionBot.CorrectionConfirmed is a committed location that fires the correction_confirmed! synchronization, after which ArmBot transitions back to Assembling state via id10 or id11. This is a progress obligation, not a start precondition.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}\n```",
+            "uppaal_result": {
+              "query": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling",
+              "explanation": "The constraint 'Assembly resumes after correction confirmation' follows the sequential_workflow pattern. It states that after correction confirmation (VisionBot.CorrectionConfirmed, the response_text trigger), Assembly must eventually resume (ArmBot.Assembling, the response_text). The '-->' operator captures the obligation that Assembly resumes as a time-taking response following correction confirmation. VisionBot.CorrectionConfirmed is a committed location that fires the correction_confirmed! synchronization, after which ArmBot transitions back to Assembling state via id10 or id11. This is a progress obligation, not a start precondition.",
+              "confidence": 0.92,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling"
+          },
+          "total_time": 4.0288238525390625,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "VisionBot verifies alignment after each ArmBot assembly step",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.336230754852295,
+            "tokens": 2851,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"verifies\",\"after each\",\"assembly step\",\"alignment\",\"VisionBot\",\"ArmBot\"],\"cues\":[\"after each\",\"verifies\",\"then\"],\"trigger_text\":\"ArmBot completes an assembly step\",\"response_text\":\"VisionBot verifies alignment\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.7887537479400635,
+            "tokens": 3798,
+            "prompt_chars": 8452,
+            "raw_text": "{\n  \"query\": \"ArmBot.AssemblyStepDone --> VisionBot.Verifying\",\n  \"explanation\": \"This is a sequential_workflow progress obligation, so it uses the leads-to template A_done --> B. The trigger 'ArmBot completes an assembly step' maps to ArmBot.AssemblyStepDone, the committed location entered after each step (steps++). The response 'VisionBot verifies alignment' maps to VisionBot.Verifying, the location VisionBot enters after step_done to check alignment. The --> operator is used at top level, so every completed step must eventually be followed by VisionBot verifying.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+              "explanation": "This is a sequential_workflow progress obligation, so it uses the leads-to template A_done --> B. The trigger 'ArmBot completes an assembly step' maps to ArmBot.AssemblyStepDone, the committed location entered after each step (steps++). The response 'VisionBot verifies alignment' maps to VisionBot.Verifying, the location VisionBot enters after step_done to check alignment. The --> operator is used at top level, so every completed step must eventually be followed by VisionBot verifying.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "ArmBot.AssemblyStepDone --> VisionBot.Verifying"
+          },
+          "total_time": 5.151655435562134,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmBot stops if misalignment exceeds 2 mm",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.4876453876495361,
+            "tokens": 2881,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"misalignment\", \"exceeds\", \"2 mm\", \"immediate stop reaction\"],\n  \"cues\": [\"stops\", \"if\", \"exceeds\", \">\"],\n  \"trigger_text\": \"misalignment exceeds 2 mm\",\n  \"response_text\": \"ArmBot stops (is not performing its activity)\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.7122044563293457,
+            "tokens": 4371,
+            "prompt_chars": 10500,
+            "raw_text": "{\n  \"query\": \"A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)\",\n  \"explanation\": \"The trigger 'misalignment exceeds 2 mm' maps to the global variable misalignment compared with the constant MAX_MISALIGNMENT (2). ArmBot is only performing its activity in the location Assembling. Halted, WaitingVerification, AssemblyStepDone and Done are not activity locations, and the rule says not to require one particular stopped location. So the query says that whenever misalignment > MAX_MISALIGNMENT, ArmBot is not in Assembling.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"!\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)",
+              "explanation": "The trigger 'misalignment exceeds 2 mm' maps to the global variable misalignment compared with the constant MAX_MISALIGNMENT (2). ArmBot is only performing its activity in the location Assembling. Halted, WaitingVerification, AssemblyStepDone and Done are not activity locations, and the rule says not to require one particular stopped location. So the query says that whenever misalignment > MAX_MISALIGNMENT, ArmBot is not in Assembling.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)"
+          },
+          "total_time": 4.238818407058716,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Assembly resumes after correction confirmation",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.23445463180542,
+            "tokens": 2824,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"resumes\",\"after\",\"correction confirmation\",\"assembly\",\"resumes after\"],\"cues\":[\"resumes\",\"after\"],\"trigger_text\":\"correction confirmation\",\"response_text\":\"Assembly resumes\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.450145959854126,
+            "tokens": 3524,
+            "prompt_chars": 8399,
+            "raw_text": "{\n  \"query\": \"VisionBot.CorrectionConfirmed --> ArmBot.Assembling\",\n  \"explanation\": \"The constraint is a progress obligation: once the correction is confirmed, assembly must eventually resume. VisionBot.CorrectionConfirmed is the location where correction_confirmed! is sent, so it represents the trigger. ArmBot.Assembling is the location ArmBot returns to after receiving correction_confirmed?, so it represents assembly resuming. The leads-to operator --> is used at top level, as the sequential_workflow template requires.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling",
+              "explanation": "The constraint is a progress obligation: once the correction is confirmed, assembly must eventually resume. VisionBot.CorrectionConfirmed is the location where correction_confirmed! is sent, so it represents the trigger. ArmBot.Assembling is the location ArmBot returns to after receiving correction_confirmed?, so it represents assembly resuming. The leads-to operator --> is used at top level, as the sequential_workflow template requires.",
+              "confidence": 0.8,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling"
+          },
+          "total_time": 3.721338987350464,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "VisionBot verifies alignment after each ArmBot assembly step",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.347423791885376,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\"after each\", \"verifies after\"],\n  \"cues\": [\"after each\", \"after\"],\n  \"trigger_text\": \"ArmBot assembly step\",\n  \"response_text\": \"VisionBot verifies alignment\"\n}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.988321781158447,
+            "tokens": 0,
+            "prompt_chars": 8381,
+            "raw_text": "{\n  \"query\": \"ArmBot.AssemblyStepDone --> VisionBot.Verifying\",\n  \"explanation\": \"sequential_workflow pattern maps 'after each ArmBot assembly step' (A_done at AssemblyStepDone) to 'VisionBot verifies alignment' (B at Verifying) using top-level --> obligation\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+              "explanation": "sequential_workflow pattern maps 'after each ArmBot assembly step' (A_done at AssemblyStepDone) to 'VisionBot verifies alignment' (B at Verifying) using top-level --> obligation",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "ArmBot.AssemblyStepDone --> VisionBot.Verifying"
+          },
+          "total_time": 14.372398853302002,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmBot stops if misalignment exceeds 2 mm",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.816187143325806,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"if\", \"exceeds\"],\n  \"cues\": [\"stops\", \"if\", \"when\"],\n  \"trigger_text\": \"misalignment exceeds 2 mm\",\n  \"response_text\": \"ArmBot stops\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.13193154335022,
+            "tokens": 0,
+            "prompt_chars": 10414,
+            "raw_text": "{\n  \"query\": \"A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)\",\n  \"explanation\": \"safety_immediate_response pattern for immediate stop: when misalignment exceeds MAX_MISALIGNMENT the activity location Assembling must not hold at the same time, using A[] (C imply !X.Activity) with model's variable and location.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)",
+              "explanation": "safety_immediate_response pattern for immediate stop: when misalignment exceeds MAX_MISALIGNMENT the activity location Assembling must not hold at the same time, using A[] (C imply !X.Activity) with model's variable and location.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)"
+          },
+          "total_time": 16.979591369628906,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Assembly resumes after correction confirmation",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.789123058319092,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"resumes\", \"after\"],\n  \"cues\": [\"after\", \"resumes\"],\n  \"trigger_text\": \"correction confirmation\",\n  \"response_text\": \"Assembly resumes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 16.645822048187256,
+            "tokens": 0,
+            "prompt_chars": 8602,
+            "raw_text": "{\n  \"query\": \"VisionBot.CorrectionConfirmed --> ArmBot.Assembling\",\n  \"explanation\": \"Matches conditional_response pattern with correction confirmation (VisionBot.CorrectionConfirmed) as condition leading to assembly resume (ArmBot.Assembling) via --> operator, following 'B after A' for time-taking response from waiting state Halted.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling",
+              "explanation": "Matches conditional_response pattern with correction confirmation (VisionBot.CorrectionConfirmed) as condition leading to assembly resume (ArmBot.Assembling) via --> operator, following 'B after A' for time-taking response from waiting state Halted.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling"
+          },
+          "total_time": 22.47423028945923,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "VisionBot verifies alignment after each ArmBot assembly step",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.120348930358887,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\n    \"after each\",\n    \"verifies after\"\n  ],\n  \"cues\": [\n    \"after\"\n  ],\n  \"trigger_text\": \"ArmBot assembly step\",\n  \"response_text\": \"VisionBot verifies alignment\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.4164323806762695,
+            "tokens": 0,
+            "prompt_chars": 8367,
+            "raw_text": "```json\n{\n  \"query\": \"ArmBot.AssemblyStepDone --> VisionBot.Verifying\",\n  \"explanation\": \"The constraint 'VisionBot verifies alignment after each ArmBot assembly step' aligns with the 'sequential_workflow' pattern, which specifies that once a triggering event (A_done) occurs, a response (B) must eventually follow. \\n\\n'ArmBot assembly step' is represented by the `ArmBot.AssemblyStepDone` location, which is a committed state reached after an assembly step is completed. \\n'VisionBot verifies alignment' is directly represented by the `VisionBot.Verifying` location. \\n\\nThe 'after each' and 'verifies after' keywords from the classifier output and pattern context strongly suggest the use of the `-->` operator for a progress obligation. Thus, after each time `ArmBot.AssemblyStepDone` is reached, `VisionBot.Verifying` must eventually be entered.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\n    \"-->\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+              "explanation": "The constraint 'VisionBot verifies alignment after each ArmBot assembly step' aligns with the 'sequential_workflow' pattern, which specifies that once a triggering event (A_done) occurs, a response (B) must eventually follow. \n\n'ArmBot assembly step' is represented by the `ArmBot.AssemblyStepDone` location, which is a committed state reached after an assembly step is completed. \n'VisionBot verifies alignment' is directly represented by the `VisionBot.Verifying` location. \n\nThe 'after each' and 'verifies after' keywords from the classifier output and pattern context strongly suggest the use of the `-->` operator for a progress obligation. Thus, after each time `ArmBot.AssemblyStepDone` is reached, `VisionBot.Verifying` must eventually be entered.",
+              "confidence": 0.95,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "ArmBot.AssemblyStepDone --> VisionBot.Verifying"
+          },
+          "total_time": 13.575659036636353,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmBot stops if misalignment exceeds 2 mm",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.161657333374023,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"stops\",\n    \"if\"\n  ],\n  \"cues\": [\n    \"stops\",\n    \"if\",\n    \">\"\n  ],\n  \"trigger_text\": \"misalignment exceeds 2 mm\",\n  \"response_text\": \"ArmBot stops\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.64529275894165,
+            "tokens": 0,
+            "prompt_chars": 10367,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)\",\n  \"explanation\": \"The constraint 'ArmBot stops if misalignment exceeds 2 mm' is an immediate stop reaction. Following the `safety_immediate_response` pattern rules, for 'X stops <activity> when C', the query should be of the form `A[] C imply !X.ActivityLocation`. The condition 'misalignment exceeds 2 mm' translates to `misalignment > MAX_MISALIGNMENT`, using the global variable `misalignment` and the constant `MAX_MISALIGNMENT` (defined as 2). 'ArmBot stops' means that ArmBot is no longer performing its primary activity. ArmBot's primary activity location is `ArmBot.Assembling`. Therefore, the required state is `!ArmBot.Assembling`, meaning ArmBot is not in the Assembling state. This query checks that whenever the misalignment condition is met, ArmBot is not in its Assembling phase.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)",
+              "explanation": "The constraint 'ArmBot stops if misalignment exceeds 2 mm' is an immediate stop reaction. Following the `safety_immediate_response` pattern rules, for 'X stops <activity> when C', the query should be of the form `A[] C imply !X.ActivityLocation`. The condition 'misalignment exceeds 2 mm' translates to `misalignment > MAX_MISALIGNMENT`, using the global variable `misalignment` and the constant `MAX_MISALIGNMENT` (defined as 2). 'ArmBot stops' means that ArmBot is no longer performing its primary activity. ArmBot's primary activity location is `ArmBot.Assembling`. Therefore, the required state is `!ArmBot.Assembling`, meaning ArmBot is not in the Assembling state. This query checks that whenever the misalignment condition is met, ArmBot is not in its Assembling phase.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)"
+          },
+          "total_time": 11.846465826034546,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Assembly resumes after correction confirmation",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.099851131439209,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\n    \"resumes after\"\n  ],\n  \"cues\": [\n    \"after\"\n  ],\n  \"trigger_text\": \"correction confirmation\",\n  \"response_text\": \"Assembly resumes\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.3526225090026855,
+            "tokens": 0,
+            "prompt_chars": 8329,
+            "raw_text": "```json\n{\n  \"query\": \"VisionBot.CorrectionConfirmed --> ArmBot.Assembling\",\n  \"explanation\": \"The constraint 'Assembly resumes after correction confirmation' describes a sequential workflow where an event (correction confirmation) must be followed by another event (assembly resuming). The `sequential_workflow` pattern with the `-->` operator is designed for such progress obligations, especially when keywords like 'resumes after' are present. In the UPPAAL model, 'correction confirmation' is best represented by the `VisionBot.CorrectionConfirmed` location, which is a committed state indicating the confirmation of correction. 'Assembly resumes' is best represented by the `ArmBot.Assembling` location, which is the state where the `ArmBot` performs assembly. The `ArmBot` transitions back to `Assembling` from `Halted` (its state during correction) upon receiving `correction_confirmed?`.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\n    \"-->\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling",
+              "explanation": "The constraint 'Assembly resumes after correction confirmation' describes a sequential workflow where an event (correction confirmation) must be followed by another event (assembly resuming). The `sequential_workflow` pattern with the `-->` operator is designed for such progress obligations, especially when keywords like 'resumes after' are present. In the UPPAAL model, 'correction confirmation' is best represented by the `VisionBot.CorrectionConfirmed` location, which is a committed state indicating the confirmation of correction. 'Assembly resumes' is best represented by the `ArmBot.Assembling` location, which is the state where the `ArmBot` performs assembly. The `ArmBot` transitions back to `Assembling` from `Halted` (its state during correction) upon receiving `correction_confirmed?`.",
+              "confidence": 0.95,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling"
+          },
+          "total_time": 11.48255729675293,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "VisionBot verifies alignment after each ArmBot assembly step",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.54110312461853,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"after\",\"once\",\"then\",\"verifies\",\"each\",\"assembly step\"],\"cues\":[\"after\",\"each\",\"verifies\",\"assembly\",\"then\"],\"trigger_text\":\"ArmBot completes an assembly step\",\"response_text\":\"VisionBot verifies alignment\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.670112133026123,
+            "tokens": 0,
+            "prompt_chars": 8450,
+            "raw_text": "{\"query\":\"ArmBot.AssemblyStepDone --> VisionBot.Verifying\",\"explanation\":\"The NL constraint requires that whenever ArmBot completes an assembly step (modeled by the committed location ArmBot.AssemblyStepDone) VisionBot must subsequently perform a verification (modeled by VisionBot.Verifying). The sequential_workflow operator '-->' captures this obligation: every occurrence of ArmBot.AssemblyStepDone should be followed by VisionBot entering its Verifying location.\",\"confidence\":0.85,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+              "explanation": "The NL constraint requires that whenever ArmBot completes an assembly step (modeled by the committed location ArmBot.AssemblyStepDone) VisionBot must subsequently perform a verification (modeled by VisionBot.Verifying). The sequential_workflow operator '-->' captures this obligation: every occurrence of ArmBot.AssemblyStepDone should be followed by VisionBot entering its Verifying location.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "ArmBot.AssemblyStepDone --> VisionBot.Verifying"
+          },
+          "total_time": 11.243208646774292,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmBot stops if misalignment exceeds 2 mm",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.023561477661133,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stops\",\"stop\",\"halts\",\"pauses\",\"if\",\"when\"],\"cues\":[\"stops\",\"if\",\"when\",\"exceeds\",\">\",\"2 mm\"],\"trigger_text\":\"misalignment > 2 mm\",\"response_text\":\"ArmBot is stopped (not performing its activity)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.520785093307495,
+            "tokens": 0,
+            "prompt_chars": 10472,
+            "raw_text": "{\"query\":\"A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)\",\"explanation\":\"This safety property enforces the immediate-stop requirement: whenever the global misalignment value exceeds the allowed MAX_MISALIGNMENT (2 mm) ArmBot must not be in its Assembling location (i.e. it is stopped). It uses the model's misalignment variable, the constant MAX_MISALIGNMENT, and the ArmBot.Assembling location to represent the activity being halted at the same time the condition holds.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"!\"]}",
+            "uppaal_result": {
+              "query": "A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)",
+              "explanation": "This safety property enforces the immediate-stop requirement: whenever the global misalignment value exceeds the allowed MAX_MISALIGNMENT (2 mm) ArmBot must not be in its Assembling location (i.e. it is stopped). It uses the model's misalignment variable, the constant MAX_MISALIGNMENT, and the ArmBot.Assembling location to represent the activity being halted at the same time the condition holds.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)"
+          },
+          "total_time": 19.582199811935425,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Assembly resumes after correction confirmation",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.235838651657104,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"resumes\",\"after\",\"confirmation\",\"eventually\"],\"cues\":[\"after\",\"resumes\",\"confirmation\",\"when\"],\"trigger_text\":\"correction confirmation\",\"response_text\":\"Assembly resumes\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.396307945251465,
+            "tokens": 0,
+            "prompt_chars": 8656,
+            "raw_text": "{\"query\":\"correction_confirmed --> ArmBot.Assembling\",\"explanation\":\"When a correction is confirmed (the correction_confirmed synchronization occurs), the assembly task (ArmBot) must eventually resume \u2014 represented by ArmBot being in its Assembling location. The top-level '-->' conditional_response operator states that occurrence of the condition implies that the response location will be reached.\",\"confidence\":0.85,\"pattern_used\":\"conditional_response\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "correction_confirmed --> ArmBot.Assembling",
+              "explanation": "When a correction is confirmed (the correction_confirmed synchronization occurs), the assembly task (ArmBot) must eventually resume \u2014 represented by ArmBot being in its Assembling location. The top-level '-->' conditional_response operator states that occurrence of the condition implies that the response location will be reached.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": false,
+            "error": "Type error.",
+            "query": "correction_confirmed --> ArmBot.Assembling"
+          },
+          "total_time": 17.667253255844116,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "VisionBot verifies alignment after each ArmBot assembly step",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 13.253929138183594,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\n    \"verifies\",\n    \"after each\"\n  ],\n  \"cues\": [\n    \"after\"\n  ],\n  \"trigger_text\": \"ArmBot assembly step\",\n  \"response_text\": \"VisionBot verifies alignment\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.569141387939453,
+            "tokens": 0,
+            "prompt_chars": 8361,
+            "raw_text": "```json\n{\n  \"query\": \"ArmBot.AssemblyStepDone --> VisionBot.Verifying\",\n  \"explanation\": \"The constraint \\\"VisionBot verifies alignment after each ArmBot assembly step\\\" is a sequential workflow obligation. The pattern for this is `A --> B`, meaning that whenever state A occurs, state B must eventually follow. Here, state 'A' is the completion of an ArmBot assembly step, which is best represented by the location `ArmBot.AssemblyStepDone`. State 'B' is the VisionBot performing its verification, which corresponds to the location `VisionBot.Verifying`. The query thus states that whenever the ArmBot reaches its `AssemblyStepDone` location, the VisionBot must eventually reach its `Verifying` location.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\n    \"-->\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+              "explanation": "The constraint \"VisionBot verifies alignment after each ArmBot assembly step\" is a sequential workflow obligation. The pattern for this is `A --> B`, meaning that whenever state A occurs, state B must eventually follow. Here, state 'A' is the completion of an ArmBot assembly step, which is best represented by the location `ArmBot.AssemblyStepDone`. State 'B' is the VisionBot performing its verification, which corresponds to the location `VisionBot.Verifying`. The query thus states that whenever the ArmBot reaches its `AssemblyStepDone` location, the VisionBot must eventually reach its `Verifying` location.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "ArmBot.AssemblyStepDone --> VisionBot.Verifying"
+          },
+          "total_time": 24.862297773361206,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmBot stops if misalignment exceeds 2 mm",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.524917602539062,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"stops\",\n    \"if\"\n  ],\n  \"cues\": [\n    \"stops\",\n    \"if\",\n    \">\"\n  ],\n  \"trigger_text\": \"misalignment exceeds 2 mm\",\n  \"response_text\": \"ArmBot stops\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.877996921539307,
+            "tokens": 0,
+            "prompt_chars": 10367,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (misalignment > MAX_MISALIGNMENT) imply !ArmBot.Assembling\",\n  \"explanation\": \"This query expresses a safety property that must hold at all times (A[]). It states that whenever the condition 'misalignment > MAX_MISALIGNMENT' is true, the required state 'ArmBot is not in its Assembling location' must also be true. This directly models the constraint that ArmBot stops its main activity (represented by the 'Assembling' location) if the misalignment exceeds the defined maximum of 2 mm.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (misalignment > MAX_MISALIGNMENT) imply !ArmBot.Assembling",
+              "explanation": "This query expresses a safety property that must hold at all times (A[]). It states that whenever the condition 'misalignment > MAX_MISALIGNMENT' is true, the required state 'ArmBot is not in its Assembling location' must also be true. This directly models the constraint that ArmBot stops its main activity (represented by the 'Assembling' location) if the misalignment exceeds the defined maximum of 2 mm.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (misalignment > MAX_MISALIGNMENT) imply !ArmBot.Assembling"
+          },
+          "total_time": 22.442790985107422,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Assembly resumes after correction confirmation",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 12.258542776107788,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\n    \"resumes after\"\n  ],\n  \"cues\": [\n    \"after\"\n  ],\n  \"trigger_text\": \"correction confirmation\",\n  \"response_text\": \"Assembly resumes\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.865230560302734,
+            "tokens": 0,
+            "prompt_chars": 8329,
+            "raw_text": "```json\n{\n  \"query\": \"VisionBot.CorrectionConfirmed --> ArmBot.Assembling\",\n  \"explanation\": \"The constraint specifies a sequential workflow: after 'correction confirmation' (A), 'Assembly resumes' (B). In the model, the 'VisionBot' enters the 'CorrectionConfirmed' location to signify that a correction is confirmed. 'Assembly' is represented by the 'ArmBot.Assembling' location. The 'leads to' operator '-->' is used to express the liveness property that whenever the system is in the state 'VisionBot.CorrectionConfirmed', it must eventually transition to a state where 'ArmBot.Assembling' is true.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\n    \"-->\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling",
+              "explanation": "The constraint specifies a sequential workflow: after 'correction confirmation' (A), 'Assembly resumes' (B). In the model, the 'VisionBot' enters the 'CorrectionConfirmed' location to signify that a correction is confirmed. 'Assembly' is represented by the 'ArmBot.Assembling' location. The 'leads to' operator '-->' is used to express the liveness property that whenever the system is in the state 'VisionBot.CorrectionConfirmed', it must eventually transition to a state where 'ArmBot.Assembling' is true.",
+              "confidence": 0.95,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling"
+          },
+          "total_time": 25.160540342330933,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "VisionBot verifies alignment after each ArmBot assembly step",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.070709705352783,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"after each\",\"after\",\"then\",\"eventually\",\"is followed by\",\"verifies after\"],\"cues\":[\"after\",\"then\",\"eventually\",\"after each\",\"verifies after\"],\"trigger_text\":\"VisionBot verifies alignment after each ArmBot assembly step\",\"response_text\":\"VisionBot verifies alignment\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 18.096205711364746,
+            "tokens": 0,
+            "prompt_chars": 8510,
+            "raw_text": "{\"query\":\"ArmBot.AssemblyStepDone --> VisionBot.Verifying\",\"explanation\":\"After ArmBot finishes an assembly step, it transitions to AssemblyStepDone and immediately synchronizes step_done!, which makes VisionBot move from Idle to Verifying. Verifying is the location where VisionBot performs the alignment check. Therefore, the constraint \u201cVisionBot verifies alignment after each ArmBot assembly step\u201d is captured by the top-level sequential_workflow relation ArmBot.AssemblyStepDone --> VisionBot.Verifying, i.e., VisionBot\u2019s verification occurs after ArmBot completes a step.\",\"confidence\":0.85,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+              "explanation": "After ArmBot finishes an assembly step, it transitions to AssemblyStepDone and immediately synchronizes step_done!, which makes VisionBot move from Idle to Verifying. Verifying is the location where VisionBot performs the alignment check. Therefore, the constraint \u201cVisionBot verifies alignment after each ArmBot assembly step\u201d is captured by the top-level sequential_workflow relation ArmBot.AssemblyStepDone --> VisionBot.Verifying, i.e., VisionBot\u2019s verification occurs after ArmBot completes a step.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "ArmBot.AssemblyStepDone --> VisionBot.Verifying"
+          },
+          "total_time": 28.203234910964966,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmBot stops if misalignment exceeds 2 mm",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.474138021469116,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"safety_immediate_response\", \"keywords\": [\"safety_immediate_response\",\"stops\",\"misalignment\",\"exceeds\",\"2 mm\"], \"cues\": [\"when\",\"exceeds\",\"2 mm\",\"misalignment\"], \"trigger_text\": \"misalignment exceeds 2 mm\", \"response_text\": \"ArmBot stops\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 17.6625759601593,
+            "tokens": 0,
+            "prompt_chars": 10481,
+            "raw_text": "{\"query\":\"A[] (misalignment > MAX_MISALIGNMENT imply ArmBot.Halted)\",\"explanation\":\"Constraint: ArmBot stops when misalignment exceeds 2 mm. In the model, misalignment is updated by VisionBot and a misalignment > MAX_MISALIGNMENT triggers the ArmBot to enter the Halted state via the misaligned transition, representing an immediate stop. This property encodes that whenever the condition holds, ArmBot is in Halted at the same time.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (misalignment > MAX_MISALIGNMENT imply ArmBot.Halted)",
+              "explanation": "Constraint: ArmBot stops when misalignment exceeds 2 mm. In the model, misalignment is updated by VisionBot and a misalignment > MAX_MISALIGNMENT triggers the ArmBot to enter the Halted state via the misaligned transition, representing an immediate stop. This property encodes that whenever the condition holds, ArmBot is in Halted at the same time.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (misalignment > MAX_MISALIGNMENT imply ArmBot.Halted)"
+          },
+          "total_time": 28.176644563674927,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Assembly resumes after correction confirmation",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.742922782897949,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"resumes\",\"after\",\"correction confirmation\",\"eventually\"],\"cues\":[\"after\",\"resumes\",\"correction confirmation\",\"eventually\"],\"trigger_text\":\"correction confirmation\",\"response_text\":\"assembly resumes\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 28.6371853351593,
+            "tokens": 0,
+            "prompt_chars": 8684,
+            "raw_text": "{\"query\":\"VisionBot.CorrectionConfirmed --> ArmBot.Assembling\",\"explanation\":\"This expresses the conditional_response pattern: once VisionBot reaches the CorrectionConfirmed state (i.e., correction has been confirmed), ArmBot will eventually reach the Assembling state (assembly resumes). The ArmBot has a transition to Assembling triggered by correction_confirmed? after Halted, so the left side (VisionBot.CorrectionConfirmed) is the condition and the right side (ArmBot.Assembling) is the eventual response.\",\"confidence\":0.85,\"pattern_used\":\"conditional_response\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling",
+              "explanation": "This expresses the conditional_response pattern: once VisionBot reaches the CorrectionConfirmed state (i.e., correction has been confirmed), ArmBot will eventually reach the Assembling state (assembly resumes). The ArmBot has a transition to Assembling triggered by correction_confirmed? after Halted, so the left side (VisionBot.CorrectionConfirmed) is the condition and the right side (ArmBot.Assembling) is the eventual response.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling"
+          },
+          "total_time": 33.41742277145386,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "VisionBot verifies alignment after each ArmBot assembly step",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.32505178451538,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\"after each\", \"verifies after\"],\n  \"cues\": [\"after\", \"each\"],\n  \"trigger_text\": \"ArmBot assembly step\",\n  \"response_text\": \"VisionBot verifies alignment\"\n}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.205091953277588,
+            "tokens": 0,
+            "prompt_chars": 8375,
+            "raw_text": "{\n  \"query\": \"ArmBot.AssemblyStepDone --> VisionBot.Verifying\",\n  \"explanation\": \"The sequential_workflow pattern applies because the constraint requires that VisionBot verification (obligation) must eventually follow after each ArmBot assembly step completion. This is expressed using the leads-to operator as A_done --> B, grounded in the model's locations that best represent completion of the assembly step (AssemblyStepDone) and the verification activity (Verifying).\",\n  \"confidence\": 0.75,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+              "explanation": "The sequential_workflow pattern applies because the constraint requires that VisionBot verification (obligation) must eventually follow after each ArmBot assembly step completion. This is expressed using the leads-to operator as A_done --> B, grounded in the model's locations that best represent completion of the assembly step (AssemblyStepDone) and the verification activity (Verifying).",
+              "confidence": 0.75,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "ArmBot.AssemblyStepDone --> VisionBot.Verifying"
+          },
+          "total_time": 24.571792364120483,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmBot stops if misalignment exceeds 2 mm",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.277876615524292,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"if\"],\n  \"cues\": [\"stops\", \"if\", \"exceeds\", \">\"],\n  \"trigger_text\": \"misalignment exceeds 2 mm\",\n  \"response_text\": \"stops\",\n  \"confidence\": 85\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.612965106964111,
+            "tokens": 0,
+            "prompt_chars": 10371,
+            "raw_text": "{\n  \"query\": \"A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)\",\n  \"explanation\": \"The safety_immediate_response pattern encodes that ArmBot must stop (not be in its Assembling activity location) at the same time the condition misalignment > MAX_MISALIGNMENT holds, directly matching the NL constraint per the 'X stops/halts when C' decision rule.\",\n  \"confidence\": 80,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)",
+              "explanation": "The safety_immediate_response pattern encodes that ArmBot must stop (not be in its Assembling activity location) at the same time the condition misalignment > MAX_MISALIGNMENT holds, directly matching the NL constraint per the 'X stops/halts when C' decision rule.",
+              "confidence": 80,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)"
+          },
+          "total_time": 22.92880153656006,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Assembly resumes after correction confirmation",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 16.268657207489014,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\"resumes after\"],\n  \"cues\": [\"after\"],\n  \"trigger_text\": \"correction confirmation\",\n  \"response_text\": \"Assembly resumes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 31.818132638931274,
+            "tokens": 0,
+            "prompt_chars": 8329,
+            "raw_text": "{\n  \"query\": \"VisionBot.CorrectionConfirmed --> ArmBot.Assembling\",\n  \"explanation\": \"The sequential_workflow pattern matches 'resumes after' cues for a progress obligation where correction confirmation (VisionBot.CorrectionConfirmed location) must lead to assembly resuming (ArmBot.Assembling location best representing response_text). This follows the template A_done --> B using top-level --> for responses that take time, consistent with examples like charging_complete --> operating.\",\n  \"confidence\": 0.65,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling",
+              "explanation": "The sequential_workflow pattern matches 'resumes after' cues for a progress obligation where correction confirmation (VisionBot.CorrectionConfirmed location) must lead to assembly resuming (ArmBot.Assembling location best representing response_text). This follows the template A_done --> B using top-level --> for responses that take time, consistent with examples like charging_complete --> operating.",
+              "confidence": 0.65,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling"
+          },
+          "total_time": 48.12933611869812,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "VisionBot verifies alignment after each ArmBot assembly step",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 12.984253406524658,
+            "tokens": 2190,
+            "raw_text": "{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\"after each\", \"verifies\", \"assembly step\"],\n  \"cues\": [\"after\", \"each\", \"verifies\"],\n  \"trigger_text\": \"ArmBot assembly step\",\n  \"response_text\": \"VisionBot verifies alignment\"\n}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 88.95728397369385,
+            "tokens": 4323,
+            "prompt_chars": 8398,
+            "raw_text": "{\n  \"query\": \"ArmBot.AssemblyStepDone --> VisionBot.Verifying\",\n  \"explanation\": \"The constraint requires that after every completed ArmBot assembly step, VisionBot eventually performs alignment verification. ArmBot.AssemblyStepDone is the model location representing a completed assembly step, and VisionBot.Verifying is the location where VisionBot verifies alignment. The top-level --> operator expresses the required eventual response for each occurrence of the step-done state.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\n    \"-->\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "ArmBot.AssemblyStepDone --> VisionBot.Verifying",
+              "explanation": "The constraint requires that after every completed ArmBot assembly step, VisionBot eventually performs alignment verification. ArmBot.AssemblyStepDone is the model location representing a completed assembly step, and VisionBot.Verifying is the location where VisionBot verifies alignment. The top-level --> operator expresses the required eventual response for each occurrence of the step-done state.",
+              "confidence": 0.92,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "ArmBot.AssemblyStepDone --> VisionBot.Verifying"
+          },
+          "total_time": 101.98405265808105,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "ArmBot stops if misalignment exceeds 2 mm",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 20.140562534332275,
+            "tokens": 2321,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"if\", \"exceeds\"],\n  \"cues\": [\"stops\", \"if\", \"exceeds\", \">\"],\n  \"trigger_text\": \"misalignment exceeds 2 mm\",\n  \"response_text\": \"ArmBot stops\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 109.45321846008301,
+            "tokens": 5261,
+            "prompt_chars": 10422,
+            "raw_text": "{\n  \"query\": \"A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)\",\n  \"explanation\": \"The constraint is an immediate safety reaction: whenever the global misalignment variable exceeds the named limit MAX_MISALIGNMENT, ArmBot must not be performing its active assembly activity. In the model, ArmBot's active working location is Assembling, so the invariant requires that the condition and ArmBot.Assembling never hold at the same time. It does not force a specific Halted location, following the immediate-stop pattern.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)",
+              "explanation": "The constraint is an immediate safety reaction: whenever the global misalignment variable exceeds the named limit MAX_MISALIGNMENT, ArmBot must not be performing its active assembly activity. In the model, ArmBot's active working location is Assembling, so the invariant requires that the condition and ArmBot.Assembling never hold at the same time. It does not force a specific Halted location, following the immediate-stop pattern.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (misalignment > MAX_MISALIGNMENT imply !ArmBot.Assembling)"
+          },
+          "total_time": 129.63557291030884,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "Assembly resumes after correction confirmation",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 61.60504198074341,
+            "tokens": 3195,
+            "raw_text": "{\n  \"pattern\": \"sequential_workflow\",\n  \"keywords\": [\"resumes\", \"after\", \"correction confirmation\"],\n  \"cues\": [\"after\", \"resumes\"],\n  \"trigger_text\": \"correction confirmation\",\n  \"response_text\": \"Assembly resumes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 46.27816557884216,
+            "tokens": 3499,
+            "prompt_chars": 8370,
+            "raw_text": "{\n  \"query\": \"VisionBot.CorrectionConfirmed --> ArmBot.Assembling\",\n  \"explanation\": \"The constraint says that after correction confirmation, assembly resumes. In the model, correction confirmation is represented by VisionBot.CorrectionConfirmed, and resumed assembly is represented by ArmBot.Assembling. The sequential_workflow pattern uses a top-level reachability implication p --> q to express that the response state must follow the trigger state.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"sequential_workflow\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling",
+              "explanation": "The constraint says that after correction confirmation, assembly resumes. In the model, correction confirmation is represented by VisionBot.CorrectionConfirmed, and resumed assembly is represented by ArmBot.Assembling. The sequential_workflow pattern uses a top-level reachability implication p --> q to express that the response state must follow the trigger state.",
+              "confidence": 0.9,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "VisionBot.CorrectionConfirmed --> ArmBot.Assembling"
+          },
+          "total_time": 107.92460465431213,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

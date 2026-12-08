@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Place global declarations here.
+chan scan_done, collect_done, load_done;
+broadcast chan start_mission, mission_ended;</declaration>
+	<template>
+		<name x="5" y="5">Template</name>
+		<declaration>// Place local declarations here.
+</declaration>
+		<location id="id0" x="-365" y="-374">
+		</location>
+		<init ref="id0"/>
+	</template>
+	<template>
+		<name>Controller</name>
+		<location id="id1" x="0" y="0">
+			<name x="-25" y="-42">Idle</name>
+		</location>
+		<location id="id2" x="178" y="-119">
+			<name x="168" y="-153">Running</name>
+		</location>
+		<location id="id3" x="323" y="0">
+			<name x="313" y="-34">Complete</name>
+			<committed/>
+		</location>
+		<init ref="id1"/>
+		<transition id="id4">
+			<source ref="id3"/>
+			<target ref="id1"/>
+			<label kind="synchronisation" x="119" y="8">mission_ended!</label>
+		</transition>
+		<transition id="id5">
+			<source ref="id2"/>
+			<target ref="id3"/>
+			<label kind="synchronisation" x="263" y="-85">load_done?</label>
+		</transition>
+		<transition id="id6">
+			<source ref="id1"/>
+			<target ref="id2"/>
+			<label kind="synchronisation" x="-17" y="-93">start_mission!</label>
+		</transition>
+	</template>
+	<template>
+		<name>Forklift</name>
+		<location id="id7" x="-272" y="-59">
+			<name x="-282" y="-93">Idle</name>
+		</location>
+		<location id="id8" x="-42" y="-127">
+			<name x="-136" y="-178">WaitingForCollection</name>
+		</location>
+		<location id="id9" x="204" y="-144">
+			<name x="238" y="-170">Moving</name>
+		</location>
+		<location id="id10" x="178" y="25">
+			<name x="221" y="-8">Loading</name>
+		</location>
+		<location id="id11" x="-144" y="17">
+			<name x="-153" y="51">Done</name>
+		</location>
+		<init ref="id7"/>
+		<transition id="id12">
+			<source ref="id11"/>
+			<target ref="id7"/>
+			<label kind="synchronisation" x="-314" y="0">mission_ended?</label>
+		</transition>
+		<transition id="id13">
+			<source ref="id10"/>
+			<target ref="id11"/>
+			<label kind="synchronisation" x="-25" y="34">load_done!</label>
+		</transition>
+		<transition id="id14">
+			<source ref="id9"/>
+			<target ref="id10"/>
+		</transition>
+		<transition id="id15">
+			<source ref="id8"/>
+			<target ref="id9"/>
+			<label kind="synchronisation" x="59" y="-170">collect_done?</label>
+		</transition>
+		<transition id="id16">
+			<source ref="id7"/>
+			<target ref="id8"/>
+			<label kind="synchronisation" x="-255" y="-127">start_mission?</label>
+		</transition>
+	</template>
+	<template>
+		<name>Drone</name>
+		<location id="id17" x="-467" y="-255">
+			<name x="-484" y="-297">Idle</name>
+		</location>
+		<location id="id18" x="-280" y="-306">
+			<name x="-290" y="-340">Scanning</name>
+		</location>
+		<location id="id19" x="-34" y="-238">
+			<name x="-44" y="-272">Done</name>
+		</location>
+		<init ref="id17"/>
+		<transition id="id20">
+			<source ref="id19"/>
+			<target ref="id17"/>
+			<label kind="synchronisation" x="-449" y="-263">mission_ended?</label>
+		</transition>
+		<transition id="id21">
+			<source ref="id18"/>
+			<target ref="id19"/>
+			<label kind="synchronisation" x="-161" y="-297">scan_done!</label>
+		</transition>
+		<transition id="id22">
+			<source ref="id17"/>
+			<target ref="id18"/>
+			<label kind="synchronisation" x="-442" y="-323">start_mission?</label>
+		</transition>
+	</template>
+	<template>
+		<name>Ugv</name>
+		<location id="id23" x="-204" y="-42">
+			<name x="-214" y="-76">Idle</name>
+		</location>
+		<location id="id24" x="-51" y="-119">
+			<name x="-61" y="-153">WaitingFroScan</name>
+		</location>
+		<location id="id25" x="161" y="-127">
+			<name x="151" y="-161">Moving</name>
+		</location>
+		<location id="id26" x="314" y="-25">
+			<name x="304" y="-59">Collecting</name>
+		</location>
+		<location id="id27" x="34" y="51">
+			<name x="24" y="17">Done</name>
+		</location>
+		<init ref="id23"/>
+		<transition id="id28">
+			<source ref="id27"/>
+			<target ref="id23"/>
+			<label kind="synchronisation" x="-195" y="8">mission_ended?</label>
+		</transition>
+		<transition id="id29">
+			<source ref="id26"/>
+			<target ref="id27"/>
+			<label kind="synchronisation" x="136" y="42">collect_done!</label>
+		</transition>
+		<transition id="id30">
+			<source ref="id25"/>
+			<target ref="id26"/>
+		</transition>
+		<transition id="id31">
+			<source ref="id24"/>
+			<target ref="id25"/>
+			<label kind="synchronisation" x="42" y="-178">scan_done?</label>
+		</transition>
+		<transition id="id32">
+			<source ref="id23"/>
+			<target ref="id24"/>
+			<label kind="synchronisation" x="-212" y="-119">start_mission?</label>
+		</transition>
+	</template>
+	<system>
+// List one or more processes to be composed into a system.
+system Drone, Ugv, Forklift, Controller;
+</system>
+	<queries>
+		<option key="--diagnostic" value="0"/>
+		<query>
+			<formula>A&lt;&gt; Controller.Complete</formula>
+			<comment/>
+		</query>
+	</queries>
+</nta>

@@ -1,0 +1,2204 @@
+{
+  "id": "scenario_027",
+  "domain": "harbor",
+  "prompt": "A crane unloads containers onto AGV1 and AGV2. A drone supervises from above, and a forklift transports the containers to storage. Both AGVs wait until crane signals unloading complete. Forklift starts after any AGV reaches the transfer zone. Drone must maintain 20 m distance from crane at all times. Eventually, all containers must be in storage.",
+  "robots": [
+    "CraneBot",
+    "AGV1",
+    "AGV2",
+    "Forklift",
+    "DroneSupervisor"
+  ],
+  "constraints": [
+    "AGV1 and AGV2 wait until CraneBot signals unloading complete",
+    "Forklift starts only after at least one AGV reaches transfer zone",
+    "DroneSupervisor maintains at least 20 m distance from CraneBot",
+    "Eventually all containers reach storage area"
+  ],
+  "reference_properties": [
+    "A[] (AGV1.Transporting || AGV2.Transporting) imply unloading_complete",
+    "A[] Forklift.Transporting imply transfer_reached",
+    "A[] drone_crane_distance >= MIN_DRONE_DISTANCE",
+    "A<> containers_in_storage == TOTAL_CONTAINERS"
+  ],
+  "uppaal_model": "scenario_027.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "AGV1 and AGV2 wait until CraneBot signals unloading complete",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.9201550483703613,
+            "tokens": 1912,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"waits until\"],\n  \"cues\": [\"wait until\", \"signals\", \"complete\"],\n  \"trigger_text\": \"CraneBot signals unloading complete\",\n  \"response_text\": \"AGV1 and AGV2 wait\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.7553019523620605,
+            "tokens": 3303,
+            "prompt_chars": 11699,
+            "raw_text": "{\n  \"query\": \"A[] (AGV1.Transporting || AGV2.Transporting) imply CraneBot.Done\",\n  \"explanation\": \"The constraint specifies that AGV1 and AGV2 must wait until CraneBot signals unloading complete. In the UPPAAL model, this is represented by AGV1 and AGV2 being in the 'Transporting' state only after CraneBot reaches the 'Done' state. The query uses the 'safety_immediate_response' pattern to ensure that AGV1 and AGV2 can only be in the 'Transporting' state if CraneBot has completed unloading, which is indicated by the 'Done' location.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (AGV1.Transporting || AGV2.Transporting) imply CraneBot.Done",
+              "explanation": "The constraint specifies that AGV1 and AGV2 must wait until CraneBot signals unloading complete. In the UPPAAL model, this is represented by AGV1 and AGV2 being in the 'Transporting' state only after CraneBot reaches the 'Done' state. The query uses the 'safety_immediate_response' pattern to ensure that AGV1 and AGV2 can only be in the 'Transporting' state if CraneBot has completed unloading, which is indicated by the 'Done' location.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (AGV1.Transporting || AGV2.Transporting) imply CraneBot.Done"
+          },
+          "total_time": 3.712101936340332,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Forklift starts only after at least one AGV reaches transfer zone",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.031400203704834,
+            "tokens": 1915,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts\", \"reaches\"],\n  \"cues\": [\"only after\", \"starts\", \"reaches\"],\n  \"trigger_text\": \"at least one AGV reaches transfer zone\",\n  \"response_text\": \"Forklift starts\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.7894847393035889,
+            "tokens": 3291,
+            "prompt_chars": 11738,
+            "raw_text": "{\n  \"query\": \"A[] Forklift.Transporting imply transfer_reached\",\n  \"explanation\": \"The constraint specifies that the Forklift can start only after at least one AGV reaches the transfer zone. In the UPPAAL model, the Forklift starts transporting when it transitions to the 'Transporting' location. The condition for at least one AGV reaching the transfer zone is represented by the 'transfer_reached' variable being true. Therefore, the query ensures that whenever the Forklift is in the 'Transporting' state, the 'transfer_reached' condition must hold true.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] Forklift.Transporting imply transfer_reached",
+              "explanation": "The constraint specifies that the Forklift can start only after at least one AGV reaches the transfer zone. In the UPPAAL model, the Forklift starts transporting when it transitions to the 'Transporting' location. The condition for at least one AGV reaching the transfer zone is represented by the 'transfer_reached' variable being true. Therefore, the query ensures that whenever the Forklift is in the 'Transporting' state, the 'transfer_reached' condition must hold true.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Forklift.Transporting imply transfer_reached"
+          },
+          "total_time": 2.8534302711486816,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DroneSupervisor maintains at least 20 m distance from CraneBot",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.8864507675170898,
+            "tokens": 1911,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintains\", \"keeps\", \"distance\"],\n  \"cues\": [\"maintains\", \"at least\", \"from\"],\n  \"trigger_text/response_text\": \"DroneSupervisor maintains at least 20 m distance from CraneBot\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.4094233512878418,
+            "tokens": 3276,
+            "prompt_chars": 11671,
+            "raw_text": "{\n  \"query\": \"A[] (DroneSupervisor.Supervising imply drone_crane_distance >= MIN_DRONE_DISTANCE)\",\n  \"explanation\": \"The constraint specifies that the DroneSupervisor must maintain at least a 20-meter distance from the CraneBot. In the UPPAAL model, the distance is represented by the variable 'drone_crane_distance', and the minimum distance is defined by the constant 'MIN_DRONE_DISTANCE'. The DroneSupervisor is in the 'Supervising' location while operating, so the query ensures that whenever the DroneSupervisor is supervising, the distance is maintained.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (DroneSupervisor.Supervising imply drone_crane_distance >= MIN_DRONE_DISTANCE)",
+              "explanation": "The constraint specifies that the DroneSupervisor must maintain at least a 20-meter distance from the CraneBot. In the UPPAAL model, the distance is represented by the variable 'drone_crane_distance', and the minimum distance is defined by the constant 'MIN_DRONE_DISTANCE'. The DroneSupervisor is in the 'Supervising' location while operating, so the query ensures that whenever the DroneSupervisor is supervising, the distance is maintained.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (DroneSupervisor.Supervising imply drone_crane_distance >= MIN_DRONE_DISTANCE)"
+          },
+          "total_time": 2.3345046043395996,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all containers reach storage area",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0464856624603271,
+            "tokens": 1894,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"must\", \"complete\", \"finish\"],\n  \"cues\": [\"eventually\", \"must\"],\n  \"trigger_text/response_text\": \"all containers reach storage area\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.1268959045410156,
+            "tokens": 2576,
+            "prompt_chars": 9029,
+            "raw_text": "{\n  \"query\": \"A<> (containers_in_storage == TOTAL_CONTAINERS)\",\n  \"explanation\": \"The query checks that eventually all containers reach the storage area by verifying that the variable 'containers_in_storage' equals 'TOTAL_CONTAINERS'. This matches the constraint 'Eventually all containers reach storage area' by ensuring that the storage area contains all the containers at some point.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> (containers_in_storage == TOTAL_CONTAINERS)",
+              "explanation": "The query checks that eventually all containers reach the storage area by verifying that the variable 'containers_in_storage' equals 'TOTAL_CONTAINERS'. This matches the constraint 'Eventually all containers reach storage area' by ensuring that the storage area contains all the containers at some point.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (containers_in_storage == TOTAL_CONTAINERS)"
+          },
+          "total_time": 2.204922676086426,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "AGV1 and AGV2 wait until CraneBot signals unloading complete",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.225935935974121,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"wait until\",\"only when\",\"unloading complete\",\"signals\"],\"cues\":[\"until\"],\"trigger_text\":\"CraneBot signals unloading complete\",\"response_text\":\"AGV1 and AGV2 may proceed (i.e., are not waiting)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.6215786933898926,
+            "tokens": 0,
+            "prompt_chars": 11747,
+            "raw_text": "{\"query\":\"A[] (AGV1.Transporting || AGV2.Transporting) imply CraneBot.Done\",\"explanation\":\"\\\"Wait until CraneBot signals unloading complete\\\" means AGV1 and AGV2 are only allowed to be proceeding (driving/transporting) after the crane has signalled completion. In the model, the proceeding states are AGV1.Transporting and AGV2.Transporting, which are entered only after receiving unloading_done?. The crane\u2019s completion signal is modelled by CraneBot reaching location Done (after emitting unloading_done! and setting unloading_complete = true). Using the safety_immediate_response pattern, we restrict the AGVs\u2019 active transport states to only occur when the crane is done: whenever either AGV is in Transporting, CraneBot must already be in Done.\",\"confidence\":0.86,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"||\"]}",
+            "uppaal_result": {
+              "query": "A[] (AGV1.Transporting || AGV2.Transporting) imply CraneBot.Done",
+              "explanation": "\"Wait until CraneBot signals unloading complete\" means AGV1 and AGV2 are only allowed to be proceeding (driving/transporting) after the crane has signalled completion. In the model, the proceeding states are AGV1.Transporting and AGV2.Transporting, which are entered only after receiving unloading_done?. The crane\u2019s completion signal is modelled by CraneBot reaching location Done (after emitting unloading_done! and setting unloading_complete = true). Using the safety_immediate_response pattern, we restrict the AGVs\u2019 active transport states to only occur when the crane is done: whenever either AGV is in Transporting, CraneBot must already be in Done.",
+              "confidence": 0.86,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "||"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (AGV1.Transporting || AGV2.Transporting) imply CraneBot.Done"
+          },
+          "total_time": 5.878225088119507,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Forklift starts only after at least one AGV reaches transfer zone",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.6306054592132568,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"starts only after\",\"only after\",\"before\",\"at least one\",\"reaches\"],\"cues\":[\"only after\",\"after\",\"before\"],\"trigger_text\":\"Forklift starts\",\"response_text\":\"at least one AGV reaches transfer zone\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.229932546615601,
+            "tokens": 0,
+            "prompt_chars": 11766,
+            "raw_text": "{\"query\":\"A[] Forklift.Transporting imply transfer_reached\",\"explanation\":\"\\\"Forklift starts\\\" corresponds to the Forklift being in its active working location `Forklift.Transporting`. \\\"Only after at least one AGV reaches transfer zone\\\" is represented by the global flag `transfer_reached`, which is set to true when either AGV1 or AGV2 enters `AtTransferZone`. Using the safety immediate-response/precedence pattern, we require that whenever the Forklift is transporting (i.e., has started), the condition that some AGV has reached the transfer zone (`transfer_reached`) must already hold. This matches the intended constraint that the Forklift must not start before at least one AGV has reached the transfer zone.\",\"confidence\":0.91,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] Forklift.Transporting imply transfer_reached",
+              "explanation": "\"Forklift starts\" corresponds to the Forklift being in its active working location `Forklift.Transporting`. \"Only after at least one AGV reaches transfer zone\" is represented by the global flag `transfer_reached`, which is set to true when either AGV1 or AGV2 enters `AtTransferZone`. Using the safety immediate-response/precedence pattern, we require that whenever the Forklift is transporting (i.e., has started), the condition that some AGV has reached the transfer zone (`transfer_reached`) must already hold. This matches the intended constraint that the Forklift must not start before at least one AGV has reached the transfer zone.",
+              "confidence": 0.91,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Forklift.Transporting imply transfer_reached"
+          },
+          "total_time": 5.894069671630859,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DroneSupervisor maintains at least 20 m distance from CraneBot",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.9330377578735352,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"maintains\",\"distance\",\"at least\"],\"cues\":[\"maintains\"],\"trigger_text\":\"DroneSupervisor operating near CraneBot\",\"response_text\":\"distance(DroneSupervisor, CraneBot) >= 20m\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.9477086067199707,
+            "tokens": 0,
+            "prompt_chars": 11727,
+            "raw_text": "{\"query\":\"A[] drone_crane_distance >= MIN_DRONE_DISTANCE\",\"explanation\":\"The constraint says the DroneSupervisor maintains at least 20 m distance from CraneBot at all times. The model encodes this separation as the global variable `drone_crane_distance` and the minimum allowed distance as the constant `MIN_DRONE_DISTANCE = 20`. A same-state safety invariant is thus expressed as `A[] drone_crane_distance >= MIN_DRONE_DISTANCE`, meaning in all reachable states of the system the distance is never below the required minimum.\",\"confidence\":0.9,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\">=\"]}",
+            "uppaal_result": {
+              "query": "A[] drone_crane_distance >= MIN_DRONE_DISTANCE",
+              "explanation": "The constraint says the DroneSupervisor maintains at least 20 m distance from CraneBot at all times. The model encodes this separation as the global variable `drone_crane_distance` and the minimum allowed distance as the constant `MIN_DRONE_DISTANCE = 20`. A same-state safety invariant is thus expressed as `A[] drone_crane_distance >= MIN_DRONE_DISTANCE`, meaning in all reachable states of the system the distance is never below the required minimum.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                ">="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] drone_crane_distance >= MIN_DRONE_DISTANCE"
+          },
+          "total_time": 5.913705348968506,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all containers reach storage area",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.9431517124176025,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"reach\",\"all containers\",\"storage area\"],\"cues\":[\"eventually\"],\"trigger_text\":null,\"response_text\":\"all containers in storage area\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.7745821475982666,
+            "tokens": 0,
+            "prompt_chars": 9021,
+            "raw_text": "{\"query\":\"A<> containers_in_storage == TOTAL_CONTAINERS\",\"explanation\":\"The constraint says that eventually all containers reach the storage area. In the model, `containers_in_storage` counts how many containers the Forklift has delivered from the transfer zone to storage, and `TOTAL_CONTAINERS` is the total number of containers. The property `A<> containers_in_storage == TOTAL_CONTAINERS` therefore checks that on all paths, at some point in the future, the number of containers in storage equals the total number of containers, meaning all containers have reached the storage area.\",\"confidence\":0.93,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> containers_in_storage == TOTAL_CONTAINERS",
+              "explanation": "The constraint says that eventually all containers reach the storage area. In the model, `containers_in_storage` counts how many containers the Forklift has delivered from the transfer zone to storage, and `TOTAL_CONTAINERS` is the total number of containers. The property `A<> containers_in_storage == TOTAL_CONTAINERS` therefore checks that on all paths, at some point in the future, the number of containers in storage equals the total number of containers, meaning all containers have reached the storage area.",
+              "confidence": 0.93,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> containers_in_storage == TOTAL_CONTAINERS"
+          },
+          "total_time": 4.7487242221832275,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "AGV1 and AGV2 wait until CraneBot signals unloading complete",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.2986557483673096,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"safety_immediate_response\", \"keywords\": [\"wait until\", \"only after\", \"before\", \"unloading complete\", \"signals complete\", \"starts after\", \"waits until\"], \"cues\": [\"until\", \"only after\", \"before\", \"when\"], \"trigger_text\": \"CraneBot signals unloading complete\", \"response_text\": \"AGV1 and AGV2 wait (may only proceed/move once CraneBot has completed unloading)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 20.52916955947876,
+            "tokens": 0,
+            "prompt_chars": 11870,
+            "raw_text": "{\"query\":\"A[] (AGV1.Transporting || AGV2.Transporting) imply unloading_complete\",\"explanation\":\"The AGVs may only proceed to their Transporting (moving) location after CraneBot signals that unloading is complete. In the model, that completion signal is represented by the global flag unloading_complete, which is set when CraneBot finishes the unloading_done transition. Thus, whenever AGV1 or AGV2 is Transporting, unloading_complete must already be true.\",\"confidence\":0.9,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (AGV1.Transporting || AGV2.Transporting) imply unloading_complete",
+              "explanation": "The AGVs may only proceed to their Transporting (moving) location after CraneBot signals that unloading is complete. In the model, that completion signal is represented by the global flag unloading_complete, which is set when CraneBot finishes the unloading_done transition. Thus, whenever AGV1 or AGV2 is Transporting, unloading_complete must already be true.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (AGV1.Transporting || AGV2.Transporting) imply unloading_complete"
+          },
+          "total_time": 22.869399309158325,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Forklift starts only after at least one AGV reaches transfer zone",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.161041736602783,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"safety_immediate_response\", \"keywords\": [\"only after\", \"starts after\", \"before\", \"at least one\"], \"cues\": [\"only after\"], \"trigger_text\": \"at least one AGV reaches transfer zone\", \"response_text\": \"Forklift starts\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.1716408729553223,
+            "tokens": 0,
+            "prompt_chars": 11731,
+            "raw_text": "{\n  \"query\": \"A[] Forklift.Transporting imply transfer_reached\",\n  \"explanation\": \"The constraint is a precedence/start-precondition: the Forklift may only perform its transport activity after at least one AGV has reached the transfer zone. Following the safety_immediate_response precedence rule, the left side of the implication is the Forklift's active location (Transporting) and the right side is the completed-state indicator of the AGVs, i.e. the global flag transfer_reached, which is set exactly when an AGV enters AtTransferZone (at_transfer++, transfer_reached = true). The model also makes this hold since the Forklift leaves Idle only when at_transfer > 0, which can only occur once transfer_reached is true.\",\n  \"confidence\": 0.93,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] Forklift.Transporting imply transfer_reached",
+              "explanation": "The constraint is a precedence/start-precondition: the Forklift may only perform its transport activity after at least one AGV has reached the transfer zone. Following the safety_immediate_response precedence rule, the left side of the implication is the Forklift's active location (Transporting) and the right side is the completed-state indicator of the AGVs, i.e. the global flag transfer_reached, which is set exactly when an AGV enters AtTransferZone (at_transfer++, transfer_reached = true). The model also makes this hold since the Forklift leaves Idle only when at_transfer > 0, which can only occur once transfer_reached is true.",
+              "confidence": 0.93,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Forklift.Transporting imply transfer_reached"
+          },
+          "total_time": 5.370470762252808,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DroneSupervisor maintains at least 20 m distance from CraneBot",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.2780420780181885,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"maintains\",\"keeps\",\"at least\",\"distance\",\"minimum separation\",\"invariant\"],\"cues\":[\"maintains\",\"at least\",\">=\"],\"trigger_text\":\"DroneSupervisor operates\",\"response_text\":\"distance from CraneBot is at least 20 m\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.2201426029205322,
+            "tokens": 0,
+            "prompt_chars": 11771,
+            "raw_text": "{\n  \"query\": \"A[] DroneSupervisor.Supervising imply drone_crane_distance >= MIN_DRONE_DISTANCE\",\n  \"explanation\": \"The constraint is a 'maintains while operating' invariant: whenever DroneSupervisor is carrying out its supervision activity it must keep a distance of at least 20 m from CraneBot. DroneSupervisor's only operating location is Supervising, and the model tracks the separation in the global variable drone_crane_distance with the named constant MIN_DRONE_DISTANCE = 20. The query therefore asserts, as a safety invariant (A[] ... imply ...), that in every state where the drone is supervising, drone_crane_distance >= MIN_DRONE_DISTANCE.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] DroneSupervisor.Supervising imply drone_crane_distance >= MIN_DRONE_DISTANCE",
+              "explanation": "The constraint is a 'maintains while operating' invariant: whenever DroneSupervisor is carrying out its supervision activity it must keep a distance of at least 20 m from CraneBot. DroneSupervisor's only operating location is Supervising, and the model tracks the separation in the global variable drone_crane_distance with the named constant MIN_DRONE_DISTANCE = 20. The query therefore asserts, as a safety invariant (A[] ... imply ...), that in every state where the drone is supervising, drone_crane_distance >= MIN_DRONE_DISTANCE.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] DroneSupervisor.Supervising imply drone_crane_distance >= MIN_DRONE_DISTANCE"
+          },
+          "total_time": 4.531607389450073,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all containers reach storage area",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.9950873851776123,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"eventual_completion\", \"keywords\": [\"eventually\", \"reach\", \"containers\", \"storage area\", \"all containers\"], \"cues\": [\"eventually\", \"reach\"], \"trigger_text\": \"all containers\", \"response_text\": \"containers reach storage area\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.9141590595245361,
+            "tokens": 0,
+            "prompt_chars": 9053,
+            "raw_text": "{\n  \"query\": \"A<> containers_in_storage == TOTAL_CONTAINERS\",\n  \"explanation\": \"The constraint states that eventually every container must end up in the storage area. In the model, the Forklift process increments the global counter containers_in_storage each time it delivers a container to storage, and TOTAL_CONTAINERS is the total number of containers in the scenario. Therefore the liveness property 'all containers eventually reach storage' is captured by requiring that the system must eventually reach a state where containers_in_storage equals TOTAL_CONTAINERS, expressed with the A<> (inevitably) operator as prescribed by the eventual_completion pattern.\",\n  \"confidence\": 0.88,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> containers_in_storage == TOTAL_CONTAINERS",
+              "explanation": "The constraint states that eventually every container must end up in the storage area. In the model, the Forklift process increments the global counter containers_in_storage each time it delivers a container to storage, and TOTAL_CONTAINERS is the total number of containers in the scenario. Therefore the liveness property 'all containers eventually reach storage' is captured by requiring that the system must eventually reach a state where containers_in_storage equals TOTAL_CONTAINERS, expressed with the A<> (inevitably) operator as prescribed by the eventual_completion pattern.",
+              "confidence": 0.88,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> containers_in_storage == TOTAL_CONTAINERS"
+          },
+          "total_time": 3.952134370803833,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "AGV1 and AGV2 wait until CraneBot signals unloading complete",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.30393385887146,
+            "tokens": 2151,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"wait until\", \"signals complete\"],\n  \"cues\": [\"wait until\", \"signals\"],\n  \"trigger_text\": \"CraneBot signals unloading complete\",\n  \"response_text\": \"AGV1 and AGV2 wait (are in waiting state)\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.318569183349609,
+            "tokens": 3963,
+            "prompt_chars": 11729,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (AGV1.Transporting || AGV1.AtTransferZone) imply unloading_complete\",\n  \"explanation\": \"The constraint 'AGV1 and AGV2 wait until CraneBot signals unloading complete' is a precedence requirement: AGV1 and AGV2 must not transition to their active transport/arrival states until CraneBot has signaled completion. This is formalized as a same-state invariant: whenever AGV1 is in a state where it is actively transporting or has arrived at the transfer zone (the states it enters after the unloading_done signal), the flag unloading_complete must already be true. The flag is set by CraneBot in its SignalComplete\u2192Done transition when it emits unloading_done!. The same logic applies to AGV2 with the second part of the query (provided separately per UPPAAL constraint). This ensures AGV1 (and by symmetry AGV2) only progresses to Transporting after CraneBot has completed and broadcast the signal.\",\n  \"confidence\": 0.90,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```\n\n**Note:** A complete specification requires a second query for AGV2:\n```\nA[] (AGV2.Transporting || AGV2.AtTransferZone) imply unloading_complete\n```",
+            "uppaal_result": {
+              "query": "A[] (AGV1.Transporting || AGV1.AtTransferZone) imply unloading_complete",
+              "explanation": "The constraint 'AGV1 and AGV2 wait until CraneBot signals unloading complete' is a precedence requirement: AGV1 and AGV2 must not transition to their active transport/arrival states until CraneBot has signaled completion. This is formalized as a same-state invariant: whenever AGV1 is in a state where it is actively transporting or has arrived at the transfer zone (the states it enters after the unloading_done signal), the flag unloading_complete must already be true. The flag is set by CraneBot in its SignalComplete\u2192Done transition when it emits unloading_done!. The same logic applies to AGV2 with the second part of the query (provided separately per UPPAAL constraint). This ensures AGV1 (and by symmetry AGV2) only progresses to Transporting after CraneBot has completed and broadcast the signal.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (AGV1.Transporting || AGV1.AtTransferZone) imply unloading_complete"
+          },
+          "total_time": 5.659189939498901,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Forklift starts only after at least one AGV reaches transfer zone",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1135904788970947,
+            "tokens": 2142,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\", \"precedence\", \"start precondition\"],\n  \"cues\": [\"only after\", \"starts\"],\n  \"trigger_text\": \"at least one AGV reaches transfer zone\",\n  \"response_text\": \"Forklift starts\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.972952127456665,
+            "tokens": 3845,
+            "prompt_chars": 11733,
+            "raw_text": "```json\n{\n  \"query\": \"A[] Forklift.Transporting imply transfer_reached\",\n  \"explanation\": \"This is a precedence constraint: 'Forklift starts only after at least one AGV reaches transfer zone'. The pattern safety_immediate_response with 'imply' captures same-state requirements. The constraint restricts WHEN the Forklift may start working (Transporting location). The left side of the implication is Forklift.Transporting (the restricted activity), and the right side is transfer_reached (the precondition that must hold at the same time). The global variable transfer_reached is set to true when an AGV reaches the transfer zone (in transitions id13 and id20), so this query ensures the Forklift can only be in its Transporting state if transfer_reached is already true.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] Forklift.Transporting imply transfer_reached",
+              "explanation": "This is a precedence constraint: 'Forklift starts only after at least one AGV reaches transfer zone'. The pattern safety_immediate_response with 'imply' captures same-state requirements. The constraint restricts WHEN the Forklift may start working (Transporting location). The left side of the implication is Forklift.Transporting (the restricted activity), and the right side is transfer_reached (the precondition that must hold at the same time). The global variable transfer_reached is set to true when an AGV reaches the transfer zone (in transitions id13 and id20), so this query ensures the Forklift can only be in its Transporting state if transfer_reached is already true.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Forklift.Transporting imply transfer_reached"
+          },
+          "total_time": 4.123633146286011,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DroneSupervisor maintains at least 20 m distance from CraneBot",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1468663215637207,
+            "tokens": 2141,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintains\", \"distance\", \"condition\"],\n  \"cues\": [\"maintains\"],\n  \"trigger_text\": \"DroneSupervisor operating\",\n  \"response_text\": \"distance from CraneBot >= 20 m\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.601193428039551,
+            "tokens": 3845,
+            "prompt_chars": 11702,
+            "raw_text": "```json\n{\n  \"query\": \"A[] DroneSupervisor.Supervising imply drone_crane_distance >= MIN_DRONE_DISTANCE\",\n  \"explanation\": \"The constraint 'DroneSupervisor maintains at least 20 m distance from CraneBot' is a 'maintains while operating' requirement. DroneSupervisor is operating in its Supervising location, and the distance condition (drone_crane_distance >= MIN_DRONE_DISTANCE, where MIN_DRONE_DISTANCE = 20) must hold at the same time. The pattern uses A[] with imply: whenever DroneSupervisor is in its operating state (Supervising), the distance invariant must be maintained. The model already tracks drone_crane_distance as a global variable that is updated in DroneSupervisor's self-loop transition.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] DroneSupervisor.Supervising imply drone_crane_distance >= MIN_DRONE_DISTANCE",
+              "explanation": "The constraint 'DroneSupervisor maintains at least 20 m distance from CraneBot' is a 'maintains while operating' requirement. DroneSupervisor is operating in its Supervising location, and the distance condition (drone_crane_distance >= MIN_DRONE_DISTANCE, where MIN_DRONE_DISTANCE = 20) must hold at the same time. The pattern uses A[] with imply: whenever DroneSupervisor is in its operating state (Supervising), the distance invariant must be maintained. The model already tracks drone_crane_distance as a global variable that is updated in DroneSupervisor's self-loop transition.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] DroneSupervisor.Supervising imply drone_crane_distance >= MIN_DRONE_DISTANCE"
+          },
+          "total_time": 3.785878896713257,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all containers reach storage area",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0531702041625977,
+            "tokens": 2119,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"all\", \"reach\"],\n  \"cues\": [\"eventually\", \"must\", \"all\"],\n  \"trigger_text\": \"all containers\",\n  \"response_text\": \"reach storage area\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.4609696865081787,
+            "tokens": 3033,
+            "prompt_chars": 9007,
+            "raw_text": "```json\n{\n  \"query\": \"A<> containers_in_storage == TOTAL_CONTAINERS\",\n  \"explanation\": \"The constraint 'Eventually all containers reach storage area' expresses a liveness requirement that must hold: all containers (tracked by containers_in_storage variable) must eventually arrive at the storage area. The pattern is eventual_completion with operator A<> (for 'eventually' and 'must'). The query asserts that in all execution paths, it is inevitable that containers_in_storage reaches TOTAL_CONTAINERS (2), meaning all containers have been transported through the transfer zone by the Forklift and placed in storage.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> containers_in_storage == TOTAL_CONTAINERS",
+              "explanation": "The constraint 'Eventually all containers reach storage area' expresses a liveness requirement that must hold: all containers (tracked by containers_in_storage variable) must eventually arrive at the storage area. The pattern is eventual_completion with operator A<> (for 'eventually' and 'must'). The query asserts that in all execution paths, it is inevitable that containers_in_storage reaches TOTAL_CONTAINERS (2), meaning all containers have been transported through the transfer zone by the Forklift and placed in storage.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> containers_in_storage == TOTAL_CONTAINERS"
+          },
+          "total_time": 3.549159526824951,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "AGV1 and AGV2 wait until CraneBot signals unloading complete",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.4232017993927,
+            "tokens": 3088,
+            "raw_text": "The constraint \"AGV1 and AGV2 wait until CraneBot signals unloading complete\" is a start precondition: the AGVs may not proceed until CraneBot has finished unloading. The keyword \"waits until\" appears under safety_immediate_response, which covers precedence constraints of the form \"B only after A finishes\".\n\nThe formula would take the form A[] (AGV moving imply CraneBot.UnloadingDone). It restricts when the AGVs may be active and does not oblige them to do anything afterwards, so it is not a sequential_workflow with -->.\n\n```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"wait until\", \"signals\", \"unloading complete\", \"precedence\", \"AGV1\", \"AGV2\", \"CraneBot\"],\n  \"cues\": [\"wait until\", \"until\", \"signals\", \"complete\"],\n  \"trigger_text\": \"CraneBot signals unloading complete\",\n  \"response_text\": \"AGV1 and AGV2 wait until then (do not proceed before)\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.481858015060425,
+            "tokens": 4926,
+            "prompt_chars": 11817,
+            "raw_text": "{\n  \"query\": \"A[] (AGV1.Transporting || AGV1.AtTransferZone || AGV2.Transporting || AGV2.AtTransferZone) imply unloading_complete\",\n  \"explanation\": \"This is a precedence constraint: the AGVs must not proceed before CraneBot signals unloading complete. The AGVs' proceeding (activity) locations are Transporting and AtTransferZone, so they go on the left of imply. WaitingForContainer and Loaded are waiting states and are excluded. The right side is the completion flag unloading_complete, which CraneBot sets to true on the same transition that emits unloading_done!. The query therefore restricts the AGVs and does not oblige them to move.\",\n  \"confidence\": 0.88,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (AGV1.Transporting || AGV1.AtTransferZone || AGV2.Transporting || AGV2.AtTransferZone) imply unloading_complete",
+              "explanation": "This is a precedence constraint: the AGVs must not proceed before CraneBot signals unloading complete. The AGVs' proceeding (activity) locations are Transporting and AtTransferZone, so they go on the left of imply. WaitingForContainer and Loaded are waiting states and are excluded. The right side is the completion flag unloading_complete, which CraneBot sets to true on the same transition that emits unloading_done!. The query therefore restricts the AGVs and does not oblige them to move.",
+              "confidence": 0.88,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (AGV1.Transporting || AGV1.AtTransferZone || AGV2.Transporting || AGV2.AtTransferZone) imply unloading_complete"
+          },
+          "total_time": 5.945003032684326,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Forklift starts only after at least one AGV reaches transfer zone",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8128416538238525,
+            "tokens": 2911,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\", \"reaches transfer zone\", \"precedence\", \"start precondition\", \"forklift\", \"AGV\"],\n  \"cues\": [\"only after\", \"starts\", \"at least one\"],\n  \"trigger_text\": \"Forklift starts (performs its restricted activity)\",\n  \"response_text\": \"at least one AGV has reached the transfer zone (A[] Forklift.Working imply AGV.AtTransferZone)\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.739043951034546,
+            "tokens": 5265,
+            "prompt_chars": 11884,
+            "raw_text": "{\n  \"query\": \"A[] Forklift.Transporting imply (AGV1.AtTransferZone || AGV2.AtTransferZone)\",\n  \"explanation\": \"This is a precedence (start precondition) constraint, so the Forklift's working location goes on the left of imply and the completed state of the AGVs goes on the right. Forklift.Transporting is where the forklift performs its restricted activity; Idle is not used. 'At least one AGV reached the transfer zone' becomes AGV1.AtTransferZone || AGV2.AtTransferZone. AtTransferZone has no outgoing transitions, so it stays true once reached. The query therefore forbids the forklift from transporting before some AGV has arrived. The global flag transfer_reached would also work, but I used the locations to match the classifier's hint.\",\n  \"confidence\": 0.88,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"||\"]\n}",
+            "uppaal_result": {
+              "query": "A[] Forklift.Transporting imply (AGV1.AtTransferZone || AGV2.AtTransferZone)",
+              "explanation": "This is a precedence (start precondition) constraint, so the Forklift's working location goes on the left of imply and the completed state of the AGVs goes on the right. Forklift.Transporting is where the forklift performs its restricted activity; Idle is not used. 'At least one AGV reached the transfer zone' becomes AGV1.AtTransferZone || AGV2.AtTransferZone. AtTransferZone has no outgoing transitions, so it stays true once reached. The query therefore forbids the forklift from transporting before some AGV has arrived. The global flag transfer_reached would also work, but I used the locations to match the classifier's hint.",
+              "confidence": 0.88,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "||"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Forklift.Transporting imply (AGV1.AtTransferZone || AGV2.AtTransferZone)"
+          },
+          "total_time": 7.589191675186157,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DroneSupervisor maintains at least 20 m distance from CraneBot",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.350076198577881,
+            "tokens": 3008,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintains\", \"at least 20 m\", \"distance\", \"DroneSupervisor\", \"CraneBot\"],\n  \"cues\": [\"maintains\", \"at least\", \"20 m\", \"distance\"],\n  \"trigger_text\": \"DroneSupervisor is operating\",\n  \"response_text\": \"distance from CraneBot >= 20 m\"\n}\n```\n\nThe constraint says DroneSupervisor \"maintains\" a condition (a minimum distance). The pattern rules treat \"X maintains / keeps <condition>\" as a safety_immediate_response: the condition must hold while X is operating. The \"at least\" wording points toward time_bounded_constraint, but that pattern covers time limits, and this is a distance, not a duration."
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.1914615631103516,
+            "tokens": 4844,
+            "prompt_chars": 11772,
+            "raw_text": "{\n  \"query\": \"A[] (DroneSupervisor.Supervising imply drone_crane_distance >= MIN_DRONE_DISTANCE)\",\n  \"explanation\": \"The pattern says 'X maintains <condition>' means the condition must hold while X is operating. DroneSupervisor has a single operating location, Supervising, so it appears on the left of imply. The right side is the global variable drone_crane_distance, compared against the model constant MIN_DRONE_DISTANCE (20 m) in place of a literal.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (DroneSupervisor.Supervising imply drone_crane_distance >= MIN_DRONE_DISTANCE)",
+              "explanation": "The pattern says 'X maintains <condition>' means the condition must hold while X is operating. DroneSupervisor has a single operating location, Supervising, so it appears on the left of imply. The right side is the global variable drone_crane_distance, compared against the model constant MIN_DRONE_DISTANCE (20 m) in place of a literal.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (DroneSupervisor.Supervising imply drone_crane_distance >= MIN_DRONE_DISTANCE)"
+          },
+          "total_time": 4.579507350921631,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all containers reach storage area",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2403018474578857,
+            "tokens": 2825,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"all containers\", \"reach\", \"storage area\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": null,\n  \"response_text\": \"all containers reach storage area\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.6726300716400146,
+            "tokens": 3780,
+            "prompt_chars": 9024,
+            "raw_text": "{\n  \"query\": \"A<> containers_in_storage == TOTAL_CONTAINERS\",\n  \"explanation\": \"The constraint is a liveness property (eventually), so the eventual_completion template A<> applies. The model counts containers that reach storage in containers_in_storage, which the Forklift increments on delivery. TOTAL_CONTAINERS (2) is the number of containers, so 'all containers reach storage area' becomes containers_in_storage == TOTAL_CONTAINERS.\",\n  \"confidence\": 0.93,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> containers_in_storage == TOTAL_CONTAINERS",
+              "explanation": "The constraint is a liveness property (eventually), so the eventual_completion template A<> applies. The model counts containers that reach storage in containers_in_storage, which the Forklift increments on delivery. TOTAL_CONTAINERS (2) is the number of containers, so 'all containers reach storage area' becomes containers_in_storage == TOTAL_CONTAINERS.",
+              "confidence": 0.93,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> containers_in_storage == TOTAL_CONTAINERS"
+          },
+          "total_time": 3.9495646953582764,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "AGV1 and AGV2 wait until CraneBot signals unloading complete",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.288303852081299,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"wait until\", \"signals\"],\n  \"cues\": [\"waits until\", \"until\"],\n  \"trigger_text\": \"CraneBot signals unloading complete\",\n  \"response_text\": \"AGV1 and AGV2 wait\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.652179956436157,
+            "tokens": 0,
+            "prompt_chars": 11696,
+            "raw_text": "{\n  \"query\": \"A[] ((AGV1.Transporting || AGV2.Transporting) imply unloading_complete)\",\n  \"explanation\": \"Precedence constraint: AGVs only enter Transporting (their doing-state after waiting) once CraneBot has signaled completion (unloading_complete flag set in Done). Matches safety_immediate_response with A[] (B_active imply A_done).\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] ((AGV1.Transporting || AGV2.Transporting) imply unloading_complete)",
+              "explanation": "Precedence constraint: AGVs only enter Transporting (their doing-state after waiting) once CraneBot has signaled completion (unloading_complete flag set in Done). Matches safety_immediate_response with A[] (B_active imply A_done).",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] ((AGV1.Transporting || AGV2.Transporting) imply unloading_complete)"
+          },
+          "total_time": 11.980512857437134,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Forklift starts only after at least one AGV reaches transfer zone",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.38762640953064,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only after\", \"starts after\", \"reaches\"],\n  \"cues\": [\"only after\", \"after\", \"reaches\"],\n  \"trigger_text\": \"at least one AGV reaches transfer zone\",\n  \"response_text\": \"Forklift starts\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.727750301361084,
+            "tokens": 0,
+            "prompt_chars": 11727,
+            "raw_text": "{\n  \"query\": \"A[] Forklift.Transporting imply transfer_reached\",\n  \"explanation\": \"The safety property ensures that the Forklift can only be in the Transporting location if at least one AGV has reached the transfer zone (transfer_reached flag is true), enforcing the precedence constraint.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] Forklift.Transporting imply transfer_reached",
+              "explanation": "The safety property ensures that the Forklift can only be in the Transporting location if at least one AGV has reached the transfer zone (transfer_reached flag is true), enforcing the precedence constraint.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Forklift.Transporting imply transfer_reached"
+          },
+          "total_time": 11.154133558273315,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DroneSupervisor maintains at least 20 m distance from CraneBot",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.470086097717285,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintains\", \"at least\"],\n  \"cues\": [\"maintains\", \"at least\"],\n  \"trigger_text\": \"DroneSupervisor maintains at least 20 m distance from CraneBot\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.240045785903931,
+            "tokens": 0,
+            "prompt_chars": 11712,
+            "raw_text": "{\n  \"query\": \"A[] (drone_crane_distance >= MIN_DRONE_DISTANCE)\",\n  \"explanation\": \"The constraint 'DroneSupervisor maintains at least 20 m distance from CraneBot' is a same-state safety invariant that must hold at all times (plain A[] form per pattern rules for 'maintains' without a specific operating-location qualifier). The model variable drone_crane_distance directly encodes the distance and MIN_DRONE_DISTANCE is the declared constant 20, so the query A[] (drone_crane_distance >= MIN_DRONE_DISTANCE) encodes the required invariant.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (drone_crane_distance >= MIN_DRONE_DISTANCE)",
+              "explanation": "The constraint 'DroneSupervisor maintains at least 20 m distance from CraneBot' is a same-state safety invariant that must hold at all times (plain A[] form per pattern rules for 'maintains' without a specific operating-location qualifier). The model variable drone_crane_distance directly encodes the distance and MIN_DRONE_DISTANCE is the declared constant 20, so the query A[] (drone_crane_distance >= MIN_DRONE_DISTANCE) encodes the required invariant.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (drone_crane_distance >= MIN_DRONE_DISTANCE)"
+          },
+          "total_time": 10.752252101898193,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all containers reach storage area",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.202928781509399,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"reach\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"all containers reach storage area\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.20332670211792,
+            "tokens": 0,
+            "prompt_chars": 8990,
+            "raw_text": "{\n  \"query\": \"A<> (containers_in_storage == TOTAL_CONTAINERS)\",\n  \"explanation\": \"Matches eventual_completion pattern A<> final_state using the global counter that Forklift increments on each delivery to storage; TOTAL_CONTAINERS=2 makes the equality express 'all containers'.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> (containers_in_storage == TOTAL_CONTAINERS)",
+              "explanation": "Matches eventual_completion pattern A<> final_state using the global counter that Forklift increments on each delivery to storage; TOTAL_CONTAINERS=2 makes the equality express 'all containers'.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (containers_in_storage == TOTAL_CONTAINERS)"
+          },
+          "total_time": 10.43954873085022,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "AGV1 and AGV2 wait until CraneBot signals unloading complete",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.046444416046143,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"wait until\"\n  ],\n  \"cues\": [\n    \"until\"\n  ],\n  \"trigger_text\": \"CraneBot signals unloading complete\",\n  \"response_text\": \"AGV1 and AGV2 wait\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.187015056610107,
+            "tokens": 0,
+            "prompt_chars": 11670,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (AGV1.Transporting || AGV2.Transporting) imply unloading_complete\",\n  \"explanation\": \"This query uses the 'safety_immediate_response' pattern for a precedence constraint. The natural language constraint 'AGV1 and AGV2 wait until CraneBot signals unloading complete' indicates that AGV1 and AGV2 should only proceed with their transporting activity after CraneBot has completed its unloading signaling. Following the pattern's rule for 'B starts only after A finishes' (A[] B.DoingX imply A.Done), 'B.DoingX' represents AGV1 or AGV2 being in their 'Transporting' state (AGV1.Transporting || AGV2.Transporting), which is the first activity they undertake after the signal. 'A.Done' is represented by the global boolean flag 'unloading_complete' being true, which is set by CraneBot upon signaling completion. Thus, if either AGV1 or AGV2 is transporting, it implies that the unloading must be complete.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (AGV1.Transporting || AGV2.Transporting) imply unloading_complete",
+              "explanation": "This query uses the 'safety_immediate_response' pattern for a precedence constraint. The natural language constraint 'AGV1 and AGV2 wait until CraneBot signals unloading complete' indicates that AGV1 and AGV2 should only proceed with their transporting activity after CraneBot has completed its unloading signaling. Following the pattern's rule for 'B starts only after A finishes' (A[] B.DoingX imply A.Done), 'B.DoingX' represents AGV1 or AGV2 being in their 'Transporting' state (AGV1.Transporting || AGV2.Transporting), which is the first activity they undertake after the signal. 'A.Done' is represented by the global boolean flag 'unloading_complete' being true, which is set by CraneBot upon signaling completion. Thus, if either AGV1 or AGV2 is transporting, it implies that the unloading must be complete.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (AGV1.Transporting || AGV2.Transporting) imply unloading_complete"
+          },
+          "total_time": 16.27475357055664,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Forklift starts only after at least one AGV reaches transfer zone",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.730867624282837,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"starts\",\n    \"only after\",\n    \"reaches\"\n  ],\n  \"cues\": [\n    \"only after\",\n    \"starts\"\n  ],\n  \"trigger_text\": \"Forklift starts\",\n  \"response_text\": \"at least one AGV reaches transfer zone\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.31929087638855,
+            "tokens": 0,
+            "prompt_chars": 11727,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (Forklift.Transporting imply transfer_reached)\",\n  \"explanation\": \"The constraint 'Forklift starts only after at least one AGV reaches transfer zone' describes a precedence condition: the Forklift's activity (starting) is conditional on an AGV having completed its task of reaching the transfer zone. This aligns with the 'safety_immediate_response' pattern, specifically the 'precedence / start preconditions' rule. The rule dictates the structure `A[] B.DoingX imply A.Done`. Here, 'B.DoingX' refers to the Forklift being in its active 'Transporting' state after it has started. 'A.Done' refers to the condition 'at least one AGV reaches transfer zone', which is represented by the global boolean variable `transfer_reached`. This variable is set to `true` by an AGV upon reaching the `AtTransferZone` location, acting as the completion flag for this precondition. The query states that at any point in time, if the Forklift is in its `Transporting` state, it must imply that `transfer_reached` is true.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (Forklift.Transporting imply transfer_reached)",
+              "explanation": "The constraint 'Forklift starts only after at least one AGV reaches transfer zone' describes a precedence condition: the Forklift's activity (starting) is conditional on an AGV having completed its task of reaching the transfer zone. This aligns with the 'safety_immediate_response' pattern, specifically the 'precedence / start preconditions' rule. The rule dictates the structure `A[] B.DoingX imply A.Done`. Here, 'B.DoingX' refers to the Forklift being in its active 'Transporting' state after it has started. 'A.Done' refers to the condition 'at least one AGV reaches transfer zone', which is represented by the global boolean variable `transfer_reached`. This variable is set to `true` by an AGV upon reaching the `AtTransferZone` location, acting as the completion flag for this precondition. The query states that at any point in time, if the Forklift is in its `Transporting` state, it must imply that `transfer_reached` is true.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Forklift.Transporting imply transfer_reached)"
+          },
+          "total_time": 14.089771032333374,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DroneSupervisor maintains at least 20 m distance from CraneBot",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.42957329750061,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"maintains\",\n    \"at least\"\n  ],\n  \"cues\": [\n    \"maintains\",\n    \"at least\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.51841688156128,
+            "tokens": 0,
+            "prompt_chars": 11654,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (DroneSupervisor.Supervising imply (drone_crane_distance >= MIN_DRONE_DISTANCE))\",\n  \"explanation\": \"The constraint states that 'DroneSupervisor maintains at least 20m distance from CraneBot'. This falls under the 'safety_immediate_response' pattern for 'X maintains <condition> while operating'. In the UPPAAL model, the DroneSupervisor process operates exclusively in its 'Supervising' location. The distance between the drone and crane is represented by the global variable `drone_crane_distance`, and the minimum required distance is defined by the constant `MIN_DRONE_DISTANCE`. Therefore, the query asserts that at all times (A[]), whenever the DroneSupervisor is in its 'Supervising' state, the condition `drone_crane_distance >= MIN_DRONE_DISTANCE` must hold true.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (DroneSupervisor.Supervising imply (drone_crane_distance >= MIN_DRONE_DISTANCE))",
+              "explanation": "The constraint states that 'DroneSupervisor maintains at least 20m distance from CraneBot'. This falls under the 'safety_immediate_response' pattern for 'X maintains <condition> while operating'. In the UPPAAL model, the DroneSupervisor process operates exclusively in its 'Supervising' location. The distance between the drone and crane is represented by the global variable `drone_crane_distance`, and the minimum required distance is defined by the constant `MIN_DRONE_DISTANCE`. Therefore, the query asserts that at all times (A[]), whenever the DroneSupervisor is in its 'Supervising' state, the condition `drone_crane_distance >= MIN_DRONE_DISTANCE` must hold true.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (DroneSupervisor.Supervising imply (drone_crane_distance >= MIN_DRONE_DISTANCE))"
+          },
+          "total_time": 14.987300872802734,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all containers reach storage area",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.806246042251587,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\"\n  ],\n  \"cues\": [\n    \"Eventually\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.062272310256958,
+            "tokens": 0,
+            "prompt_chars": 8939,
+            "raw_text": "```json\n{\n  \"query\": \"A<> containers_in_storage == TOTAL_CONTAINERS\",\n  \"explanation\": \"The constraint 'Eventually all containers reach storage area' aligns with the 'eventual_completion' pattern. This pattern requires that a specific state 'final_state' must eventually be reached. In the provided UPPAAL model, the global variable 'containers_in_storage' tracks the number of containers that have reached the storage area, and 'TOTAL_CONTAINERS' defines the total number of containers (2). Therefore, 'containers_in_storage == TOTAL_CONTAINERS' represents the final state where all containers have reached storage. The 'A<>' operator is used to assert that this state is eventually reachable in all possible execution paths.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> containers_in_storage == TOTAL_CONTAINERS",
+              "explanation": "The constraint 'Eventually all containers reach storage area' aligns with the 'eventual_completion' pattern. This pattern requires that a specific state 'final_state' must eventually be reached. In the provided UPPAAL model, the global variable 'containers_in_storage' tracks the number of containers that have reached the storage area, and 'TOTAL_CONTAINERS' defines the total number of containers (2). Therefore, 'containers_in_storage == TOTAL_CONTAINERS' represents the final state where all containers have reached storage. The 'A<>' operator is used to assert that this state is eventually reachable in all possible execution paths.",
+              "confidence": 1.0,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> containers_in_storage == TOTAL_CONTAINERS"
+          },
+          "total_time": 8.90802550315857,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "AGV1 and AGV2 wait until CraneBot signals unloading complete",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 15.156256198883057,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"wait until\",\n    \"waits until\",\n    \"only after\",\n    \"signals\",\n    \"unloading\",\n    \"complete\",\n    \"until\"\n  ],\n  \"cues\": [\n    \"waits\",\n    \"until\",\n    \"signals\",\n    \"unloading\",\n    \"complete\",\n    \"only after\"\n  ],\n  \"trigger_text\": \"CraneBot signals unloading complete\",\n  \"response_text\": \"AGV1 and AGV2 must wait (must not start/move) until CraneBot has signaled unloading complete\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 17.962762594223022,
+            "tokens": 0,
+            "prompt_chars": 11877,
+            "raw_text": "{\"query\":\"A[] ((AGV1.Transporting || AGV2.Transporting) imply unloading_complete)\",\"explanation\":\"The property enforces that whenever either AGV is in its Transporting location (i.e. has started moving), the global flag unloading_complete must already be true. In the model unloading_complete is set when CraneBot performs the unloading_done! synchronization (transition to Done), so this matches the requirement that AGV1 and AGV2 must wait until CraneBot has signaled unloading complete.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"||\"]}",
+            "uppaal_result": {
+              "query": "A[] ((AGV1.Transporting || AGV2.Transporting) imply unloading_complete)",
+              "explanation": "The property enforces that whenever either AGV is in its Transporting location (i.e. has started moving), the global flag unloading_complete must already be true. In the model unloading_complete is set when CraneBot performs the unloading_done! synchronization (transition to Done), so this matches the requirement that AGV1 and AGV2 must wait until CraneBot has signaled unloading complete.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "||"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] ((AGV1.Transporting || AGV2.Transporting) imply unloading_complete)"
+          },
+          "total_time": 33.157100677490234,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Forklift starts only after at least one AGV reaches transfer zone",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.435764312744141,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\",\"starts only after\",\"starts\",\"only when\",\"after\",\"at least one\",\"reaches\",\"transfer zone\",\"precedence\"],\"cues\":[\"starts\",\"only after\",\"at least one\",\"reaches\",\"after\"],\"trigger_text\":\"at least one AGV reaches transfer zone\",\"response_text\":\"Forklift starts\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 14.945638418197632,
+            "tokens": 0,
+            "prompt_chars": 11853,
+            "raw_text": "{\"query\":\"A[] Forklift.Transporting imply (AGV1.AtTransferZone || AGV2.AtTransferZone)\",\"explanation\":\"This encodes the precedence \u2018Forklift starts only after at least one AGV reaches the transfer zone\u2019. Forklift.Transporting is the Forklift active/start location; the condition \u2018at least one AGV reaches transfer zone\u2019 is represented by AGV1.AtTransferZone || AGV2.AtTransferZone. Using the safety_immediate_response pattern, the property enforces that whenever the Forklift is transporting, at least one AGV is currently in the transfer zone.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] Forklift.Transporting imply (AGV1.AtTransferZone || AGV2.AtTransferZone)",
+              "explanation": "This encodes the precedence \u2018Forklift starts only after at least one AGV reaches the transfer zone\u2019. Forklift.Transporting is the Forklift active/start location; the condition \u2018at least one AGV reaches transfer zone\u2019 is represented by AGV1.AtTransferZone || AGV2.AtTransferZone. Using the safety_immediate_response pattern, the property enforces that whenever the Forklift is transporting, at least one AGV is currently in the transfer zone.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Forklift.Transporting imply (AGV1.AtTransferZone || AGV2.AtTransferZone)"
+          },
+          "total_time": 22.415374517440796,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DroneSupervisor maintains at least 20 m distance from CraneBot",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.54004454612732,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"maintains\",\"keeps\",\"distance\",\"at least\",\">=20 m\",\"20 m\"],\"cues\":[\"maintains\",\"at least\",\"distance\",\"20\",\"m\",\">=\"],\"trigger_text\":null,\"response_text\":\"DroneSupervisor.distance_to(CraneBot) >= 20m\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.707978010177612,
+            "tokens": 0,
+            "prompt_chars": 11762,
+            "raw_text": "{\"query\":\"A[] (DroneSupervisor.Supervising imply drone_crane_distance >= MIN_DRONE_DISTANCE)\",\"explanation\":\"The NL constraint says the DroneSupervisor must maintain at least 20 m from the CraneBot while supervising. In the model DroneSupervisor's operating location is Supervising and the distance is represented by the global variable drone_crane_distance with the constant MIN_DRONE_DISTANCE = 20. This safety property enforces that whenever DroneSupervisor.Supervising holds, drone_crane_distance is >= MIN_DRONE_DISTANCE.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\">=\"]}",
+            "uppaal_result": {
+              "query": "A[] (DroneSupervisor.Supervising imply drone_crane_distance >= MIN_DRONE_DISTANCE)",
+              "explanation": "The NL constraint says the DroneSupervisor must maintain at least 20 m from the CraneBot while supervising. In the model DroneSupervisor's operating location is Supervising and the distance is represented by the global variable drone_crane_distance with the constant MIN_DRONE_DISTANCE = 20. This safety property enforces that whenever DroneSupervisor.Supervising holds, drone_crane_distance is >= MIN_DRONE_DISTANCE.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                ">="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (DroneSupervisor.Supervising imply drone_crane_distance >= MIN_DRONE_DISTANCE)"
+          },
+          "total_time": 16.286799430847168,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all containers reach storage area",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.459629774093628,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"all\",\"containers\",\"reach\",\"storage area\",\"must\",\"finish\"],\"cues\":[\"eventually\",\"all\",\"containers\",\"reach\",\"storage\",\"area\"],\"trigger_text\":null,\"response_text\":\"All containers are in the StorageArea (i.e., each container.location == StorageArea)\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.594545841217041,
+            "tokens": 0,
+            "prompt_chars": 9145,
+            "raw_text": "{\"query\":\"A<> containers_in_storage == TOTAL_CONTAINERS\",\"explanation\":\"The global variable containers_in_storage is incremented when the Forklift completes transporting a container to storage. The query A<> containers_in_storage == TOTAL_CONTAINERS states that on all execution paths, eventually the number of containers recorded in storage equals the total number of containers, which matches the requirement that all containers reach the StorageArea.\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\",\"==\"]}",
+            "uppaal_result": {
+              "query": "A<> containers_in_storage == TOTAL_CONTAINERS",
+              "explanation": "The global variable containers_in_storage is incremented when the Forklift completes transporting a container to storage. The query A<> containers_in_storage == TOTAL_CONTAINERS states that on all execution paths, eventually the number of containers recorded in storage equals the total number of containers, which matches the requirement that all containers reach the StorageArea.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>",
+                "=="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> containers_in_storage == TOTAL_CONTAINERS"
+          },
+          "total_time": 17.09534740447998,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "AGV1 and AGV2 wait until CraneBot signals unloading complete",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.751452207565308,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"after\",\"once\",\"then\",\"eventually\",\"is followed by\",\"can operate after\"],\"cues\":[\"after\",\"until\",\"then\",\"eventually\",\"once\"],\"trigger_text\":\"CraneBot signals unloading complete\",\"response_text\":\"AGV1 and AGV2 start operation after unloading completes\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 15.617014169692993,
+            "tokens": 0,
+            "prompt_chars": 9768,
+            "raw_text": "{\"query\":\"CraneBot.unloading_done --> (AGV1.Transporting && AGV2.Transporting)\",\"explanation\":\"The constraint says: after CraneBot signals unloading complete, both AGV1 and AGV2 must eventually start their operation. In the model, CraneBot fires unloading_done to broadcast unloading completion; AGV1 and AGV2 transition from Loaded to Transporting only when unloading_done is observed, i.e., they start transporting after unloading completes. This is a top-level sequential_workflow property (A happens, then B eventually follows) expressed as: unloading_done --> (AGV1.Transporting and AGV2.Transporting).\",\"confidence\":0.85,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\",\"unloading_done\",\"AGV1.Transporting\",\"AGV2.Transporting\"]}",
+            "uppaal_result": {
+              "query": "CraneBot.unloading_done --> (AGV1.Transporting && AGV2.Transporting)",
+              "explanation": "The constraint says: after CraneBot signals unloading complete, both AGV1 and AGV2 must eventually start their operation. In the model, CraneBot fires unloading_done to broadcast unloading completion; AGV1 and AGV2 transition from Loaded to Transporting only when unloading_done is observed, i.e., they start transporting after unloading completes. This is a top-level sequential_workflow property (A happens, then B eventually follows) expressed as: unloading_done --> (AGV1.Transporting and AGV2.Transporting).",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->",
+                "unloading_done",
+                "AGV1.Transporting",
+                "AGV2.Transporting"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": false,
+            "error": "has no member named unloading_done.; Type error.",
+            "query": "CraneBot.unloading_done --> (AGV1.Transporting && AGV2.Transporting)"
+          },
+          "total_time": 24.40386438369751,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Forklift starts only after at least one AGV reaches transfer zone",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.824352264404297,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only after\"],\"cues\":[\"only after\",\"after\",\"starts after\",\"when\",\"before\",\"then\"],\"trigger_text\":\"AGV reaches transfer zone\",\"response_text\":\"Forklift starts\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.100722551345825,
+            "tokens": 0,
+            "prompt_chars": 11718,
+            "raw_text": "{\"query\":\"A[] Forklift.Transporting imply transfer_reached\",\"explanation\":\"The constraint states: Forklift starts (i.e., is in Transporting) only after at least one AGV has reached the transfer zone. In the model, reaching the transfer zone sets the flag transfer_reached to true (via AGV transitions). The Forklift activity occurs when it moves from Idle to Transporting, so enforcing that Forklift.Transporting implies transfer_reached ensures Forklift cannot start transporting before an AGV has reached the transfer zone.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] Forklift.Transporting imply transfer_reached",
+              "explanation": "The constraint states: Forklift starts (i.e., is in Transporting) only after at least one AGV has reached the transfer zone. In the model, reaching the transfer zone sets the flag transfer_reached to true (via AGV transitions). The Forklift activity occurs when it moves from Idle to Transporting, so enforcing that Forklift.Transporting implies transfer_reached ensures Forklift cannot start transporting before an AGV has reached the transfer zone.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Forklift.Transporting imply transfer_reached"
+          },
+          "total_time": 19.96256732940674,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DroneSupervisor maintains at least 20 m distance from CraneBot",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 16.962626218795776,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"forbidden_state\",\"keywords\":[\"never\",\"cannot\",\"must not\",\"prohibited\",\"distance\",\"distance < 20\",\"20 meters\",\"maintain\"],\"cues\":[\"never\",\"<\",\"20\",\"distance\",\"maintain\",\"prohibited\",\"A[] not\"],\"trigger_text\":\"forbidden_state\",\"response_text\":\"A[] not (distance < 20)\"}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.114783525466919,
+            "tokens": 0,
+            "prompt_chars": 9344,
+            "raw_text": "{\"query\":\"A[] not (drone_crane_distance < 20)\",\"explanation\":\"Expresses that the distance between DroneSupervisor and CraneBot must never drop below 20 meters (the inner predicate checks the distance; the outer A[] enforces the condition in all reachable states).\",\"confidence\":0.85,\"pattern_used\":\"forbidden_state\",\"operator_used\":[\"A[]\",\"not\"]}",
+            "uppaal_result": {
+              "query": "A[] not (drone_crane_distance < 20)",
+              "explanation": "Expresses that the distance between DroneSupervisor and CraneBot must never drop below 20 meters (the inner predicate checks the distance; the outer A[] enforces the condition in all reachable states).",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[]",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (drone_crane_distance < 20)"
+          },
+          "total_time": 23.11705994606018,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all containers reach storage area",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.531830310821533,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"universal_reachability\",\"keywords\":[\"eventually\",\"storage area\",\"containers\",\"reach\"],\"cues\":[\"eventually\"],\"trigger_text\":null,\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "universal_reachability",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.478407859802246,
+            "tokens": 0,
+            "prompt_chars": 9141,
+            "raw_text": "{\"query\":\"A<> (containers_in_storage == TOTAL_CONTAINERS)\",\"explanation\":\"Pattern universal_reachability: the constraint says eventually all containers reach storage area. In the model, containers_in_storage counts how many containers have been transported to storage; TOTAL_CONTAINERS is 2. The query requires that on all possible executions, eventually containers_in_storage equals TOTAL_CONTAINERS, i.e., all containers reach storage.\",\"confidence\":0.85,\"pattern_used\":\"universal_reachability\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> (containers_in_storage == TOTAL_CONTAINERS)",
+              "explanation": "Pattern universal_reachability: the constraint says eventually all containers reach storage area. In the model, containers_in_storage counts how many containers have been transported to storage; TOTAL_CONTAINERS is 2. The query requires that on all possible executions, eventually containers_in_storage equals TOTAL_CONTAINERS, i.e., all containers reach storage.",
+              "confidence": 0.85,
+              "pattern_used": "universal_reachability",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (containers_in_storage == TOTAL_CONTAINERS)"
+          },
+          "total_time": 19.049731016159058,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "AGV1 and AGV2 wait until CraneBot signals unloading complete",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.812679290771484,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"wait until\"\n  ],\n  \"cues\": [\n    \"wait until\"\n  ],\n  \"trigger_text\": \"AGV1 and AGV2 [start next action]\",\n  \"response_text\": \"CraneBot signals unloading complete\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.564818143844604,
+            "tokens": 0,
+            "prompt_chars": 11690,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (AGV1.Transporting or AGV2.Transporting) imply unloading_complete\",\n  \"explanation\": \"This query uses the safety_immediate_response pattern A[] (condition imply required_state). It states that it must always be true that if AGV1 is in its 'Transporting' location OR AGV2 is in its 'Transporting' location (their 'next action'), then the global boolean 'unloading_complete' must be true. This directly models the precedence constraint that the AGVs can only start transporting after the CraneBot has signalled that unloading is complete.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (AGV1.Transporting or AGV2.Transporting) imply unloading_complete",
+              "explanation": "This query uses the safety_immediate_response pattern A[] (condition imply required_state). It states that it must always be true that if AGV1 is in its 'Transporting' location OR AGV2 is in its 'Transporting' location (their 'next action'), then the global boolean 'unloading_complete' must be true. This directly models the precedence constraint that the AGVs can only start transporting after the CraneBot has signalled that unloading is complete.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (AGV1.Transporting or AGV2.Transporting) imply unloading_complete"
+          },
+          "total_time": 22.420194149017334,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Forklift starts only after at least one AGV reaches transfer zone",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.301023244857788,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"starts only after\"\n  ],\n  \"cues\": [\n    \"only after\"\n  ],\n  \"trigger_text\": \"Forklift starts\",\n  \"response_text\": \"at least one AGV reaches transfer zone\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 14.331756830215454,
+            "tokens": 0,
+            "prompt_chars": 11687,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (Forklift.Transporting imply transfer_reached)\",\n  \"explanation\": \"This query checks the safety property that for all reachable states (A[]), if the Forklift is in its 'Transporting' location, then it must be the case that the global boolean 'transfer_reached' is true. This directly translates the constraint 'Forklift starts only after at least one AGV reaches transfer zone'. The 'Transporting' state represents the Forklift having started its activity, and 'transfer_reached' is the flag set when the first AGV arrives at the transfer zone. This follows the precedence pattern 'A[] B.Active imply A.Done'.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (Forklift.Transporting imply transfer_reached)",
+              "explanation": "This query checks the safety property that for all reachable states (A[]), if the Forklift is in its 'Transporting' location, then it must be the case that the global boolean 'transfer_reached' is true. This directly translates the constraint 'Forklift starts only after at least one AGV reaches transfer zone'. The 'Transporting' state represents the Forklift having started its activity, and 'transfer_reached' is the flag set when the first AGV arrives at the transfer zone. This follows the precedence pattern 'A[] B.Active imply A.Done'.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Forklift.Transporting imply transfer_reached)"
+          },
+          "total_time": 24.67186403274536,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DroneSupervisor maintains at least 20 m distance from CraneBot",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 13.682952404022217,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"maintains\",\n    \"at least\"\n  ],\n  \"cues\": [\n    \">\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.36035418510437,
+            "tokens": 0,
+            "prompt_chars": 11634,
+            "raw_text": "```json\n{\n  \"query\": \"A[] drone_crane_distance >= MIN_DRONE_DISTANCE\",\n  \"explanation\": \"The constraint that the DroneSupervisor \\\"maintains at least 20 m distance\\\" is a global safety property, meaning it must be true at all times. This is expressed using the 'Always' operator, A[]. The distance between the drone and the crane is represented by the global variable 'drone_crane_distance', and the minimum required distance is defined by the constant 'MIN_DRONE_DISTANCE' (with a value of 20). The query therefore checks if this distance variable is always greater than or equal to the minimum constant value throughout any possible execution.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] drone_crane_distance >= MIN_DRONE_DISTANCE",
+              "explanation": "The constraint that the DroneSupervisor \"maintains at least 20 m distance\" is a global safety property, meaning it must be true at all times. This is expressed using the 'Always' operator, A[]. The distance between the drone and the crane is represented by the global variable 'drone_crane_distance', and the minimum required distance is defined by the constant 'MIN_DRONE_DISTANCE' (with a value of 20). The query therefore checks if this distance variable is always greater than or equal to the minimum constant value throughout any possible execution.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] drone_crane_distance >= MIN_DRONE_DISTANCE"
+          },
+          "total_time": 24.083937883377075,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all containers reach storage area",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.145310878753662,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\",\n    \"reach\"\n  ],\n  \"cues\": [\n    \"eventually\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.926816940307617,
+            "tokens": 0,
+            "prompt_chars": 8961,
+            "raw_text": "```json\n{\n  \"query\": \"A<> containers_in_storage == TOTAL_CONTAINERS\",\n  \"explanation\": \"The constraint requires that a certain state must eventually be reached. The keyword \\\"Eventually\\\" directly maps to the UPPAAL liveness operator `A<>`, which means 'for all paths, it is eventually true'. The state \\\"all containers reach storage area\\\" is represented in the model by the condition where the global variable `containers_in_storage` becomes equal to the total number of containers, defined by the constant `TOTAL_CONTAINERS`.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> containers_in_storage == TOTAL_CONTAINERS",
+              "explanation": "The constraint requires that a certain state must eventually be reached. The keyword \"Eventually\" directly maps to the UPPAAL liveness operator `A<>`, which means 'for all paths, it is eventually true'. The state \"all containers reach storage area\" is represented in the model by the condition where the global variable `containers_in_storage` becomes equal to the total number of containers, defined by the constant `TOTAL_CONTAINERS`.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> containers_in_storage == TOTAL_CONTAINERS"
+          },
+          "total_time": 19.11090850830078,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "AGV1 and AGV2 wait until CraneBot signals unloading complete",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.717787742614746,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"waits until\", \"only when\"],\n  \"cues\": [\"wait until\", \"until\", \"signals\", \"complete\"],\n  \"trigger_text\": \"CraneBot signals unloading complete\",\n  \"response_text\": \"AGV1 and AGV2 wait / do not proceed\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 25.593219995498657,
+            "tokens": 0,
+            "prompt_chars": 11738,
+            "raw_text": "{\n  \"query\": \"A[] ((AGV1.Transporting || AGV1.AtTransferZone || AGV2.Transporting || AGV2.AtTransferZone) imply unloading_complete)\",\n  \"explanation\": \"This precedence constraint means AGV1/AGV2 must not perform the restricted proceeding activity (Transporting/AtTransferZone locations) until after CraneBot finishes and signals (unloading_complete flag). The safety_immediate_response pattern gives A[] (B.Doing imply A.Done) using the model's proceeding locations on the left and completion flag on the right.\",\n  \"confidence\": 70,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] ((AGV1.Transporting || AGV1.AtTransferZone || AGV2.Transporting || AGV2.AtTransferZone) imply unloading_complete)",
+              "explanation": "This precedence constraint means AGV1/AGV2 must not perform the restricted proceeding activity (Transporting/AtTransferZone locations) until after CraneBot finishes and signals (unloading_complete flag). The safety_immediate_response pattern gives A[] (B.Doing imply A.Done) using the model's proceeding locations on the left and completion flag on the right.",
+              "confidence": 70,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] ((AGV1.Transporting || AGV1.AtTransferZone || AGV2.Transporting || AGV2.AtTransferZone) imply unloading_complete)"
+          },
+          "total_time": 32.34804677963257,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Forklift starts only after at least one AGV reaches transfer zone",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.257865190505981,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts only after\"],\n  \"cues\": [\"only after\", \"after\", \"starts\"],\n  \"trigger_text\": \"at least one AGV reaches transfer zone\",\n  \"response_text\": \"Forklift starts\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.38330340385437,
+            "tokens": 0,
+            "prompt_chars": 11706,
+            "raw_text": "{\n  \"query\": \"A[] (Forklift.Transporting imply transfer_reached)\",\n  \"explanation\": \"This matches the safety_immediate_response pattern for a precedence constraint ('Forklift starts only after at least one AGV reaches transfer zone'). Per decision rules, B's performing location (Forklift.Transporting) implies A's completion flag (transfer_reached, set when any AGV enters AtTransferZone). This ensures the start activity is restricted to only after the precondition holds, using same-state invariant with imply.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (Forklift.Transporting imply transfer_reached)",
+              "explanation": "This matches the safety_immediate_response pattern for a precedence constraint ('Forklift starts only after at least one AGV reaches transfer zone'). Per decision rules, B's performing location (Forklift.Transporting) implies A's completion flag (transfer_reached, set when any AGV enters AtTransferZone). This ensures the start activity is restricted to only after the precondition holds, using same-state invariant with imply.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Forklift.Transporting imply transfer_reached)"
+          },
+          "total_time": 20.679873943328857,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DroneSupervisor maintains at least 20 m distance from CraneBot",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.250463008880615,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintains\", \"keeps\", \"distance\"],\n  \"cues\": [\"maintains\", \"at least\"],\n  \"trigger_text\": null,\n  \"response_text\": \"distance >= 20m\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 24.339032649993896,
+            "tokens": 0,
+            "prompt_chars": 11674,
+            "raw_text": "{\n  \"query\": \"A[] (DroneSupervisor.Supervising imply drone_crane_distance >= MIN_DRONE_DISTANCE)\",\n  \"explanation\": \"This matches the safety_immediate_response pattern for a 'maintains/keeps <condition>' constraint. Per decision rules, it encodes that the required distance condition must hold at the same time as the supervisor's operating location (Supervising is its sole/continuous state), using the model's variable and constant without adding extraneous elements.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (DroneSupervisor.Supervising imply drone_crane_distance >= MIN_DRONE_DISTANCE)",
+              "explanation": "This matches the safety_immediate_response pattern for a 'maintains/keeps <condition>' constraint. Per decision rules, it encodes that the required distance condition must hold at the same time as the supervisor's operating location (Supervising is its sole/continuous state), using the model's variable and constant without adding extraneous elements.",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (DroneSupervisor.Supervising imply drone_crane_distance >= MIN_DRONE_DISTANCE)"
+          },
+          "total_time": 35.629865646362305,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all containers reach storage area",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 17.892075300216675,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"reach\"],\n  \"cues\": [\"eventually\"]\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.297491073608398,
+            "tokens": 0,
+            "prompt_chars": 8961,
+            "raw_text": "{\n  \"query\": \"A<> containers_in_storage == TOTAL_CONTAINERS\",\n  \"explanation\": \"The eventual_completion pattern with A<> operator is used because the NL constraint uses 'eventually' and requires the system to reach a completed state (all containers stored). This is directly represented by the model's global variable containers_in_storage (incremented by Forklift upon reaching storage) equaling the declared TOTAL_CONTAINERS constant, without adding extra conjuncts.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> containers_in_storage == TOTAL_CONTAINERS",
+              "explanation": "The eventual_completion pattern with A<> operator is used because the NL constraint uses 'eventually' and requires the system to reach a completed state (all containers stored). This is directly represented by the model's global variable containers_in_storage (incremented by Forklift upon reaching storage) equaling the declared TOTAL_CONTAINERS constant, without adding extra conjuncts.",
+              "confidence": 0.8,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> containers_in_storage == TOTAL_CONTAINERS"
+          },
+          "total_time": 27.22846484184265,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "AGV1 and AGV2 wait until CraneBot signals unloading complete",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 38.71708345413208,
+            "tokens": 2811,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"wait until\",\n    \"signals\",\n    \"unloading complete\",\n    \"AGV1\",\n    \"AGV2\",\n    \"CraneBot\"\n  ],\n  \"cues\": [\n    \"wait until\",\n    \"until\",\n    \"signals\",\n    \"complete\"\n  ],\n  \"trigger_text\": \"CraneBot signals unloading complete\",\n  \"response_text\": \"AGV1 and AGV2 wait\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 263.67854595184326,
+            "tokens": 9571,
+            "prompt_chars": 11768,
+            "raw_text": "{\n  \"query\": \"A[] (AGV1.Transporting || AGV2.Transporting) imply unloading_complete\",\n  \"explanation\": \"The constraint is a precedence/wait-until requirement: AGV1 and AGV2 must not start transporting before CraneBot signals unloading complete. In the model, the restricted activity is represented by AGV1.Transporting and AGV2.Transporting, and the completion signal is represented by the global flag unloading_complete, which is set true when CraneBot emits unloading_done. Therefore, in all reachable states, if either AGV is transporting, unloading_complete must already hold.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] (AGV1.Transporting || AGV2.Transporting) imply unloading_complete",
+              "explanation": "The constraint is a precedence/wait-until requirement: AGV1 and AGV2 must not start transporting before CraneBot signals unloading complete. In the model, the restricted activity is represented by AGV1.Transporting and AGV2.Transporting, and the completion signal is represented by the global flag unloading_complete, which is set true when CraneBot emits unloading_done. Therefore, in all reachable states, if either AGV is transporting, unloading_complete must already hold.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (AGV1.Transporting || AGV2.Transporting) imply unloading_complete"
+          },
+          "total_time": 302.44457173347473,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Forklift starts only after at least one AGV reaches transfer zone",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 25.037449836730957,
+            "tokens": 2480,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only after\",\n    \"starts\",\n    \"reaches\",\n    \"at least one\"\n  ],\n  \"cues\": [\n    \"only after\",\n    \"starts\",\n    \"after\",\n    \"reaches\",\n    \"at least one\"\n  ],\n  \"trigger_text\": \"at least one AGV reaches transfer zone\",\n  \"response_text\": \"Forklift starts\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 63.897541522979736,
+            "tokens": 4667,
+            "prompt_chars": 11779,
+            "raw_text": "{\n  \"query\": \"A[] Forklift.Transporting imply transfer_reached\",\n  \"explanation\": \"The constraint says Forklift may start only after at least one AGV has reached the transfer zone. In the model, Forklift.Transporting is the state in which Forklift has started, and transfer_reached is the global flag set when some AGV reaches the transfer zone. Thus, whenever Forklift is Transporting, transfer_reached must already be true.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] Forklift.Transporting imply transfer_reached",
+              "explanation": "The constraint says Forklift may start only after at least one AGV has reached the transfer zone. In the model, Forklift.Transporting is the state in which Forklift has started, and transfer_reached is the global flag set when some AGV reaches the transfer zone. Thus, whenever Forklift is Transporting, transfer_reached must already be true.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Forklift.Transporting imply transfer_reached"
+          },
+          "total_time": 88.97908854484558,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "DroneSupervisor maintains at least 20 m distance from CraneBot",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 18.897839307785034,
+            "tokens": 2377,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintains\", \"at least\", \"distance\", \"from\"],\n  \"cues\": [\"maintains\", \"at least\", \"distance\", \"from\", \">=\"],\n  \"trigger_text\": \"DroneSupervisor maintains\",\n  \"response_text\": \"at least 20 m distance from CraneBot\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 32.451889991760254,
+            "tokens": 4232,
+            "prompt_chars": 11753,
+            "raw_text": "{\n  \"query\": \"A[] DroneSupervisor.Supervising imply drone_crane_distance >= MIN_DRONE_DISTANCE\",\n  \"explanation\": \"The constraint says DroneSupervisor maintains at least 20 m distance from CraneBot. In the model, DroneSupervisor is operating in location Supervising, and the distance is represented by the global variable drone_crane_distance. The safety pattern for 'maintains a condition while operating' is A[] (operating location imply condition), so the query checks that whenever DroneSupervisor is Supervising, the distance is at least MIN_DRONE_DISTANCE (20 m).\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] DroneSupervisor.Supervising imply drone_crane_distance >= MIN_DRONE_DISTANCE",
+              "explanation": "The constraint says DroneSupervisor maintains at least 20 m distance from CraneBot. In the model, DroneSupervisor is operating in location Supervising, and the distance is represented by the global variable drone_crane_distance. The safety pattern for 'maintains a condition while operating' is A[] (operating location imply condition), so the query checks that whenever DroneSupervisor is Supervising, the distance is at least MIN_DRONE_DISTANCE (20 m).",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] DroneSupervisor.Supervising imply drone_crane_distance >= MIN_DRONE_DISTANCE"
+          },
+          "total_time": 51.39129948616028,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all containers reach storage area",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 29.007622957229614,
+            "tokens": 2550,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"all\", \"containers\", \"reach\", \"storage area\"],\n  \"cues\": [\"eventually\", \"all\", \"reach\"],\n  \"trigger_text\": \"Eventually all containers\",\n  \"response_text\": \"reach storage area\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 19.385273456573486,
+            "tokens": 3217,
+            "prompt_chars": 9049,
+            "raw_text": "{\n  \"query\": \"A<> (containers_in_storage == TOTAL_CONTAINERS)\",\n  \"explanation\": \"The constraint requires that, in all possible executions, the system eventually reaches a state where every container has reached the storage area. In the model, containers_in_storage counts containers that have been stored, and TOTAL_CONTAINERS is the total number of containers, so the final state is containers_in_storage == TOTAL_CONTAINERS. The A<> operator expresses the required eventual completion.\",\n  \"confidence\": 0.97,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A<> (containers_in_storage == TOTAL_CONTAINERS)",
+              "explanation": "The constraint requires that, in all possible executions, the system eventually reaches a state where every container has reached the storage area. In the model, containers_in_storage counts containers that have been stored, and TOTAL_CONTAINERS is the total number of containers, so the final state is containers_in_storage == TOTAL_CONTAINERS. The A<> operator expresses the required eventual completion.",
+              "confidence": 0.97,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (containers_in_storage == TOTAL_CONTAINERS)"
+          },
+          "total_time": 48.43844795227051,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

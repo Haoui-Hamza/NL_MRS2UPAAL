@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: wind in km/h, humidity in %, time in minutes
+const int MAX_WIND = 25;
+const int MIN_HUMIDITY = 20;
+const int REPORT_PERIOD = 10;
+const int SPRAY_TIME = 60;
+
+int wind_speed = 10;
+int humidity = 50;
+
+broadcast chan wind_high, wind_low, humidity_low, humidity_ok;</declaration>
+	<template>
+		<name>SprayDrone</name>
+		<declaration>clock x;</declaration>
+		<location id="id0" x="0" y="-120">
+			<name x="-10" y="-154">Idle</name>
+		</location>
+		<location id="id1" x="120" y="0">
+			<name x="110" y="-34">Spraying</name>
+			<label kind="invariant" x="110" y="17">x &lt;= SPRAY_TIME</label>
+		</location>
+		<location id="id2" x="0" y="120">
+			<name x="-10" y="86">Paused</name>
+		</location>
+		<location id="id3" x="-120" y="0">
+			<name x="-130" y="-34">Done</name>
+		</location>
+		<init ref="id0" />
+		<transition id="id4">
+			<source ref="id0" />
+			<target ref="id1" />
+			<label kind="guard" x="66" y="-60">wind_speed &lt;= MAX_WIND &amp;&amp; humidity &gt;= MIN_HUMIDITY</label>
+			<label kind="assignment" x="66" y="-43">x = 0</label>
+		</transition>
+		<transition id="id5">
+			<source ref="id1" />
+			<target ref="id2" />
+			<label kind="synchronisation" x="66" y="60">wind_high?</label>
+		</transition>
+		<transition id="id6">
+			<source ref="id1" />
+			<target ref="id2" />
+			<label kind="synchronisation" x="66" y="60">humidity_low?</label>
+		</transition>
+		<transition id="id7">
+			<source ref="id2" />
+			<target ref="id1" />
+			<label kind="guard" x="66" y="60">wind_speed &lt;= MAX_WIND &amp;&amp; humidity &gt;= MIN_HUMIDITY</label>
+			<label kind="assignment" x="66" y="77">x = 0</label>
+		</transition>
+		<transition id="id8">
+			<source ref="id1" />
+			<target ref="id3" />
+			<label kind="guard" x="6" y="0">x &gt;= SPRAY_TIME</label>
+		</transition>
+	</template>
+	<template>
+		<name>SoilRover</name>
+		<declaration>clock t;</declaration>
+		<location id="id9" x="0" y="-120">
+			<name x="-10" y="-154">Monitoring</name>
+			<label kind="invariant" x="-10" y="-103">t &lt;= REPORT_PERIOD</label>
+		</location>
+		<init ref="id9" />
+		<transition id="id10">
+			<source ref="id9" />
+			<target ref="id9" />
+			<label kind="select" x="3" y="-180">h : int[10, 19]</label>
+			<label kind="guard" x="3" y="-163">t &gt;= REPORT_PERIOD</label>
+			<label kind="synchronisation" x="3" y="-146">humidity_low!</label>
+			<label kind="assignment" x="3" y="-129">humidity = h, t = 0</label>
+			<nail x="-36" y="-168" />
+			<nail x="3" y="-180" />
+		</transition>
+		<transition id="id11">
+			<source ref="id9" />
+			<target ref="id9" />
+			<label kind="select" x="51" y="-188">h : int[20, 40]</label>
+			<label kind="guard" x="51" y="-171">t &gt;= REPORT_PERIOD</label>
+			<label kind="synchronisation" x="51" y="-154">humidity_ok!</label>
+			<label kind="assignment" x="51" y="-137">humidity = h, t = 0</label>
+			<nail x="-4" y="-205" />
+			<nail x="51" y="-188" />
+		</transition>
+	</template>
+	<template>
+		<name>Environment</name>
+		<location id="id12" x="0" y="-120">
+			<name x="-10" y="-154">Calm</name>
+		</location>
+		<location id="id13" x="0" y="120">
+			<name x="-10" y="86">Windy</name>
+		</location>
+		<init ref="id12" />
+		<transition id="id14">
+			<source ref="id12" />
+			<target ref="id13" />
+			<label kind="select" x="6" y="0">v : int[26, 40]</label>
+			<label kind="synchronisation" x="6" y="17">wind_high!</label>
+			<label kind="assignment" x="6" y="34">wind_speed = v</label>
+		</transition>
+		<transition id="id15">
+			<source ref="id13" />
+			<target ref="id12" />
+			<label kind="select" x="6" y="0">v : int[5, 25]</label>
+			<label kind="synchronisation" x="6" y="17">wind_low!</label>
+			<label kind="assignment" x="6" y="34">wind_speed = v</label>
+		</transition>
+	</template>
+	<system>system SprayDrone, SoilRover, Environment;</system>
+	</nta>

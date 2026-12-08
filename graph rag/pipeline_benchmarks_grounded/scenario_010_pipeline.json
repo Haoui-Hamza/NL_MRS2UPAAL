@@ -1,0 +1,1155 @@
+{
+  "id": "scenario_010",
+  "domain": "logistics",
+  "prompt": "A restocking AMR refills shelves while a drone verifies stock levels. The drone can only scan shelves when the AMR is idle. Both must stop if any obstacle is detected within 1 meters.",
+  "robots": [
+    "Amr",
+    "Drone"
+  ],
+  "constraints": [
+    "StockDrone scans only when RestockAMR is idle",
+    "Both robots stop if obstacle detected within 1 meters"
+  ],
+  "reference_properties": [
+    "A[] Drone.Scanning imply Amr.Idle",
+    "A[] (obstacle_distance <= 1) imply (!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning)"
+  ],
+  "uppaal_model": "scenario_010.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "StockDrone scans only when RestockAMR is idle",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0030090808868408,
+            "tokens": 1914,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only when\", \"idle\"],\n  \"cues\": [\"only when\", \"idle\"],\n  \"trigger_text/response_text\": {\n    \"trigger_text\": \"RestockAMR is idle\",\n    \"response_text\": \"StockDrone scans\"\n  }\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.5800983905792236,
+            "tokens": 4202,
+            "prompt_chars": 14944,
+            "raw_text": "{\n  \"query\": \"A[] Drone.Scanning imply Amr.Idle\",\n  \"explanation\": \"The constraint specifies that the StockDrone can scan only when the RestockAMR is idle. In the UPPAAL model, the Drone's scanning activity is represented by the 'Scanning' location, and the AMR's idle state is represented by the 'Idle' location. The query uses the 'imply' operator within the 'A[]' operator to ensure that whenever the Drone is in the 'Scanning' location, the AMR must be in the 'Idle' location, satisfying the constraint.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] Drone.Scanning imply Amr.Idle",
+              "explanation": "The constraint specifies that the StockDrone can scan only when the RestockAMR is idle. In the UPPAAL model, the Drone's scanning activity is represented by the 'Scanning' location, and the AMR's idle state is represented by the 'Idle' location. The query uses the 'imply' operator within the 'A[]' operator to ensure that whenever the Drone is in the 'Scanning' location, the AMR must be in the 'Idle' location, satisfying the constraint.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Drone.Scanning imply Amr.Idle"
+          },
+          "total_time": 2.6186282634735107,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Both robots stop if obstacle detected within 1 meters",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.9725866317749023,
+            "tokens": 1917,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"if\", \"detected\"],\n  \"cues\": [\"if\", \"within\"],\n  \"trigger_text/response_text\": {\n    \"trigger_text\": \"obstacle detected within 1 meters\",\n    \"response_text\": \"Both robots stop\"\n  }\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.7452125549316406,
+            "tokens": 4219,
+            "prompt_chars": 14974,
+            "raw_text": "{\n  \"query\": \"A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning))\",\n  \"explanation\": \"The query ensures that both the Amr and Drone robots stop their activities immediately when an obstacle is detected within 1 meter. This is represented by the condition 'obstacle_distance <= OBSTACLE_THRESHOLD'. The Amr robot's active locations are 'MovingToShelf' and 'Restocking', and the Drone's active location is 'Scanning'. The query uses the 'imply' operator to specify that when the obstacle condition is true, neither robot should be in their active locations.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning))",
+              "explanation": "The query ensures that both the Amr and Drone robots stop their activities immediately when an obstacle is detected within 1 meter. This is represented by the condition 'obstacle_distance <= OBSTACLE_THRESHOLD'. The Amr robot's active locations are 'MovingToShelf' and 'Restocking', and the Drone's active location is 'Scanning'. The query uses the 'imply' operator to specify that when the obstacle condition is true, neither robot should be in their active locations.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning))"
+          },
+          "total_time": 2.7514829635620117,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "StockDrone scans only when RestockAMR is idle",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.112255334854126,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only when\",\"idle\",\"scans only when\"],\"cues\":[\"only when\"],\"trigger_text\":\"StockDrone scans\",\"response_text\":\"RestockAMR is idle\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.9094765186309814,
+            "tokens": 0,
+            "prompt_chars": 14981,
+            "raw_text": "{\"query\":\"A[] Drone.Scanning imply Amr.Idle\",\"explanation\":\"The constraint says: \\\"StockDrone scans only when RestockAMR is idle.\\\" In the model, StockDrone corresponds to process `Drone` and its scanning activity is location `Scanning`. RestockAMR corresponds to process `Amr` and its idle state is location `Idle`. Using the safety_immediate_response pattern, we require that whenever the Drone is in `Scanning`, the Amr must simultaneously be in `Idle`: `A[] Drone.Scanning imply Amr.Idle`. This forbids any state where the drone is scanning while the AMR is not idle, matching the \\\"only when\\\" restriction.\",\"confidence\":0.93,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] Drone.Scanning imply Amr.Idle",
+              "explanation": "The constraint says: \"StockDrone scans only when RestockAMR is idle.\" In the model, StockDrone corresponds to process `Drone` and its scanning activity is location `Scanning`. RestockAMR corresponds to process `Amr` and its idle state is location `Idle`. Using the safety_immediate_response pattern, we require that whenever the Drone is in `Scanning`, the Amr must simultaneously be in `Idle`: `A[] Drone.Scanning imply Amr.Idle`. This forbids any state where the drone is scanning while the AMR is not idle, matching the \"only when\" restriction.",
+              "confidence": 0.93,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Drone.Scanning imply Amr.Idle"
+          },
+          "total_time": 6.062006235122681,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Both robots stop if obstacle detected within 1 meters",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.6935598850250244,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stop\",\"if\",\"obstacle detected\",\"within 1 meters\"],\"cues\":[\"if\",\"within\"],\"trigger_text\":\"obstacle detected within 1 meters\",\"response_text\":\"both robots stop\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.577526569366455,
+            "tokens": 0,
+            "prompt_chars": 15042,
+            "raw_text": "{\"query\":\"A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning))\",\"explanation\":\"The constraint says both robots must be stopped whenever an obstacle is detected within 1 meter. In the model, obstacle detection within the threshold is encoded by obstacle_distance <= OBSTACLE_THRESHOLD. The Amr is \\\"moving/working\\\" only in locations MovingToShelf and Restocking, and the Drone is \\\"moving/working\\\" only in Scanning. Stopping them corresponds to requiring that they are not in those active locations whenever the obstacle condition holds. This matches the safety_immediate_response pattern A[] (condition imply required_state).\",\"confidence\":0.86,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"!\",\"&&\",\"<=\"]}",
+            "uppaal_result": {
+              "query": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning))",
+              "explanation": "The constraint says both robots must be stopped whenever an obstacle is detected within 1 meter. In the model, obstacle detection within the threshold is encoded by obstacle_distance <= OBSTACLE_THRESHOLD. The Amr is \"moving/working\" only in locations MovingToShelf and Restocking, and the Drone is \"moving/working\" only in Scanning. Stopping them corresponds to requiring that they are not in those active locations whenever the obstacle condition holds. This matches the safety_immediate_response pattern A[] (condition imply required_state).",
+              "confidence": 0.86,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!",
+                "&&",
+                "<="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning))"
+          },
+          "total_time": 6.316090822219849,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "StockDrone scans only when RestockAMR is idle",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3147504329681396,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only when\",\"idle\",\"scans\",\"StockDrone\",\"RestockAMR\"],\"cues\":[\"only when\",\"when\",\"idle\"],\"trigger_text\":\"RestockAMR is idle\",\"response_text\":\"StockDrone scans\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.5122289657592773,
+            "tokens": 0,
+            "prompt_chars": 15015,
+            "raw_text": "{\"query\":\"A[] Drone.Scanning imply Amr.Idle\",\"explanation\":\"The constraint says StockDrone scans only when RestockAMR is idle. In the UPPAAL model, StockDrone is represented by the Drone process and its scanning activity is the Scanning location, while RestockAMR is represented by the Amr process and its idle state is the Idle location. The same-state safety property therefore requires that whenever Drone.Scanning holds, Amr.Idle must hold at the same time.\",\"confidence\":0.95,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] Drone.Scanning imply Amr.Idle",
+              "explanation": "The constraint says StockDrone scans only when RestockAMR is idle. In the UPPAAL model, StockDrone is represented by the Drone process and its scanning activity is the Scanning location, while RestockAMR is represented by the Amr process and its idle state is the Idle location. The same-state safety property therefore requires that whenever Drone.Scanning holds, Amr.Idle must hold at the same time.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Drone.Scanning imply Amr.Idle"
+          },
+          "total_time": 3.863525867462158,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Both robots stop if obstacle detected within 1 meters",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.6369941234588623,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"safety_immediate_response\", \"keywords\": [\"stop\", \"stops\", \"if\", \"obstacle detected\", \"within 1 meters\", \"both robots\", \"immediate reaction\"], \"cues\": [\"if\", \"when\", \"stop\"], \"trigger_text\": \"obstacle detected within 1 meters\", \"response_text\": \"both robots stop\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.1184561252594,
+            "tokens": 0,
+            "prompt_chars": 15094,
+            "raw_text": "{\"query\":\"A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning))\",\"explanation\":\"The constraint says both robots stop when an obstacle is detected within the threshold. In the model, obstacle detection corresponds to obstacle_distance <= OBSTACLE_THRESHOLD. Amr's active movement/restocking locations are MovingToShelf and Restocking, and Drone's active operation location is Scanning. The query asserts that whenever the obstacle condition holds, neither robot is in an active operation location, i.e., both have stopped their activity.\",\"confidence\":0.9,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning))",
+              "explanation": "The constraint says both robots stop when an obstacle is detected within the threshold. In the model, obstacle detection corresponds to obstacle_distance <= OBSTACLE_THRESHOLD. Amr's active movement/restocking locations are MovingToShelf and Restocking, and Drone's active operation location is Scanning. The query asserts that whenever the obstacle condition holds, neither robot is in an active operation location, i.e., both have stopped their activity.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning))"
+          },
+          "total_time": 9.789693117141724,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "StockDrone scans only when RestockAMR is idle",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0982136726379395,
+            "tokens": 2131,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only when\", \"idle\"],\n  \"cues\": [\"only when\"],\n  \"trigger_text\": \"RestockAMR is idle\",\n  \"response_text\": \"StockDrone scans\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.077096700668335,
+            "tokens": 4835,
+            "prompt_chars": 14962,
+            "raw_text": "```json\n{\n  \"query\": \"A[] Drone.Scanning imply Amr.Idle\",\n  \"explanation\": \"The constraint 'StockDrone scans only when RestockAMR is idle' is a precedence/immediate response requirement: the Drone's Scanning activity is restricted to occur only when the Amr is in its Idle state. This follows the pattern template A[] (required_activity imply required_condition), where Drone.Scanning is the activity being restricted (left side) and Amr.Idle is the required concurrent state (right side). The 'only when' keyword indicates same-state requirement, not a time-delayed response.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] Drone.Scanning imply Amr.Idle",
+              "explanation": "The constraint 'StockDrone scans only when RestockAMR is idle' is a precedence/immediate response requirement: the Drone's Scanning activity is restricted to occur only when the Amr is in its Idle state. This follows the pattern template A[] (required_activity imply required_condition), where Drone.Scanning is the activity being restricted (left side) and Amr.Idle is the required concurrent state (right side). The 'only when' keyword indicates same-state requirement, not a time-delayed response.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Drone.Scanning imply Amr.Idle"
+          },
+          "total_time": 3.2024221420288086,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Both robots stop if obstacle detected within 1 meters",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.115628719329834,
+            "tokens": 2132,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stop\", \"when\", \"obstacle detected\"],\n  \"cues\": [\"stop\", \"when\", \"detected\"],\n  \"trigger_text\": \"obstacle detected within 1 meters\",\n  \"response_text\": \"both robots stop\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.0828640460968018,
+            "tokens": 4879,
+            "prompt_chars": 15021,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (obstacle_distance <= OBSTACLE_THRESHOLD) imply (!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning)\",\n  \"explanation\": \"The constraint states 'Both robots stop if obstacle detected within 1 meters'. This is an immediate stop reaction: when the obstacle condition becomes true (obstacle_distance <= OBSTACLE_THRESHOLD, which equals 1 meter scaled), both robots must immediately stop their active operations. Amr's active working locations are MovingToShelf and Restocking; Drone's active working location is Scanning. The query expresses that whenever the obstacle condition holds, neither robot can be in any of these active locations\u2014i.e., both must stop. This is a same-state invariant (safety_immediate_response pattern) using imply inside A[].\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD) imply (!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning)",
+              "explanation": "The constraint states 'Both robots stop if obstacle detected within 1 meters'. This is an immediate stop reaction: when the obstacle condition becomes true (obstacle_distance <= OBSTACLE_THRESHOLD, which equals 1 meter scaled), both robots must immediately stop their active operations. Amr's active working locations are MovingToShelf and Restocking; Drone's active working location is Scanning. The query expresses that whenever the obstacle condition holds, neither robot can be in any of these active locations\u2014i.e., both must stop. This is a same-state invariant (safety_immediate_response pattern) using imply inside A[].",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD) imply (!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning)"
+          },
+          "total_time": 4.2342352867126465,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "StockDrone scans only when RestockAMR is idle",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3823320865631104,
+            "tokens": 2864,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"scans\", \"only when\", \"idle\", \"precedence\", \"start precondition\", \"StockDrone\", \"RestockAMR\"],\n  \"cues\": [\"only when\"],\n  \"trigger_text\": \"StockDrone scans\",\n  \"response_text\": \"RestockAMR is idle\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.3440682888031006,
+            "tokens": 6243,
+            "prompt_chars": 15035,
+            "raw_text": "{\n  \"query\": \"A[] Drone.Scanning imply Amr.Idle\",\n  \"explanation\": \"StockDrone maps to the Drone process and RestockAMR to the Amr process. This is a 'B only when A' precedence constraint, so the pattern's decision rules put B's working location on the left and A's required state on the right. Drone performs scanning in Drone.Scanning, never in Idle or WaitingForAMRIdle. The required state is that the AMR is idle, which is Amr.Idle. The query therefore states that whenever the drone is scanning, the AMR is in Idle.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] Drone.Scanning imply Amr.Idle",
+              "explanation": "StockDrone maps to the Drone process and RestockAMR to the Amr process. This is a 'B only when A' precedence constraint, so the pattern's decision rules put B's working location on the left and A's required state on the right. Drone performs scanning in Drone.Scanning, never in Idle or WaitingForAMRIdle. The required state is that the AMR is idle, which is Amr.Idle. The query therefore states that whenever the drone is scanning, the AMR is in Idle.",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Drone.Scanning imply Amr.Idle"
+          },
+          "total_time": 3.7579243183135986,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Both robots stop if obstacle detected within 1 meters",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.5092625617980957,
+            "tokens": 2870,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stop\", \"obstacle detected\", \"within 1 meters\", \"both robots\", \"immediate stop reaction\"],\n  \"cues\": [\"stop\", \"if\", \"within\", \"obstacle\"],\n  \"trigger_text\": \"obstacle detected within 1 meters\",\n  \"response_text\": \"both robots stop\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.422713756561279,
+            "tokens": 6641,
+            "prompt_chars": 15098,
+            "raw_text": "Drone is not instantiated in the `system` line (`system Controller,Amr,Drone;` does include Drone, so it is fine).\n\nThe condition is `obstacle_distance <= OBSTACLE_THRESHOLD`, which is the model's way of saying \"obstacle within 1 meter\".\n\n\"Stop\" means the robot is not doing its activity. For Amr, the activity locations are MovingToShelf and Restocking. For Drone, the activity location is Scanning. The decision rules say not to require a particular Stopped location, so the query forbids the activity locations instead.\n\nThe query is:\nA[] (obstacle_distance <= OBSTACLE_THRESHOLD) imply (!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning)\n\nBoth Amr locations and Drone.Scanning have invariants requiring obstacle_distance > OBSTACLE_THRESHOLD, so this property should hold in the model.\n\nOperator precedence: in UPPAAL, `imply` has the lowest precedence, so the parentheses around the condition are safe. I wrap the whole implication in parentheses for clarity.\n\n```json\n{\n  \"query\": \"A[] (obstacle_distance <= OBSTACLE_THRESHOLD) imply (!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning)\",\n  \"explanation\": \"Whenever an obstacle is within the threshold (obstacle_distance <= OBSTACLE_THRESHOLD), neither robot may be in an active-work location: Amr is not MovingToShelf or Restocking, and Drone is not Scanning. This is the same-state immediate stop reaction and does not require one particular Stopped location.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD) imply (!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning)",
+              "explanation": "Whenever an obstacle is within the threshold (obstacle_distance <= OBSTACLE_THRESHOLD), neither robot may be in an active-work location: Amr is not MovingToShelf or Restocking, and Drone is not Scanning. This is the same-state immediate stop reaction and does not require one particular Stopped location.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD) imply (!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning)"
+          },
+          "total_time": 5.963016033172607,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "StockDrone scans only when RestockAMR is idle",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.460044860839844,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only when\", \"idle\"],\n  \"cues\": [\"only when\", \"when\"],\n  \"trigger_text\": \"StockDrone scans\",\n  \"response_text\": \"RestockAMR is idle\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.405860424041748,
+            "tokens": 0,
+            "prompt_chars": 14970,
+            "raw_text": "{\n  \"query\": \"A[] Drone.Scanning imply Amr.Idle\",\n  \"explanation\": \"Matches safety_immediate_response for 'scans only when ... is idle': A[] (B's activity location imply A's idle location)\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] Drone.Scanning imply Amr.Idle",
+              "explanation": "Matches safety_immediate_response for 'scans only when ... is idle': A[] (B's activity location imply A's idle location)",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Drone.Scanning imply Amr.Idle"
+          },
+          "total_time": 11.896377563476562,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Both robots stop if obstacle detected within 1 meters",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.551504373550415,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stop\", \"if\", \"detected\", \"within\"],\n  \"cues\": [\"if\", \"stop\", \"within\"],\n  \"trigger_text\": \"obstacle detected within 1 meters\",\n  \"response_text\": \"Both robots stop\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.518916368484497,
+            "tokens": 0,
+            "prompt_chars": 15032,
+            "raw_text": "{\n  \"query\": \"A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply !(Amr.MovingToShelf || Amr.Restocking || Drone.Scanning))\",\n  \"explanation\": \"Matches safety_immediate_response for immediate stop: when obstacle_distance <= OBSTACLE_THRESHOLD (detected within 1m), both Amr and Drone must not be in any activity location (they stop).\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply !(Amr.MovingToShelf || Amr.Restocking || Drone.Scanning))",
+              "explanation": "Matches safety_immediate_response for immediate stop: when obstacle_distance <= OBSTACLE_THRESHOLD (detected within 1m), both Amr and Drone must not be in any activity location (they stop).",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply !(Amr.MovingToShelf || Amr.Restocking || Drone.Scanning))"
+          },
+          "total_time": 18.102079153060913,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "StockDrone scans only when RestockAMR is idle",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.660294055938721,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"scans\",\n    \"only when\",\n    \"is idle\"\n  ],\n  \"cues\": [\n    \"only when\"\n  ],\n  \"trigger_text\": \"StockDrone scans\",\n  \"response_text\": \"RestockAMR is idle\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.060724973678589,
+            "tokens": 0,
+            "prompt_chars": 14974,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (Drone.Scanning imply Amr.Idle)\",\n  \"explanation\": \"The constraint 'StockDrone scans only when RestockAMR is idle' describes a same-state safety property, meaning that whenever the Drone is performing its 'scanning' activity, the AMR must simultaneously be in an 'idle' state. This is a direct application of the 'safety_immediate_response' pattern with the 'imply' operator within a global invariant ('A[]'). 'Drone.Scanning' represents the Drone's activity, and 'Amr.Idle' represents the AMR's required state.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (Drone.Scanning imply Amr.Idle)",
+              "explanation": "The constraint 'StockDrone scans only when RestockAMR is idle' describes a same-state safety property, meaning that whenever the Drone is performing its 'scanning' activity, the AMR must simultaneously be in an 'idle' state. This is a direct application of the 'safety_immediate_response' pattern with the 'imply' operator within a global invariant ('A[]'). 'Drone.Scanning' represents the Drone's activity, and 'Amr.Idle' represents the AMR's required state.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Drone.Scanning imply Amr.Idle)"
+          },
+          "total_time": 10.759613990783691,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Both robots stop if obstacle detected within 1 meters",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.967859745025635,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"stop\",\n    \"if\"\n  ],\n  \"cues\": [\n    \"if\",\n    \"stop\",\n    \"within\"\n  ],\n  \"trigger_text\": \"obstacle detected within 1 meters\",\n  \"response_text\": \"Both robots stop\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.197116136550903,
+            "tokens": 0,
+            "prompt_chars": 15010,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning))\",\n  \"explanation\": \"The constraint 'Both robots stop if obstacle detected within 1 meters' is an immediate safety response. Following the 'safety_immediate_response' pattern template A[] (condition imply required_state), the 'condition' is 'obstacle detected within 1 meters', which maps to `obstacle_distance <= OBSTACLE_THRESHOLD` in the model, as `OBSTACLE_THRESHOLD` is defined as 1. The 'required_state' is 'Both robots stop'. According to the pattern's decision rules for 'immediate stop reaction', this is expressed by asserting that the robots are NOT in their activity locations. For Amr, its active locations are `MovingToShelf` and `Restocking`. For Drone, its active location is `Scanning`. Thus, 'Both robots stop' translates to `(!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning)`. The query states that it must always be true that if an obstacle is detected within the threshold, both Amr and Drone are not engaged in their respective activities.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"!\", \"&&\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning))",
+              "explanation": "The constraint 'Both robots stop if obstacle detected within 1 meters' is an immediate safety response. Following the 'safety_immediate_response' pattern template A[] (condition imply required_state), the 'condition' is 'obstacle detected within 1 meters', which maps to `obstacle_distance <= OBSTACLE_THRESHOLD` in the model, as `OBSTACLE_THRESHOLD` is defined as 1. The 'required_state' is 'Both robots stop'. According to the pattern's decision rules for 'immediate stop reaction', this is expressed by asserting that the robots are NOT in their activity locations. For Amr, its active locations are `MovingToShelf` and `Restocking`. For Drone, its active location is `Scanning`. Thus, 'Both robots stop' translates to `(!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning)`. The query states that it must always be true that if an obstacle is detected within the threshold, both Amr and Drone are not engaged in their respective activities.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning))"
+          },
+          "total_time": 15.197282791137695,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "StockDrone scans only when RestockAMR is idle",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.2351319789886475,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only when\",\"only\",\"scans\",\"idle\"],\"cues\":[\"only when\",\"when\",\"only\",\"scans\",\"idle\"],\"trigger_text\":\"StockDrone scans\",\"response_text\":\"RestockAMR is idle\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.31187629699707,
+            "tokens": 0,
+            "prompt_chars": 15009,
+            "raw_text": "{\"query\":\"A[] (Drone.Scanning imply Amr.Idle)\",\"explanation\":\"The requirement is a same-state safety rule: whenever the StockDrone (modeled as Drone) is performing scanning (location Scanning), RestockAMR (modeled as Amr) must be in its Idle location. The query enforces this invariant at all times: Drone.Scanning implies Amr.Idle.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (Drone.Scanning imply Amr.Idle)",
+              "explanation": "The requirement is a same-state safety rule: whenever the StockDrone (modeled as Drone) is performing scanning (location Scanning), RestockAMR (modeled as Amr) must be in its Idle location. The query enforces this invariant at all times: Drone.Scanning implies Amr.Idle.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Drone.Scanning imply Amr.Idle)"
+          },
+          "total_time": 15.586176633834839,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Both robots stop if obstacle detected within 1 meters",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.137175798416138,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stop\",\"stops\",\"if\",\"when\",\"obstacle\",\"within\",\"meters\",\"detected\"],\"cues\":[\"if\",\"when\",\"stop\",\"within\",\"meters\",\"obstacle\",\"detected\",\"<\"],\"trigger_text\":\"obstacle detected within 1 meters\",\"response_text\":\"both robots stop\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.078222751617432,
+            "tokens": 0,
+            "prompt_chars": 15102,
+            "raw_text": "{\"query\":\"A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (Amr.Stopped && Drone.Stopped))\",\"explanation\":\"The constraint requires that whenever an obstacle is detected within the threshold (obstacle_distance <= OBSTACLE_THRESHOLD) both robots must be stopped immediately. This is a safety immediate-response property, so it is expressed as a global invariant: always (A[]) the condition implies that Amr is in its Stopped location and Drone is in its Stopped location.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (Amr.Stopped && Drone.Stopped))",
+              "explanation": "The constraint requires that whenever an obstacle is detected within the threshold (obstacle_distance <= OBSTACLE_THRESHOLD) both robots must be stopped immediately. This is a safety immediate-response property, so it is expressed as a global invariant: always (A[]) the condition implies that Amr is in its Stopped location and Drone is in its Stopped location.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (Amr.Stopped && Drone.Stopped))"
+          },
+          "total_time": 16.25745415687561,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "StockDrone scans only when RestockAMR is idle",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.72727370262146,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"only when\"],\"cues\":[\"only when\",\"when\"],\"trigger_text\":\"StockDrone.Scanning\",\"response_text\":\"RestockAMR.Idle\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.823385238647461,
+            "tokens": 0,
+            "prompt_chars": 14962,
+            "raw_text": "{\"query\":\"A[] Drone.Scanning imply Amr.Idle\",\"explanation\":\"The constraint says StockDrone may be in Scanning only when RestockAMR is idle. In UPPAAL terms this is a safety property: whenever Drone is in the Scanning location, Amr must be in Idle. Thus A[] Drone.Scanning imply Amr.Idle.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] Drone.Scanning imply Amr.Idle",
+              "explanation": "The constraint says StockDrone may be in Scanning only when RestockAMR is idle. In UPPAAL terms this is a safety property: whenever Drone is in the Scanning location, Amr must be in Idle. Thus A[] Drone.Scanning imply Amr.Idle.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Drone.Scanning imply Amr.Idle"
+          },
+          "total_time": 17.589797735214233,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Both robots stop if obstacle detected within 1 meters",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.69755482673645,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stops\",\"if\",\"obstacle_detected_within_1m\"],\"cues\":[\"when\",\"if\",\"stops\",\"within\"],\"trigger_text\":\"obstacle_detected_within_1m\",\"response_text\":\"both_robots_stop\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.012182235717773,
+            "tokens": 0,
+            "prompt_chars": 15024,
+            "raw_text": "{\"query\":\"A[] obstacle_distance <= OBSTACLE_THRESHOLD imply Amr.Stopped && Drone.Stopped\",\"explanation\":\"This encodes the safety_immediate_response pattern: whenever the obstacle is within 1 meter (obstacle_distance <= OBSTACLE_THRESHOLD), both robots must be in their Stopped locations (Amr.Stopped and Drone.Stopped) simultaneously, as required by the constraint.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"<=\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A[] obstacle_distance <= OBSTACLE_THRESHOLD imply Amr.Stopped && Drone.Stopped",
+              "explanation": "This encodes the safety_immediate_response pattern: whenever the obstacle is within 1 meter (obstacle_distance <= OBSTACLE_THRESHOLD), both robots must be in their Stopped locations (Amr.Stopped and Drone.Stopped) simultaneously, as required by the constraint.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "<=",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] obstacle_distance <= OBSTACLE_THRESHOLD imply Amr.Stopped && Drone.Stopped"
+          },
+          "total_time": 18.744155406951904,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "StockDrone scans only when RestockAMR is idle",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.25813102722168,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"only when\"\n  ],\n  \"cues\": [\n    \"only when\"\n  ],\n  \"trigger_text\": \"StockDrone scans\",\n  \"response_text\": \"RestockAMR is idle\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.515847206115723,
+            "tokens": 0,
+            "prompt_chars": 14954,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (Drone.Scanning imply Amr.Idle)\",\n  \"explanation\": \"The constraint 'StockDrone scans only when RestockAMR is idle' is a safety property. It requires that at any point in time, if the 'Drone' process is in its 'Scanning' location, then the 'Amr' process must be in its 'Idle' location. This is a direct application of the safety_immediate_response pattern A[] (condition imply required_state), where the condition is Drone.Scanning and the required state is Amr.Idle.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (Drone.Scanning imply Amr.Idle)",
+              "explanation": "The constraint 'StockDrone scans only when RestockAMR is idle' is a safety property. It requires that at any point in time, if the 'Drone' process is in its 'Scanning' location, then the 'Amr' process must be in its 'Idle' location. This is a direct application of the safety_immediate_response pattern A[] (condition imply required_state), where the condition is Drone.Scanning and the required state is Amr.Idle.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Drone.Scanning imply Amr.Idle)"
+          },
+          "total_time": 20.808048486709595,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Both robots stop if obstacle detected within 1 meters",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.811675310134888,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"stop\",\n    \"if\"\n  ],\n  \"cues\": [\n    \"if\"\n  ],\n  \"trigger_text\": \"obstacle detected within 1 meters\",\n  \"response_text\": \"Both robots stop\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 15.566639184951782,
+            "tokens": 0,
+            "prompt_chars": 14992,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (!Amr.MovingToShelf and !Amr.Restocking) and !Drone.Scanning)\",\n  \"explanation\": \"This query formalizes a safety property using the `A[]` (always) operator, which is appropriate for conditions that must hold throughout the system's execution. The `imply` operator models the immediate 'if...then...' nature of the constraint. The trigger condition `obstacle_distance <= OBSTACLE_THRESHOLD` directly corresponds to 'obstacle detected within 1 meters' using the model's global constant. The required state asserts that both robots must 'stop'. This is captured by negating their active locations: Amr is not in `MovingToShelf` or `Restocking`, and the Drone is not in `Scanning`.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (!Amr.MovingToShelf and !Amr.Restocking) and !Drone.Scanning)",
+              "explanation": "This query formalizes a safety property using the `A[]` (always) operator, which is appropriate for conditions that must hold throughout the system's execution. The `imply` operator models the immediate 'if...then...' nature of the constraint. The trigger condition `obstacle_distance <= OBSTACLE_THRESHOLD` directly corresponds to 'obstacle detected within 1 meters' using the model's global constant. The required state asserts that both robots must 'stop'. This is captured by negating their active locations: Amr is not in `MovingToShelf` or `Restocking`, and the Drone is not in `Scanning`.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (!Amr.MovingToShelf and !Amr.Restocking) and !Drone.Scanning)"
+          },
+          "total_time": 25.413206338882446,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "StockDrone scans only when RestockAMR is idle",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.554375171661377,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only when\"],\n  \"cues\": [\"only when\"],\n  \"trigger_text\": \"StockDrone scans\",\n  \"response_text\": \"RestockAMR is idle\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 21.612769603729248,
+            "tokens": 0,
+            "prompt_chars": 14954,
+            "raw_text": "{\n  \"query\": \"A[] (Drone.Scanning imply Amr.Idle)\",\n  \"explanation\": \"The constraint specifies that StockDrone (modeled as Drone) scans only when RestockAMR (modeled as Amr) is idle. Per safety_immediate_response rules for 'B only when A is idle' this is encoded as a same-state invariant with the performing location (Drone.Scanning) on the left of imply and the required idle location (Amr.Idle) on the right.\",\n  \"confidence\": 0.75,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (Drone.Scanning imply Amr.Idle)",
+              "explanation": "The constraint specifies that StockDrone (modeled as Drone) scans only when RestockAMR (modeled as Amr) is idle. Per safety_immediate_response rules for 'B only when A is idle' this is encoded as a same-state invariant with the performing location (Drone.Scanning) on the left of imply and the required idle location (Amr.Idle) on the right.",
+              "confidence": 0.75,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Drone.Scanning imply Amr.Idle)"
+          },
+          "total_time": 29.20651412010193,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Both robots stop if obstacle detected within 1 meters",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.878824710845947,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": \"stop if obstacle detected within\",\n  \"cues\": [\"stop\", \"if\", \"within\"],\n  \"trigger_text\": \"obstacle detected within 1 meters\",\n  \"response_text\": \"Both robots stop\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 19.614055395126343,
+            "tokens": 0,
+            "prompt_chars": 15007,
+            "raw_text": "{\n  \"query\": \"A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply !(Amr.MovingToShelf || Amr.Restocking || Drone.Scanning))\",\n  \"explanation\": \"The safety_immediate_response pattern fits the 'stop if' constraint as an immediate reaction. The query encodes that whenever the obstacle condition holds (using the model's OBSTACLE_THRESHOLD for 'within 1 meters'), both robots must not be in their activity locations (Amr.MovingToShelf, Amr.Restocking, Drone.Scanning), enforcing stop without referencing a specific Stopped state per the decision rules.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply !(Amr.MovingToShelf || Amr.Restocking || Drone.Scanning))",
+              "explanation": "The safety_immediate_response pattern fits the 'stop if' constraint as an immediate reaction. The query encodes that whenever the obstacle condition holds (using the model's OBSTACLE_THRESHOLD for 'within 1 meters'), both robots must not be in their activity locations (Amr.MovingToShelf, Amr.Restocking, Drone.Scanning), enforcing stop without referencing a specific Stopped state per the decision rules.",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply !(Amr.MovingToShelf || Amr.Restocking || Drone.Scanning))"
+          },
+          "total_time": 26.52967858314514,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "StockDrone scans only when RestockAMR is idle",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 23.920440912246704,
+            "tokens": 2379,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"only when\", \"idle\", \"scans\"],\n  \"cues\": [\"only when\", \"when\", \"idle\"],\n  \"trigger_text\": \"StockDrone scans\",\n  \"response_text\": \"RestockAMR is idle\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 54.26339244842529,
+            "tokens": 5613,
+            "prompt_chars": 14987,
+            "raw_text": "{\n  \"query\": \"A[] Drone.Scanning imply Amr.Idle\",\n  \"explanation\": \"The constraint says the drone may be scanning only at the same time the AMR is idle. In the model, Drone.Scanning represents StockDrone scanning and Amr.Idle represents RestockAMR being idle, so the safety invariant is that whenever Drone is in Scanning, Amr must be in Idle.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] Drone.Scanning imply Amr.Idle",
+              "explanation": "The constraint says the drone may be scanning only at the same time the AMR is idle. In the model, Drone.Scanning represents StockDrone scanning and Amr.Idle represents RestockAMR being idle, so the safety invariant is that whenever Drone is in Scanning, Amr must be in Idle.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] Drone.Scanning imply Amr.Idle"
+          },
+          "total_time": 78.23129534721375,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "Both robots stop if obstacle detected within 1 meters",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 14.190965414047241,
+            "tokens": 2174,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stop\", \"if\", \"obstacle detected\", \"within 1 meters\"],\n  \"cues\": [\"stop\", \"if\", \"within\"],\n  \"trigger_text\": \"obstacle detected within 1 meters\",\n  \"response_text\": \"Both robots stop\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 200.70356440544128,
+            "tokens": 8915,
+            "prompt_chars": 15050,
+            "raw_text": "{\n  \"query\": \"A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning))\",\n  \"explanation\": \"The constraint is an immediate safety response: whenever the obstacle distance is at or below the model's threshold, neither robot may be in an active operating location. Amr's active locations are MovingToShelf and Restocking, and Drone's active location is Scanning; requiring their negation expresses that both robots stop without forcing a specific Stopped location.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning))",
+              "explanation": "The constraint is an immediate safety response: whenever the obstacle distance is at or below the model's threshold, neither robot may be in an active operating location. Amr's active locations are MovingToShelf and Restocking, and Drone's active location is Scanning; requiring their negation expresses that both robots stop without forcing a specific Stopped location.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (!Amr.MovingToShelf && !Amr.Restocking && !Drone.Scanning))"
+          },
+          "total_time": 214.94071412086487,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

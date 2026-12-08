@@ -1,0 +1,620 @@
+{
+  "evaluation": "syntax (verifyta type-check against the scenario model)",
+  "evaluation_date": "2026-11-26T09:09:19+00:00",
+  "scenario_id": "scenario_036",
+  "uppaal_model": "scenario_036.xml",
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (FrostBot.Standby imply temperature < STANDBY_TEMP)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (temperature > RESUME_TEMP imply not FrostBot.Standby)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (FrostBot.LoggingAnomaly imply FrostBot.motors_analysed < NUM_MOTORS or (FrostBot.motors_analysed == NUM_MOTORS and FrostBot.anomaly_pending))",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "FrostBot.VibrationAnalysis --> FrostBot.LoggingAnomaly or FrostBot.MovingToNextMotor",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A[] (FrostBot.Standby imply E<> FrostBot.WarmingUp)",
+          "syntax_status": "syntax",
+          "syntax_error": "syntax error: unexpected T_EF."
+        }
+      ],
+      "syntax_summary": {
+        "valid": 5,
+        "syntax": 1,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "FrostBot.WarmingUp --> FrostBot.Measuring",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (FrostBot.Standby imply temperature <= STANDBY_TEMP)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "temperature > RESUME_TEMP --> FrostBot.WarmingUp",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (FrostBot.VibrationAnalysis imply FrostBot.motors_analysed >= 0)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (FrostBot.LoggingAnomaly imply FrostBot.anomaly_pending)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "E<> FrostBot.WarmingUp",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (temperature < STANDBY_TEMP imply FrostBot.Standby)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (FrostBot.Standby && temperature > RESUME_TEMP imply !FrostBot.Standby)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (FrostBot.motors_analysed <= NUM_MOTORS)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (!FrostBot.anomaly_pending || FrostBot.LoggingAnomaly)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A[] (FrostBot.Standby --> !FrostBot.Standby)",
+          "syntax_status": "syntax",
+          "syntax_error": "syntax error: unexpected T_LEADSTO."
+        }
+      ],
+      "syntax_summary": {
+        "valid": 5,
+        "syntax": 1,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (temperature < STANDBY_TEMP imply FrostBot.Standby)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (temperature > RESUME_TEMP imply !FrostBot.Standby)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A<> (FrostBot.motors_analysed == NUM_MOTORS)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "FrostBot.anomaly_pending --> FrostBot.LoggingAnomaly",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "E<> (FrostBot.WarmingUp or FrostBot.LoggingAnomaly)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "FrostBot.WarmingUp --> FrostBot.Measuring",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (FrostBot.Standby imply temperature < STANDBY_TEMP)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "temperature > RESUME_TEMP --> FrostBot.WarmingUp",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "E<> FrostBot.VibrationAnalysis",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "E<> FrostBot.LoggingAnomaly",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A[] (FrostBot.Standby imply E<> FrostBot.WarmingUp)",
+          "syntax_status": "syntax",
+          "syntax_error": "syntax error: unexpected T_EF."
+        }
+      ],
+      "syntax_summary": {
+        "valid": 5,
+        "syntax": 1,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (temperature < STANDBY_TEMP imply FrostBot.Standby)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (FrostBot.Standby imply temperature > RESUME_TEMP)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (FrostBot.VibrationAnalysis imply motors_analysed < NUM_MOTORS)",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: motors_analysed."
+        },
+        {
+          "index": 4,
+          "text": "A[] (FrostBot.LoggingAnomaly imply anomaly_pending)",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: anomaly_pending."
+        },
+        {
+          "index": 5,
+          "text": "E<> FrostBot.WarmingUp",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 4,
+        "syntax": 0,
+        "grounding": 2,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "(temperature < STANDBY_TEMP) --> FrostBot.Standby",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "(FrostBot.Standby && temperature > RESUME_TEMP) --> !FrostBot.Standby",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A<> (FrostBot.motors_analysed == NUM_MOTORS)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "FrostBot.anomaly_pending --> FrostBot.LoggingAnomaly",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "FrostBot.Standby --> !FrostBot.Standby",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "temperature < STANDBY_TEMP --> FrostBot.Standby",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "temperature > RESUME_TEMP --> !FrostBot.Standby",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A<> FrostBot.motors_analysed == NUM_MOTORS",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "FrostBot.anomaly_pending --> FrostBot.LoggingAnomaly",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "E<> FrostBot.WarmingUp",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (temperature < STANDBY_TEMP imply FrostBot.Standby)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (FrostBot.Standby imply temperature <= RESUME_TEMP)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A<> FrostBot.VibrationAnalysis",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A<> FrostBot.LoggingAnomaly",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "FrostBot.Standby --> FrostBot.WarmingUp",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (FrostBot.Measuring imply warmup_time >= WARMUP_TIME)",
+          "syntax_status": "grounding",
+          "syntax_error": "Unknown identifier: warmup_time."
+        },
+        {
+          "index": 1,
+          "text": "A[] (cold_snap imply temperature <= STANDBY_TEMP)",
+          "syntax_status": "type",
+          "syntax_error": "Type error."
+        },
+        {
+          "index": 2,
+          "text": "A<> (FrostBot.Standby imply temperature > RESUME_TEMP)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "E<> (FrostBot.VibrationAnalysis)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "E<> (FrostBot.LoggingAnomaly)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "E<> (FrostBot.WarmingUp)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 4,
+        "syntax": 0,
+        "grounding": 1,
+        "type": 1
+      }
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (temperature < STANDBY_TEMP imply FrostBot.Standby)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "FrostBot.Standby and temperature > RESUME_TEMP --> not FrostBot.Standby",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A<> (FrostBot.motors_analysed == NUM_MOTORS)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "FrostBot.anomaly_pending --> FrostBot.LoggingAnomaly",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "FrostBot.Standby --> not FrostBot.Standby",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (FrostBot.Measuring imply FrostBot.warmup_time >= WARMUP_TIME)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "(temperature < STANDBY_TEMP) --> FrostBot.Standby",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "(FrostBot.Standby and temperature > RESUME_TEMP) --> not FrostBot.Standby",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A<> (FrostBot.motors_analysed == NUM_MOTORS)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "FrostBot.anomaly_pending --> not FrostBot.anomaly_pending",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "FrostBot.Standby --> not FrostBot.Standby",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    }
+  ]
+}

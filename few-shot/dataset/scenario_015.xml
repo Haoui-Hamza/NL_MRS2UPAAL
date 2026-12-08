@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: degrees, seconds
+const int BATCH_SIZE = 5;
+const int TOTAL_CONTAINERS = 10;
+const int MAX_TILT = 3;
+const int STACK_TIME = 4;
+const int INSPECT_TIME = 6;
+
+int tilt = 0;
+
+broadcast chan tilt_alarm, tilt_cleared;
+chan batch_ready;</declaration>
+	<template>
+		<name>LoaderBot</name>
+		<declaration>clock x;
+int stacked = 0;</declaration>
+		<location id="id0" x="0" y="-120">
+			<name x="-10" y="-154">Stacking</name>
+			<label kind="invariant" x="-10" y="-103">x &lt;= STACK_TIME</label>
+		</location>
+		<location id="id1" x="114" y="-37">
+			<name x="104" y="-71">Placed</name>
+			<committed/>
+		</location>
+		<location id="id2" x="71" y="97">
+			<name x="61" y="63">BatchStacked</name>
+			<committed/>
+		</location>
+		<location id="id3" x="-71" y="97">
+			<name x="-81" y="63">Stopped</name>
+		</location>
+		<location id="id4" x="-114" y="-37">
+			<name x="-124" y="-71">Done</name>
+		</location>
+		<init ref="id0"/>
+		<transition id="id5">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="guard" x="63" y="-79">x &gt;= 2</label>
+			<label kind="assignment" x="63" y="-62">stacked++</label>
+		</transition>
+		<transition id="id6">
+			<source ref="id1"/>
+			<target ref="id0"/>
+			<label kind="guard" x="63" y="-79">stacked % BATCH_SIZE != 0</label>
+			<label kind="assignment" x="63" y="-62">x = 0</label>
+		</transition>
+		<transition id="id7">
+			<source ref="id1"/>
+			<target ref="id2"/>
+			<label kind="guard" x="98" y="30">stacked % BATCH_SIZE == 0</label>
+		</transition>
+		<transition id="id8">
+			<source ref="id2"/>
+			<target ref="id0"/>
+			<label kind="guard" x="41" y="-12">stacked &lt; TOTAL_CONTAINERS</label>
+			<label kind="synchronisation" x="41" y="5">batch_ready!</label>
+			<label kind="assignment" x="41" y="22">x = 0</label>
+		</transition>
+		<transition id="id9">
+			<source ref="id2"/>
+			<target ref="id4"/>
+			<label kind="guard" x="-16" y="30">stacked == TOTAL_CONTAINERS</label>
+			<label kind="synchronisation" x="-16" y="47">batch_ready!</label>
+		</transition>
+		<transition id="id10">
+			<source ref="id0"/>
+			<target ref="id3"/>
+			<label kind="synchronisation" x="-30" y="-12">tilt_alarm?</label>
+		</transition>
+		<transition id="id11">
+			<source ref="id3"/>
+			<target ref="id0"/>
+			<label kind="guard" x="-30" y="-12">tilt &lt;= MAX_TILT</label>
+			<label kind="assignment" x="-30" y="5">x = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>MonitorDrone</name>
+		<declaration>clock y;</declaration>
+		<location id="id12" x="0" y="-120">
+			<name x="-10" y="-154">Idle</name>
+		</location>
+		<location id="id13" x="0" y="120">
+			<name x="-10" y="86">Inspecting</name>
+			<label kind="invariant" x="-10" y="137">y &lt;= INSPECT_TIME</label>
+		</location>
+		<init ref="id12"/>
+		<transition id="id14">
+			<source ref="id12"/>
+			<target ref="id13"/>
+			<label kind="synchronisation" x="6" y="0">batch_ready?</label>
+			<label kind="assignment" x="6" y="17">y = 0</label>
+		</transition>
+		<transition id="id15">
+			<source ref="id13"/>
+			<target ref="id12"/>
+			<label kind="guard" x="6" y="0">y &gt;= 2</label>
+		</transition>
+	</template>
+	<template>
+		<name>Environment</name>
+		<declaration>clock t;</declaration>
+		<location id="id16" x="0" y="-120">
+			<name x="-10" y="-154">Level</name>
+		</location>
+		<location id="id17" x="0" y="120">
+			<name x="-10" y="86">Tilted</name>
+		</location>
+		<init ref="id16"/>
+		<transition id="id18">
+			<source ref="id16"/>
+			<target ref="id17"/>
+			<label kind="select" x="6" y="0">v : int[4, 6]</label>
+			<label kind="guard" x="6" y="17">t &gt;= 1</label>
+			<label kind="synchronisation" x="6" y="34">tilt_alarm!</label>
+			<label kind="assignment" x="6" y="51">tilt = v, t = 0</label>
+		</transition>
+		<transition id="id19">
+			<source ref="id17"/>
+			<target ref="id16"/>
+			<label kind="guard" x="6" y="0">t &gt;= 1</label>
+			<label kind="synchronisation" x="6" y="17">tilt_cleared!</label>
+			<label kind="assignment" x="6" y="34">tilt = 0, t = 0</label>
+		</transition>
+	</template>
+	<system>system LoaderBot, MonitorDrone, Environment;</system>
+	<queries>
+		<option key="--diagnostic" value="0"/>
+		<query>
+			<formula>LoaderBot.BatchStacked --&gt; MonitorDrone.Inspecting</formula>
+			<comment>MonitorDrone inspects after every 5 containers stacked</comment>
+		</query>
+		<query>
+			<formula>A[] tilt &gt; MAX_TILT imply !LoaderBot.Stacking</formula>
+			<comment>LoaderBot stops stacking when tilt exceeds 3 degrees</comment>
+		</query>
+	</queries>
+</nta>

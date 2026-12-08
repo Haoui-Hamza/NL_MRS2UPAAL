@@ -1,0 +1,166 @@
+{
+  "id": "scenario_016",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A[] (Conveyor.Stopped imply package_misaligned)",
+        "A[] (SorterB.Sorting imply not package_misaligned)",
+        "SorterA.MisalignmentDetected --> SorterA.Sorting",
+        "SorterB.Repositioning --> SorterB.Sorting",
+        "A[] (Conveyor.Stopped imply Conveyor.stop_time <= MAX_STOP_TIME)"
+      ],
+      "timing": 2.545046091079712,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "SorterA.MisalignmentDetected --> Conveyor.Stopped",
+        "SorterB.Repositioning --> package_misaligned imply !package_misaligned",
+        "A[] (SorterA.Sorting imply !package_misaligned)",
+        "A[] (SorterB.Sorting imply !package_misaligned)",
+        "A[] (Conveyor.Stopped imply stop_time <= MAX_STOP_TIME)"
+      ],
+      "timing": 1.7667970657348633,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A[] (SorterA.MisalignmentDetected imply package_misaligned)",
+        "SorterB.Repositioning --> !package_misaligned",
+        "SorterB.Repositioning --> SorterA.Sorting",
+        "SorterB.Repositioning --> SorterB.Sorting",
+        "A[] (Conveyor.Stopped imply Conveyor.stop_time <= MAX_STOP_TIME)"
+      ],
+      "timing": 1.6980514526367188,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "SorterA.MisalignmentDetected --> Conveyor.Stopped",
+        "A[] (SorterB.Sorting imply package_misaligned == false)",
+        "SorterA.MisalignmentDetected --> SorterA.Sorting",
+        "SorterB.Repositioning --> SorterB.Sorting",
+        "A[] (Conveyor.Stopped imply Conveyor.stop_time <= MAX_STOP_TIME)"
+      ],
+      "timing": 13.25924801826477,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "SorterA.MisalignmentDetected --> Conveyor.Stopped",
+        "SorterB.Repositioning --> SorterB.Sorting",
+        "SorterA.MisalignmentDetected --> SorterA.Sorting",
+        "SorterB.Repositioning --> SorterB.Sorting",
+        "A[] (Conveyor.Stopped imply stop_time <= MAX_STOP_TIME)"
+      ],
+      "timing": 39.93826127052307,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "A[] (SorterA.MisalignmentDetected imply Conveyor.Stopped)",
+        "A[] (SorterB.Sorting imply SorterA.MisalignmentDetected)",
+        "SorterA.MisalignmentDetected --> SorterA.Sorting",
+        "SorterB.Repositioning --> SorterB.Sorting",
+        "A[] (Conveyor.Stopped imply stop_time <= MAX_STOP_TIME)"
+      ],
+      "timing": 1.5619962215423584,
+      "tokens": 1919
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "A[] (SorterA.MisalignmentDetected imply Conveyor.Stopped)",
+        "A[] (SorterB.Sorting imply !package_misaligned)",
+        "!package_misaligned --> SorterA.Sorting",
+        "!package_misaligned --> SorterB.Sorting",
+        "A[] (Conveyor.Stopped imply Conveyor.stop_time <= MAX_STOP_TIME)"
+      ],
+      "timing": 43.77967834472656,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "SorterA.MisalignmentDetected --> Conveyor.Stopped",
+        "A[] (Conveyor.Running imply !package_misaligned)",
+        "!package_misaligned --> SorterA.Sorting",
+        "!package_misaligned --> SorterB.Sorting",
+        "A[] (Conveyor.Stopped imply Conveyor.stop_time <= MAX_STOP_TIME)"
+      ],
+      "timing": 76.75544691085815,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (SorterA.MisalignmentDetected imply Conveyor.Stopped)",
+        "A[] (SorterB.Sorting imply !package_misaligned)",
+        "SorterA.MisalignmentDetected --> SorterA.Sorting",
+        "SorterB.Repositioning --> SorterB.Sorting",
+        "A[] (Conveyor.Stopped imply Conveyor.stop_time <= MAX_STOP_TIME)"
+      ],
+      "timing": 24.7122802734375,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "SorterA.MisalignmentDetected --> Conveyor.Stopped",
+        "A[] (Conveyor.Running imply SorterB.Sorting)",
+        "SorterB.Repositioning --> SorterA.Sorting",
+        "SorterB.Repositioning --> SorterB.Sorting",
+        "A[] (Conveyor.stop_time <= MAX_STOP_TIME)"
+      ],
+      "timing": 3.37147855758667,
+      "tokens": 2082
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "package_misaligned --> Conveyor.Stopped",
+        "A[] (SorterB.Sorting imply package_misaligned == false)",
+        "package_misaligned == false --> SorterA.Sorting",
+        "package_misaligned == false --> SorterB.Sorting",
+        "A[] (Conveyor.Stopped imply Conveyor.stop_time <= MAX_STOP_TIME)"
+      ],
+      "timing": 12.00155782699585,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "SorterA.MisalignmentDetected --> Conveyor.Stopped",
+        "A[] (SorterB.Sorting imply package_misaligned == false)",
+        "SorterA.MisalignmentDetected --> SorterA.Sorting",
+        "SorterB.Repositioning --> SorterB.Sorting",
+        "A[] (Conveyor.Stopped imply Conveyor.stop_time <= MAX_STOP_TIME)"
+      ],
+      "timing": 29.780133962631226,
+      "tokens": 0
+    }
+  ]
+}

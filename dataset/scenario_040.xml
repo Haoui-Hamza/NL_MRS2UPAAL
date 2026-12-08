@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: meters, rain intensity in %, time in minutes
+const int PEDESTRIAN_SAFE_DISTANCE = 2;
+const int MAX_RAIN = 30;
+const int NUM_SEGMENTS = 4;          // route segments to clean tonight
+const int SEGMENTS_PER_LOAD = 2;     // debris container is full after 2 segments
+const int SEGMENT_TIME = 40;
+const int SUNRISE_TIME = 480;
+const int MAX_PEDESTRIAN_EVENTS = 2;
+const int MAX_RAIN_EVENTS = 1;
+
+int pedestrian_distance = 10;
+int rain_intensity = 0;
+bool night_over = false;
+clock night_clock;
+
+broadcast chan pedestrian_near, rain_start;
+// urgent broadcast with no receivers: makes an edge fire as soon as its data guard holds
+urgent broadcast chan asap;</declaration>
+	<template>
+		<name>CleanBot</name>
+		<declaration>clock x;
+int segment = 0;   // next route segment: kept across depot trips so the same route is resumed
+int load = 0;
+bool debris_full = false;</declaration>
+		<location id="id0" x="0" y="-178">
+			<name x="-10" y="-212">Cleaning</name>
+			<label kind="invariant" x="-10" y="-161">x &lt;= SEGMENT_TIME</label>
+		</location>
+		<location id="id1" x="126" y="-126">
+			<name x="116" y="-160">Paused</name>
+		</location>
+		<location id="id2" x="178" y="0">
+			<name x="168" y="-34">MovingToShelter</name>
+			<label kind="invariant" x="168" y="17">x &lt;= 10</label>
+		</location>
+		<location id="id3" x="126" y="126">
+			<name x="116" y="92">Sheltering</name>
+		</location>
+		<location id="id4" x="0" y="178">
+			<name x="-10" y="144">ReturningToDepot</name>
+			<label kind="invariant" x="-10" y="195">x &lt;= 20</label>
+		</location>
+		<location id="id5" x="-126" y="126">
+			<name x="-136" y="92">AtDepot</name>
+			<label kind="invariant" x="-136" y="143">x &lt;= 15</label>
+		</location>
+		<location id="id6" x="-178" y="0">
+			<name x="-188" y="-34">ResumingRoute</name>
+			<label kind="invariant" x="-188" y="17">x &lt;= 20</label>
+		</location>
+		<location id="id7" x="-126" y="-126">
+			<name x="-136" y="-160">AllRoutesCleaned</name>
+		</location>
+		<init ref="id0"/>
+		<transition id="id8">
+			<source ref="id0"/>
+			<target ref="id0"/>
+			<label kind="guard" x="3" y="-238">x &gt;= 20 &amp;&amp; segment + 1 &lt; NUM_SEGMENTS &amp;&amp; load + 1 &lt; SEGMENTS_PER_LOAD</label>
+			<label kind="assignment" x="3" y="-221">segment++, load++, x = 0</label>
+			<nail x="-36" y="-226"/>
+			<nail x="3" y="-238"/>
+		</transition>
+		<transition id="id9">
+			<source ref="id0"/>
+			<target ref="id4"/>
+			<label kind="guard" x="6" y="0">x &gt;= 20 &amp;&amp; segment + 1 &lt; NUM_SEGMENTS &amp;&amp; load + 1 == SEGMENTS_PER_LOAD</label>
+			<label kind="assignment" x="6" y="17">segment++, load++, debris_full = true, x = 0</label>
+		</transition>
+		<transition id="id10">
+			<source ref="id0"/>
+			<target ref="id7"/>
+			<label kind="guard" x="-57" y="-152">x &gt;= 20 &amp;&amp; segment + 1 == NUM_SEGMENTS</label>
+			<label kind="assignment" x="-57" y="-135">segment++, night_over = true</label>
+		</transition>
+		<transition id="id11">
+			<source ref="id4"/>
+			<target ref="id5"/>
+			<label kind="guard" x="-57" y="152">x &gt;= 5</label>
+			<label kind="assignment" x="-57" y="169">x = 0</label>
+		</transition>
+		<transition id="id12">
+			<source ref="id5"/>
+			<target ref="id6"/>
+			<label kind="guard" x="-146" y="63">x &gt;= 5 &amp;&amp; rain_intensity &lt;= MAX_RAIN</label>
+			<label kind="assignment" x="-146" y="80">debris_full = false, load = 0, x = 0</label>
+		</transition>
+		<transition id="id13">
+			<source ref="id5"/>
+			<target ref="id3"/>
+			<label kind="guard" x="6" y="126">x &gt;= 5 &amp;&amp; rain_intensity &gt; MAX_RAIN</label>
+			<label kind="assignment" x="6" y="143">debris_full = false, load = 0</label>
+		</transition>
+		<transition id="id14">
+			<source ref="id6"/>
+			<target ref="id0"/>
+			<label kind="guard" x="-83" y="-89">x &gt;= 5 &amp;&amp; pedestrian_distance &gt;= PEDESTRIAN_SAFE_DISTANCE</label>
+			<label kind="assignment" x="-83" y="-72">x = 0</label>
+		</transition>
+		<transition id="id15">
+			<source ref="id6"/>
+			<target ref="id1"/>
+			<label kind="guard" x="-20" y="-63">x &gt;= 5 &amp;&amp; pedestrian_distance &lt; PEDESTRIAN_SAFE_DISTANCE</label>
+		</transition>
+		<transition id="id16">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="synchronisation" x="69" y="-152">pedestrian_near?</label>
+		</transition>
+		<transition id="id17">
+			<source ref="id1"/>
+			<target ref="id0"/>
+			<label kind="guard" x="69" y="-152">pedestrian_distance &gt;= PEDESTRIAN_SAFE_DISTANCE</label>
+			<label kind="synchronisation" x="69" y="-135">asap!</label>
+			<label kind="assignment" x="69" y="-118">x = 0</label>
+		</transition>
+		<transition id="id18">
+			<source ref="id0"/>
+			<target ref="id2"/>
+			<label kind="synchronisation" x="95" y="-89">rain_start?</label>
+			<label kind="assignment" x="95" y="-72">x = 0</label>
+		</transition>
+		<transition id="id19">
+			<source ref="id1"/>
+			<target ref="id2"/>
+			<label kind="synchronisation" x="158" y="-63">rain_start?</label>
+			<label kind="assignment" x="158" y="-46">x = 0</label>
+		</transition>
+		<transition id="id20">
+			<source ref="id6"/>
+			<target ref="id2"/>
+			<label kind="synchronisation" x="6" y="0">rain_start?</label>
+			<label kind="assignment" x="6" y="17">x = 0</label>
+		</transition>
+		<transition id="id21">
+			<source ref="id2"/>
+			<target ref="id3"/>
+			<label kind="guard" x="158" y="63">x &gt;= 2</label>
+		</transition>
+		<transition id="id22">
+			<source ref="id3"/>
+			<target ref="id6"/>
+			<label kind="guard" x="-20" y="63">rain_intensity &lt;= MAX_RAIN</label>
+			<label kind="synchronisation" x="-20" y="80">asap!</label>
+			<label kind="assignment" x="-20" y="97">x = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>Pedestrians</name>
+		<declaration>clock t;
+int events = 0;</declaration>
+		<location id="id23" x="0" y="-120">
+			<name x="-10" y="-154">Clear</name>
+		</location>
+		<location id="id24" x="0" y="120">
+			<name x="-10" y="86">Near</name>
+			<label kind="invariant" x="-10" y="137">t &lt;= 5</label>
+		</location>
+		<init ref="id23"/>
+		<transition id="id25">
+			<source ref="id23"/>
+			<target ref="id24"/>
+			<label kind="select" x="6" y="0">d : int[0, 1]</label>
+			<label kind="guard" x="6" y="17">t &gt;= 1 &amp;&amp; events &lt; MAX_PEDESTRIAN_EVENTS &amp;&amp; !night_over</label>
+			<label kind="synchronisation" x="6" y="34">pedestrian_near!</label>
+			<label kind="assignment" x="6" y="51">pedestrian_distance = d, events++, t = 0</label>
+		</transition>
+		<transition id="id26">
+			<source ref="id24"/>
+			<target ref="id23"/>
+			<label kind="guard" x="6" y="0">t &gt;= 1</label>
+			<label kind="assignment" x="6" y="17">pedestrian_distance = 10, t = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>Weather</name>
+		<declaration>clock t;
+int events = 0;</declaration>
+		<location id="id27" x="0" y="-120">
+			<name x="-10" y="-154">Dry</name>
+		</location>
+		<location id="id28" x="0" y="120">
+			<name x="-10" y="86">Raining</name>
+			<label kind="invariant" x="-10" y="137">t &lt;= 60</label>
+		</location>
+		<init ref="id27"/>
+		<transition id="id29">
+			<source ref="id27"/>
+			<target ref="id28"/>
+			<label kind="select" x="6" y="0">r : int[4, 8]</label>
+			<label kind="guard" x="6" y="17">t &gt;= 1 &amp;&amp; events &lt; MAX_RAIN_EVENTS &amp;&amp; !night_over</label>
+			<label kind="synchronisation" x="6" y="34">rain_start!</label>
+			<label kind="assignment" x="6" y="51">rain_intensity = r * 10, events++, t = 0</label>
+		</transition>
+		<transition id="id30">
+			<source ref="id28"/>
+			<target ref="id27"/>
+			<label kind="guard" x="6" y="0">t &gt;= 10</label>
+			<label kind="assignment" x="6" y="17">rain_intensity = 0, t = 0</label>
+		</transition>
+	</template>
+	<system>system CleanBot, Pedestrians, Weather;</system>
+	<queries>
+		<option key="--diagnostic" value="0"/>
+		<query>
+			<formula>A[] pedestrian_distance &lt; PEDESTRIAN_SAFE_DISTANCE imply !CleanBot.Cleaning</formula>
+			<comment>CleanBot pauses when pedestrians &lt; 2 m</comment>
+		</query>
+		<query>
+			<formula>CleanBot.debris_full --&gt; CleanBot.AtDepot</formula>
+			<comment>CleanBot returns to depot when debris container full</comment>
+		</query>
+		<query>
+			<formula>CleanBot.AtDepot --&gt; CleanBot.ResumingRoute</formula>
+			<comment>CleanBot after unloading container at depot it resume in the same route</comment>
+		</query>
+		<query>
+			<formula>A[] rain_intensity &gt; MAX_RAIN imply !CleanBot.Cleaning</formula>
+			<comment>CleanBot suspends operation in rain &gt; 30% intensity</comment>
+		</query>
+		<query>
+			<formula>rain_intensity &gt; MAX_RAIN --&gt; (CleanBot.Sheltering || CleanBot.AtDepot)</formula>
+			<comment>CleanBot must wait under shelter when rain intensity above 30%</comment>
+		</query>
+		<query>
+			<formula>A&lt;&gt; (CleanBot.AllRoutesCleaned &amp;&amp; night_clock &lt;= SUNRISE_TIME)</formula>
+			<comment>Eventually all routes cleaned </comment>
+		</query>
+	</queries>
+</nta>

@@ -1,0 +1,478 @@
+{
+  "evaluation": "syntax (verifyta via UPPAAL MCP) + strict equivalence (Z3) + review by the Claude Code agent (claude-opus-5-5) against the gold queries, strict equivalence",
+  "evaluation_date": "2026-12-06T11:18:45+00:00",
+  "scenario_id": "scenario_020",
+  "uppaal_model": "scenario_020.xml",
+  "constraints": [
+    "At some point RepairDrone have to reach a safe shutdown state",
+    "If misalignment persists for 60 seconds,InspectBot apply emergency stop triggers"
+  ],
+  "gold_queries": [
+    {
+      "index": 0,
+      "text": "A<> RepairDrone.SafeShutdown"
+    },
+    {
+      "index": 1,
+      "text": "A[] InspectBot.MisalignmentDetected imply InspectBot.misalign_time <= MISALIGN_LIMIT"
+    }
+  ],
+  "llm_evaluations": [
+    {
+      "llm": "openai::gpt-4o",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A<> RepairDrone.SafeShutdown",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (InspectBot.MisalignmentDetected imply InspectBot.misalign_time <= MISALIGN_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 1
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "llm": "openai::gpt-5.1",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A<> RepairDrone.SafeShutdown",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (InspectBot.MisalignmentDetected imply InspectBot.misalign_time <= MISALIGN_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 1
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "llm": "deepseek::deepseek-reasoner",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A<> RepairDrone.SafeShutdown",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] ((InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT) imply InspectBot.EmergencyStop)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "stronger"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "llm": "anthropic::claude-haiku-4-5-20251001",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A<> RepairDrone.SafeShutdown",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "(InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT) --> InspectBot.EmergencyStop",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "llm": "anthropic::claude-sonnet-5-5",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A<> RepairDrone.SafeShutdown",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT) imply InspectBot.EmergencyStop",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "stronger"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "llm": "xai::grok-3-mini",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A<> RepairDrone.SafeShutdown",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (InspectBot.misalign_time >= MISALIGN_LIMIT imply InspectBot.EmergencyStop)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "stronger"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "llm": "google::gemini-2.5-flash",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A<> RepairDrone.SafeShutdown",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT imply InspectBot.EmergencyStop)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "stronger"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "llm": "openai::gpt-5-mini",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A<> RepairDrone.SafeShutdown",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (InspectBot.misalign_time >= MISALIGN_LIMIT imply InspectBot.EmergencyStop)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "stronger"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "llm": "openai::gpt-5-nano",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A<> RepairDrone.SafeShutdown",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (InspectBot.misalign_time >= MISALIGN_LIMIT imply InspectBot.EmergencyStop)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "stronger"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "llm": "google::gemini-2.5-pro",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A<> RepairDrone.SafeShutdown",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (InspectBot.MisalignmentDetected imply InspectBot.misalign_time <= MISALIGN_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 1
+        }
+      ],
+      "gold_covered": [
+        0,
+        1
+      ]
+    },
+    {
+      "llm": "xai::grok-4.20-0309-reasoning",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A<> RepairDrone.SafeShutdown",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (InspectBot.misalign_time >= MISALIGN_LIMIT imply InspectBot.EmergencyStop)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "stronger"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "llm": "aviary::qwen3.8-27b-aic",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A<> RepairDrone.SafeShutdown",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] ((InspectBot.MisalignmentDetected && InspectBot.misalign_time >= MISALIGN_LIMIT) imply InspectBot.EmergencyStop)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "stronger"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    }
+  ]
+}

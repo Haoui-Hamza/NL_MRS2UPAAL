@@ -1,0 +1,24 @@
+{
+  "id": "scenario_004",
+  "domain": "manufacturing",
+  "prompt": "An assembly robot welds metal frames while a quality inspection drone hovers to scan the joints. The drone can start scanning only after welding is complete. If temperature exceeds 90°C, welding must pause until it drops below 70°C.",
+  "robots": [
+    "WelderBot",
+    "InspectorDrone"
+  ],
+  "constraints": [
+    "InspectorDrone starts scanning only after WelderBot finishes welding",
+    "WelderBot pauses welding when temperature exceeds 90°C",
+    "WelderBot resumes welding when temperature drops below 70°C"
+  ],
+  "reference_properties": [
+    "A[] InspectorDrone.Scanning imply WelderBot.Done",
+    "A[] WelderBot.temperature > PAUSE_TEMP imply WelderBot.Paused",
+    "WelderBot.Paused --> (WelderBot.Welding && WelderBot.temperature < RESUME_TEMP)"
+  ],
+  "metadata": {
+    "annotator": "hamza_haoui",
+    "creation_date": "2025-11-10"
+  },
+  "uppaal_model": "scenario_004.xml"
+}

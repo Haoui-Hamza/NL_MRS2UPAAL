@@ -1,0 +1,166 @@
+{
+  "id": "scenario_039",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))",
+        "A[] (radiation > RADIATION_THRESHOLD imply (OrbitalServicer.InShield || OrbitalServicer.Retreating))",
+        "A[] (OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)",
+        "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)",
+        "A<> OrbitalServicer.AllSatellitesServiced"
+      ],
+      "timing": 3.246535062789917,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "A[] (OrbitalServicer.Docking imply OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)",
+        "(OrbitalServicer.Approaching || OrbitalServicer.Aligning || OrbitalServicer.Docking || OrbitalServicer.Maintenance) && radiation > RADIATION_THRESHOLD --> OrbitalServicer.Retreating",
+        "A[] (OrbitalServicer.Diagnostics imply OrbitalServicer.maintained)",
+        "OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR --> OrbitalServicer.Docking",
+        "A<> OrbitalServicer.AllSatellitesServiced"
+      ],
+      "timing": 2.339547634124756,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))",
+        "A[] (radiation > RADIATION_THRESHOLD imply OrbitalServicer.InShield)",
+        "A[] (OrbitalServicer.ServiceComplete imply (OrbitalServicer.diag_time >= MIN_DIAG_TIME || SpaceWeather.mission_done))",
+        "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)",
+        "A<> OrbitalServicer.AllSatellitesServiced"
+      ],
+      "timing": 2.2118513584136963,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))",
+        "(radiation > RADIATION_THRESHOLD) --> OrbitalServicer.InShield",
+        "OrbitalServicer.Maintenance --> (OrbitalServicer.ServiceComplete && OrbitalServicer.diag_time >= MIN_DIAG_TIME)",
+        "A[] (OrbitalServicer.Maintenance imply OrbitalServicer.dock_time <= DOCKING_LIMIT)",
+        "A<> OrbitalServicer.AllSatellitesServiced"
+      ],
+      "timing": 24.88327383995056,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "A[] (OrbitalServicer.Docking imply alignment_error >= -MAX_ALIGN_ERROR && alignment_error <= MAX_ALIGN_ERROR)",
+        "radiation > RADIATION_THRESHOLD --> OrbitalServicer.Retreating",
+        "OrbitalServicer.Maintenance --> OrbitalServicer.Diagnostics",
+        "A[] (OrbitalServicer.Docking imply dock_time <= DOCKING_LIMIT)",
+        "A<> OrbitalServicer.AllSatellitesServiced"
+      ],
+      "timing": 60.20602512359619,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "A[] (OrbitalServicer.Docking imply OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)",
+        "A[] (OrbitalServicer.Retreating imply radiation > RADIATION_THRESHOLD)",
+        "A[] (OrbitalServicer.Diagnostics imply OrbitalServicer.maintained)",
+        "OrbitalServicer.Align --> OrbitalServicer.Docking",
+        "A<> OrbitalServicer.AllSatellitesServiced"
+      ],
+      "timing": 1.5133016109466553,
+      "tokens": 3659
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))",
+        "radiation > RADIATION_THRESHOLD --> OrbitalServicer.InShield",
+        "A[] (OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)",
+        "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)",
+        "A<> OrbitalServicer.AllSatellitesServiced"
+      ],
+      "timing": 64.05821895599365,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))",
+        "radiation > RADIATION_THRESHOLD --> OrbitalServicer.InShield",
+        "OrbitalServicer.Maintenance --> OrbitalServicer.diag_time >= MIN_DIAG_TIME",
+        "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)",
+        "A<> OrbitalServicer.AllSatellitesServiced"
+      ],
+      "timing": 78.1226098537445,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (OrbitalServicer.Docking imply OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR && OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR)",
+        "A[] (radiation > RADIATION_THRESHOLD imply OrbitalServicer.InShield)",
+        "A[] (OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)",
+        "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)",
+        "A<> OrbitalServicer.AllSatellitesServiced"
+      ],
+      "timing": 13.838202953338623,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "A[] (OrbitalServicer.Docking imply OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)",
+        "radiation > RADIATION_THRESHOLD --> OrbitalServicer.InShield",
+        "OrbitalServicer.Maintenance --> OrbitalServicer.diag_time >= MIN_DIAG_TIME",
+        "OrbitalServicer.Docking --> OrbitalServicer.dock_time <= DOCKING_LIMIT",
+        "A<> OrbitalServicer.AllSatellitesServiced"
+      ],
+      "timing": 4.719194650650024,
+      "tokens": 4116
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))",
+        "SpaceWeather.Spike --> OrbitalServicer.InShield",
+        "A[] (OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)",
+        "A[] not (OrbitalServicer.Docking and OrbitalServicer.dock_time > DOCKING_LIMIT)",
+        "A<> OrbitalServicer.AllSatellitesServiced"
+      ],
+      "timing": 41.067429542541504,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR and OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))",
+        "(radiation > RADIATION_THRESHOLD) --> OrbitalServicer.InShield",
+        "A[] (OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)",
+        "OrbitalServicer.Docking --> OrbitalServicer.Maintenance",
+        "A<> OrbitalServicer.AllSatellitesServiced"
+      ],
+      "timing": 61.230250120162964,
+      "tokens": 0
+    }
+  ]
+}

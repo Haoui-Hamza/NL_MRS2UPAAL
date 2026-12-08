@@ -1,0 +1,703 @@
+{
+  "evaluation": "syntax (verifyta via UPPAAL MCP) + strict equivalence (Z3) + review by the Claude Code agent (claude-opus-5-5) against the gold queries, strict equivalence",
+  "evaluation_date": "2026-12-06T11:18:45+00:00",
+  "scenario_id": "scenario_018",
+  "uppaal_model": "scenario_018.xml",
+  "constraints": [
+    "LiftBot stacks only after DeliveryDrone arrives",
+    "DeliveryDrone lands when battery < 15%",
+    "Delivery eventually completes"
+  ],
+  "gold_queries": [
+    {
+      "index": 0,
+      "text": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered"
+    },
+    {
+      "index": 1,
+      "text": "A[] DeliveryDrone.battery < LOW_BATTERY imply (DeliveryDrone.Landing || DeliveryDrone.Charging)"
+    },
+    {
+      "index": 2,
+      "text": "A<> DeliveryDrone.Delivered"
+    }
+  ],
+  "llm_evaluations": [
+    {
+      "llm": "openai::gpt-4o",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "DeliveryDrone.battery < LOW_BATTERY --> DeliveryDrone.Landing",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A<> DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "llm": "openai::gpt-5.1",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "A[] (DeliveryDrone.battery < LOW_BATTERY imply DeliveryDrone.Landing)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "stronger",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (it is strictly stronger than G1); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A<> DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "llm": "deepseek::deepseek-reasoner",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A<> DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "llm": "anthropic::claude-haiku-4-5-20251001",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A<> DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "llm": "anthropic::claude-sonnet-5-5",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A<> DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "llm": "google::gemini-2.5-flash",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "DeliveryDrone.battery < LOW_BATTERY --> DeliveryDrone.Landing",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A<> LiftBot.Done",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          }
+        }
+      ],
+      "gold_covered": [
+        0
+      ]
+    },
+    {
+      "llm": "xai::grok-3-mini",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A<> DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "llm": "openai::gpt-5-mini",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A<> DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "llm": "openai::gpt-5-nano",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "(DeliveryDrone.battery < 15) --> DeliveryDrone.Landing",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A<> DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "llm": "google::gemini-2.5-pro",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A<> DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "llm": "xai::grok-4.20-0309-reasoning",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] (LiftBot.Stacking imply DeliveryDrone.Delivered)",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A<> DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    },
+    {
+      "llm": "aviary::qwen3.8-27b-aic",
+      "queries": [
+        {
+          "index": 0,
+          "text": "A[] LiftBot.Stacking imply DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "equivalent",
+            "different",
+            "different"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 0
+        },
+        {
+          "index": 1,
+          "text": "(DeliveryDrone.battery < LOW_BATTERY) --> DeliveryDrone.Landing",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "different"
+          ],
+          "label": "wrong",
+          "label_source": "claude_review",
+          "gold_index": null,
+          "claude_review": {
+            "verdict": "wrong",
+            "gold_index": null,
+            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          }
+        },
+        {
+          "index": 2,
+          "text": "A<> DeliveryDrone.Delivered",
+          "syntax_status": "valid",
+          "syntax_error": null,
+          "relations": [
+            "different",
+            "different",
+            "equivalent"
+          ],
+          "label": "correct",
+          "label_source": "z3",
+          "gold_index": 2
+        }
+      ],
+      "gold_covered": [
+        0,
+        2
+      ]
+    }
+  ]
+}

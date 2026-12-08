@@ -1,0 +1,764 @@
+{
+  "evaluation": "syntax (verifyta type-check against the scenario model)",
+  "evaluation_date": "2026-11-26T09:09:06+00:00",
+  "scenario_id": "scenario_003",
+  "uppaal_model": "scenario_003.xml",
+  "model_evaluations": [
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5-20250929",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectorBot.battery_level < LOW_BATTERY imply (InspectorBot.Returning || InspectorBot.Charging))",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (CollectorAMR.Collecting imply InspectorBot.Done || InspectorBot.Charging || InspectorBot.Returning)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (InspectorBot.Scanning imply distance_to_human >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (InspectorBot.Scanning imply distance_to_robot >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (CollectorAMR.Collecting imply distance_to_human >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A[] (CollectorAMR.Collecting imply distance_to_robot >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A[] (InspectorBot.Rerouting imply InspectorBot.reroute_timer <= REROUTE_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 7,
+          "text": "A[] (CollectorAMR.Rerouting imply CollectorAMR.reroute_timer <= REROUTE_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 8,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "anthropic",
+        "model": "claude-haiku-4-5-20251001",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "InspectorBot.battery_level < LOW_BATTERY --> InspectorBot.Returning",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "InspectorBot.Done --> CollectorAMR.Collecting",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (InspectorBot.Scanning imply distance_to_human >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (InspectorBot.Scanning imply distance_to_robot >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (CollectorAMR.Collecting imply distance_to_human >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A[] (CollectorAMR.Collecting imply distance_to_robot >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "InspectorBot.path_blocked --> InspectorBot.Rerouting",
+          "syntax_status": "grounding",
+          "syntax_error": "has no member named path_blocked.; Type error."
+        },
+        {
+          "index": 7,
+          "text": "CollectorAMR.path_blocked --> CollectorAMR.Rerouting",
+          "syntax_status": "grounding",
+          "syntax_error": "has no member named path_blocked.; Type error."
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 0,
+        "grounding": 2,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5.1",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectorBot.battery_level < LOW_BATTERY imply InspectorBot.Returning)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "InspectorBot.Done --> CollectorAMR.Collecting",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (distance_to_human >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (distance_to_robot >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (distance_to_human >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A[] (distance_to_robot >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A[] (InspectorBot.Rerouting imply InspectorBot.reroute_timer <= REROUTE_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 7,
+          "text": "A[] (CollectorAMR.Rerouting imply CollectorAMR.reroute_timer <= REROUTE_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 8,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "InspectorBot.battery_level < LOW_BATTERY --> InspectorBot.Charging",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "InspectorBot.Done --> CollectorAMR.Collecting",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (distance_to_human >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (distance_to_robot >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (distance_to_human >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A[] (distance_to_robot >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "InspectorBot.Rerouting --> InspectorBot.Scanning",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 7,
+          "text": "CollectorAMR.Rerouting --> CollectorAMR.Collecting",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 8,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "InspectorBot.battery_level < LOW_BATTERY --> InspectorBot.Charging",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "InspectorBot.Done --> CollectorAMR.Collecting",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (distance_to_human >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (distance_to_robot >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (distance_to_human >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A[] (distance_to_robot >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "path_blocked? --> InspectorBot.Rerouting",
+          "syntax_status": "syntax",
+          "syntax_error": "syntax error: unexpected T_LEADSTO."
+        },
+        {
+          "index": 7,
+          "text": "path_blocked? --> CollectorAMR.Rerouting",
+          "syntax_status": "syntax",
+          "syntax_error": "syntax error: unexpected T_LEADSTO."
+        }
+      ],
+      "syntax_summary": {
+        "valid": 6,
+        "syntax": 2,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4o",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectorBot.battery_level < LOW_BATTERY imply InspectorBot.Returning)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "InspectorBot.Done --> CollectorAMR.Collecting",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (distance_to_human >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (distance_to_robot >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (distance_to_human >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A[] (distance_to_robot >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A[] (InspectorBot.Rerouting imply InspectorBot.reroute_timer <= REROUTE_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 7,
+          "text": "A[] (CollectorAMR.Rerouting imply CollectorAMR.reroute_timer <= REROUTE_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 8,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-reasoner",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "InspectorBot.battery_level < LOW_BATTERY --> InspectorBot.Charging",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "InspectorBot.Done --> CollectorAMR.Collecting",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] ((InspectorBot.Scanning || InspectorBot.Rerouting || InspectorBot.Returning) imply distance_to_human >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] ((InspectorBot.Scanning || InspectorBot.Rerouting || InspectorBot.Returning) imply distance_to_robot >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] ((CollectorAMR.Collecting || CollectorAMR.Rerouting) imply distance_to_human >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A[] ((CollectorAMR.Collecting || CollectorAMR.Rerouting) imply distance_to_robot >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A[] (InspectorBot.Rerouting imply InspectorBot.reroute_timer <= REROUTE_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 7,
+          "text": "A[] (CollectorAMR.Rerouting imply CollectorAMR.reroute_timer <= REROUTE_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 8,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-4.7",
+        "reasoning_effort": "low"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "InspectorBot.battery_level < LOW_BATTERY --> InspectorBot.Charging",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "InspectorBot.Done --> CollectorAMR.Collecting",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (distance_to_human < SAFE_DISTANCE imply InspectorBot.Stopped)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (distance_to_robot < SAFE_DISTANCE imply InspectorBot.Stopped)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (distance_to_human < SAFE_DISTANCE imply CollectorAMR.Stopped)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A[] (distance_to_robot < SAFE_DISTANCE imply CollectorAMR.Stopped)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A[] (InspectorBot.Rerouting imply InspectorBot.reroute_timer <= REROUTE_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 7,
+          "text": "A[] (CollectorAMR.Rerouting imply CollectorAMR.reroute_timer <= REROUTE_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 8,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "xai",
+        "model": "grok-3-mini",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "InspectorBot.battery_level < LOW_BATTERY --> InspectorBot.Charging",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "InspectorBot.Done --> CollectorAMR.Collecting",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (InspectorBot.Scanning imply distance_to_human >= SAFE_DISTANCE && distance_to_robot >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (InspectorBot.Scanning imply distance_to_human >= SAFE_DISTANCE && distance_to_robot >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (CollectorAMR.Collecting imply distance_to_human >= SAFE_DISTANCE && distance_to_robot >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A[] (CollectorAMR.Collecting imply distance_to_human >= SAFE_DISTANCE && distance_to_robot >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A[] (InspectorBot.Rerouting imply InspectorBot.reroute_timer <= REROUTE_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 7,
+          "text": "A[] (CollectorAMR.Rerouting imply CollectorAMR.reroute_timer <= REROUTE_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 8,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "aviary",
+        "model": "Qwen3.8-27B-AIC",
+        "reasoning_effort": "none"
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "A[] (InspectorBot.battery_level < LOW_BATTERY imply InspectorBot.Returning)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (CollectorAMR.Collecting imply InspectorBot.Done)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] (InspectorBot.Scanning imply distance_to_human >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] (InspectorBot.Scanning imply distance_to_robot >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] (CollectorAMR.Collecting imply distance_to_human >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A[] (CollectorAMR.Collecting imply distance_to_robot >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A[] (InspectorBot.Rerouting imply InspectorBot.reroute_timer <= REROUTE_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 7,
+          "text": "A[] (CollectorAMR.Rerouting imply CollectorAMR.reroute_timer <= REROUTE_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 8,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "InspectorBot.battery_level < LOW_BATTERY --> InspectorBot.Charging",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "InspectorBot.Done --> CollectorAMR.Collecting",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] ((InspectorBot.Scanning or InspectorBot.Rerouting or InspectorBot.Returning) imply distance_to_human >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] ((InspectorBot.Scanning or InspectorBot.Rerouting or InspectorBot.Returning) imply distance_to_robot >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] ((CollectorAMR.Collecting or CollectorAMR.Rerouting) imply distance_to_human >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A[] ((CollectorAMR.Collecting or CollectorAMR.Rerouting) imply distance_to_robot >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A[] (InspectorBot.Rerouting imply InspectorBot.reroute_timer <= REROUTE_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 7,
+          "text": "A[] (CollectorAMR.Rerouting imply CollectorAMR.reroute_timer <= REROUTE_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 8,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    },
+    {
+      "model": {
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "reasoning_effort": null
+      },
+      "properties": [
+        {
+          "index": 0,
+          "text": "(InspectorBot.battery_level < LOW_BATTERY) --> InspectorBot.Returning",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 1,
+          "text": "A[] (CollectorAMR.Collecting imply InspectorBot.Done)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 2,
+          "text": "A[] ((InspectorBot.Scanning or InspectorBot.Rerouting or InspectorBot.Returning) imply distance_to_human >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 3,
+          "text": "A[] ((InspectorBot.Scanning or InspectorBot.Rerouting or InspectorBot.Returning) imply distance_to_robot >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 4,
+          "text": "A[] ((CollectorAMR.Collecting or CollectorAMR.Rerouting) imply distance_to_human >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 5,
+          "text": "A[] ((CollectorAMR.Collecting or CollectorAMR.Rerouting) imply distance_to_robot >= SAFE_DISTANCE)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 6,
+          "text": "A[] (InspectorBot.Rerouting imply InspectorBot.reroute_timer <= REROUTE_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        },
+        {
+          "index": 7,
+          "text": "A[] (CollectorAMR.Rerouting imply CollectorAMR.reroute_timer <= REROUTE_LIMIT)",
+          "syntax_status": "valid",
+          "syntax_error": null
+        }
+      ],
+      "syntax_summary": {
+        "valid": 8,
+        "syntax": 0,
+        "grounding": 0,
+        "type": 0
+      }
+    }
+  ]
+}

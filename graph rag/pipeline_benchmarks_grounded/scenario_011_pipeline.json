@@ -1,0 +1,2218 @@
+{
+  "id": "scenario_011",
+  "domain": "agriculture",
+  "prompt": "A harvester collects crops while a trailer follows to gather the load. The trailer must stay within 5 meters of the harvester. If distance exceeds 10 meters, both must stop and resynchronize within 15 seconds.",
+  "robots": [
+    "Harvester",
+    "TrailerBot"
+  ],
+  "constraints": [
+    "TrailerBot maintains distance \u2264 5 meters from Harvester",
+    "If distance > 10 meters, Harvester stop",
+    "If distance > 10 meters, TrailerBot stop",
+    "Harvester and TrailerBot must resynchronize within 15 seconds of stopping"
+  ],
+  "reference_properties": [
+    "A[] TrailerBot.Following imply distance <= FOLLOW_DISTANCE",
+    "A[] distance > MAX_SEPARATION imply Harvester.Stopped",
+    "A[] distance > MAX_SEPARATION imply TrailerBot.Stopped",
+    "A[] (Harvester.Stopped || TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT"
+  ],
+  "uppaal_model": "scenario_011.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "TrailerBot maintains distance \u2264 5 meters from Harvester",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3477821350097656,
+            "tokens": 1906,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintains\", \"keeps\", \"while operating\"],\n  \"cues\": [\"maintains\", \"\u2264\"],\n  \"trigger_text/response_text\": \"TrailerBot maintains distance \u2264 5 meters from Harvester\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.655895709991455,
+            "tokens": 2469,
+            "prompt_chars": 8919,
+            "raw_text": "{\n  \"query\": \"A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE)\",\n  \"explanation\": \"The constraint specifies that the TrailerBot must maintain a distance of 5 meters or less from the Harvester while operating. In the UPPAAL model, the TrailerBot's operating state is represented by the 'Following' location. The condition 'distance <= FOLLOW_DISTANCE' ensures that the distance is maintained within the specified limit. The query uses the 'safety_immediate_response' pattern to express that while the TrailerBot is in the 'Following' state, the distance condition must hold.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE)",
+              "explanation": "The constraint specifies that the TrailerBot must maintain a distance of 5 meters or less from the Harvester while operating. In the UPPAAL model, the TrailerBot's operating state is represented by the 'Following' location. The condition 'distance <= FOLLOW_DISTANCE' ensures that the distance is maintained within the specified limit. The query uses the 'safety_immediate_response' pattern to express that while the TrailerBot is in the 'Following' state, the distance condition must hold.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE)"
+          },
+          "total_time": 3.0359809398651123,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If distance > 10 meters, Harvester stop",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1070899963378906,
+            "tokens": 1921,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"when\", \"halts\", \"pauses\"],\n  \"cues\": [\"when\", \">\", \"stops\"],\n  \"trigger_text/response_text\": {\n    \"trigger_text\": \"distance > 10 meters\",\n    \"response_text\": \"Harvester stop\"\n  }\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.06491756439209,
+            "tokens": 2472,
+            "prompt_chars": 8915,
+            "raw_text": "{\n  \"query\": \"A[] distance > MAX_SEPARATION imply !Harvester.Harvesting\",\n  \"explanation\": \"The constraint specifies that the Harvester must stop when the distance exceeds 10 meters. In the UPPAAL model, the Harvester's active state is represented by the 'Harvesting' location. The condition 'distance > 10 meters' is represented by 'distance > MAX_SEPARATION'. Therefore, the query uses the pattern 'X stops <activity> when C', which translates to 'A[] C imply !X.ActivityLocation'.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] distance > MAX_SEPARATION imply !Harvester.Harvesting",
+              "explanation": "The constraint specifies that the Harvester must stop when the distance exceeds 10 meters. In the UPPAAL model, the Harvester's active state is represented by the 'Harvesting' location. The condition 'distance > 10 meters' is represented by 'distance > MAX_SEPARATION'. Therefore, the query uses the pattern 'X stops <activity> when C', which translates to 'A[] C imply !X.ActivityLocation'.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] distance > MAX_SEPARATION imply !Harvester.Harvesting"
+          },
+          "total_time": 3.2061479091644287,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If distance > 10 meters, TrailerBot stop",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.9623963832855225,
+            "tokens": 1912,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"when\"],\n  \"cues\": [\"when\", \"stops\"],\n  \"trigger_text/response_text\": {\n    \"trigger_text\": \"distance > 10 meters\",\n    \"response_text\": \"TrailerBot stop\"\n  }\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.9086012840270996,
+            "tokens": 2456,
+            "prompt_chars": 8863,
+            "raw_text": "{\n  \"query\": \"A[] distance > MAX_SEPARATION imply !TrailerBot.Following\",\n  \"explanation\": \"The constraint specifies that TrailerBot should stop when the distance exceeds 10 meters. In the UPPAAL model, MAX_SEPARATION is defined as 10, which matches the constraint. The pattern 'safety_immediate_response' is used here to ensure that whenever the condition (distance > MAX_SEPARATION) holds, the required state (!TrailerBot.Following) must also hold, indicating that TrailerBot is not in the 'Following' state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] distance > MAX_SEPARATION imply !TrailerBot.Following",
+              "explanation": "The constraint specifies that TrailerBot should stop when the distance exceeds 10 meters. In the UPPAAL model, MAX_SEPARATION is defined as 10, which matches the constraint. The pattern 'safety_immediate_response' is used here to ensure that whenever the condition (distance > MAX_SEPARATION) holds, the required state (!TrailerBot.Following) must also hold, indicating that TrailerBot is not in the 'Following' state.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] distance > MAX_SEPARATION imply !TrailerBot.Following"
+          },
+          "total_time": 2.905569553375244,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Harvester and TrailerBot must resynchronize within 15 seconds of stopping",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0772275924682617,
+            "tokens": 1917,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"within\", \"no more than\", \"at most\", \"for X seconds\", \"timeout\"],\n  \"cues\": [\"within\", \"of stopping\"],\n  \"trigger_text\": \"stopping\",\n  \"response_text\": \"resynchronize within 15 seconds\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.4818446636199951,
+            "tokens": 2080,
+            "prompt_chars": 7391,
+            "raw_text": "{\n  \"query\": \"A[] (Harvester.Stopped && TrailerBot.Stopped imply resync_clock <= RESYNC_LIMIT)\",\n  \"explanation\": \"The query ensures that when both Harvester and TrailerBot are in the 'Stopped' state, they must resynchronize within 15 seconds, as indicated by the 'resync_clock' being less than or equal to 'RESYNC_LIMIT'. This matches the constraint that resynchronization must occur within 15 seconds of stopping.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (Harvester.Stopped && TrailerBot.Stopped imply resync_clock <= RESYNC_LIMIT)",
+              "explanation": "The query ensures that when both Harvester and TrailerBot are in the 'Stopped' state, they must resynchronize within 15 seconds, as indicated by the 'resync_clock' being less than or equal to 'RESYNC_LIMIT'. This matches the constraint that resynchronization must occur within 15 seconds of stopping.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Harvester.Stopped && TrailerBot.Stopped imply resync_clock <= RESYNC_LIMIT)"
+          },
+          "total_time": 2.5916335582733154,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "TrailerBot maintains distance \u2264 5 meters from Harvester",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.162651300430298,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"maintains\",\"distance\",\"\u2264\",\"keeps\"],\"cues\":[\"maintains\",\"while\",\"\u2264\"],\"trigger_text\":\"TrailerBot is operating (implicit from 'maintains')\",\"response_text\":\"distance(TrailerBot, Harvester) \u2264 5 meters\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.5480191707611084,
+            "tokens": 0,
+            "prompt_chars": 9011,
+            "raw_text": "{\"query\":\"A[] distance <= FOLLOW_DISTANCE\",\"explanation\":\"The constraint says TrailerBot maintains distance \u2264 5 meters from Harvester, and the model defines FOLLOW_DISTANCE = 5 and the shared variable distance. No specific operating location for TrailerBot is distinguished beyond Following vs Stopped, and the natural reading here (given the cue and lack of a \\\"while operating\\\" qualifier in the NL) is that the separation limit should always hold. Using the safety_immediate_response pattern, this becomes an invariant on distance, expressed with the model constant FOLLOW_DISTANCE.\",\"confidence\":0.82,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"<=\"]}",
+            "uppaal_result": {
+              "query": "A[] distance <= FOLLOW_DISTANCE",
+              "explanation": "The constraint says TrailerBot maintains distance \u2264 5 meters from Harvester, and the model defines FOLLOW_DISTANCE = 5 and the shared variable distance. No specific operating location for TrailerBot is distinguished beyond Following vs Stopped, and the natural reading here (given the cue and lack of a \"while operating\" qualifier in the NL) is that the separation limit should always hold. Using the safety_immediate_response pattern, this becomes an invariant on distance, expressed with the model constant FOLLOW_DISTANCE.",
+              "confidence": 0.82,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "<="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] distance <= FOLLOW_DISTANCE"
+          },
+          "total_time": 5.755526065826416,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If distance > 10 meters, Harvester stop",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.971477746963501,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stop\",\"if\"],\"cues\":[\"if\",\">\"],\"trigger_text\":\"distance > 10 meters\",\"response_text\":\"Harvester stop\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.5408294200897217,
+            "tokens": 0,
+            "prompt_chars": 8916,
+            "raw_text": "{\"query\":\"A[] (distance > MAX_SEPARATION imply Harvester.Stopped)\",\"explanation\":\"The constraint says: whenever the distance between Harvester and TrailerBot is greater than 10 meters, the Harvester must be stopped at that same time. In the model, excessive separation is represented by the integer variable `distance` exceeding the constant `MAX_SEPARATION` (10), and the Harvester\u2019s stopped state is the location `Harvester.Stopped`. Using the safety_immediate_response pattern, we encode this as an invariant: always (A[]), if `distance > MAX_SEPARATION` then the Harvester must be in its `Stopped` location.\",\"confidence\":0.87,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (distance > MAX_SEPARATION imply Harvester.Stopped)",
+              "explanation": "The constraint says: whenever the distance between Harvester and TrailerBot is greater than 10 meters, the Harvester must be stopped at that same time. In the model, excessive separation is represented by the integer variable `distance` exceeding the constant `MAX_SEPARATION` (10), and the Harvester\u2019s stopped state is the location `Harvester.Stopped`. Using the safety_immediate_response pattern, we encode this as an invariant: always (A[]), if `distance > MAX_SEPARATION` then the Harvester must be in its `Stopped` location.",
+              "confidence": 0.87,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (distance > MAX_SEPARATION imply Harvester.Stopped)"
+          },
+          "total_time": 4.55026388168335,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If distance > 10 meters, TrailerBot stop",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.6447315216064453,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stop\",\"if\",\"when\",\"distance > 10 meters\"],\"cues\":[\"if\",\">\"],\"trigger_text\":\"distance > 10 meters\",\"response_text\":\"TrailerBot stop\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.9676856994628906,
+            "tokens": 0,
+            "prompt_chars": 8934,
+            "raw_text": "{\"query\":\"A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)\",\"explanation\":\"The constraint says: whenever the distance between Harvester and TrailerBot is greater than 10 meters, TrailerBot must be in a stopped state at that same time. In the model, MAX_SEPARATION is 10, distance is the separation variable, and TrailerBot.Stopped is the location where TrailerBot is stopped. Using the safety_immediate_response pattern, we encode this as an invariant with implication: A[] (condition imply required_state), i.e., A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped).\",\"confidence\":0.87,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)",
+              "explanation": "The constraint says: whenever the distance between Harvester and TrailerBot is greater than 10 meters, TrailerBot must be in a stopped state at that same time. In the model, MAX_SEPARATION is 10, distance is the separation variable, and TrailerBot.Stopped is the location where TrailerBot is stopped. Using the safety_immediate_response pattern, we encode this as an invariant with implication: A[] (condition imply required_state), i.e., A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped).",
+              "confidence": 0.87,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)"
+          },
+          "total_time": 4.656838655471802,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Harvester and TrailerBot must resynchronize within 15 seconds of stopping",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8132171630859375,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\"within 15 seconds\",\"must\",\"resynchronize\",\"stopping\"],\"cues\":[\"within\",\"must\"],\"trigger_text\":\"stopping\",\"response_text\":\"resynchronize within 15 seconds\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.2363927364349365,
+            "tokens": 0,
+            "prompt_chars": 7292,
+            "raw_text": "{\"query\":\"A[] (Harvester.Stopped && TrailerBot.Stopped imply resync_clock <= RESYNC_LIMIT)\",\"explanation\":\"The constraint says that once both Harvester and TrailerBot have stopped, they must resynchronize within 15 seconds. In the model, stopping corresponds to both being in their respective Stopped locations. The time since they stopped is tracked by the global clock resync_clock, which is reset when separation occurs and bounded by the constant RESYNC_LIMIT = 15. Using the time-bounded pattern, we state that in all reachable states (A[]), whenever both are stopped, the elapsed resynchronization time must not exceed the allowed limit: resync_clock <= RESYNC_LIMIT. This enforces that the system never lets more than 15 seconds pass while both robots remain in the stopped state before resynchronizing.\",\"confidence\":0.87,\"pattern_used\":\"time_bounded_constraint\",\"operator_used\":[\"A[]\",\"imply\",\"&&\",\"<=\"]}",
+            "uppaal_result": {
+              "query": "A[] (Harvester.Stopped && TrailerBot.Stopped imply resync_clock <= RESYNC_LIMIT)",
+              "explanation": "The constraint says that once both Harvester and TrailerBot have stopped, they must resynchronize within 15 seconds. In the model, stopping corresponds to both being in their respective Stopped locations. The time since they stopped is tracked by the global clock resync_clock, which is reset when separation occurs and bounded by the constant RESYNC_LIMIT = 15. Using the time-bounded pattern, we state that in all reachable states (A[]), whenever both are stopped, the elapsed resynchronization time must not exceed the allowed limit: resync_clock <= RESYNC_LIMIT. This enforces that the system never lets more than 15 seconds pass while both robots remain in the stopped state before resynchronizing.",
+              "confidence": 0.87,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "&&",
+                "<="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Harvester.Stopped && TrailerBot.Stopped imply resync_clock <= RESYNC_LIMIT)"
+          },
+          "total_time": 5.087224960327148,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "TrailerBot maintains distance \u2264 5 meters from Harvester",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.15567946434021,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"maintains\",\"keeps\",\"distance\",\"while operating\",\"invariant\"],\"cues\":[\"maintains\",\"<=\"],\"trigger_text\":\"TrailerBot maintains distance \u2264 5 meters from Harvester\",\"response_text\":\"distance from Harvester \u2264 5 meters\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.0978732109069824,
+            "tokens": 0,
+            "prompt_chars": 9026,
+            "raw_text": "{\"query\": \"A[] TrailerBot.Following imply distance <= FOLLOW_DISTANCE\", \"explanation\": \"The constraint says TrailerBot must keep its distance to Harvester at most 5 meters while operating. In the model, TrailerBot's operating location is TrailerBot.Following (it only moves/updates distance while Following; Stopped is a halted state). The global variable `distance` holds the TrailerBot<->Harvester separation and the named constant FOLLOW_DISTANCE = 5. Following the 'X maintains <condition> while operating' rule, the invariant is written as A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE), so at every moment TrailerBot is Following, the separation stays within the allowed limit.\", \"confidence\": 0.95, \"pattern_used\": \"safety_immediate_response\", \"operator_used\": [\"A[]\", \"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] TrailerBot.Following imply distance <= FOLLOW_DISTANCE",
+              "explanation": "The constraint says TrailerBot must keep its distance to Harvester at most 5 meters while operating. In the model, TrailerBot's operating location is TrailerBot.Following (it only moves/updates distance while Following; Stopped is a halted state). The global variable `distance` holds the TrailerBot<->Harvester separation and the named constant FOLLOW_DISTANCE = 5. Following the 'X maintains <condition> while operating' rule, the invariant is written as A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE), so at every moment TrailerBot is Following, the separation stays within the allowed limit.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TrailerBot.Following imply distance <= FOLLOW_DISTANCE"
+          },
+          "total_time": 4.29097318649292,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If distance > 10 meters, Harvester stop",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8856589794158936,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"if distance > 10 meters\",\"Harvester stop\",\"immediate stop\",\"distance threshold\"],\"cues\":[\"if\",\">\",\"stop\"],\"trigger_text\":\"distance > 10 meters\",\"response_text\":\"Harvester stop\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.9508068561553955,
+            "tokens": 0,
+            "prompt_chars": 8974,
+            "raw_text": "{\"query\":\"A[] (distance > 10 imply !Harvester.Harvesting)\",\"explanation\":\"The constraint says the Harvester must stop when distance exceeds 10 meters. In the model, Harvester.Harvesting is the active harvesting location, so the safety invariant requires that whenever distance > 10, Harvester is not in Harvesting.\",\"confidence\":0.95,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (distance > 10 imply !Harvester.Harvesting)",
+              "explanation": "The constraint says the Harvester must stop when distance exceeds 10 meters. In the model, Harvester.Harvesting is the active harvesting location, so the safety invariant requires that whenever distance > 10, Harvester is not in Harvesting.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (distance > 10 imply !Harvester.Harvesting)"
+          },
+          "total_time": 3.8732762336730957,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If distance > 10 meters, TrailerBot stop",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.4613680839538574,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"safety_immediate_response\", \"keywords\": [\"stop\", \"if\", \"distance\", \"halts\", \"condition\", \"immediate reaction\"], \"cues\": [\"if\", \">\", \"stop\"], \"trigger_text\": \"distance > 10 meters\", \"response_text\": \"TrailerBot must stop (not be executing its move/work activity)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.2082407474517822,
+            "tokens": 0,
+            "prompt_chars": 9013,
+            "raw_text": "{\n  \"query\": \"A[] (distance > MAX_SEPARATION imply !TrailerBot.Following)\",\n  \"explanation\": \"The constraint is an immediate stop reaction: whenever the distance exceeds 10 meters, TrailerBot must not be executing its active movement/work location. In the model, TrailerBot's active location is Following, and MAX_SEPARATION is the constant equal to 10. Thus the safety invariant states that whenever distance > MAX_SEPARATION, TrailerBot is not in Following.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (distance > MAX_SEPARATION imply !TrailerBot.Following)",
+              "explanation": "The constraint is an immediate stop reaction: whenever the distance exceeds 10 meters, TrailerBot must not be executing its active movement/work location. In the model, TrailerBot's active location is Following, and MAX_SEPARATION is the constant equal to 10. Thus the safety invariant states that whenever distance > MAX_SEPARATION, TrailerBot is not in Following.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (distance > MAX_SEPARATION imply !TrailerBot.Following)"
+          },
+          "total_time": 4.711646795272827,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Harvester and TrailerBot must resynchronize within 15 seconds of stopping",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2479197978973389,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\"resynchronize\",\"within 15 seconds\",\"stopping\",\"Harvester\",\"TrailerBot\",\"time bound\"],\"cues\":[\"within\",\"15 seconds\",\"must\"],\"trigger_text\":\"stopping\",\"response_text\":\"Harvester and TrailerBot must resynchronize within 15 seconds\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.891584157943726,
+            "tokens": 0,
+            "prompt_chars": 7457,
+            "raw_text": "{\"query\":\"A[] (Harvester.Stopped && TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT\",\"explanation\":\"The global clock resync_clock is reset when the robots stop/separate, and RESYNC_LIMIT is the 15-second bound. The query asserts that whenever both Harvester and TrailerBot are in their Stopped locations, the elapsed time since stopping cannot exceed RESYNC_LIMIT, i.e. they cannot remain unsynchronized beyond 15 seconds.\",\"confidence\":0.9,\"pattern_used\":\"time_bounded_constraint\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (Harvester.Stopped && TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT",
+              "explanation": "The global clock resync_clock is reset when the robots stop/separate, and RESYNC_LIMIT is the 15-second bound. The query asserts that whenever both Harvester and TrailerBot are in their Stopped locations, the elapsed time since stopping cannot exceed RESYNC_LIMIT, i.e. they cannot remain unsynchronized beyond 15 seconds.",
+              "confidence": 0.9,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Harvester.Stopped && TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT"
+          },
+          "total_time": 9.177388429641724,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "TrailerBot maintains distance \u2264 5 meters from Harvester",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1435294151306152,
+            "tokens": 2138,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintains\", \"distance\", \"condition\"],\n  \"cues\": [\"maintains\"],\n  \"trigger_text\": \"TrailerBot operating\",\n  \"response_text\": \"distance \u2264 5 meters from Harvester\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.777559518814087,
+            "tokens": 2875,
+            "prompt_chars": 8957,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (TrailerBot.Following || TrailerBot.Stopped) imply distance <= FOLLOW_DISTANCE\",\n  \"explanation\": \"The constraint 'TrailerBot maintains distance \u2264 5 meters from Harvester' is a same-state invariant requiring that while TrailerBot is operating (in its Following or Stopped locations, which are all its possible states), the distance condition must hold. The pattern is 'maintains <condition> while operating', which uses A[] (operating_locations imply condition). TrailerBot's operating locations are Following and Stopped (all states in the model); FOLLOW_DISTANCE is the constant 5 defined in the model. This ensures the distance is never exceeded whenever TrailerBot is active.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (TrailerBot.Following || TrailerBot.Stopped) imply distance <= FOLLOW_DISTANCE",
+              "explanation": "The constraint 'TrailerBot maintains distance \u2264 5 meters from Harvester' is a same-state invariant requiring that while TrailerBot is operating (in its Following or Stopped locations, which are all its possible states), the distance condition must hold. The pattern is 'maintains <condition> while operating', which uses A[] (operating_locations imply condition). TrailerBot's operating locations are Following and Stopped (all states in the model); FOLLOW_DISTANCE is the constant 5 defined in the model. This ensures the distance is never exceeded whenever TrailerBot is active.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (TrailerBot.Following || TrailerBot.Stopped) imply distance <= FOLLOW_DISTANCE"
+          },
+          "total_time": 3.945612907409668,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If distance > 10 meters, Harvester stop",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0631492137908936,
+            "tokens": 2132,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stop\", \"when\", \"condition\"],\n  \"cues\": [\"when\", \"stop\", \">\"],\n  \"trigger_text\": \"distance > 10 meters\",\n  \"response_text\": \"Harvester stop\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.662104368209839,
+            "tokens": 2842,
+            "prompt_chars": 8925,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (distance > 10) imply !Harvester.Harvesting\",\n  \"explanation\": \"The constraint 'If distance > 10 meters, Harvester stop' is an immediate stop reaction: when the condition (distance > 10) holds, the Harvester must not be in its Harvesting state. This is a same-state invariant requiring the Harvester to stop (not be Harvesting) at the same moment the distance exceeds 10 meters. The query uses A[] with imply to enforce that whenever distance > MAX_SEPARATION (10), the Harvester is not actively harvesting.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (distance > 10) imply !Harvester.Harvesting",
+              "explanation": "The constraint 'If distance > 10 meters, Harvester stop' is an immediate stop reaction: when the condition (distance > 10) holds, the Harvester must not be in its Harvesting state. This is a same-state invariant requiring the Harvester to stop (not be Harvesting) at the same moment the distance exceeds 10 meters. The query uses A[] with imply to enforce that whenever distance > MAX_SEPARATION (10), the Harvester is not actively harvesting.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (distance > 10) imply !Harvester.Harvesting"
+          },
+          "total_time": 3.774282932281494,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If distance > 10 meters, TrailerBot stop",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.8606939315795898,
+            "tokens": 2132,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stop\", \"when\", \"condition\"],\n  \"cues\": [\"when\", \"stop\", \">\"],\n  \"trigger_text\": \"distance > 10 meters\",\n  \"response_text\": \"TrailerBot stop\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.894867181777954,
+            "tokens": 2825,
+            "prompt_chars": 8927,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (distance > 10) imply !TrailerBot.Following\",\n  \"explanation\": \"The constraint 'If distance > 10 meters, TrailerBot stop' is an immediate stop reaction. When the condition (distance > 10) becomes true, TrailerBot must not be in its Following state (i.e., must stop). The query uses A[] with imply to enforce that whenever distance exceeds 10 meters, TrailerBot cannot be actively following. The negation of Following effectively requires TrailerBot to be in its Stopped state.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (distance > 10) imply !TrailerBot.Following",
+              "explanation": "The constraint 'If distance > 10 meters, TrailerBot stop' is an immediate stop reaction. When the condition (distance > 10) becomes true, TrailerBot must not be in its Following state (i.e., must stop). The query uses A[] with imply to enforce that whenever distance exceeds 10 meters, TrailerBot cannot be actively following. The negation of Following effectively requires TrailerBot to be in its Stopped state.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (distance > 10) imply !TrailerBot.Following"
+          },
+          "total_time": 2.7889978885650635,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Harvester and TrailerBot must resynchronize within 15 seconds of stopping",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.4224989414215088,
+            "tokens": 2152,
+            "raw_text": "```json\n{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"resynchronize\", \"within 15 seconds\", \"stopping\"],\n  \"cues\": [\"within\", \"must\", \"time duration\"],\n  \"trigger_text\": \"stopping\",\n  \"response_text\": \"Harvester and TrailerBot must resynchronize within 15 seconds\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.8470590114593506,
+            "tokens": 2488,
+            "prompt_chars": 7419,
+            "raw_text": "```json\n{\n  \"query\": \"A[] ((Harvester.Stopped && TrailerBot.Stopped) imply (resync_clock <= RESYNC_LIMIT))\",\n  \"explanation\": \"The constraint requires that when both Harvester and TrailerBot are in their Stopped states (the trigger condition 'stopping'), they must resynchronize within 15 seconds. The model defines RESYNC_LIMIT = 15 as the time bound. The query uses A[] with imply to enforce that whenever both robots are stopped, the resync_clock (which is reset to 0 when separation occurs) must not exceed the limit. This is a same-state requirement: the invariant resync_clock <= RESYNC_LIMIT must hold continuously while both robots remain stopped.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] ((Harvester.Stopped && TrailerBot.Stopped) imply (resync_clock <= RESYNC_LIMIT))",
+              "explanation": "The constraint requires that when both Harvester and TrailerBot are in their Stopped states (the trigger condition 'stopping'), they must resynchronize within 15 seconds. The model defines RESYNC_LIMIT = 15 as the time bound. The query uses A[] with imply to enforce that whenever both robots are stopped, the resync_clock (which is reset to 0 when separation occurs) must not exceed the limit. This is a same-state requirement: the invariant resync_clock <= RESYNC_LIMIT must hold continuously while both robots remain stopped.",
+              "confidence": 0.92,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] ((Harvester.Stopped && TrailerBot.Stopped) imply (resync_clock <= RESYNC_LIMIT))"
+          },
+          "total_time": 4.3047566413879395,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "TrailerBot maintains distance \u2264 5 meters from Harvester",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.5122475624084473,
+            "tokens": 2885,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintains\", \"distance\", \"\u2264 5 meters\", \"TrailerBot\", \"Harvester\", \"keeps condition while operating\"],\n  \"cues\": [\"maintains\", \"\u2264\"],\n  \"trigger_text\": \"TrailerBot is operating\",\n  \"response_text\": \"distance to Harvester \u2264 5 meters\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.2973358631134033,
+            "tokens": 3810,
+            "prompt_chars": 9026,
+            "raw_text": "{\n  \"query\": \"A[] TrailerBot.Following imply distance <= FOLLOW_DISTANCE\",\n  \"explanation\": \"The constraint says TrailerBot maintains distance \u2264 5 m from Harvester while operating. The pattern form is A[] (operating locations imply condition). The global variable 'distance' is the TrailerBot-Harvester separation, and FOLLOW_DISTANCE is the model constant equal to 5. TrailerBot's operating location is Following. Its Stopped location is entered after separation, when distance is set to 11-15, so Stopped is excluded from the operating locations. The query therefore requires distance <= FOLLOW_DISTANCE whenever TrailerBot is Following.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] TrailerBot.Following imply distance <= FOLLOW_DISTANCE",
+              "explanation": "The constraint says TrailerBot maintains distance \u2264 5 m from Harvester while operating. The pattern form is A[] (operating locations imply condition). The global variable 'distance' is the TrailerBot-Harvester separation, and FOLLOW_DISTANCE is the model constant equal to 5. TrailerBot's operating location is Following. Its Stopped location is entered after separation, when distance is set to 11-15, so Stopped is excluded from the operating locations. The query therefore requires distance <= FOLLOW_DISTANCE whenever TrailerBot is Following.",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TrailerBot.Following imply distance <= FOLLOW_DISTANCE"
+          },
+          "total_time": 4.848076581954956,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If distance > 10 meters, Harvester stop",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.1138205528259277,
+            "tokens": 2857,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"if\", \"distance\", \"stop\", \"Harvester\", \"immediate reaction\", \"stops activity when condition\"],\n  \"cues\": [\"If\", \">\", \"stop\"],\n  \"trigger_text\": \"distance > 10 meters\",\n  \"response_text\": \"Harvester stop\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.0859315395355225,
+            "tokens": 3730,
+            "prompt_chars": 9004,
+            "raw_text": "{\n  \"query\": \"A[] (distance > MAX_SEPARATION imply !Harvester.Harvesting)\",\n  \"explanation\": \"The constraint is an immediate stop reaction: whenever distance exceeds 10 m, the Harvester must not be doing its activity. The model's only activity location is Harvester.Harvesting, so the query requires it to be inactive whenever the condition holds. The threshold 10 is written with the model constant MAX_SEPARATION, and no specific Stopped location is required, per the pattern's decision rules.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"!\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (distance > MAX_SEPARATION imply !Harvester.Harvesting)",
+              "explanation": "The constraint is an immediate stop reaction: whenever distance exceeds 10 m, the Harvester must not be doing its activity. The model's only activity location is Harvester.Harvesting, so the query requires it to be inactive whenever the condition holds. The threshold 10 is written with the model constant MAX_SEPARATION, and no specific Stopped location is required, per the pattern's decision rules.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (distance > MAX_SEPARATION imply !Harvester.Harvesting)"
+          },
+          "total_time": 4.234347343444824,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If distance > 10 meters, TrailerBot stop",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.714637279510498,
+            "tokens": 2862,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"distance\", \"10 meters\", \"TrailerBot\", \"stop\", \"when\", \"immediate stop reaction\"],\n  \"cues\": [\"if\", \">\", \"stop\"],\n  \"trigger_text\": \"distance > 10 meters\",\n  \"response_text\": \"TrailerBot stop\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.114630699157715,
+            "tokens": 3911,
+            "prompt_chars": 8978,
+            "raw_text": "{\n  \"query\": \"A[] (distance > MAX_SEPARATION imply !TrailerBot.Following)\",\n  \"explanation\": \"This is an immediate stop reaction: whenever distance exceeds 10 m, TrailerBot must not be in its activity location Following. The query uses the model's constant MAX_SEPARATION (10) instead of the literal 10. Following the pattern's decision rule, it forbids the activity location rather than requiring the Stopped location.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"!\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (distance > MAX_SEPARATION imply !TrailerBot.Following)",
+              "explanation": "This is an immediate stop reaction: whenever distance exceeds 10 m, TrailerBot must not be in its activity location Following. The query uses the model's constant MAX_SEPARATION (10) instead of the literal 10. Following the pattern's decision rule, it forbids the activity location rather than requiring the Stopped location.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (distance > MAX_SEPARATION imply !TrailerBot.Following)"
+          },
+          "total_time": 4.862674951553345,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Harvester and TrailerBot must resynchronize within 15 seconds of stopping",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3355870246887207,
+            "tokens": 2873,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\"within 15 seconds\",\"resynchronize\",\"stopping\",\"Harvester\",\"TrailerBot\",\"time limit\"],\"cues\":[\"within\",\"must\",\"15 seconds\",\"of stopping\"],\"trigger_text\":\"Harvester and TrailerBot stop\",\"response_text\":\"resynchronize within 15 seconds\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.0488810539245605,
+            "tokens": 3650,
+            "prompt_chars": 7463,
+            "raw_text": "The model has a global clock `resync_clock`, reset when Terrain fires `separated`, and a constant `RESYNC_LIMIT = 15`. After `separated`, Harvester and TrailerBot both go to their `Stopped` locations. TrailerBot's `Stopped` location carries the invariant `resync_clock <= RESYNC_LIMIT`.\n\nThe pattern template is `A[] (State imply clock <= LIMIT)`. Here the state is the stopped condition, so I use `Harvester.Stopped && TrailerBot.Stopped`, or just `TrailerBot.Stopped`. The constraint mentions both robots, so the conjunction fits better. Both are in `Stopped` at the same time, because `separated` is a broadcast. Resynchronization takes the robots out of `Stopped`, so the bound holds while they are stopped.\n\nQuery: `A[] (Harvester.Stopped && TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT`\n\nParenthesizing the whole implication is safer: `A[] ((Harvester.Stopped && TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT)`.\n\n\n{\"query\":\"A[] ((Harvester.Stopped && TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT)\",\"explanation\":\"Both robots enter their Stopped locations when Terrain broadcasts separated, which also resets the global clock resync_clock. Resynchronization is the move out of Stopped. The query states that whenever both robots are stopped, the time since stopping (resync_clock) never exceeds RESYNC_LIMIT (15 s). This follows the time_bounded_constraint template A[] (State imply clock <= LIMIT) and uses the model's named constant.\",\"confidence\":0.88,\"pattern_used\":\"time_bounded_constraint\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] ((Harvester.Stopped && TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT)",
+              "explanation": "Both robots enter their Stopped locations when Terrain broadcasts separated, which also resets the global clock resync_clock. Resynchronization is the move out of Stopped. The query states that whenever both robots are stopped, the time since stopping (resync_clock) never exceeds RESYNC_LIMIT (15 s). This follows the time_bounded_constraint template A[] (State imply clock <= LIMIT) and uses the model's named constant.",
+              "confidence": 0.88,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] ((Harvester.Stopped && TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT)"
+          },
+          "total_time": 7.411774635314941,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "TrailerBot maintains distance \u2264 5 meters from Harvester",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.962707042694092,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintains\", \"distance\"],\n  \"cues\": [\"maintains\", \"\u2264\"],\n  \"trigger_text\": \"TrailerBot maintains distance \u2264 5 meters from Harvester\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.6953253746032715,
+            "tokens": 0,
+            "prompt_chars": 8954,
+            "raw_text": "{\n  \"query\": \"A[] TrailerBot.Following imply distance <= FOLLOW_DISTANCE\",\n  \"explanation\": \"Matches 'maintains distance \u2264 5m' via A[] (operating_location imply condition) for same-state safety invariant; TrailerBot.Following is the active operating location and FOLLOW_DISTANCE is the declared constant for 5m.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] TrailerBot.Following imply distance <= FOLLOW_DISTANCE",
+              "explanation": "Matches 'maintains distance \u2264 5m' via A[] (operating_location imply condition) for same-state safety invariant; TrailerBot.Following is the active operating location and FOLLOW_DISTANCE is the declared constant for 5m.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TrailerBot.Following imply distance <= FOLLOW_DISTANCE"
+          },
+          "total_time": 11.695456981658936,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If distance > 10 meters, Harvester stop",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.404961109161377,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stop\", \"if\", \"when\"],\n  \"cues\": [\"if\", \"when\", \"stop\"],\n  \"trigger_text\": \"If distance > 10 meters\",\n  \"response_text\": \"Harvester stop\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.221160411834717,
+            "tokens": 0,
+            "prompt_chars": 8922,
+            "raw_text": "{\n  \"query\": \"A[] (distance > 10 imply !Harvester.Harvesting)\",\n  \"explanation\": \"safety_immediate_response pattern: immediate stop reaction when distance>10, so A[] C imply !X.ActivityLocation using Harvester's Harvesting location as the forbidden activity state.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (distance > 10 imply !Harvester.Harvesting)",
+              "explanation": "safety_immediate_response pattern: immediate stop reaction when distance>10, so A[] C imply !X.ActivityLocation using Harvester's Harvesting location as the forbidden activity state.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (distance > 10 imply !Harvester.Harvesting)"
+          },
+          "total_time": 10.657071828842163,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If distance > 10 meters, TrailerBot stop",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.260052680969238,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"if\", \"stop\", \"when\", \"distance\"],\n  \"cues\": [\"if\", \">\", \"stop\"],\n  \"trigger_text\": \"distance > 10 meters\",\n  \"response_text\": \"TrailerBot stop\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.750875949859619,
+            "tokens": 0,
+            "prompt_chars": 8930,
+            "raw_text": "{\n  \"query\": \"A[] (distance > MAX_SEPARATION imply !TrailerBot.Following)\",\n  \"explanation\": \"Matches safety_immediate_response: A[] (C imply !X.Activity) for immediate stop when distance > MAX_SEPARATION (model constant for 10), so TrailerBot cannot be Following.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (distance > MAX_SEPARATION imply !TrailerBot.Following)",
+              "explanation": "Matches safety_immediate_response: A[] (C imply !X.Activity) for immediate stop when distance > MAX_SEPARATION (model constant for 10), so TrailerBot cannot be Following.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (distance > MAX_SEPARATION imply !TrailerBot.Following)"
+          },
+          "total_time": 12.045271158218384,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Harvester and TrailerBot must resynchronize within 15 seconds of stopping",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.659172534942627,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"within\", \"must\", \"seconds\", \"resynchronize\", \"stopping\"],\n  \"cues\": [\"must\", \"within\", \"seconds\", \"of stopping\"],\n  \"trigger_text\": \"stopping\",\n  \"response_text\": \"resynchronize\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.829121828079224,
+            "tokens": 0,
+            "prompt_chars": 7385,
+            "raw_text": "{\n  \"query\": \"A[] ((Harvester.Stopped || TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT)\",\n  \"explanation\": \"Matches time_bounded_constraint pattern for 'resynchronize within 15 seconds of stopping' by using A[] (stopped_state imply clock <= LIMIT) with model's RESYNC_LIMIT and shared resync_clock, covering both processes' Stopped locations.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] ((Harvester.Stopped || TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT)",
+              "explanation": "Matches time_bounded_constraint pattern for 'resynchronize within 15 seconds of stopping' by using A[] (stopped_state imply clock <= LIMIT) with model's RESYNC_LIMIT and shared resync_clock, covering both processes' Stopped locations.",
+              "confidence": 0.8,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] ((Harvester.Stopped || TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT)"
+          },
+          "total_time": 18.52950358390808,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "TrailerBot maintains distance \u2264 5 meters from Harvester",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.29242467880249,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"maintains\"\n  ],\n  \"cues\": [\n    \"maintains\",\n    \"\u2264\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.7626023292541504,
+            "tokens": 0,
+            "prompt_chars": 8891,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE)\",\n  \"explanation\": \"The constraint 'TrailerBot maintains distance \u2264 5 meters from Harvester' uses the keyword 'maintains', which maps to the 'safety_immediate_response' pattern's rule: 'X maintains <condition> while operating: A[] (X's operating locations) imply condition'. TrailerBot's primary operating location where it actively manages its distance is 'Following'. The condition 'distance \u2264 5 meters' translates to 'distance <= FOLLOW_DISTANCE' using the model's constant. Therefore, the query asserts that globally, whenever the TrailerBot is in the 'Following' state, the 'distance' variable must be less than or equal to 'FOLLOW_DISTANCE'.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE)",
+              "explanation": "The constraint 'TrailerBot maintains distance \u2264 5 meters from Harvester' uses the keyword 'maintains', which maps to the 'safety_immediate_response' pattern's rule: 'X maintains <condition> while operating: A[] (X's operating locations) imply condition'. TrailerBot's primary operating location where it actively manages its distance is 'Following'. The condition 'distance \u2264 5 meters' translates to 'distance <= FOLLOW_DISTANCE' using the model's constant. Therefore, the query asserts that globally, whenever the TrailerBot is in the 'Following' state, the 'distance' variable must be less than or equal to 'FOLLOW_DISTANCE'.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE)"
+          },
+          "total_time": 8.089321613311768,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If distance > 10 meters, Harvester stop",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.99472451210022,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"If\",\n    \"stop\"\n  ],\n  \"cues\": [\n    \"If\",\n    \">\",\n    \"stop\"\n  ],\n  \"trigger_text\": \"distance > 10 meters\",\n  \"response_text\": \"Harvester stop\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.606160879135132,
+            "tokens": 0,
+            "prompt_chars": 8924,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (distance > MAX_SEPARATION imply !Harvester.Harvesting)\",\n  \"explanation\": \"The constraint 'If distance > 10 meters, Harvester stop' is an immediate safety response. According to the `safety_immediate_response` pattern and its decision rules for 'Immediate stop reaction', this translates to `A[] C imply !X.ActivityLocation`. Here, the condition (C) is `distance > 10 meters`, which maps to `distance > MAX_SEPARATION` using the model's constant. The robot (X) is 'Harvester', and its main activity location is `Harvester.Harvesting`. Thus, 'Harvester stop' implies `!Harvester.Harvesting` (Harvester is not in its Harvesting state). The `A[]` operator ensures this property always holds.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"!\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (distance > MAX_SEPARATION imply !Harvester.Harvesting)",
+              "explanation": "The constraint 'If distance > 10 meters, Harvester stop' is an immediate safety response. According to the `safety_immediate_response` pattern and its decision rules for 'Immediate stop reaction', this translates to `A[] C imply !X.ActivityLocation`. Here, the condition (C) is `distance > 10 meters`, which maps to `distance > MAX_SEPARATION` using the model's constant. The robot (X) is 'Harvester', and its main activity location is `Harvester.Harvesting`. Thus, 'Harvester stop' implies `!Harvester.Harvesting` (Harvester is not in its Harvesting state). The `A[]` operator ensures this property always holds.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (distance > MAX_SEPARATION imply !Harvester.Harvesting)"
+          },
+          "total_time": 10.635671138763428,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If distance > 10 meters, TrailerBot stop",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.632721662521362,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"stop\"\n  ],\n  \"cues\": [\n    \"If\",\n    \"stop\",\n    \">\"\n  ],\n  \"trigger_text\": \"distance > 10 meters\",\n  \"response_text\": \"TrailerBot stop\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.248524188995361,
+            "tokens": 0,
+            "prompt_chars": 8920,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (distance > 10 imply !TrailerBot.Following)\",\n  \"explanation\": \"The constraint specifies an immediate safety reaction: 'If distance > 10 meters, TrailerBot stop'. This directly corresponds to the 'safety_immediate_response' pattern, specifically the rule for an 'immediate stop reaction'. The rule dictates using the query form 'A[] C imply !X.ActivityLocation', where C is the condition and X.ActivityLocation is the state representing the activity that must stop. Here, the condition C is 'distance > 10'. TrailerBot's primary activity location is 'Following'. Therefore, 'TrailerBot stop' is translated to '!TrailerBot.Following', meaning TrailerBot must not be in its Following state.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"!\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (distance > 10 imply !TrailerBot.Following)",
+              "explanation": "The constraint specifies an immediate safety reaction: 'If distance > 10 meters, TrailerBot stop'. This directly corresponds to the 'safety_immediate_response' pattern, specifically the rule for an 'immediate stop reaction'. The rule dictates using the query form 'A[] C imply !X.ActivityLocation', where C is the condition and X.ActivityLocation is the state representing the activity that must stop. Here, the condition C is 'distance > 10'. TrailerBot's primary activity location is 'Following'. Therefore, 'TrailerBot stop' is translated to '!TrailerBot.Following', meaning TrailerBot must not be in its Following state.",
+              "confidence": 1.0,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (distance > 10 imply !TrailerBot.Following)"
+          },
+          "total_time": 9.918650150299072,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Harvester and TrailerBot must resynchronize within 15 seconds of stopping",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.085708856582642,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\n    \"must\",\n    \"resynchronize\",\n    \"within 15 seconds\",\n    \"stopping\"\n  ],\n  \"cues\": [\n    \"must\",\n    \"within\",\n    \"<\"\n  ],\n  \"trigger_text\": \"stopping\",\n  \"response_text\": \"resynchronize\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 14.882160425186157,
+            "tokens": 0,
+            "prompt_chars": 7279,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (Harvester.Stopped && TrailerBot.Stopped imply resync_clock <= RESYNC_LIMIT)\",\n  \"explanation\": \"The constraint 'Harvester and TrailerBot must resynchronize within 15 seconds of stopping' is a time-bounded safety property. It implies that if both robots are in their 'Stopped' state (which is where the 'resync_clock' starts counting from zero due to the 'separated!' synchronization), the time spent in this combined 'Stopped' state must not exceed 15 seconds before they 'resynchronize' (i.e., leave this state). The query uses the 'A[] (State imply Proc.clock <= LIMIT)' pattern, where the 'State' is represented by both Harvester.Stopped and TrailerBot.Stopped, the 'clock' is the global 'resync_clock', and the 'LIMIT' is the constant 'RESYNC_LIMIT'. This query ensures that it is always true that while both are stopped, the 'resync_clock' does not exceed the allowed limit.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (Harvester.Stopped && TrailerBot.Stopped imply resync_clock <= RESYNC_LIMIT)",
+              "explanation": "The constraint 'Harvester and TrailerBot must resynchronize within 15 seconds of stopping' is a time-bounded safety property. It implies that if both robots are in their 'Stopped' state (which is where the 'resync_clock' starts counting from zero due to the 'separated!' synchronization), the time spent in this combined 'Stopped' state must not exceed 15 seconds before they 'resynchronize' (i.e., leave this state). The query uses the 'A[] (State imply Proc.clock <= LIMIT)' pattern, where the 'State' is represented by both Harvester.Stopped and TrailerBot.Stopped, the 'clock' is the global 'resync_clock', and the 'LIMIT' is the constant 'RESYNC_LIMIT'. This query ensures that it is always true that while both are stopped, the 'resync_clock' does not exceed the allowed limit.",
+              "confidence": 0.95,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Harvester.Stopped && TrailerBot.Stopped imply resync_clock <= RESYNC_LIMIT)"
+          },
+          "total_time": 24.005555868148804,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "TrailerBot maintains distance \u2264 5 meters from Harvester",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.747246026992798,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"maintains\",\n    \"keeps\",\n    \"distance\",\n    \"\u2264\",\n    \"meters\",\n    \"from\",\n    \"TrailerBot\",\n    \"Harvester\"\n  ],\n  \"cues\": [\n    \"maintains\",\n    \"keeps\",\n    \"distance\",\n    \"\u2264\",\n    \"5\",\n    \"meters\",\n    \"from\",\n    \"TrailerBot\",\n    \"Harvester\"\n  ],\n  \"trigger_text\": \"TrailerBot is operating\",\n  \"response_text\": \"distance(TrailerBot, Harvester) <= 5 meters\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.589468479156494,
+            "tokens": 0,
+            "prompt_chars": 9091,
+            "raw_text": "{\"query\":\"A[] TrailerBot.Following imply distance <= FOLLOW_DISTANCE\",\"explanation\":\"This encodes the safety requirement that whenever TrailerBot is operating (the Following location) the separation variable distance (TrailerBot<->Harvester) must be at most FOLLOW_DISTANCE (5 meters). It uses the model's TrailerBot.Following location and the global distance variable and FOLLOW_DISTANCE constant.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] TrailerBot.Following imply distance <= FOLLOW_DISTANCE",
+              "explanation": "This encodes the safety requirement that whenever TrailerBot is operating (the Following location) the separation variable distance (TrailerBot<->Harvester) must be at most FOLLOW_DISTANCE (5 meters). It uses the model's TrailerBot.Following location and the global distance variable and FOLLOW_DISTANCE constant.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TrailerBot.Following imply distance <= FOLLOW_DISTANCE"
+          },
+          "total_time": 16.375754594802856,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If distance > 10 meters, Harvester stop",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.292001724243164,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stop\",\"stops\",\"when\",\"if\",\"distance\",\">\",\"meters\"],\"cues\":[\"if\",\"when\",\"stop\",\">\",\"meters\"],\"trigger_text\":\"distance > 10 meters\",\"response_text\":\"Harvester stops (immediately)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.544872999191284,
+            "tokens": 0,
+            "prompt_chars": 8985,
+            "raw_text": "{\"query\":\"A[] (distance > MAX_SEPARATION imply Harvester.Stopped)\",\"explanation\":\"This is a safety/immediate-response property: whenever the separation distance exceeds MAX_SEPARATION (10 meters) Harvester must be in the Stopped location at the same time. It uses the model's global distance variable and MAX_SEPARATION constant and enforces the immediate-stop requirement with a universal invariant (A[]) and implication.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (distance > MAX_SEPARATION imply Harvester.Stopped)",
+              "explanation": "This is a safety/immediate-response property: whenever the separation distance exceeds MAX_SEPARATION (10 meters) Harvester must be in the Stopped location at the same time. It uses the model's global distance variable and MAX_SEPARATION constant and enforces the immediate-stop requirement with a universal invariant (A[]) and implication.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (distance > MAX_SEPARATION imply Harvester.Stopped)"
+          },
+          "total_time": 13.87579894065857,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If distance > 10 meters, TrailerBot stop",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.619943380355835,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"stop\",\n    \"stops\",\n    \"when\",\n    \"if\",\n    \"distance\",\n    \">\"\n  ],\n  \"cues\": [\n    \"if\",\n    \"when\",\n    \">\",\n    \"stop\",\n    \"distance\"\n  ],\n  \"trigger_text\": \"distance > 10 meters\",\n  \"response_text\": \"TrailerBot must be stopped (not moving)\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 14.883747816085815,
+            "tokens": 0,
+            "prompt_chars": 8988,
+            "raw_text": "{\"query\":\"A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)\",\"explanation\":\"This is a safety immediate-response property: whenever the global distance exceeds the maximum separation (MAX_SEPARATION = 10), TrailerBot must be in its Stopped location at that same moment. It uses the model constant MAX_SEPARATION and the TrailerBot.Stopped location to express the immediate-stop requirement.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\">\"]}",
+            "uppaal_result": {
+              "query": "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)",
+              "explanation": "This is a safety immediate-response property: whenever the global distance exceeds the maximum separation (MAX_SEPARATION = 10), TrailerBot must be in its Stopped location at that same moment. It uses the model constant MAX_SEPARATION and the TrailerBot.Stopped location to express the immediate-stop requirement.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                ">"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)"
+          },
+          "total_time": 23.540895223617554,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Harvester and TrailerBot must resynchronize within 15 seconds of stopping",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.539403438568115,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\"within\",\"seconds\",\"must\",\"resynchronize\",\"stopping\",\"15\"],\"cues\":[\"within\",\"seconds\",\"must\",\"resynchronize\",\"stopping\",\"15\",\"when\",\"after\",\"of\"],\"trigger_text\":\"Harvester and TrailerBot have stopped\",\"response_text\":\"Harvester and TrailerBot resynchronize within 15 seconds\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.913928270339966,
+            "tokens": 0,
+            "prompt_chars": 7506,
+            "raw_text": "{\"query\":\"A[] ((Harvester.Stopped && TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT)\",\"explanation\":\"This enforces the time-bounded constraint: whenever both Harvester and TrailerBot are in their Stopped locations, the global clock resync_clock must never exceed RESYNC_LIMIT (15 seconds). resync_clock is reset to 0 when separation occurs (Terrain.transition) so this guarantees they resynchronize within the 15s limit after stopping.\",\"confidence\":0.85,\"pattern_used\":\"time_bounded_constraint\",\"operator_used\":[\"A[]\",\"imply\",\"&&\",\"<=\"]}",
+            "uppaal_result": {
+              "query": "A[] ((Harvester.Stopped && TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT)",
+              "explanation": "This enforces the time-bounded constraint: whenever both Harvester and TrailerBot are in their Stopped locations, the global clock resync_clock must never exceed RESYNC_LIMIT (15 seconds). resync_clock is reset to 0 when separation occurs (Terrain.transition) so this guarantees they resynchronize within the 15s limit after stopping.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "&&",
+                "<="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] ((Harvester.Stopped && TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT)"
+          },
+          "total_time": 19.490687608718872,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "TrailerBot maintains distance \u2264 5 meters from Harvester",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.698594331741333,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"maintains\"\n  ],\n  \"cues\": [\n    \"<=\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.5880765914917,
+            "tokens": 0,
+            "prompt_chars": 8879,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE)\",\n  \"explanation\": \"The constraint states that the TrailerBot 'maintains' a certain distance. This is a safety property that must hold continuously while the robot is operating. Following the 'safety_immediate_response' pattern rule for 'maintains', this translates to an invariant: it must always ('A[]') be true that if the 'TrailerBot' is in its operating location ('TrailerBot.Following'), then the required condition ('distance <= FOLLOW_DISTANCE') must hold. The constant 'FOLLOW_DISTANCE' is defined as 5 in the model.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE)",
+              "explanation": "The constraint states that the TrailerBot 'maintains' a certain distance. This is a safety property that must hold continuously while the robot is operating. Following the 'safety_immediate_response' pattern rule for 'maintains', this translates to an invariant: it must always ('A[]') be true that if the 'TrailerBot' is in its operating location ('TrailerBot.Following'), then the required condition ('distance <= FOLLOW_DISTANCE') must hold. The constant 'FOLLOW_DISTANCE' is defined as 5 in the model.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE)"
+          },
+          "total_time": 25.324787378311157,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If distance > 10 meters, Harvester stop",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.363095998764038,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"if\",\n    \"stop\"\n  ],\n  \"cues\": [\n    \"if\",\n    \">\"\n  ],\n  \"trigger_text\": \"distance > 10 meters\",\n  \"response_text\": \"Harvester stop\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 15.243611812591553,
+            "tokens": 0,
+            "prompt_chars": 8916,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (distance > MAX_SEPARATION imply not Harvester.Harvesting)\",\n  \"explanation\": \"This query checks a safety property that must always hold (A[]). It implements the immediate response pattern 'A[] (condition imply required_state)'. The condition 'distance > MAX_SEPARATION' (where MAX_SEPARATION is 10) directly translates 'distance > 10 meters'. The required state 'not Harvester.Harvesting' enforces that the Harvester must not be in its 'Harvesting' state, which is the model's equivalent of being stopped. Therefore, the query verifies that whenever the distance exceeds the maximum separation, the Harvester is not harvesting.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (distance > MAX_SEPARATION imply not Harvester.Harvesting)",
+              "explanation": "This query checks a safety property that must always hold (A[]). It implements the immediate response pattern 'A[] (condition imply required_state)'. The condition 'distance > MAX_SEPARATION' (where MAX_SEPARATION is 10) directly translates 'distance > 10 meters'. The required state 'not Harvester.Harvesting' enforces that the Harvester must not be in its 'Harvesting' state, which is the model's equivalent of being stopped. Therefore, the query verifies that whenever the distance exceeds the maximum separation, the Harvester is not harvesting.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (distance > MAX_SEPARATION imply not Harvester.Harvesting)"
+          },
+          "total_time": 24.645427465438843,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If distance > 10 meters, TrailerBot stop",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.025466203689575,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"stop\"\n  ],\n  \"cues\": [\n    \"if\",\n    \">\"\n  ],\n  \"trigger_text\": \"distance > 10 meters\",\n  \"response_text\": \"TrailerBot stop\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.638684034347534,
+            "tokens": 0,
+            "prompt_chars": 8912,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (distance > MAX_SEPARATION imply !TrailerBot.Following)\",\n  \"explanation\": \"The constraint requires an immediate stop reaction, which is a safety property. The pattern 'safety_immediate_response' with the template 'A[] (condition imply required_state)' is used. The 'A[]' operator ensures this holds globally. The trigger condition 'distance > 10 meters' is represented by 'distance > MAX_SEPARATION', as the global constant MAX_SEPARATION is set to 10. The response 'TrailerBot stop' means the TrailerBot must not be in its active location, which is 'TrailerBot.Following'. Therefore, the required state is '!TrailerBot.Following'. The final query asserts that it must always be true that if the distance exceeds 10, the TrailerBot is not in the Following state.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (distance > MAX_SEPARATION imply !TrailerBot.Following)",
+              "explanation": "The constraint requires an immediate stop reaction, which is a safety property. The pattern 'safety_immediate_response' with the template 'A[] (condition imply required_state)' is used. The 'A[]' operator ensures this holds globally. The trigger condition 'distance > 10 meters' is represented by 'distance > MAX_SEPARATION', as the global constant MAX_SEPARATION is set to 10. The response 'TrailerBot stop' means the TrailerBot must not be in its active location, which is 'TrailerBot.Following'. Therefore, the required state is '!TrailerBot.Following'. The final query asserts that it must always be true that if the distance exceeds 10, the TrailerBot is not in the Following state.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (distance > MAX_SEPARATION imply !TrailerBot.Following)"
+          },
+          "total_time": 23.70028257369995,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Harvester and TrailerBot must resynchronize within 15 seconds of stopping",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.6534953117370605,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\n    \"resynchronize\",\n    \"within 15 seconds\",\n    \"stopping\"\n  ],\n  \"cues\": [\n    \"must\",\n    \"within\"\n  ],\n  \"trigger_text\": \"stopping\",\n  \"response_text\": \"resynchronize within 15 seconds\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 18.14552330970764,
+            "tokens": 0,
+            "prompt_chars": 7372,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (TrailerBot.Stopped imply resync_clock <= RESYNC_LIMIT)\",\n  \"explanation\": \"The constraint requires that resynchronization must happen within 15 seconds of stopping. In the model, the robots enter the 'Stopped' state (Harvester.Stopped, TrailerBot.Stopped) when they become separated, and the global clock 'resync_clock' is reset to measure the time since stopping. The constant 'RESYNC_LIMIT' is defined as 15. The query uses a safety property (A[]) to assert that it is always true that if the TrailerBot is in its 'Stopped' location, the time elapsed ('resync_clock') must not exceed the allowed limit ('RESYNC_LIMIT'). This directly verifies that the system cannot remain in the stopped state for more than 15 seconds.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (TrailerBot.Stopped imply resync_clock <= RESYNC_LIMIT)",
+              "explanation": "The constraint requires that resynchronization must happen within 15 seconds of stopping. In the model, the robots enter the 'Stopped' state (Harvester.Stopped, TrailerBot.Stopped) when they become separated, and the global clock 'resync_clock' is reset to measure the time since stopping. The constant 'RESYNC_LIMIT' is defined as 15. The query uses a safety property (A[]) to assert that it is always true that if the TrailerBot is in its 'Stopped' location, the time elapsed ('resync_clock') must not exceed the allowed limit ('RESYNC_LIMIT'). This directly verifies that the system cannot remain in the stopped state for more than 15 seconds.",
+              "confidence": 0.95,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (TrailerBot.Stopped imply resync_clock <= RESYNC_LIMIT)"
+          },
+          "total_time": 25.840829372406006,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "TrailerBot maintains distance \u2264 5 meters from Harvester",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 14.336369037628174,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"safety_immediate_response\",\"maintains\",\"keeps\",\"distance\",\"Harvester\",\"\u2264 5 meters\"],\"cues\":[\"operating\",\"maintains\",\"distance\",\"Harvester\",\"\u2264\",\"meters\"],\"trigger_text\":\"TrailerBot maintains distance \u2264 5 meters from Harvester\",\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.801313161849976,
+            "tokens": 0,
+            "prompt_chars": 9067,
+            "raw_text": "{\"query\":\"A[] TrailerBot.Following imply distance <= FOLLOW_DISTANCE\",\"explanation\":\"This encodes that whenever TrailerBot is in its Following (operating) location, the distance to the Harvester remains within FOLLOW_DISTANCE (5 meters). It matches 'TrailerBot maintains distance \u2264 5 meters' by using the model's following state as the operating state and enforcing the distance variable bound.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] TrailerBot.Following imply distance <= FOLLOW_DISTANCE",
+              "explanation": "This encodes that whenever TrailerBot is in its Following (operating) location, the distance to the Harvester remains within FOLLOW_DISTANCE (5 meters). It matches 'TrailerBot maintains distance \u2264 5 meters' by using the model's following state as the operating state and enforcing the distance variable bound.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TrailerBot.Following imply distance <= FOLLOW_DISTANCE"
+          },
+          "total_time": 26.177294969558716,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If distance > 10 meters, Harvester stop",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.731628656387329,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"distance\",\"meters\",\"Harvester\",\"stop\",\"if\",\"greater than\",\"constraint\"],\"cues\":[\"when\",\"if\",\">\"],\"trigger_text\":\"If distance > 10 meters\",\"response_text\":\"Harvester stops\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.635850667953491,
+            "tokens": 0,
+            "prompt_chars": 8993,
+            "raw_text": "{\"query\":\"A[] (distance > 10 imply Harvester.Stopped)\",\"explanation\":\"Maps the natural-language constraint 'If distance > 10 meters, Harvester stops' to a safety property. It enforces that whenever the distance variable exceeds 10, the Harvester must be in the Stopped location. It uses the model's distance variable and Harvester.Stopped state to express the immediate-response requirement (A[] means 'always').\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (distance > 10 imply Harvester.Stopped)",
+              "explanation": "Maps the natural-language constraint 'If distance > 10 meters, Harvester stops' to a safety property. It enforces that whenever the distance variable exceeds 10, the Harvester must be in the Stopped location. It uses the model's distance variable and Harvester.Stopped state to express the immediate-response requirement (A[] means 'always').",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (distance > 10 imply Harvester.Stopped)"
+          },
+          "total_time": 22.410004377365112,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If distance > 10 meters, TrailerBot stop",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.243900060653687,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stops\",\"distance\",\"If\",\"when\",\"stop\"],\"cues\":[\"when\",\"distance\",\"<\",\"meter\",\"stop\"],\"trigger_text\":\"distance > 10 meters\",\"response_text\":\"TrailerBot stops\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.677250385284424,
+            "tokens": 0,
+            "prompt_chars": 8963,
+            "raw_text": "{\"query\":\"A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)\",\"explanation\":\"This encodes the constraint as a safety immediate-response property: whenever the distance exceeds the MAX_SEPARATION (10 meters), TrailerBot must be in the Stopped location at the same time. It uses the model's constant MAX_SEPARATION and the TrailerBot.Stopped location, matching the required pattern safety_immediate_response.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)",
+              "explanation": "This encodes the constraint as a safety immediate-response property: whenever the distance exceeds the MAX_SEPARATION (10 meters), TrailerBot must be in the Stopped location at the same time. It uses the model's constant MAX_SEPARATION and the TrailerBot.Stopped location, matching the required pattern safety_immediate_response.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)"
+          },
+          "total_time": 18.9577693939209,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Harvester and TrailerBot must resynchronize within 15 seconds of stopping",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 13.892878532409668,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"stopping\",\"resynchronize\",\"within 15 seconds\",\"Harvester\",\"TrailerBot\"],\"cues\":[\"after\",\"stopping\",\"within\",\"seconds\",\"must\"],\"trigger_text\":\"stopping\",\"response_text\":\"resynchronize within 15 seconds\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 32.38260769844055,
+            "tokens": 0,
+            "prompt_chars": 7259,
+            "raw_text": "{\"query\":\"separated? --> (Harvester.Harvesting && TrailerBot.Following)\",\"explanation\":\"The constraint is a conditional-response: after the stopping event (separated?), both Harvester and TrailerBot must resynchronize, i.e., Harvester must reach Harvesting and TrailerBot must reach Following. Using the top-level p --> q form enforces that the response (both robots resynchronizing) must eventually occur after the stopping event. The model enforces the 15-second limit via RESYNC_LIMIT in the actions/time invariants, so the resynchronization must happen within 15 seconds of stopping.\",\"confidence\":0.85,\"pattern_used\":\"conditional_response\",\"operator_used\":[\"-->\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "separated? --> (Harvester.Harvesting && TrailerBot.Following)",
+              "explanation": "The constraint is a conditional-response: after the stopping event (separated?), both Harvester and TrailerBot must resynchronize, i.e., Harvester must reach Harvesting and TrailerBot must reach Following. Using the top-level p --> q form enforces that the response (both robots resynchronizing) must eventually occur after the stopping event. The model enforces the 15-second limit via RESYNC_LIMIT in the actions/time invariants, so the resynchronization must happen within 15 seconds of stopping.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": false,
+            "error": "syntax error: unexpected T_LEADSTO.",
+            "query": "separated? --> (Harvester.Harvesting && TrailerBot.Following)"
+          },
+          "total_time": 46.313843965530396,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "TrailerBot maintains distance \u2264 5 meters from Harvester",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 13.973808526992798,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintains\", \"keeps\"],\n  \"cues\": [\"maintains\", \"\u2264\"],\n  \"trigger_text\": null,\n  \"response_text\": null,\n  \"confidence\": 75\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 24.597452640533447,
+            "tokens": 0,
+            "prompt_chars": 8900,
+            "raw_text": "{\n  \"query\": \"A[] TrailerBot.Following imply distance <= FOLLOW_DISTANCE\",\n  \"explanation\": \"The constraint uses a 'maintains' keyword for a distance bound, which maps to the safety_immediate_response pattern. Per decision rules for 'X maintains <condition> while operating', this becomes an invariant requiring the distance bound to hold in TrailerBot's operating location (Following), using the model's named constant FOLLOW_DISTANCE. This matches the template A[] (operating imply condition) without adding extraneous elements.\",\n  \"confidence\": 70,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] TrailerBot.Following imply distance <= FOLLOW_DISTANCE",
+              "explanation": "The constraint uses a 'maintains' keyword for a distance bound, which maps to the safety_immediate_response pattern. Per decision rules for 'X maintains <condition> while operating', this becomes an invariant requiring the distance bound to hold in TrailerBot's operating location (Following), using the model's named constant FOLLOW_DISTANCE. This matches the template A[] (operating imply condition) without adding extraneous elements.",
+              "confidence": 70,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] TrailerBot.Following imply distance <= FOLLOW_DISTANCE"
+          },
+          "total_time": 38.61188292503357,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If distance > 10 meters, Harvester stop",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 12.590867042541504,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"when\"],\n  \"cues\": [\"If\", \">\", \"stop\"],\n  \"trigger_text\": \"distance > 10 meters\",\n  \"response_text\": \"Harvester stop\",\n  \"confidence\": 75\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 26.647600650787354,
+            "tokens": 0,
+            "prompt_chars": 8890,
+            "raw_text": "{\n  \"query\": \"A[] (distance > MAX_SEPARATION) imply Harvester.Stopped\",\n  \"explanation\": \"The constraint is an immediate stop reaction requiring the Harvester to be in Stopped the same moment distance > 10 (using model constant MAX_SEPARATION). This matches the safety_immediate_response pattern for same-state invariants of the form A[] (condition imply required_state), where the required state is the Stopped location per the model's Harvester template and immediate mode-switch decision rules.\",\n  \"confidence\": 0.7,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (distance > MAX_SEPARATION) imply Harvester.Stopped",
+              "explanation": "The constraint is an immediate stop reaction requiring the Harvester to be in Stopped the same moment distance > 10 (using model constant MAX_SEPARATION). This matches the safety_immediate_response pattern for same-state invariants of the form A[] (condition imply required_state), where the required state is the Stopped location per the model's Harvester template and immediate mode-switch decision rules.",
+              "confidence": 0.7,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (distance > MAX_SEPARATION) imply Harvester.Stopped"
+          },
+          "total_time": 39.275617837905884,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If distance > 10 meters, TrailerBot stop",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.232856512069702,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"when\", \"if\"],\n  \"cues\": [\"If\", \">\", \"stop\"],\n  \"trigger_text\": \"distance > 10 meters\",\n  \"response_text\": \"TrailerBot stop\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 19.150198936462402,
+            "tokens": 0,
+            "prompt_chars": 8898,
+            "raw_text": "{\n  \"query\": \"A[] (distance > MAX_SEPARATION imply !TrailerBot.Following)\",\n  \"explanation\": \"This matches the safety_immediate_response pattern for an immediate stop: whenever the condition (distance > MAX_SEPARATION) holds, TrailerBot must not be performing the activity (in Following location), i.e. it stops. Uses model's variables, constants, and locations; follows the 'A[] C imply !X.ActivityLocation' decision rule exactly.\",\n  \"confidence\": 80,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (distance > MAX_SEPARATION imply !TrailerBot.Following)",
+              "explanation": "This matches the safety_immediate_response pattern for an immediate stop: whenever the condition (distance > MAX_SEPARATION) holds, TrailerBot must not be performing the activity (in Following location), i.e. it stops. Uses model's variables, constants, and locations; follows the 'A[] C imply !X.ActivityLocation' decision rule exactly.",
+              "confidence": 80,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (distance > MAX_SEPARATION imply !TrailerBot.Following)"
+          },
+          "total_time": 26.425299406051636,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Harvester and TrailerBot must resynchronize within 15 seconds of stopping",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.607975959777832,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"within\", \"must\"],\n  \"cues\": [\"within\", \"must\", \"seconds\", \"of\"],\n  \"trigger_text\": \"stopping\",\n  \"response_text\": \"resynchronize\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 30.562132358551025,
+            "tokens": 0,
+            "prompt_chars": 7336,
+            "raw_text": "{\n  \"query\": \"A[] (TrailerBot.Stopped imply resync_clock <= RESYNC_LIMIT)\",\n  \"explanation\": \"The time_bounded_constraint pattern fits because the NL requires the resynchronization action (exiting Stopped after separation) must occur within a max time. This matches the template A[] (State imply Proc.clock <= LIMIT) with State as TrailerBot.Stopped (representing post-stopping), the model's resync_clock (reset on separated), and named constant RESYNC_LIMIT=15; directly encodes that time in the stopped state cannot exceed the limit without resynchronizing.\",\n  \"confidence\": 0.75,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (TrailerBot.Stopped imply resync_clock <= RESYNC_LIMIT)",
+              "explanation": "The time_bounded_constraint pattern fits because the NL requires the resynchronization action (exiting Stopped after separation) must occur within a max time. This matches the template A[] (State imply Proc.clock <= LIMIT) with State as TrailerBot.Stopped (representing post-stopping), the model's resync_clock (reset on separated), and named constant RESYNC_LIMIT=15; directly encodes that time in the stopped state cannot exceed the limit without resynchronizing.",
+              "confidence": 0.75,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (TrailerBot.Stopped imply resync_clock <= RESYNC_LIMIT)"
+          },
+          "total_time": 42.212188959121704,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "TrailerBot maintains distance \u2264 5 meters from Harvester",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 16.546229600906372,
+            "tokens": 2264,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintains\", \"distance\", \"\u2264\", \"meters\", \"from\"],\n  \"cues\": [\"maintains\", \"distance\", \"\u2264\", \"from\"],\n  \"trigger_text\": \"TrailerBot maintains distance \u2264 5 meters from Harvester\",\n  \"response_text\": \"distance \u2264 5 meters from Harvester\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 388.18387603759766,
+            "tokens": 10953,
+            "prompt_chars": 9027,
+            "raw_text": "{\n  \"query\": \"A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE)\",\n  \"explanation\": \"The constraint is a same-time safety requirement: while TrailerBot is in its active operating state, the global distance variable must not exceed the model constant FOLLOW_DISTANCE, which represents 5 meters. TrailerBot.Following is the model location where TrailerBot is actively following Harvester, and distance is the declared global variable for the TrailerBot-Harvester separation.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE)",
+              "explanation": "The constraint is a same-time safety requirement: while TrailerBot is in its active operating state, the global distance variable must not exceed the model constant FOLLOW_DISTANCE, which represents 5 meters. TrailerBot.Following is the model location where TrailerBot is actively following Harvester, and distance is the declared global variable for the TrailerBot-Harvester separation.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE)"
+          },
+          "total_time": 404.7744650840759,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "If distance > 10 meters, Harvester stop",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 13.266820192337036,
+            "tokens": 2218,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"if\", \"stop\", \"distance\", \">\"],\n  \"cues\": [\"if\", \">\", \"stop\"],\n  \"trigger_text\": \"distance > 10 meters\",\n  \"response_text\": \"Harvester stop\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 45.35308122634888,
+            "tokens": 3548,
+            "prompt_chars": 8941,
+            "raw_text": "{\n  \"query\": \"A[] (distance > MAX_SEPARATION imply !Harvester.Harvesting)\",\n  \"explanation\": \"The constraint is an immediate safety response: whenever the global distance exceeds the named limit MAX_SEPARATION (10 m), Harvester must not be in its active Harvesting location. This matches the pattern A[] (condition imply !X.ActivityLocation) and uses the model's global variable and constant.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] (distance > MAX_SEPARATION imply !Harvester.Harvesting)",
+              "explanation": "The constraint is an immediate safety response: whenever the global distance exceeds the named limit MAX_SEPARATION (10 m), Harvester must not be in its active Harvesting location. This matches the pattern A[] (condition imply !X.ActivityLocation) and uses the model's global variable and constant.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (distance > MAX_SEPARATION imply !Harvester.Harvesting)"
+          },
+          "total_time": 58.670215129852295,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If distance > 10 meters, TrailerBot stop",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 15.028653621673584,
+            "tokens": 2231,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"if\", \"stop\", \"distance\", \">\"],\n  \"cues\": [\"if\", \">\", \"stop\"],\n  \"trigger_text\": \"distance > 10 meters\",\n  \"response_text\": \"TrailerBot stop\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 56.20675015449524,
+            "tokens": 3795,
+            "prompt_chars": 8943,
+            "raw_text": "{\n  \"query\": \"A[] (distance > MAX_SEPARATION imply !TrailerBot.Following)\",\n  \"explanation\": \"The constraint is an immediate safety response: whenever the global distance exceeds MAX_SEPARATION, TrailerBot must not be in its active Following location. This matches the pattern A[] (condition imply !X.ActivityLocation), using the model's constant and process/location identifiers.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\",\n    \"not\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] (distance > MAX_SEPARATION imply !TrailerBot.Following)",
+              "explanation": "The constraint is an immediate safety response: whenever the global distance exceeds MAX_SEPARATION, TrailerBot must not be in its active Following location. This matches the pattern A[] (condition imply !X.ActivityLocation), using the model's constant and process/location identifiers.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "not"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (distance > MAX_SEPARATION imply !TrailerBot.Following)"
+          },
+          "total_time": 71.2807195186615,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Harvester and TrailerBot must resynchronize within 15 seconds of stopping",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 19.968722581863403,
+            "tokens": 2374,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"within 15 seconds\", \"must resynchronize\", \"stopping\"],\n  \"cues\": [\"within\", \"15 seconds\", \"must\", \"resynchronize\", \"of stopping\"],\n  \"trigger_text\": \"stopping\",\n  \"response_text\": \"resynchronize\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 95.19238328933716,
+            "tokens": 3801,
+            "prompt_chars": 7405,
+            "raw_text": "{\n  \"query\": \"A[] (Harvester.Stopped && TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT\",\n  \"explanation\": \"The stopping state is represented by both robots being in their Stopped locations. The global clock resync_clock measures time since stopping and is reset when the separation occurs. The safety property requires that, in that stopped state, the elapsed time never exceeds the model constant RESYNC_LIMIT (15 seconds), which enforces resynchronization within 15 seconds.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (Harvester.Stopped && TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT",
+              "explanation": "The stopping state is represented by both robots being in their Stopped locations. The global clock resync_clock measures time since stopping and is reset when the separation occurs. The safety property requires that, in that stopped state, the elapsed time never exceeds the model constant RESYNC_LIMIT (15 seconds), which enforces resynchronization within 15 seconds.",
+              "confidence": 0.92,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (Harvester.Stopped && TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT"
+          },
+          "total_time": 115.20220565795898,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

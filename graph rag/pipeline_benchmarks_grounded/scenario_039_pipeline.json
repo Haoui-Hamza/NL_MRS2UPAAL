@@ -1,0 +1,2740 @@
+{
+  "id": "scenario_039",
+  "domain": "space",
+  "prompt": "An orbital maintenance robot services communication satellites. It must align within \u00b12\u00b0 before docking. If solar radiation spikes above threshold, it retreats to shield position until radiation returns to normal. After each maintenance operation, it performs diagnostics lasting at least 120 seconds. Docking must be completed within 300 seconds after alignment achieved, and all satellites must eventually be serviced.",
+  "robots": [
+    "OrbitalServicer"
+  ],
+  "constraints": [
+    "OrbitalServicer aligns within \u00b12\u00b0 before docking",
+    "OrbitalServicer retreats to shield when radiation above threshold",
+    "OrbitalServicer performs diagnostics \u2265 120 s after maintenance",
+    "Docking completes within 300 s after alignment",
+    "Eventually all satellites serviced"
+  ],
+  "reference_properties": [
+    "A[] OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)",
+    "A[] radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield)",
+    "A[] OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME",
+    "A[] OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT",
+    "A<> OrbitalServicer.AllSatellitesServiced"
+  ],
+  "uppaal_model": "scenario_039.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "OrbitalServicer aligns within \u00b12\u00b0 before docking",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.9725046157836914,
+            "tokens": 1905,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"before\"],\n  \"cues\": [\"before\"],\n  \"trigger_text/response_text\": {\n    \"trigger_text\": \"aligns within \u00b12\u00b0\",\n    \"response_text\": \"docking\"\n  }\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.258055210113525,
+            "tokens": 3675,
+            "prompt_chars": 12845,
+            "raw_text": "{\n  \"query\": \"A[] OrbitalServicer.Docking imply OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR\",\n  \"explanation\": \"The constraint specifies that the OrbitalServicer must align within \u00b12\u00b0 before docking. In the UPPAAL model, the 'Docking' location represents the state where docking occurs. The alignment error must be within the maximum allowed error (\u00b12\u00b0), which is represented by the variable 'alignment_error' being less than or equal to 'MAX_ALIGN_ERROR'. The query ensures that whenever the OrbitalServicer is in the 'Docking' location, the alignment error condition is satisfied.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] OrbitalServicer.Docking imply OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR",
+              "explanation": "The constraint specifies that the OrbitalServicer must align within \u00b12\u00b0 before docking. In the UPPAAL model, the 'Docking' location represents the state where docking occurs. The alignment error must be within the maximum allowed error (\u00b12\u00b0), which is represented by the variable 'alignment_error' being less than or equal to 'MAX_ALIGN_ERROR'. The query ensures that whenever the OrbitalServicer is in the 'Docking' location, the alignment error condition is satisfied.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] OrbitalServicer.Docking imply OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR"
+          },
+          "total_time": 5.262441635131836,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "OrbitalServicer retreats to shield when radiation above threshold",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2214035987854004,
+            "tokens": 1919,
+            "raw_text": "{\n    \"pattern\": \"safety_immediate_response\",\n    \"keywords\": [\"retreats\", \"when\", \"above\"],\n    \"cues\": [\"when\", \"above\"],\n    \"trigger_text/response_text\": {\n        \"trigger_text\": \"radiation above threshold\",\n        \"response_text\": \"OrbitalServicer retreats to shield\"\n    }\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.438967227935791,
+            "tokens": 3667,
+            "prompt_chars": 12863,
+            "raw_text": "{\n  \"query\": \"A[] (radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield))\",\n  \"explanation\": \"The query ensures that whenever the radiation level exceeds the RADIATION_THRESHOLD, the OrbitalServicer must be in either the Retreating or InShield state. This matches the constraint 'OrbitalServicer retreats to shield when radiation above threshold' by using the safety_immediate_response pattern, which requires an immediate mode switch to a safe state when a condition is met.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield))",
+              "explanation": "The query ensures that whenever the radiation level exceeds the RADIATION_THRESHOLD, the OrbitalServicer must be in either the Retreating or InShield state. This matches the constraint 'OrbitalServicer retreats to shield when radiation above threshold' by using the safety_immediate_response pattern, which requires an immediate mode switch to a safe state when a condition is met.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield))"
+          },
+          "total_time": 2.691488027572632,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "OrbitalServicer performs diagnostics \u2265 120 s after maintenance",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1378238201141357,
+            "tokens": 1934,
+            "raw_text": "{\n    \"pattern\": \"safety_immediate_response\",\n    \"keywords\": [\"only after\", \"before\", \"when\", \"after\", \"then\", \"eventually\", \"never\", \"must\", \"can\", \"<\", \">\"],\n    \"cues\": [\"after\", \"\u2265\"],\n    \"trigger_text/response_text\": {\n        \"trigger_text\": \"maintenance\",\n        \"response_text\": \"diagnostics\"\n    }\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.619192361831665,
+            "tokens": 3691,
+            "prompt_chars": 12946,
+            "raw_text": "{\n  \"query\": \"A[] OrbitalServicer.Diagnostics.diag_time >= MIN_DIAG_TIME imply OrbitalServicer.Maintenance\",\n  \"explanation\": \"The query ensures that the OrbitalServicer performs diagnostics only after maintenance has been completed. The location 'Diagnostics' represents the state where diagnostics are performed, and 'Maintenance' represents the state where maintenance is completed. The condition 'diag_time >= MIN_DIAG_TIME' ensures that diagnostics have been performed for at least 120 seconds, aligning with the constraint that diagnostics occur after maintenance.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] OrbitalServicer.Diagnostics.diag_time >= MIN_DIAG_TIME imply OrbitalServicer.Maintenance",
+              "explanation": "The query ensures that the OrbitalServicer performs diagnostics only after maintenance has been completed. The location 'Diagnostics' represents the state where diagnostics are performed, and 'Maintenance' represents the state where maintenance is completed. The condition 'diag_time >= MIN_DIAG_TIME' ensures that diagnostics have been performed for at least 120 seconds, aligning with the constraint that diagnostics occur after maintenance.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": false,
+            "error": "OrbitalServicer.Diagnostics is not a structure.",
+            "query": "A[] OrbitalServicer.Diagnostics.diag_time >= MIN_DIAG_TIME imply OrbitalServicer.Maintenance"
+          },
+          "total_time": 2.7934658527374268,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Docking completes within 300 s after alignment",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2486393451690674,
+            "tokens": 1897,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"within\", \"after\"],\n  \"cues\": [\"within\", \"after\", \"<=\"],\n  \"trigger_text/response_text\": \"Docking completes within 300 s after alignment\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.554839849472046,
+            "tokens": 3284,
+            "prompt_chars": 11250,
+            "raw_text": "{\n  \"query\": \"A[] OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT\",\n  \"explanation\": \"The constraint specifies that docking must complete within 300 seconds after alignment. In the UPPAAL model, the 'Docking' location has an invariant 'dock_time <= DOCKING_LIMIT', which is defined as 300 seconds. The query ensures that whenever the OrbitalServicer is in the 'Docking' state, the docking time does not exceed this limit, satisfying the constraint.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT",
+              "explanation": "The constraint specifies that docking must complete within 300 seconds after alignment. In the UPPAAL model, the 'Docking' location has an invariant 'dock_time <= DOCKING_LIMIT', which is defined as 300 seconds. The query ensures that whenever the OrbitalServicer is in the 'Docking' state, the docking time does not exceed this limit, satisfying the constraint.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT"
+          },
+          "total_time": 2.8355326652526855,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all satellites serviced",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2109382152557373,
+            "tokens": 1888,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"must complete\", \"finish\"],\n  \"cues\": [\"eventually\", \"must\"],\n  \"trigger_text/response_text\": \"all satellites serviced\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.6886794567108154,
+            "tokens": 3003,
+            "prompt_chars": 10190,
+            "raw_text": "{\n  \"query\": \"A<> OrbitalServicer.AllSatellitesServiced\",\n  \"explanation\": \"The constraint 'Eventually all satellites serviced' indicates a liveness property where the system must eventually reach a state where all satellites are serviced. In the UPPAAL model, the location 'AllSatellitesServiced' in the 'OrbitalServicer' template represents this state. The query 'A<> OrbitalServicer.AllSatellitesServiced' checks that it is always possible to eventually reach this state, satisfying the constraint.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> OrbitalServicer.AllSatellitesServiced",
+              "explanation": "The constraint 'Eventually all satellites serviced' indicates a liveness property where the system must eventually reach a state where all satellites are serviced. In the UPPAAL model, the location 'AllSatellitesServiced' in the 'OrbitalServicer' template represents this state. The query 'A<> OrbitalServicer.AllSatellitesServiced' checks that it is always possible to eventually reach this state, satisfying the constraint.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> OrbitalServicer.AllSatellitesServiced"
+          },
+          "total_time": 2.9349656105041504,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "OrbitalServicer aligns within \u00b12\u00b0 before docking",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.7492775917053223,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"before\",\"aligns\",\"docking\",\"within \u00b12\u00b0\",\"only when\"],\"cues\":[\"before\"],\"trigger_text\":\"OrbitalServicer docking\",\"response_text\":\"OrbitalServicer alignment within \u00b12\u00b0\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.5115654468536377,
+            "tokens": 0,
+            "prompt_chars": 12944,
+            "raw_text": "{\"query\":\"A[] OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)\",\"explanation\":\"The constraint says that docking may only occur when the OrbitalServicer is aligned within \u00b12\u00b0. In the model, actual docking activity corresponds to the location OrbitalServicer.Docking. The alignment condition is represented by the variable alignment_error, which must be within \u00b1MAX_ALIGN_ERROR (where MAX_ALIGN_ERROR = 2). Using the safety_immediate_response pattern, we express this as a same-state invariant: whenever the system is in Docking, the alignment error must already be within the allowed bounds. This is encoded with the query A[] OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR).\",\"confidence\":0.86,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"&&\",\">=\", \"<=\"]}",
+            "uppaal_result": {
+              "query": "A[] OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)",
+              "explanation": "The constraint says that docking may only occur when the OrbitalServicer is aligned within \u00b12\u00b0. In the model, actual docking activity corresponds to the location OrbitalServicer.Docking. The alignment condition is represented by the variable alignment_error, which must be within \u00b1MAX_ALIGN_ERROR (where MAX_ALIGN_ERROR = 2). Using the safety_immediate_response pattern, we express this as a same-state invariant: whenever the system is in Docking, the alignment error must already be within the allowed bounds. This is encoded with the query A[] OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR).",
+              "confidence": 0.86,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "&&",
+                ">=",
+                "<="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)"
+          },
+          "total_time": 5.301623582839966,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "OrbitalServicer retreats to shield when radiation above threshold",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.529902458190918,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"retreats\",\"when\",\"above threshold\"],\"cues\":[\"when\"],\"trigger_text\":\"radiation above threshold\",\"response_text\":\"OrbitalServicer retreats to shield\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.9186959266662598,
+            "tokens": 0,
+            "prompt_chars": 12915,
+            "raw_text": "{\"query\":\"A[] (radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield))\",\"explanation\":\"The constraint says that whenever radiation is above the threshold, the OrbitalServicer must be in a retreat/shielding mode at that same time. In the model, radiation above threshold is expressed by `radiation > RADIATION_THRESHOLD`. The behavior \\\"retreats to shield\\\" is captured by the locations `Retreating` (moving to shield) and `InShield` (at the shield). Using the safety_immediate_response pattern, we encode this as an invariant: in all reachable states (A[]), if radiation is above the threshold, then the OrbitalServicer must be either Retreating or InShield.\",\"confidence\":0.9,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"||\",\">\"]}",
+            "uppaal_result": {
+              "query": "A[] (radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield))",
+              "explanation": "The constraint says that whenever radiation is above the threshold, the OrbitalServicer must be in a retreat/shielding mode at that same time. In the model, radiation above threshold is expressed by `radiation > RADIATION_THRESHOLD`. The behavior \"retreats to shield\" is captured by the locations `Retreating` (moving to shield) and `InShield` (at the shield). Using the safety_immediate_response pattern, we encode this as an invariant: in all reachable states (A[]), if radiation is above the threshold, then the OrbitalServicer must be either Retreating or InShield.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "||",
+                ">"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield))"
+          },
+          "total_time": 4.487955093383789,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "OrbitalServicer performs diagnostics \u2265 120 s after maintenance",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.7290151119232178,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\">=\",\"after\",\"seconds\",\"diagnostics\",\"maintenance\"],\"cues\":[\">=\",\"after\"],\"trigger_text\":\"OrbitalServicer performs diagnostics\",\"response_text\":\"120 s after maintenance\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.678025245666504,
+            "tokens": 0,
+            "prompt_chars": 11352,
+            "raw_text": "{\"query\":\"A[] (OrbitalServicer.Diagnostics imply OrbitalServicer.diag_time >= 120)\",\"explanation\":\"\\\"Performs diagnostics \u2265 120 s after maintenance\\\" is interpreted as: once the OrbitalServicer is in its Diagnostics location, at least 120 seconds must have elapsed in the diagnostics phase. The model uses the local clock diag_time, which is reset when entering Diagnostics after Maintenance. Therefore we assert as a safety property that whenever OrbitalServicer is in Diagnostics, its diag_time is at least 120 seconds: A[] (OrbitalServicer.Diagnostics imply OrbitalServicer.diag_time >= 120).\",\"confidence\":0.8,\"pattern_used\":\"time_bounded_constraint\",\"operator_used\":[\"A[]\",\"imply\",\">=\"]}",
+            "uppaal_result": {
+              "query": "A[] (OrbitalServicer.Diagnostics imply OrbitalServicer.diag_time >= 120)",
+              "explanation": "\"Performs diagnostics \u2265 120 s after maintenance\" is interpreted as: once the OrbitalServicer is in its Diagnostics location, at least 120 seconds must have elapsed in the diagnostics phase. The model uses the local clock diag_time, which is reset when entering Diagnostics after Maintenance. Therefore we assert as a safety property that whenever OrbitalServicer is in Diagnostics, its diag_time is at least 120 seconds: A[] (OrbitalServicer.Diagnostics imply OrbitalServicer.diag_time >= 120).",
+              "confidence": 0.8,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply",
+                ">="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (OrbitalServicer.Diagnostics imply OrbitalServicer.diag_time >= 120)"
+          },
+          "total_time": 5.45135235786438,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Docking completes within 300 s after alignment",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.9332635402679443,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\"within\",\"after\",\"completes\",\"300 s\"],\"cues\":[\"within\",\"after\"],\"trigger_text\":\"alignment\",\"response_text\":\"docking completes\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.164053916931152,
+            "tokens": 0,
+            "prompt_chars": 11284,
+            "raw_text": "{\"query\":\"A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)\",\"explanation\":\"\u201cDocking completes within 300 s after alignment\u201d is interpreted as: once the OrbitalServicer enters its Docking phase (which occurs after alignment succeeds), the docking operation must not take more than the allowed docking limit. In the model, Docking is location `OrbitalServicer.Docking` and its duration is measured by the clock `dock_time`, with the constant `DOCKING_LIMIT` already set to 300. The property therefore ensures that whenever the system is in the Docking state, the docking-time clock never exceeds this limit, i.e., docking completes within 300 seconds of starting after alignment.\",\"confidence\":0.86,\"pattern_used\":\"time_bounded_constraint\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)",
+              "explanation": "\u201cDocking completes within 300 s after alignment\u201d is interpreted as: once the OrbitalServicer enters its Docking phase (which occurs after alignment succeeds), the docking operation must not take more than the allowed docking limit. In the model, Docking is location `OrbitalServicer.Docking` and its duration is measured by the clock `dock_time`, with the constant `DOCKING_LIMIT` already set to 300. The property therefore ensures that whenever the system is in the Docking state, the docking-time clock never exceeds this limit, i.e., docking completes within 300 seconds of starting after alignment.",
+              "confidence": 0.86,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)"
+          },
+          "total_time": 11.138127088546753,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all satellites serviced",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.823120355606079,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"all\",\"serviced\",\"must complete\",\"finish\"],\"cues\":[\"eventually\"],\"trigger_text\":null,\"response_text\":\"all satellites serviced\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.8949263095855713,
+            "tokens": 0,
+            "prompt_chars": 10220,
+            "raw_text": "{\"query\":\"A<> OrbitalServicer.AllSatellitesServiced\",\"explanation\":\"The constraint says that eventually all satellites are serviced. In the model, this situation corresponds to the OrbitalServicer template being in the location AllSatellitesServiced. Using the eventual-completion pattern, we encode this liveness requirement with A<> applied to that location, meaning: on all runs, at some point the system reaches OrbitalServicer.AllSatellitesServiced.\",\"confidence\":0.92,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> OrbitalServicer.AllSatellitesServiced",
+              "explanation": "The constraint says that eventually all satellites are serviced. In the model, this situation corresponds to the OrbitalServicer template being in the location AllSatellitesServiced. Using the eventual-completion pattern, we encode this liveness requirement with A<> applied to that location, meaning: on all runs, at some point the system reaches OrbitalServicer.AllSatellitesServiced.",
+              "confidence": 0.92,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> OrbitalServicer.AllSatellitesServiced"
+          },
+          "total_time": 4.756757497787476,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "OrbitalServicer aligns within \u00b12\u00b0 before docking",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.278472900390625,
+            "tokens": 2144,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"aligns\", \"before\", \"docking\", \"precondition\"],\n  \"cues\": [\"before\", \"within range\"],\n  \"trigger_text\": \"docking\",\n  \"response_text\": \"OrbitalServicer.alignment within \u00b12\u00b0\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.859210252761841,
+            "tokens": 4351,
+            "prompt_chars": 12933,
+            "raw_text": "```json\n{\n  \"query\": \"A[] OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)\",\n  \"explanation\": \"The constraint 'OrbitalServicer aligns within \u00b12\u00b0 before docking' is a precedence requirement: the OrbitalServicer must achieve proper alignment (within \u00b12\u00b0, i.e., alignment_error within [-MAX_ALIGN_ERROR, MAX_ALIGN_ERROR]) before entering the Docking state. This is a same-state invariant expressing that whenever Docking is active, the alignment condition must simultaneously hold. The pattern is 'B (Docking) only after A (alignment within range) completes', formalized as: A[] B_doing_state imply A_done_condition. The alignment_error variable is set during the Aligning state (transition id10 guards that e is within the range), and the Docking state can only be entered when this condition is satisfied (transition id10 guard). The query enforces that this invariant is maintained: whenever the servicer is in Docking, alignment must be within tolerance.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)",
+              "explanation": "The constraint 'OrbitalServicer aligns within \u00b12\u00b0 before docking' is a precedence requirement: the OrbitalServicer must achieve proper alignment (within \u00b12\u00b0, i.e., alignment_error within [-MAX_ALIGN_ERROR, MAX_ALIGN_ERROR]) before entering the Docking state. This is a same-state invariant expressing that whenever Docking is active, the alignment condition must simultaneously hold. The pattern is 'B (Docking) only after A (alignment within range) completes', formalized as: A[] B_doing_state imply A_done_condition. The alignment_error variable is set during the Aligning state (transition id10 guards that e is within the range), and the Docking state can only be entered when this condition is satisfied (transition id10 guard). The query enforces that this invariant is maintained: whenever the servicer is in Docking, alignment must be within tolerance.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)"
+          },
+          "total_time": 5.17729377746582,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "OrbitalServicer retreats to shield when radiation above threshold",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.12290358543396,
+            "tokens": 2143,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"retreats\", \"when\", \"shield\", \"radiation\", \"threshold\"],\n  \"cues\": [\"retreats\", \"when\", \"above\"],\n  \"trigger_text\": \"radiation above threshold\",\n  \"response_text\": \"OrbitalServicer retreats to shield\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.4851274490356445,
+            "tokens": 4230,
+            "prompt_chars": 12953,
+            "raw_text": "```json\n{\n  \"query\": \"A[] radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield)\",\n  \"explanation\": \"The constraint specifies an immediate mode switch: when radiation exceeds the threshold, OrbitalServicer must immediately retreat to the shield. The condition 'radiation > RADIATION_THRESHOLD' triggers the required response state, which is either actively retreating (Retreating location) or already sheltered (InShield location). This is a same-state requirement using A[] with imply, matching the safety_immediate_response pattern for 'X retreats/enters protection when <condition>'.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield)",
+              "explanation": "The constraint specifies an immediate mode switch: when radiation exceeds the threshold, OrbitalServicer must immediately retreat to the shield. The condition 'radiation > RADIATION_THRESHOLD' triggers the required response state, which is either actively retreating (Retreating location) or already sheltered (InShield location). This is a same-state requirement using A[] with imply, matching the safety_immediate_response pattern for 'X retreats/enters protection when <condition>'.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield)"
+          },
+          "total_time": 3.652677059173584,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "OrbitalServicer performs diagnostics \u2265 120 s after maintenance",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3743553161621094,
+            "tokens": 2163,
+            "raw_text": "```json\n{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\n    \"after\",\n    \"time duration\",\n    \"120 s\"\n  ],\n  \"cues\": [\n    \"after\",\n    \"\u2265 120 s\"\n  ],\n  \"trigger_text\": \"maintenance completes\",\n  \"response_text\": \"OrbitalServicer performs diagnostics\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.015501022338867,
+            "tokens": 3868,
+            "prompt_chars": 11301,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (OrbitalServicer.Diagnostics imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)\",\n  \"explanation\": \"The constraint states that OrbitalServicer must perform diagnostics at least 120 seconds after maintenance completes. The model defines MIN_DIAG_TIME = 120. The trigger is maintenance completion (maintained = true), and the response is diagnostics (OrbitalServicer.Diagnostics location). The query enforces that whenever OrbitalServicer is in the Diagnostics state, its diag_time clock must have elapsed at least MIN_DIAG_TIME seconds, ensuring the \u2265120s duration requirement is met. This is a lower-bound time constraint (at least), so we use A[] with imply to check the invariant in the Diagnostics state.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (OrbitalServicer.Diagnostics imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)",
+              "explanation": "The constraint states that OrbitalServicer must perform diagnostics at least 120 seconds after maintenance completes. The model defines MIN_DIAG_TIME = 120. The trigger is maintenance completion (maintained = true), and the response is diagnostics (OrbitalServicer.Diagnostics location). The query enforces that whenever OrbitalServicer is in the Diagnostics state, its diag_time clock must have elapsed at least MIN_DIAG_TIME seconds, ensuring the \u2265120s duration requirement is met. This is a lower-bound time constraint (at least), so we use A[] with imply to check the invariant in the Diagnostics state.",
+              "confidence": 0.92,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (OrbitalServicer.Diagnostics imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)"
+          },
+          "total_time": 4.4318742752075195,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Docking completes within 300 s after alignment",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2264039516448975,
+            "tokens": 2140,
+            "raw_text": "```json\n{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"completes\", \"within\", \"time duration\", \"docking\"],\n  \"cues\": [\"within\", \"after\", \"completes\"],\n  \"trigger_text\": \"alignment\",\n  \"response_text\": \"Docking completes within 300 s\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.5340516567230225,
+            "tokens": 3809,
+            "prompt_chars": 11320,
+            "raw_text": "```json\n{\n  \"query\": \"A[] OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT\",\n  \"explanation\": \"The constraint states that 'Docking completes within 300 s after alignment'. The model defines DOCKING_LIMIT = 300 as the maximum time for docking. The Docking location has an invariant dock_time <= DOCKING_LIMIT, and the query enforces that whenever OrbitalServicer is in the Docking state, the dock_time clock must not exceed the DOCKING_LIMIT constant. This is a safety property ensuring docking always completes within the time bound.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT",
+              "explanation": "The constraint states that 'Docking completes within 300 s after alignment'. The model defines DOCKING_LIMIT = 300 as the maximum time for docking. The Docking location has an invariant dock_time <= DOCKING_LIMIT, and the query enforces that whenever OrbitalServicer is in the Docking state, the dock_time clock must not exceed the DOCKING_LIMIT constant. This is a safety property ensuring docking always completes within the time bound.",
+              "confidence": 0.95,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT"
+          },
+          "total_time": 3.8072004318237305,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all satellites serviced",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.8986716270446777,
+            "tokens": 2116,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"all\", \"serviced\", \"must complete\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": null,\n  \"response_text\": \"all satellites serviced\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.36494517326355,
+            "tokens": 3436,
+            "prompt_chars": 10210,
+            "raw_text": "```json\n{\n  \"query\": \"A<> OrbitalServicer.AllSatellitesServiced\",\n  \"explanation\": \"The constraint 'Eventually all satellites serviced' is a liveness property requiring that the system must reach a state where all satellites have been serviced. The model represents this completion state as the OrbitalServicer location 'AllSatellitesServiced', which is reached when serviced == NUM_SATELLITES (transition id16). The A<> operator asserts that all execution paths must eventually reach this location, matching the 'eventual_completion' pattern and the decision rule for 'eventually' keywords.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> OrbitalServicer.AllSatellitesServiced",
+              "explanation": "The constraint 'Eventually all satellites serviced' is a liveness property requiring that the system must reach a state where all satellites have been serviced. The model represents this completion state as the OrbitalServicer location 'AllSatellitesServiced', which is reached when serviced == NUM_SATELLITES (transition id16). The A<> operator asserts that all execution paths must eventually reach this location, matching the 'eventual_completion' pattern and the decision rule for 'eventually' keywords.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> OrbitalServicer.AllSatellitesServiced"
+          },
+          "total_time": 3.296536684036255,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "OrbitalServicer aligns within \u00b12\u00b0 before docking",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.5959222316741943,
+            "tokens": 3035,
+            "raw_text": "The constraint \"OrbitalServicer aligns within \u00b12\u00b0 before docking\" is a precedence or start precondition. Docking may happen only while the alignment is within \u00b12\u00b0. That is the same-state invariant A[] Servicer.Docking imply aligned, which is safety_immediate_response.\n\nIt is not time_bounded_constraint, because the \u00b12\u00b0 is an angular tolerance and not a duration. It is not sequential_workflow, because the text restricts when docking may occur and does not oblige a later step.\n\n```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"aligns\", \"within \u00b12\u00b0\", \"before docking\", \"OrbitalServicer\", \"alignment precondition\", \"docking\"],\n  \"cues\": [\"before\", \"within\", \"\u00b12\u00b0\"],\n  \"trigger_text\": \"OrbitalServicer docking\",\n  \"response_text\": \"alignment within \u00b12\u00b0\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.1105551719665527,
+            "tokens": 5567,
+            "prompt_chars": 12976,
+            "raw_text": "{\n  \"query\": \"A[] OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)\",\n  \"explanation\": \"This is a precedence/precondition constraint, so it is a same-state invariant. Whenever OrbitalServicer is in Docking, the alignment error must be within \u00b1MAX_ALIGN_ERROR (2\u00b0). In the model, the transition from Aligning to Docking is guarded by e in [-MAX_ALIGN_ERROR, MAX_ALIGN_ERROR] and assigns alignment_error = e. The query uses the template-local variable OrbitalServicer.alignment_error and the named constant MAX_ALIGN_ERROR.\",\n  \"confidence\": 0.88,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)",
+              "explanation": "This is a precedence/precondition constraint, so it is a same-state invariant. Whenever OrbitalServicer is in Docking, the alignment error must be within \u00b1MAX_ALIGN_ERROR (2\u00b0). In the model, the transition from Aligning to Docking is guarded by e in [-MAX_ALIGN_ERROR, MAX_ALIGN_ERROR] and assigns alignment_error = e. The query uses the template-local variable OrbitalServicer.alignment_error and the named constant MAX_ALIGN_ERROR.",
+              "confidence": 0.88,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)"
+          },
+          "total_time": 5.7508628368377686,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "OrbitalServicer retreats to shield when radiation above threshold",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2149417400360107,
+            "tokens": 2865,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"retreats\", \"shield\", \"radiation\", \"threshold\", \"immediate mode switch\"],\n  \"cues\": [\"retreats\", \"when\", \">\"],\n  \"trigger_text\": \"radiation above threshold\",\n  \"response_text\": \"OrbitalServicer retreats to shield\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.0483784675598145,
+            "tokens": 5760,
+            "prompt_chars": 12982,
+            "raw_text": "{\n  \"query\": \"A[] radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield)\",\n  \"explanation\": \"This is an immediate mode switch, so the pattern gives A[] (condition imply required_state). The condition is radiation above the threshold, written as radiation > RADIATION_THRESHOLD. The required state is every location where the retreat is in progress or completed, which are OrbitalServicer.Retreating and OrbitalServicer.InShield.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"||\"]\n}",
+            "uppaal_result": {
+              "query": "A[] radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield)",
+              "explanation": "This is an immediate mode switch, so the pattern gives A[] (condition imply required_state). The condition is radiation above the threshold, written as radiation > RADIATION_THRESHOLD. The required state is every location where the retreat is in progress or completed, which are OrbitalServicer.Retreating and OrbitalServicer.InShield.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "||"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield)"
+          },
+          "total_time": 5.30787992477417,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "OrbitalServicer performs diagnostics \u2265 120 s after maintenance",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.6891286373138428,
+            "tokens": 3054,
+            "raw_text": "The constraint \"performs diagnostics \u2265 120 s after maintenance\" sets a minimum time, so it is a time-bound rule. The \"at least T before Y\" rule fits: the diagnostics location requires a clock value of at least the limit. The query would be A[] OrbitalServicer.Diagnostics imply clock >= LIMIT. The \"after maintenance\" wording could suggest a precedence or sequential reading, but the explicit \"\u2265 120 s\" points to time_bounded_constraint.\n\n```json\n{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"OrbitalServicer\", \"diagnostics\", \"maintenance\", \"120 s\", \"at least\", \"delay\", \"clock\"],\n  \"cues\": [\"\u2265\", \"120 s\", \"after\"],\n  \"trigger_text\": \"after maintenance\",\n  \"response_text\": \"performs diagnostics \u2265 120 s\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.567724943161011,
+            "tokens": 5395,
+            "prompt_chars": 11373,
+            "raw_text": "{\n  \"query\": \"A[] OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME\",\n  \"explanation\": \"This follows the 'at least T before Y' form of the pattern, A[] X.Y imply X.clock >= LIMIT. Diagnostics starts when maintenance ends, and diag_time is reset to 0 on that transition. The only way into ServiceComplete is the edge out of Diagnostics, which is guarded by diag_time >= MIN_DIAG_TIME. ServiceComplete is the point where diagnostics is finished, so the query says diagnostics must have run at least MIN_DIAG_TIME (120 s) by then. I did not put the condition on the Diagnostics location itself, because diag_time is 0 on entry and the query would fail immediately.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME",
+              "explanation": "This follows the 'at least T before Y' form of the pattern, A[] X.Y imply X.clock >= LIMIT. Diagnostics starts when maintenance ends, and diag_time is reset to 0 on that transition. The only way into ServiceComplete is the edge out of Diagnostics, which is guarded by diag_time >= MIN_DIAG_TIME. ServiceComplete is the point where diagnostics is finished, so the query says diagnostics must have run at least MIN_DIAG_TIME (120 s) by then. I did not put the condition on the Diagnostics location itself, because diag_time is 0 on entry and the query would fail immediately.",
+              "confidence": 0.8,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME"
+          },
+          "total_time": 8.3004310131073,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Docking completes within 300 s after alignment",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.22334623336792,
+            "tokens": 2839,
+            "raw_text": "{\"pattern\": \"time_bounded_constraint\", \"keywords\": [\"within\", \"300 s\", \"docking completes\", \"after alignment\", \"time limit\", \"clock\"], \"cues\": [\"within\", \"after\", \"300 s\"], \"trigger_text\": \"alignment\", \"response_text\": \"docking completes within 300 s\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.2693052291870117,
+            "tokens": 4948,
+            "prompt_chars": 11347,
+            "raw_text": "{\n  \"query\": \"A[] OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT\",\n  \"explanation\": \"The model resets dock_time to 0 on the edge from Aligning to Docking, so dock_time measures the time since alignment succeeded. The constraint is that docking spends at most 300 s, so I used the same-state time bound A[] (State imply clock <= LIMIT). State is OrbitalServicer.Docking, the clock is the template-local OrbitalServicer.dock_time, and the limit is the named constant DOCKING_LIMIT (300). No extra conjuncts were added.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT",
+              "explanation": "The model resets dock_time to 0 on the edge from Aligning to Docking, so dock_time measures the time since alignment succeeded. The constraint is that docking spends at most 300 s, so I used the same-state time bound A[] (State imply clock <= LIMIT). State is OrbitalServicer.Docking, the clock is the template-local OrbitalServicer.dock_time, and the limit is the named constant DOCKING_LIMIT (300). No extra conjuncts were added.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT"
+          },
+          "total_time": 3.5437231063842773,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all satellites serviced",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.5425777435302734,
+            "tokens": 2809,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"all satellites serviced\",\"liveness\",\"completion\"],\"cues\":[\"eventually\"],\"trigger_text\":\"\",\"response_text\":\"all satellites serviced\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.3268516063690186,
+            "tokens": 4397,
+            "prompt_chars": 10223,
+            "raw_text": "{\n  \"query\": \"A<> OrbitalServicer.AllSatellitesServiced\",\n  \"explanation\": \"The constraint is a liveness property (eventually all satellites are serviced), so the eventual_completion template A<> final_state applies. The model has a location OrbitalServicer.AllSatellitesServiced, which is entered only when serviced + 1 == NUM_SATELLITES and the last satellite has been serviced. That location is the best representation of 'all satellites serviced'.\",\n  \"confidence\": 0.93,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> OrbitalServicer.AllSatellitesServiced",
+              "explanation": "The constraint is a liveness property (eventually all satellites are serviced), so the eventual_completion template A<> final_state applies. The model has a location OrbitalServicer.AllSatellitesServiced, which is entered only when serviced + 1 == NUM_SATELLITES and the last satellite has been serviced. That location is the best representation of 'all satellites serviced'.",
+              "confidence": 0.93,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> OrbitalServicer.AllSatellitesServiced"
+          },
+          "total_time": 3.904829502105713,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "OrbitalServicer aligns within \u00b12\u00b0 before docking",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.108680486679077,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"before\",\"aligns\",\"docking\",\"precondition\",\"within \u00b12\u00b0\"],\"cues\":[\"before\"],\"trigger_text\":\"docking\",\"response_text\":\"OrbitalServicer aligned within \u00b12\u00b0\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.4490718841552734,
+            "tokens": 0,
+            "prompt_chars": 12929,
+            "raw_text": "{\"query\": \"A[] OrbitalServicer.Docking imply (OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR && OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR)\", \"explanation\": \"The constraint is a precedence requirement: docking may only be performed once the servicer has aligned within \u00b12\u00b0 (|alignment_error| <= MAX_ALIGN_ERROR). Following the safety_immediate_response pattern, the left side of the implication is the location where the restricted activity is actually performed (OrbitalServicer.Docking) and the right side is the state that must hold at the same time, i.e. the alignment error already achieved in Aligning (bounded by the model's constant MAX_ALIGN_ERROR on both sides). No extra conditions are added.\", \"confidence\": 0.88, \"pattern_used\": \"safety_immediate_response\", \"operator_used\": [\"A[]\", \"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] OrbitalServicer.Docking imply (OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR && OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR)",
+              "explanation": "The constraint is a precedence requirement: docking may only be performed once the servicer has aligned within \u00b12\u00b0 (|alignment_error| <= MAX_ALIGN_ERROR). Following the safety_immediate_response pattern, the left side of the implication is the location where the restricted activity is actually performed (OrbitalServicer.Docking) and the right side is the state that must hold at the same time, i.e. the alignment error already achieved in Aligning (bounded by the model's constant MAX_ALIGN_ERROR on both sides). No extra conditions are added.",
+              "confidence": 0.88,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] OrbitalServicer.Docking imply (OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR && OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR)"
+          },
+          "total_time": 4.596818685531616,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "OrbitalServicer retreats to shield when radiation above threshold",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.6944491863250732,
+            "tokens": 0,
+            "raw_text": "{\"pattern\": \"safety_immediate_response\", \"keywords\": [\"retreats\", \"shield\", \"when\", \"radiation above threshold\", \"mode switch\", \"protection\"], \"cues\": [\"when\", \"retreats\", \"above\"], \"trigger_text\": \"radiation above threshold\", \"response_text\": \"OrbitalServicer retreats to shield\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.464562177658081,
+            "tokens": 0,
+            "prompt_chars": 12985,
+            "raw_text": "{\n  \"query\": \"A[] radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield)\",\n  \"explanation\": \"Whenever radiation is above the threshold, the OrbitalServicer must be in a retreat/retreating state or already in the shield. This matches the immediate mode-switch pattern using a same-state invariant over the model's Retracting and InShield locations.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield)",
+              "explanation": "Whenever radiation is above the threshold, the OrbitalServicer must be in a retreat/retreating state or already in the shield. This matches the immediate mode-switch pattern using a same-state invariant over the model's Retracting and InShield locations.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield)"
+          },
+          "total_time": 4.204875946044922,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "OrbitalServicer performs diagnostics \u2265 120 s after maintenance",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.432661294937134,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\"\u2265 120 s\",\"after maintenance\",\"diagnostics\",\"at least\",\"time bound\"],\"cues\":[\"\u2265\",\"after\",\"120 s\",\"at least\"],\"trigger_text\":\"maintenance\",\"response_text\":\"diagnostics\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 21.804966688156128,
+            "tokens": 0,
+            "prompt_chars": 11347,
+            "raw_text": "{\n  \"query\": \"A[] OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME\",\n  \"explanation\": \"This query enforces that whenever the OrbitalServicer completes the diagnostics phase and reaches ServiceComplete, the diagnostics clock has accumulated at least MIN_DIAG_TIME (120 seconds). Since ServiceComplete is entered only after Diagnostics, this captures the requirement that diagnostics are performed for at least 120 seconds following maintenance.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME",
+              "explanation": "This query enforces that whenever the OrbitalServicer completes the diagnostics phase and reaches ServiceComplete, the diagnostics clock has accumulated at least MIN_DIAG_TIME (120 seconds). Since ServiceComplete is entered only after Diagnostics, this captures the requirement that diagnostics are performed for at least 120 seconds following maintenance.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME"
+          },
+          "total_time": 25.27891731262207,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Docking completes within 300 s after alignment",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.7263805866241455,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\"within 300 s\",\"after alignment\",\"docking completes\",\"time bound\",\"deadline\"],\"cues\":[\"within\",\"after\"],\"trigger_text\":\"alignment\",\"response_text\":\"Docking completes within 300 s\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.2147440910339355,
+            "tokens": 0,
+            "prompt_chars": 11341,
+            "raw_text": "{\"query\":\"A[] OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT\",\"explanation\":\"The constraint states that docking, which begins after alignment, must complete within 300 s. In the model, the OrbitalServicer enters Docking after Aligning, and the Docking location uses clock dock_time with the named limit DOCKING_LIMIT (300). The safety query asserts that whenever the servicer is in Docking, its docking time never exceeds this limit.\",\"confidence\":0.92,\"pattern_used\":\"time_bounded_constraint\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT",
+              "explanation": "The constraint states that docking, which begins after alignment, must complete within 300 s. In the model, the OrbitalServicer enters Docking after Aligning, and the Docking location uses clock dock_time with the named limit DOCKING_LIMIT (300). The safety query asserts that whenever the servicer is in Docking, its docking time never exceeds this limit.",
+              "confidence": 0.92,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT"
+          },
+          "total_time": 7.984818935394287,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all satellites serviced",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.9067866802215576,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"all satellites serviced\",\"must complete\",\"finish\",\"liveness\"],\"cues\":[\"eventually\"],\"response_text\":\"all satellites serviced\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.9395403861999512,
+            "tokens": 0,
+            "prompt_chars": 10240,
+            "raw_text": "{\"query\":\"A<> OrbitalServicer.AllSatellitesServiced\",\"explanation\":\"The constraint requires that the mission eventually reaches the state where all satellites have been serviced. In the model, this final state is represented by the OrbitalServicer location AllSatellitesServiced, so the liveness query A<> OrbitalServicer.AllSatellitesServiced captures that all satellites are eventually serviced.\",\"confidence\":0.99,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> OrbitalServicer.AllSatellitesServiced",
+              "explanation": "The constraint requires that the mission eventually reaches the state where all satellites have been serviced. In the model, this final state is represented by the OrbitalServicer location AllSatellitesServiced, so the liveness query A<> OrbitalServicer.AllSatellitesServiced captures that all satellites are eventually serviced.",
+              "confidence": 0.99,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> OrbitalServicer.AllSatellitesServiced"
+          },
+          "total_time": 3.895047426223755,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "OrbitalServicer aligns within \u00b12\u00b0 before docking",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.9103617668151855,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"before\"],\n  \"cues\": [\"before\"],\n  \"trigger_text\": \"aligns within \u00b12\u00b0\",\n  \"response_text\": \"docking\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.597351789474487,
+            "tokens": 0,
+            "prompt_chars": 12861,
+            "raw_text": "{\n  \"query\": \"A[] OrbitalServicer.Docking imply (OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR && OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR)\",\n  \"explanation\": \"Precedence constraint 'aligns within \u00b12\u00b0 before docking' maps to A[] B.DoingX imply condition (B=Docking location, condition=alignment_error within MAX_ALIGN_ERROR) per safety_immediate_response pattern and decision rules for 'A before B'.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] OrbitalServicer.Docking imply (OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR && OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR)",
+              "explanation": "Precedence constraint 'aligns within \u00b12\u00b0 before docking' maps to A[] B.DoingX imply condition (B=Docking location, condition=alignment_error within MAX_ALIGN_ERROR) per safety_immediate_response pattern and decision rules for 'A before B'.",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] OrbitalServicer.Docking imply (OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR && OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR)"
+          },
+          "total_time": 15.547642707824707,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "OrbitalServicer retreats to shield when radiation above threshold",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.9675040245056152,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"retreats\", \"when\", \"above\", \"radiation\", \"shield\"],\n  \"cues\": [\"when\", \"above\"],\n  \"trigger_text\": \"radiation above threshold\",\n  \"response_text\": \"retreats to shield\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.8959386348724365,
+            "tokens": 0,
+            "prompt_chars": 12921,
+            "raw_text": "{\n  \"query\": \"A[] (radiation > RADIATION_THRESHOLD) imply (OrbitalServicer.Retreating || OrbitalServicer.InShield)\",\n  \"explanation\": \"safety_immediate_response pattern for immediate mode switch: when radiation exceeds threshold the servicer must be in Retreating or InShield at the same time; uses A[] (condition imply required_state) with model's locations and constant\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (radiation > RADIATION_THRESHOLD) imply (OrbitalServicer.Retreating || OrbitalServicer.InShield)",
+              "explanation": "safety_immediate_response pattern for immediate mode switch: when radiation exceeds threshold the servicer must be in Retreating or InShield at the same time; uses A[] (condition imply required_state) with model's locations and constant",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (radiation > RADIATION_THRESHOLD) imply (OrbitalServicer.Retreating || OrbitalServicer.InShield)"
+          },
+          "total_time": 10.90349531173706,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "OrbitalServicer performs diagnostics \u2265 120 s after maintenance",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.637592792510986,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"after\", \"at least\", \"\u2265\", \"120 s\"],\n  \"cues\": [\"after\", \"\u2265\", \"at least\"],\n  \"trigger_text\": \"maintenance\",\n  \"response_text\": \"performs diagnostics\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 15.190195322036743,
+            "tokens": 0,
+            "prompt_chars": 11281,
+            "raw_text": "{\n  \"query\": \"A[] OrbitalServicer.Diagnostics imply OrbitalServicer.x >= MIN_DIAG_TIME\",\n  \"explanation\": \"Matches time_bounded_constraint for 'at least T after maintenance' using A[] (Y imply clock >= LIMIT) with Y=Diagnostics and clock x (reset on maintenance entry); uses model constant MIN_DIAG_TIME.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] OrbitalServicer.Diagnostics imply OrbitalServicer.x >= MIN_DIAG_TIME",
+              "explanation": "Matches time_bounded_constraint for 'at least T after maintenance' using A[] (Y imply clock >= LIMIT) with Y=Diagnostics and clock x (reset on maintenance entry); uses model constant MIN_DIAG_TIME.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] OrbitalServicer.Diagnostics imply OrbitalServicer.x >= MIN_DIAG_TIME"
+          },
+          "total_time": 20.86925458908081,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Docking completes within 300 s after alignment",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.985699653625488,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"within\", \"after\"],\n  \"cues\": [\"within\", \"after\"],\n  \"trigger_text\": \"after alignment\",\n  \"response_text\": \"Docking completes within 300 s\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.025513648986816,
+            "tokens": 0,
+            "prompt_chars": 11281,
+            "raw_text": "{\n  \"query\": \"A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)\",\n  \"explanation\": \"Matches time_bounded_constraint pattern for docking action bounded by dock_time clock in Docking location (DOCKING_LIMIT=300); uses A[] + imply per template and similar examples, no extra conjuncts.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)",
+              "explanation": "Matches time_bounded_constraint pattern for docking action bounded by dock_time clock in Docking location (DOCKING_LIMIT=300); uses A[] + imply per template and similar examples, no extra conjuncts.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)"
+          },
+          "total_time": 13.051711320877075,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all satellites serviced",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.888300657272339,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"all satellites serviced\",\n  \"response_text\": null\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.025874853134155,
+            "tokens": 0,
+            "prompt_chars": 10174,
+            "raw_text": "{\n  \"query\": \"A<> OrbitalServicer.AllSatellitesServiced\",\n  \"explanation\": \"Matches eventual_completion pattern using A<> to assert that the AllSatellitesServiced location (reached precisely when serviced == NUM_SATELLITES) is eventually reached.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> OrbitalServicer.AllSatellitesServiced",
+              "explanation": "Matches eventual_completion pattern using A<> to assert that the AllSatellitesServiced location (reached precisely when serviced == NUM_SATELLITES) is eventually reached.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> OrbitalServicer.AllSatellitesServiced"
+          },
+          "total_time": 9.953356981277466,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "OrbitalServicer aligns within \u00b12\u00b0 before docking",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.004325866699219,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"before\"\n  ],\n  \"cues\": [\n    \"before\"\n  ],\n  \"trigger_text\": \"docking\",\n  \"response_text\": \"OrbitalServicer aligns within \u00b12\u00b0\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.343293190002441,
+            "tokens": 0,
+            "prompt_chars": 12877,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))\",\n  \"explanation\": \"The constraint 'OrbitalServicer aligns within \u00b12\u00b0 before docking' is a precedence requirement. It specifies a condition that must hold at the moment or while 'docking' is occurring. In the UPPAAL model, 'docking' is represented by the `OrbitalServicer.Docking` location. The condition 'aligns within \u00b12\u00b0' translates to checking if the `OrbitalServicer.alignment_error` is within the range `[-MAX_ALIGN_ERROR, MAX_ALIGN_ERROR]`. The `A[] (P imply Q)` pattern ensures that whenever `OrbitalServicer` is in the `Docking` location, the alignment condition must simultaneously be true.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))",
+              "explanation": "The constraint 'OrbitalServicer aligns within \u00b12\u00b0 before docking' is a precedence requirement. It specifies a condition that must hold at the moment or while 'docking' is occurring. In the UPPAAL model, 'docking' is represented by the `OrbitalServicer.Docking` location. The condition 'aligns within \u00b12\u00b0' translates to checking if the `OrbitalServicer.alignment_error` is within the range `[-MAX_ALIGN_ERROR, MAX_ALIGN_ERROR]`. The `A[] (P imply Q)` pattern ensures that whenever `OrbitalServicer` is in the `Docking` location, the alignment condition must simultaneously be true.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))"
+          },
+          "total_time": 14.391048431396484,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "OrbitalServicer retreats to shield when radiation above threshold",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.780376195907593,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"retreats\",\n    \"when\"\n  ],\n  \"cues\": [\n    \"when\"\n  ],\n  \"trigger_text\": \"radiation above threshold\",\n  \"response_text\": \"OrbitalServicer retreats to shield\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.713134050369263,
+            "tokens": 0,
+            "prompt_chars": 12896,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield))\",\n  \"explanation\": \"The constraint \\\"OrbitalServicer retreats to shield when radiation above threshold\\\" matches the 'safety_immediate_response' pattern, specifically an 'immediate mode switch'. The template for this pattern is `A[] (condition imply required_state)`. The 'condition' is `radiation above threshold`, which translates to `radiation > RADIATION_THRESHOLD` using the global `radiation` variable and the `RADIATION_THRESHOLD` constant. The 'required_state' is `OrbitalServicer retreats to shield`. This implies that the OrbitalServicer must be in the `Retreating` location (moving to the shield) or already in the `InShield` location. Therefore, the query asserts that it is always true that if radiation exceeds the threshold, the OrbitalServicer is in one of these protective states.\",\n  \"confidence\": 0.98,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\",\n    \">\",\n    \"||\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield))",
+              "explanation": "The constraint \"OrbitalServicer retreats to shield when radiation above threshold\" matches the 'safety_immediate_response' pattern, specifically an 'immediate mode switch'. The template for this pattern is `A[] (condition imply required_state)`. The 'condition' is `radiation above threshold`, which translates to `radiation > RADIATION_THRESHOLD` using the global `radiation` variable and the `RADIATION_THRESHOLD` constant. The 'required_state' is `OrbitalServicer retreats to shield`. This implies that the OrbitalServicer must be in the `Retreating` location (moving to the shield) or already in the `InShield` location. Therefore, the query asserts that it is always true that if radiation exceeds the threshold, the OrbitalServicer is in one of these protective states.",
+              "confidence": 0.98,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                ">",
+                "||"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield))"
+          },
+          "total_time": 10.535818099975586,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "OrbitalServicer performs diagnostics \u2265 120 s after maintenance",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.557265281677246,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\n    \"at least\",\n    \"after\"\n  ],\n  \"cues\": [\n    \">=\",\n    \"after\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 18.196930646896362,
+            "tokens": 0,
+            "prompt_chars": 11233,
+            "raw_text": "```json\n{\n  \"query\": \"A[] OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME\",\n  \"explanation\": \"The constraint states that diagnostics must be performed for 'at least 120 seconds'. In the model, `OrbitalServicer.Diagnostics` is the location where diagnostics are performed, and `diag_time` is the clock that measures the duration spent in this location, being reset to 0 upon entry. The `ServiceComplete` location is entered immediately after diagnostics are finished. The decision rule 'at least T before Y' / 'warms up for T before Y': A[] X.Y imply X.clock >= LIMIT is applied here. 'Y' corresponds to `OrbitalServicer.ServiceComplete` (the state entered after diagnostics), 'T' (the minimum time) corresponds to `MIN_DIAG_TIME`, and 'X.clock' corresponds to `OrbitalServicer.diag_time`. This query verifies that whenever the `OrbitalServicer` is in the `ServiceComplete` state, it must have spent at least `MIN_DIAG_TIME` in diagnostics.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME",
+              "explanation": "The constraint states that diagnostics must be performed for 'at least 120 seconds'. In the model, `OrbitalServicer.Diagnostics` is the location where diagnostics are performed, and `diag_time` is the clock that measures the duration spent in this location, being reset to 0 upon entry. The `ServiceComplete` location is entered immediately after diagnostics are finished. The decision rule 'at least T before Y' / 'warms up for T before Y': A[] X.Y imply X.clock >= LIMIT is applied here. 'Y' corresponds to `OrbitalServicer.ServiceComplete` (the state entered after diagnostics), 'T' (the minimum time) corresponds to `MIN_DIAG_TIME`, and 'X.clock' corresponds to `OrbitalServicer.diag_time`. This query verifies that whenever the `OrbitalServicer` is in the `ServiceComplete` state, it must have spent at least `MIN_DIAG_TIME` in diagnostics.",
+              "confidence": 0.95,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME"
+          },
+          "total_time": 25.796953678131104,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Docking completes within 300 s after alignment",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.184977769851685,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\n    \"completes\",\n    \"within 300 s\",\n    \"after alignment\"\n  ],\n  \"cues\": [\n    \"within\",\n    \"after\",\n    \"300 s\"\n  ],\n  \"trigger_text\": \"alignment\",\n  \"response_text\": \"Docking completes\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.077863454818726,
+            "tokens": 0,
+            "prompt_chars": 11303,
+            "raw_text": "```json\n{\n  \"query\": \"A[] OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT\",\n  \"explanation\": \"The constraint 'Docking completes within 300 s after alignment' is a time-bounded constraint, indicating a maximum duration for an action or state. The 'OrbitalServicer.Docking' location represents the 'Docking' phase. The 'dock_time' clock in the OrbitalServicer template is reset to 0 when entering the 'Docking' state after 'Aligning', thus measuring the time elapsed since alignment and the start of docking. The global constant 'DOCKING_LIMIT' is defined as 300. The query uses the 'A[] (State imply Proc.clock <= LIMIT)' pattern to assert that while the OrbitalServicer is in the 'Docking' state, its 'dock_time' clock must always be less than or equal to 'DOCKING_LIMIT', ensuring docking completes within the specified time.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT",
+              "explanation": "The constraint 'Docking completes within 300 s after alignment' is a time-bounded constraint, indicating a maximum duration for an action or state. The 'OrbitalServicer.Docking' location represents the 'Docking' phase. The 'dock_time' clock in the OrbitalServicer template is reset to 0 when entering the 'Docking' state after 'Aligning', thus measuring the time elapsed since alignment and the start of docking. The global constant 'DOCKING_LIMIT' is defined as 300. The query uses the 'A[] (State imply Proc.clock <= LIMIT)' pattern to assert that while the OrbitalServicer is in the 'Docking' state, its 'dock_time' clock must always be less than or equal to 'DOCKING_LIMIT', ensuring docking completes within the specified time.",
+              "confidence": 0.95,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT"
+          },
+          "total_time": 13.304739952087402,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all satellites serviced",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.48686957359314,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"Eventually\"\n  ],\n  \"cues\": [\n    \"Eventually\"\n  ],\n  \"trigger_text\": null,\n  \"response_text\": null\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.569659233093262,
+            "tokens": 0,
+            "prompt_chars": 10155,
+            "raw_text": "```json\n{\n  \"query\": \"A<> OrbitalServicer.AllSatellitesServiced\",\n  \"explanation\": \"The natural language constraint 'Eventually all satellites serviced' expresses a liveness property, meaning that the system must, at some point, reach a state where all satellites have been serviced. The `eventual_completion` pattern, with its `A<>` operator, is designed for such properties ('something MUST eventually happen'). In the provided UPPAAL model, the `OrbitalServicer` template has a specific location named `AllSatellitesServiced` that is reached when all satellites have been serviced (via the transition where `serviced + 1 == NUM_SATELLITES` and `mission_done` is set to true). Therefore, `A<> OrbitalServicer.AllSatellitesServiced` correctly captures the requirement that this state is eventually reached.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> OrbitalServicer.AllSatellitesServiced",
+              "explanation": "The natural language constraint 'Eventually all satellites serviced' expresses a liveness property, meaning that the system must, at some point, reach a state where all satellites have been serviced. The `eventual_completion` pattern, with its `A<>` operator, is designed for such properties ('something MUST eventually happen'). In the provided UPPAAL model, the `OrbitalServicer` template has a specific location named `AllSatellitesServiced` that is reached when all satellites have been serviced (via the transition where `serviced + 1 == NUM_SATELLITES` and `mission_done` is set to true). Therefore, `A<> OrbitalServicer.AllSatellitesServiced` correctly captures the requirement that this state is eventually reached.",
+              "confidence": 1.0,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> OrbitalServicer.AllSatellitesServiced"
+          },
+          "total_time": 10.102293729782104,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "OrbitalServicer aligns within \u00b12\u00b0 before docking",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.442851305007935,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"before\",\"must\",\"aligns\",\"aligned\",\"within\",\"\u00b12\u00b0\",\"docking\",\"only when\"],\"cues\":[\"before\",\"when\",\"only when\",\"must\",\"within\",\"\u00b1\",\"\u00b0\",\"align\",\"docking\"],\"trigger_text\":\"before docking\",\"response_text\":\"OrbitalServicer aligned within \u00b12\u00b0\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.00219440460205,
+            "tokens": 0,
+            "prompt_chars": 13029,
+            "raw_text": "{\"query\":\"A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))\",\"explanation\":\"The requirement 'aligns within \u00b12\u00b0 before docking' is a same-state/precondition: whenever the OrbitalServicer is in the Docking location it must already have alignment_error within \u00b1MAX_ALIGN_ERROR. The query uses OrbitalServicer.Docking as the activity state and checks the template-local alignment_error is between -MAX_ALIGN_ERROR and MAX_ALIGN_ERROR (MAX_ALIGN_ERROR = 2), enforcing the alignment constraint at the moment of docking.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))",
+              "explanation": "The requirement 'aligns within \u00b12\u00b0 before docking' is a same-state/precondition: whenever the OrbitalServicer is in the Docking location it must already have alignment_error within \u00b1MAX_ALIGN_ERROR. The query uses OrbitalServicer.Docking as the activity state and checks the template-local alignment_error is between -MAX_ALIGN_ERROR and MAX_ALIGN_ERROR (MAX_ALIGN_ERROR = 2), enforcing the alignment constraint at the moment of docking.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))"
+          },
+          "total_time": 21.487879514694214,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "OrbitalServicer retreats to shield when radiation above threshold",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.376033306121826,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"retreats\",\"when\",\"enters\",\"switches to\",\"shield\",\"above threshold\"],\"cues\":[\"when\",\"retreats\",\"above\",\"threshold\",\"shield\"],\"trigger_text\":\"radiation above threshold\",\"response_text\":\"OrbitalServicer retreats to shield\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.38487696647644,
+            "tokens": 0,
+            "prompt_chars": 12994,
+            "raw_text": "{\"query\":\"A[] (radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield))\",\"explanation\":\"The natural language constraint requires that whenever radiation is above the threshold the OrbitalServicer must be retreating to the shield. This is a same-state (safety) requirement, so we assert globally (A[]) that radiation > RADIATION_THRESHOLD implies the OrbitalServicer is either in the Retreating location or already in the InShield location. The query uses the model's radiation variable, the RADIATION_THRESHOLD constant, and the OrbitalServicer template locations Retreating and InShield.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"||\"]}",
+            "uppaal_result": {
+              "query": "A[] (radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield))",
+              "explanation": "The natural language constraint requires that whenever radiation is above the threshold the OrbitalServicer must be retreating to the shield. This is a same-state (safety) requirement, so we assert globally (A[]) that radiation > RADIATION_THRESHOLD implies the OrbitalServicer is either in the Retreating location or already in the InShield location. The query uses the model's radiation variable, the RADIATION_THRESHOLD constant, and the OrbitalServicer template locations Retreating and InShield.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "||"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield))"
+          },
+          "total_time": 21.803586959838867,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "OrbitalServicer performs diagnostics \u2265 120 s after maintenance",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.581356048583984,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\"after\",\"performs\",\"diagnostics\",\"maintenance\",\">=\",\"120\",\"s\",\"at least\",\"before\",\"delay\"],\"cues\":[\"after\",\"\u2265\",\"120\",\"s\",\"at least\",\"before\"],\"trigger_text\":\"after maintenance\",\"response_text\":\"OrbitalServicer performs diagnostics no earlier than 120 s after maintenance\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 31.845396518707275,
+            "tokens": 0,
+            "prompt_chars": 11430,
+            "raw_text": "{\"query\":\"A[] (OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)\",\"explanation\":\"When the servicer reaches ServiceComplete it must have diag_time >= MIN_DIAG_TIME. diag_time is reset to 0 when Diagnostics starts (right after maintenance), and MIN_DIAG_TIME = 120, so this enforces that diagnostics ran at least 120 seconds after maintenance before completing.\",\"confidence\":0.85,\"pattern_used\":\"time_bounded_constraint\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)",
+              "explanation": "When the servicer reaches ServiceComplete it must have diag_time >= MIN_DIAG_TIME. diag_time is reset to 0 when Diagnostics starts (right after maintenance), and MIN_DIAG_TIME = 120, so this enforces that diagnostics ran at least 120 seconds after maintenance before completing.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)"
+          },
+          "total_time": 41.46826243400574,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Docking completes within 300 s after alignment",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.606173276901245,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\"within\",\"300 s\",\"after\",\"completes\",\"timeout\"],\"cues\":[\"after\",\"within\",\"300\",\"s\",\"completes\"],\"trigger_text\":\"alignment completed\",\"response_text\":\"docking completes within 300 s\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 22.52094078063965,
+            "tokens": 0,
+            "prompt_chars": 11343,
+            "raw_text": "{\"query\":\"A[] (OrbitalServicer.Docking imply ((OrbitalServicer.Docking && OrbitalServicer.dock_time <= DOCKING_LIMIT) || OrbitalServicer.Maintenance))\",\"explanation\":\"The constraint requires that after alignment (which leads to entering the Docking location and sets dock_time = 0) docking must finish within 300 s. In the model OrbitalServicer.dock_time measures time spent in Docking and DOCKING_LIMIT = 300 enforces the allowed bound. The query states: always, if the process is in Docking then either it is still in Docking with dock_time <= DOCKING_LIMIT or it has reached Maintenance (docking completed). This matches the time-bounded requirement.\",\"confidence\":0.85,\"pattern_used\":\"time_bounded_constraint\",\"operator_used\":[\"A[]\",\"imply\",\"&&\",\"||\"]}",
+            "uppaal_result": {
+              "query": "A[] (OrbitalServicer.Docking imply ((OrbitalServicer.Docking && OrbitalServicer.dock_time <= DOCKING_LIMIT) || OrbitalServicer.Maintenance))",
+              "explanation": "The constraint requires that after alignment (which leads to entering the Docking location and sets dock_time = 0) docking must finish within 300 s. In the model OrbitalServicer.dock_time measures time spent in Docking and DOCKING_LIMIT = 300 enforces the allowed bound. The query states: always, if the process is in Docking then either it is still in Docking with dock_time <= DOCKING_LIMIT or it has reached Maintenance (docking completed). This matches the time-bounded requirement.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "&&",
+                "||"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (OrbitalServicer.Docking imply ((OrbitalServicer.Docking && OrbitalServicer.dock_time <= DOCKING_LIMIT) || OrbitalServicer.Maintenance))"
+          },
+          "total_time": 29.170326471328735,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all satellites serviced",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.220533609390259,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"all\",\"serviced\",\"satellites\",\"must\"],\"cues\":[\"eventually\",\"all\",\"satellites\",\"serviced\",\"must\"],\"trigger_text\":null,\"response_text\":\"all satellites serviced\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.731049060821533,
+            "tokens": 0,
+            "prompt_chars": 10256,
+            "raw_text": "{\"query\":\"A<> OrbitalServicer.AllSatellitesServiced\",\"explanation\":\"The property asserts that on all execution paths the OrbitalServicer process will eventually reach the AllSatellitesServiced location. In the model this location is entered when serviced is incremented to NUM_SATELLITES and mission_done is set, so reaching this location corresponds to all satellites having been serviced.\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> OrbitalServicer.AllSatellitesServiced",
+              "explanation": "The property asserts that on all execution paths the OrbitalServicer process will eventually reach the AllSatellitesServiced location. In the model this location is entered when serviced is incremented to NUM_SATELLITES and mission_done is set, so reaching this location corresponds to all satellites having been serviced.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> OrbitalServicer.AllSatellitesServiced"
+          },
+          "total_time": 14.991820335388184,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "OrbitalServicer aligns within \u00b12\u00b0 before docking",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.488723039627075,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"before\",\"only after\",\"docking\",\"alignment\",\"alignment within tolerance\"],\"cues\":[\"before\",\"only after\",\"alignment\",\"docking\",\"condition\",\"required_state\"],\"trigger_text\":null,\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.283322811126709,
+            "tokens": 0,
+            "prompt_chars": 12982,
+            "raw_text": "{\"query\":\"A[] OrbitalServicer.Docking imply alignment_error >= -MAX_ALIGN_ERROR && alignment_error <= MAX_ALIGN_ERROR\",\"explanation\":\"The constraint requires OrbitalServicer to be docked only after alignment is within \u00b1MAX_ALIGN_ERROR. In the model, docking is allowed only when alignment_error is within [-MAX_ALIGN_ERROR, MAX_ALIGN_ERROR] (the guard on the transition to Docking). This property enforces that whenever Docking is active, alignment_error remains within the specified tolerance.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"alignment_error >= -MAX_ALIGN_ERROR\",\"alignment_error <= MAX_ALIGN_ERROR\"]}",
+            "uppaal_result": {
+              "query": "A[] OrbitalServicer.Docking imply alignment_error >= -MAX_ALIGN_ERROR && alignment_error <= MAX_ALIGN_ERROR",
+              "explanation": "The constraint requires OrbitalServicer to be docked only after alignment is within \u00b1MAX_ALIGN_ERROR. In the model, docking is allowed only when alignment_error is within [-MAX_ALIGN_ERROR, MAX_ALIGN_ERROR] (the guard on the transition to Docking). This property enforces that whenever Docking is active, alignment_error remains within the specified tolerance.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "alignment_error >= -MAX_ALIGN_ERROR",
+                "alignment_error <= MAX_ALIGN_ERROR"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": false,
+            "error": "Unknown identifier: alignment_error.; Unknown identifier: alignment_error.",
+            "query": "A[] OrbitalServicer.Docking imply alignment_error >= -MAX_ALIGN_ERROR && alignment_error <= MAX_ALIGN_ERROR"
+          },
+          "total_time": 19.81262183189392,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "OrbitalServicer retreats to shield when radiation above threshold",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.661847591400146,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"retreats\",\"switches to\",\"when\"],\"cues\":[\"when\"],\"trigger_text\":\"radiation above threshold\",\"response_text\":\"retreats to shield\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 15.71480655670166,
+            "tokens": 0,
+            "prompt_chars": 12895,
+            "raw_text": "{\"query\":\"A[] (radiation > RADIATION_THRESHOLD) imply (OrbitalServicer.Retreating)\",\"explanation\":\"Constraint requires that whenever radiation exceeds the threshold, the OrbitalServicer must be in the Retreating state at that same time. This matches the model where high radiation (radiation_spike) triggers an immediate retreat to Shield by transitioning the OrbitalServicer into Retreating.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (radiation > RADIATION_THRESHOLD) imply (OrbitalServicer.Retreating)",
+              "explanation": "Constraint requires that whenever radiation exceeds the threshold, the OrbitalServicer must be in the Retreating state at that same time. This matches the model where high radiation (radiation_spike) triggers an immediate retreat to Shield by transitioning the OrbitalServicer into Retreating.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (radiation > RADIATION_THRESHOLD) imply (OrbitalServicer.Retreating)"
+          },
+          "total_time": 24.420280933380127,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "OrbitalServicer performs diagnostics \u2265 120 s after maintenance",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.917540788650513,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"after\",\"then\",\"eventually\",\"is followed by\"],\"cues\":[\"after\",\"then\",\"eventually\",\"is followed by\"],\"trigger_text\":null,\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 17.295381784439087,
+            "tokens": 0,
+            "prompt_chars": 10892,
+            "raw_text": "{\"query\":\"OrbitalServicer.Maintenance --> OrbitalServicer.Diagnostics\",\"explanation\":\"This uses the sequential_workflow pattern to express that after the OrbitalServicer completes Maintenance, Diagnostics must eventually occur. In the model, there is a transition from Maintenance to Diagnostics, enforcing that the Diagnostics phase follows the Maintenance phase (with the process delaying entry via time guards). The 120 s reference in the constraint aligns with the diagnostic timing in the model (MIN_DIAG_TIME = 120 s), represented here by expressing the required ordering of states rather than the exact timing guard.\",\"confidence\":0.85,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "OrbitalServicer.Maintenance --> OrbitalServicer.Diagnostics",
+              "explanation": "This uses the sequential_workflow pattern to express that after the OrbitalServicer completes Maintenance, Diagnostics must eventually occur. In the model, there is a transition from Maintenance to Diagnostics, enforcing that the Diagnostics phase follows the Maintenance phase (with the process delaying entry via time guards). The 120 s reference in the constraint aligns with the diagnostic timing in the model (MIN_DIAG_TIME = 120 s), represented here by expressing the required ordering of states rather than the exact timing guard.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "OrbitalServicer.Maintenance --> OrbitalServicer.Diagnostics"
+          },
+          "total_time": 26.255443334579468,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Docking completes within 300 s after alignment",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 12.139794826507568,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"time_bounded_constraint\",\"keywords\":[\"within X time\",\"no more than\",\"at most\",\"for X seconds\",\"timeout\",\"300 s\",\"after\"],\"cues\":[\"within\",\"after\",\"alignment\",\"docking\",\"completes\",\"clock\",\"LIMIT\",\"300\"],\"trigger_text\":\"alignment\",\"response_text\":\"docking completes within 300 s\"}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 17.300377130508423,
+            "tokens": 0,
+            "prompt_chars": 11383,
+            "raw_text": "{\"query\":\"A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)\",\"explanation\":\"This uses the time_bounded_constraint pattern. It states that whenever the OrbitalServicer is in the Docking location, the local clock dock_time never exceeds DOCKING_LIMIT (300 seconds). Since DOCKING_LIMIT is defined as 300 in the model and dock_time is reset when aligning starts and is constrained by the Docking location invariants, this enforces that the docking phase completes within 300 seconds after alignment.\", \"confidence\":0.85,\"pattern_used\":\"time_bounded_constraint\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)",
+              "explanation": "This uses the time_bounded_constraint pattern. It states that whenever the OrbitalServicer is in the Docking location, the local clock dock_time never exceeds DOCKING_LIMIT (300 seconds). Since DOCKING_LIMIT is defined as 300 in the model and dock_time is reset when aligning starts and is constrained by the Docking location invariants, this enforces that the docking phase completes within 300 seconds after alignment.",
+              "confidence": 0.85,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)"
+          },
+          "total_time": 29.483258962631226,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all satellites serviced",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.815970420837402,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"must complete\",\"finish\"],\"cues\":[\"eventually\"],\"trigger_text\":\"eventually\",\"response_text\":\"all satellites serviced\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 6.271186590194702,
+            "tokens": 0,
+            "prompt_chars": 10207,
+            "raw_text": "{\"query\":\"A<> OrbitalServicer.AllSatellitesServiced\",\"explanation\":\"The constraint 'eventually all satellites serviced' corresponds to reaching the AllSatellitesServiced location of the OrbitalServicer template; using A<> expresses that this target must be eventually reached (eventual completion).\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> OrbitalServicer.AllSatellitesServiced",
+              "explanation": "The constraint 'eventually all satellites serviced' corresponds to reaching the AllSatellitesServiced location of the OrbitalServicer template; using A<> expresses that this target must be eventually reached (eventual completion).",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> OrbitalServicer.AllSatellitesServiced"
+          },
+          "total_time": 13.127792119979858,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "OrbitalServicer aligns within \u00b12\u00b0 before docking",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.305732250213623,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"aligns\",\n    \"before\",\n    \"docking\"\n  ],\n  \"cues\": [\n    \"before\",\n    \"<\"\n  ],\n  \"trigger_text\": \"docking\",\n  \"response_text\": \"aligns within \u00b12\u00b0\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 14.42565369606018,
+            "tokens": 0,
+            "prompt_chars": 12887,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))\",\n  \"explanation\": \"The constraint is a precedence requirement: the 'docking' activity can only occur after the 'aligns within \u00b12\u00b0' condition is met. This is a safety property, modeled with the `A[]` operator. The pattern for precedence is `A[] (ActivityState imply Condition)`. Here, `OrbitalServicer.Docking` is the activity state. The condition 'aligns within \u00b12\u00b0' translates to checking if the `OrbitalServicer.alignment_error` variable is within the range defined by the constant `MAX_ALIGN_ERROR`, which is 2. The query thus asserts that whenever the OrbitalServicer is in the `Docking` location, its alignment error must be within the specified bounds.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))",
+              "explanation": "The constraint is a precedence requirement: the 'docking' activity can only occur after the 'aligns within \u00b12\u00b0' condition is met. This is a safety property, modeled with the `A[]` operator. The pattern for precedence is `A[] (ActivityState imply Condition)`. Here, `OrbitalServicer.Docking` is the activity state. The condition 'aligns within \u00b12\u00b0' translates to checking if the `OrbitalServicer.alignment_error` variable is within the range defined by the constant `MAX_ALIGN_ERROR`, which is 2. The query thus asserts that whenever the OrbitalServicer is in the `Docking` location, its alignment error must be within the specified bounds.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))"
+          },
+          "total_time": 23.774547576904297,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "OrbitalServicer retreats to shield when radiation above threshold",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.194964170455933,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"retreats to\",\n    \"when\"\n  ],\n  \"cues\": [\n    \"when\"\n  ],\n  \"trigger_text\": \"radiation above threshold\",\n  \"response_text\": \"OrbitalServicer retreats to shield\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.001955270767212,
+            "tokens": 0,
+            "prompt_chars": 12899,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (radiation > RADIATION_THRESHOLD imply OrbitalServicer.Retreating or OrbitalServicer.InShield)\",\n  \"explanation\": \"This query formalizes a safety property using the `A[]` (always) operator. It states that in all reachable states of the model, if the global variable `radiation` exceeds the `RADIATION_THRESHOLD`, then it must be the case that the `OrbitalServicer` process is either in its `Retreating` location or its `InShield` location. This directly models the immediate response requirement where being in a high-radiation environment implies the servicer must be in the process of retreating or have already reached the shield.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (radiation > RADIATION_THRESHOLD imply OrbitalServicer.Retreating or OrbitalServicer.InShield)",
+              "explanation": "This query formalizes a safety property using the `A[]` (always) operator. It states that in all reachable states of the model, if the global variable `radiation` exceeds the `RADIATION_THRESHOLD`, then it must be the case that the `OrbitalServicer` process is either in its `Retreating` location or its `InShield` location. This directly models the immediate response requirement where being in a high-radiation environment implies the servicer must be in the process of retreating or have already reached the shield.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (radiation > RADIATION_THRESHOLD imply OrbitalServicer.Retreating or OrbitalServicer.InShield)"
+          },
+          "total_time": 21.246005535125732,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "OrbitalServicer performs diagnostics \u2265 120 s after maintenance",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.728438377380371,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": \"at least, after\",\n  \"cues\": [\n    \"\u2265\",\n    \"after\"\n  ],\n  \"trigger_text\": \"maintenance\",\n  \"response_text\": \"OrbitalServicer performs diagnostics\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 20.212573051452637,
+            "tokens": 0,
+            "prompt_chars": 11293,
+            "raw_text": "```json\n{\n  \"query\": \"A[] OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME\",\n  \"explanation\": \"The constraint requires that the diagnostics phase lasts for at least 120 seconds. In the model, the `OrbitalServicer` process has a `Diagnostics` location and a clock `diag_time` which is reset upon entering this location. The process transitions from `Diagnostics` to `ServiceComplete`. The query uses `A[]` to express a safety property that must always hold. It states that whenever the servicer is in the `ServiceComplete` location, which immediately follows the `Diagnostics` phase, the `diag_time` clock must have reached at least `MIN_DIAG_TIME` (a constant defined as 120). This correctly verifies that the time spent in the `Diagnostics` state was at least 120 seconds.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME",
+              "explanation": "The constraint requires that the diagnostics phase lasts for at least 120 seconds. In the model, the `OrbitalServicer` process has a `Diagnostics` location and a clock `diag_time` which is reset upon entering this location. The process transitions from `Diagnostics` to `ServiceComplete`. The query uses `A[]` to express a safety property that must always hold. It states that whenever the servicer is in the `ServiceComplete` location, which immediately follows the `Diagnostics` phase, the `diag_time` clock must have reached at least `MIN_DIAG_TIME` (a constant defined as 120). This correctly verifies that the time spent in the `Diagnostics` state was at least 120 seconds.",
+              "confidence": 0.95,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME"
+          },
+          "total_time": 27.983598470687866,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Docking completes within 300 s after alignment",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.77361512184143,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\n    \"within\",\n    \"after\"\n  ],\n  \"cues\": [\n    \"within\",\n    \"after\"\n  ],\n  \"trigger_text\": \"after alignment\",\n  \"response_text\": \"Docking completes within 300 s\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 15.458111763000488,
+            "tokens": 0,
+            "prompt_chars": 11281,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)\",\n  \"explanation\": \"The constraint 'Docking completes within 300 s' imposes a maximum time limit on the docking activity. In the model, the `OrbitalServicer` is in the `Docking` location while this activity occurs. The time spent in this state is measured by the local clock `dock_time`. The constant `DOCKING_LIMIT` is defined as 300. The query uses the safety operator `A[]` to assert that it is always the case that whenever the system is in the `OrbitalServicer.Docking` state, the `dock_time` clock must be less than or equal to `DOCKING_LIMIT`. This directly translates the time-bounded requirement.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)",
+              "explanation": "The constraint 'Docking completes within 300 s' imposes a maximum time limit on the docking activity. In the model, the `OrbitalServicer` is in the `Docking` location while this activity occurs. The time spent in this state is measured by the local clock `dock_time`. The constant `DOCKING_LIMIT` is defined as 300. The query uses the safety operator `A[]` to assert that it is always the case that whenever the system is in the `OrbitalServicer.Docking` state, the `dock_time` clock must be less than or equal to `DOCKING_LIMIT`. This directly translates the time-bounded requirement.",
+              "confidence": 0.95,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)"
+          },
+          "total_time": 24.274845361709595,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all satellites serviced",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.17626953125,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\",\n    \"complete\",\n    \"finish\"\n  ],\n  \"cues\": [\n    \"Eventually\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.098379135131836,
+            "tokens": 0,
+            "prompt_chars": 10229,
+            "raw_text": "```json\n{\n  \"query\": \"A<> OrbitalServicer.AllSatellitesServiced\",\n  \"explanation\": \"The constraint requires that a state is eventually reached. The keyword \\\"Eventually\\\" maps to the temporal logic operator A<>, which asserts that for all possible paths, the property will eventually hold. The state of \\\"all satellites serviced\\\" is explicitly represented in the model by the location `AllSatellitesServiced` in the `OrbitalServicer` template. Therefore, the query checks if the system will always eventually reach this specific location.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> OrbitalServicer.AllSatellitesServiced",
+              "explanation": "The constraint requires that a state is eventually reached. The keyword \"Eventually\" maps to the temporal logic operator A<>, which asserts that for all possible paths, the property will eventually hold. The state of \"all satellites serviced\" is explicitly represented in the model by the location `AllSatellitesServiced` in the `OrbitalServicer` template. Therefore, the query checks if the system will always eventually reach this specific location.",
+              "confidence": 1.0,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> OrbitalServicer.AllSatellitesServiced"
+          },
+          "total_time": 21.316448211669922,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "OrbitalServicer aligns within \u00b12\u00b0 before docking",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 18.28395414352417,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"before\"],\n  \"cues\": [\"before\"],\n  \"trigger_text\": \"docking\",\n  \"response_text\": \"aligns within \u00b12\u00b0\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 23.3430073261261,
+            "tokens": 0,
+            "prompt_chars": 12861,
+            "raw_text": "{\n  \"query\": \"A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))\",\n  \"explanation\": \"The constraint is a precedence ('aligns within \u00b12\u00b0 before docking') encoded as a same-state safety invariant per the safety_immediate_response pattern. The query uses A[] (B.Doing imply A.Done) where B.Doing is the Docking location and A.Done is the alignment_error variable being within bounds (set only on the successful transition from Aligning). This directly matches model identifiers, uses the declared constant, and follows the precedence decision rule without adding extraneous conjuncts.\",\n  \"confidence\": 0.75,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))",
+              "explanation": "The constraint is a precedence ('aligns within \u00b12\u00b0 before docking') encoded as a same-state safety invariant per the safety_immediate_response pattern. The query uses A[] (B.Doing imply A.Done) where B.Doing is the Docking location and A.Done is the alignment_error variable being within bounds (set only on the successful transition from Aligning). This directly matches model identifiers, uses the declared constant, and follows the precedence decision rule without adding extraneous conjuncts.",
+              "confidence": 0.75,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))"
+          },
+          "total_time": 41.66561675071716,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "OrbitalServicer retreats to shield when radiation above threshold",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.714254140853882,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"retreats\", \"when\"],\n  \"cues\": [\"retreats\", \"when\", \"above\"],\n  \"trigger_text\": \"radiation above threshold\",\n  \"response_text\": \"retreats to shield\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 15.660728454589844,
+            "tokens": 0,
+            "prompt_chars": 12901,
+            "raw_text": "{\n  \"query\": \"A[] (radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield))\",\n  \"explanation\": \"This matches the safety_immediate_response pattern for an immediate mode switch. The constraint requires that whenever radiation is above threshold (radiation > RADIATION_THRESHOLD), the servicer must be retreating to shield, represented by being in either the Retreating or InShield locations at the same time (A[] (condition imply (loc1 || loc2))). This follows the provided decision rules and example for 'X retreats to shield when C'.\",\n  \"confidence\": 80,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield))",
+              "explanation": "This matches the safety_immediate_response pattern for an immediate mode switch. The constraint requires that whenever radiation is above threshold (radiation > RADIATION_THRESHOLD), the servicer must be retreating to shield, represented by being in either the Retreating or InShield locations at the same time (A[] (condition imply (loc1 || loc2))). This follows the provided decision rules and example for 'X retreats to shield when C'.",
+              "confidence": 80,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield))"
+          },
+          "total_time": 26.418577194213867,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "OrbitalServicer performs diagnostics \u2265 120 s after maintenance",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 17.776179313659668,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": \"at least after \u2265\",\n  \"cues\": [\"after\", \"\u2265\"],\n  \"trigger_text\": \"maintenance\",\n  \"response_text\": \"performs diagnostics\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 95.33294725418091,
+            "tokens": 0,
+            "prompt_chars": 11278,
+            "raw_text": "{\n  \"query\": \"A[] (OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)\",\n  \"explanation\": \"Matches 'at least T before Y' rule for time_bounded_constraint using A[] (state imply clock >= LIMIT). ServiceComplete represents the state after performing diagnostics (response_text); diag_time is the local clock reset after maintenance (trigger_text) with LIMIT as the model's MIN_DIAG_TIME constant.\",\n  \"confidence\": 0.6,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\", \">=\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)",
+              "explanation": "Matches 'at least T before Y' rule for time_bounded_constraint using A[] (state imply clock >= LIMIT). ServiceComplete represents the state after performing diagnostics (response_text); diag_time is the local clock reset after maintenance (trigger_text) with LIMIT as the model's MIN_DIAG_TIME constant.",
+              "confidence": 0.6,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply",
+                ">="
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)"
+          },
+          "total_time": 113.15011382102966,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Docking completes within 300 s after alignment",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 12.75979208946228,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"within\", \"after\"],\n  \"cues\": [\"within\", \"after\"],\n  \"trigger_text\": \"alignment\",\n  \"response_text\": \"Docking completes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 18.831273555755615,
+            "tokens": 0,
+            "prompt_chars": 11262,
+            "raw_text": "{\n  \"query\": \"A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)\",\n  \"explanation\": \"The constraint specifies that docking must complete within the time bound after alignment (which resets dock_time upon entering Docking). This matches the time_bounded_constraint pattern by enforcing the max time limit in the Docking location using the model's clock and named constant, per the template A[] (State imply Proc.clock <= LIMIT) and similar charging example.\",\n  \"confidence\": 75,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)",
+              "explanation": "The constraint specifies that docking must complete within the time bound after alignment (which resets dock_time upon entering Docking). This matches the time_bounded_constraint pattern by enforcing the max time limit in the Docking location using the model's clock and named constant, per the template A[] (State imply Proc.clock <= LIMIT) and similar charging example.",
+              "confidence": 75,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)"
+          },
+          "total_time": 31.63705825805664,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all satellites serviced",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 12.956547260284424,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"all satellites serviced\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.643657445907593,
+            "tokens": 0,
+            "prompt_chars": 10174,
+            "raw_text": "{\n  \"query\": \"A<> OrbitalServicer.AllSatellitesServiced\",\n  \"explanation\": \"Constraint 'Eventually all satellites serviced' matches the eventual_completion pattern for a liveness property that must eventually reach the final state. The model has an explicit AllSatellitesServiced location that is reached exactly when serviced == NUM_SATELLITES (with mission_done set), so A<> OrbitalServicer.AllSatellitesServiced verifies this.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> OrbitalServicer.AllSatellitesServiced",
+              "explanation": "Constraint 'Eventually all satellites serviced' matches the eventual_completion pattern for a liveness property that must eventually reach the final state. The model has an explicit AllSatellitesServiced location that is reached exactly when serviced == NUM_SATELLITES (with mission_done set), so A<> OrbitalServicer.AllSatellitesServiced verifies this.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> OrbitalServicer.AllSatellitesServiced"
+          },
+          "total_time": 23.640275478363037,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "OrbitalServicer aligns within \u00b12\u00b0 before docking",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 19.916318655014038,
+            "tokens": 2426,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"before\", \"within\", \"aligns\", \"docking\", \"\u00b12\u00b0\"],\n  \"cues\": [\"before\", \"within\", \"\u00b12\u00b0\", \"aligns\", \"docking\"],\n  \"trigger_text\": \"docking\",\n  \"response_text\": \"aligns within \u00b12\u00b0\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 59.384756326675415,
+            "tokens": 5415,
+            "prompt_chars": 12937,
+            "raw_text": "{\n  \"query\": \"A[] OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)\",\n  \"explanation\": \"The constraint says that OrbitalServicer must have aligned within \u00b12\u00b0 before it docks. In the model, OrbitalServicer.Docking is the state where docking is active, and alignment_error represents the achieved alignment error. The A[] imply invariant checks that whenever the robot is in Docking, alignment_error is already within the named constant bounds MAX_ALIGN_ERROR and -MAX_ALIGN_ERROR.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)",
+              "explanation": "The constraint says that OrbitalServicer must have aligned within \u00b12\u00b0 before it docks. In the model, OrbitalServicer.Docking is the state where docking is active, and alignment_error represents the achieved alignment error. The A[] imply invariant checks that whenever the robot is in Docking, alignment_error is already within the named constant bounds MAX_ALIGN_ERROR and -MAX_ALIGN_ERROR.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)"
+          },
+          "total_time": 79.34969401359558,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "OrbitalServicer retreats to shield when radiation above threshold",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 13.90975022315979,
+            "tokens": 2269,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"retreats\", \"when\", \"radiation\", \"above\", \"threshold\"],\n  \"cues\": [\"when\", \"above\", \"retreats\", \">\"],\n  \"trigger_text\": \"radiation above threshold\",\n  \"response_text\": \"OrbitalServicer retreats to shield\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 46.03927707672119,
+            "tokens": 5065,
+            "prompt_chars": 12957,
+            "raw_text": "{\n  \"query\": \"A[] radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield)\",\n  \"explanation\": \"The constraint is an immediate safety response: whenever radiation is above the threshold, the OrbitalServicer must already be in the retreat-to-shield behavior. The model represents this response by the Retreating location and the completed shield state InShield, so the same-state invariant requires one of those locations whenever radiation > RADIATION_THRESHOLD.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield)",
+              "explanation": "The constraint is an immediate safety response: whenever radiation is above the threshold, the OrbitalServicer must already be in the retreat-to-shield behavior. The model represents this response by the Retreating location and the completed shield state InShield, so the same-state invariant requires one of those locations whenever radiation > RADIATION_THRESHOLD.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] radiation > RADIATION_THRESHOLD imply (OrbitalServicer.Retreating || OrbitalServicer.InShield)"
+          },
+          "total_time": 59.996960163116455,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "OrbitalServicer performs diagnostics \u2265 120 s after maintenance",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 53.508687257766724,
+            "tokens": 3311,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\n    \"diagnostics\",\n    \"maintenance\",\n    \"\u2265 120 s\",\n    \"after maintenance\"\n  ],\n  \"cues\": [\n    \"after\",\n    \"\u2265\",\n    \"120 s\",\n    \"at least\"\n  ],\n  \"trigger_text\": \"maintenance\",\n  \"response_text\": \"performs diagnostics \u2265 120 s\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 166.08773684501648,
+            "tokens": 7665,
+            "prompt_chars": 11353,
+            "raw_text": "{\n  \"query\": \"A[] (OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)\",\n  \"explanation\": \"The model resets diag_time when entering Diagnostics and only permits the transition from Diagnostics to ServiceComplete when diag_time >= MIN_DIAG_TIME. Therefore, requiring that every reachable ServiceComplete state has diag_time at least MIN_DIAG_TIME enforces that diagnostics after maintenance lasts at least 120 seconds.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] (OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)",
+              "explanation": "The model resets diag_time when entering Diagnostics and only permits the transition from Diagnostics to ServiceComplete when diag_time >= MIN_DIAG_TIME. Therefore, requiring that every reachable ServiceComplete state has diag_time at least MIN_DIAG_TIME enforces that diagnostics after maintenance lasts at least 120 seconds.",
+              "confidence": 0.9,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)"
+          },
+          "total_time": 219.6456162929535,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        },
+        {
+          "constraint": "Docking completes within 300 s after alignment",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 19.098634481430054,
+            "tokens": 2393,
+            "raw_text": "{\n  \"pattern\": \"time_bounded_constraint\",\n  \"keywords\": [\"within\", \"300 s\", \"after\", \"completes\", \"alignment\"],\n  \"cues\": [\"within\", \"after\", \"completes\", \"300 s\"],\n  \"trigger_text\": \"alignment\",\n  \"response_text\": \"Docking completes\"\n}"
+          },
+          "graph_context": {
+            "pattern": "time_bounded_constraint",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 105.35513663291931,
+            "tokens": 6121,
+            "prompt_chars": 11319,
+            "raw_text": "{\n  \"query\": \"A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)\",\n  \"explanation\": \"The constraint requires that, after alignment, the docking phase does not exceed 300 seconds. In the model, successful alignment enters OrbitalServicer.Docking and resets the local clock dock_time. The named constant DOCKING_LIMIT is 300, so the safety property checks that while the servicer is in Docking, dock_time never exceeds the allowed docking limit.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"time_bounded_constraint\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)",
+              "explanation": "The constraint requires that, after alignment, the docking phase does not exceed 300 seconds. In the model, successful alignment enters OrbitalServicer.Docking and resets the local clock dock_time. The named constant DOCKING_LIMIT is 300, so the safety property checks that while the servicer is in Docking, dock_time never exceeds the allowed docking limit.",
+              "confidence": 0.92,
+              "pattern_used": "time_bounded_constraint",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)"
+          },
+          "total_time": 124.4972779750824,
+          "success": true,
+          "error": null,
+          "constraint_index": 3,
+          "attempt": 1
+        },
+        {
+          "constraint": "Eventually all satellites serviced",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 19.523883819580078,
+            "tokens": 2385,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\",\n    \"all satellites serviced\",\n    \"serviced\"\n  ],\n  \"cues\": [\n    \"eventually\"\n  ],\n  \"response_text\": \"all satellites serviced\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.067357778549194,
+            "tokens": 3497,
+            "prompt_chars": 10213,
+            "raw_text": "{\n  \"query\": \"A<> OrbitalServicer.AllSatellitesServiced\",\n  \"explanation\": \"The constraint requires that all satellites are eventually serviced. The model has a dedicated location OrbitalServicer.AllSatellitesServiced, reached when serviced + 1 == NUM_SATELLITES and mission_done is set, so the liveness property is that this location is always eventually reachable.\",\n  \"confidence\": 0.98,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A<> OrbitalServicer.AllSatellitesServiced",
+              "explanation": "The constraint requires that all satellites are eventually serviced. The model has a dedicated location OrbitalServicer.AllSatellitesServiced, reached when serviced + 1 == NUM_SATELLITES and mission_done is set, so the liveness property is that this location is always eventually reachable.",
+              "confidence": 0.98,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> OrbitalServicer.AllSatellitesServiced"
+          },
+          "total_time": 32.63600039482117,
+          "success": true,
+          "error": null,
+          "constraint_index": 4,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

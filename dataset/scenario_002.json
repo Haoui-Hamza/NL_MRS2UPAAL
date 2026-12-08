@@ -1,0 +1,29 @@
+{
+  "id": "scenario_002",
+  "domain": "warehouse",
+  "prompt": "A camera scans pallet barcodes. After scanning, an Agv moves to pick the pallet. Once the AGV is loaded, the conveyor moves then the robot arm places the pallet onto a shelf.",
+  "robots": [
+    "Camera",
+    "Agv",
+    "Conveyor",
+    "RobotArm"
+  ],
+  "constraints": [
+    "Agv starts only after Camera finishes scanning",
+    "Conveyor moves only after Agv is loaded",
+    "RobotArm places only after Conveyor arrives",
+    "mission eventually completes"
+  ],
+  "reference_properties": [
+    "A[] Agv.Moving imply Camera.Scanned",
+    "A[] Conveyor.Moving imply Agv.Loaded",
+    "A[] RobotArm.Moving imply Conveyor.Arrived",
+    "A<> Controller.Complete"
+  ],
+  "metadata": {
+    "annotator": "hamza haoui",
+    "creation_date": "2025-11-07",
+    "validation_status": "validated"
+  },
+  "uppaal_model": "scenario_002.xml"
+}

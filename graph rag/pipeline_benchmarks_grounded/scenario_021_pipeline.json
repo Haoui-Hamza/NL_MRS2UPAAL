@@ -1,0 +1,1653 @@
+{
+  "id": "scenario_021",
+  "domain": "marine",
+  "prompt": "Two underwater drones inspect ship hulls. They must always remain within communication range. Eventually, all sections must be inspected. If visibility < 30%, will both start returning to surface.",
+  "robots": [
+    "SubDroneA",
+    "SubDroneB"
+  ],
+  "constraints": [
+    "Both drones maintain communication range at all times",
+    "All sections eventually inspected",
+    "If visibility < 30%, both start returning to surface "
+  ],
+  "reference_properties": [
+    "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)",
+    "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+    "A[] visibility < MIN_VISIBILITY imply ((SubDroneA.Returning || SubDroneA.Surfaced) && (SubDroneB.Returning || SubDroneB.Surfaced))"
+  ],
+  "uppaal_model": "scenario_021.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "Both drones maintain communication range at all times",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.8260438442230225,
+            "tokens": 1902,
+            "raw_text": "{\n  \"pattern\": \"forbidden_state\",\n  \"keywords\": [\"never\", \"cannot\", \"must not\", \"prohibited\"],\n  \"cues\": [\"maintain\", \"at all times\"],\n  \"trigger_text/response_text\": \"Both drones maintain communication range at all times\"\n}"
+          },
+          "graph_context": {
+            "pattern": "forbidden_state",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.4698123931884766,
+            "tokens": 3381,
+            "prompt_chars": 11458,
+            "raw_text": "{\n  \"query\": \"A[] not (SubDroneA.WaitingForPartner && SubDroneB.WaitingForPartner)\",\n  \"explanation\": \"The constraint specifies that both drones must maintain communication range at all times. In the model, the 'WaitingForPartner' location for both SubDroneA and SubDroneB indicates a state where the communication range is not maintained. Therefore, the query ensures that both drones are never simultaneously in the 'WaitingForPartner' state, which would imply a loss of communication range.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"forbidden_state\",\n  \"operator_used\": [\"A[] not(...)\"]\n}",
+            "uppaal_result": {
+              "query": "A[] not (SubDroneA.WaitingForPartner && SubDroneB.WaitingForPartner)",
+              "explanation": "The constraint specifies that both drones must maintain communication range at all times. In the model, the 'WaitingForPartner' location for both SubDroneA and SubDroneB indicates a state where the communication range is not maintained. Therefore, the query ensures that both drones are never simultaneously in the 'WaitingForPartner' state, which would imply a loss of communication range.",
+              "confidence": 0.85,
+              "pattern_used": "forbidden_state",
+              "operator_used": [
+                "A[] not(...)"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] not (SubDroneA.WaitingForPartner && SubDroneB.WaitingForPartner)"
+          },
+          "total_time": 2.3376622200012207,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "All sections eventually inspected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.8230235576629639,
+            "tokens": 1891,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"will\", \"must complete\", \"finish\"],\n  \"cues\": [\"eventually\", \"must\"],\n  \"trigger_text/response_text\": \"eventually inspected\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.460108757019043,
+            "tokens": 3298,
+            "prompt_chars": 11271,
+            "raw_text": "{\n  \"query\": \"A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)\",\n  \"explanation\": \"The query checks that both SubDroneA and SubDroneB eventually reach the 'AllSectionsDone' location, which indicates that all sections have been inspected by both drones. This matches the constraint 'All sections eventually inspected' by ensuring that the system will eventually reach a state where both drones have completed inspecting all sections.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+              "explanation": "The query checks that both SubDroneA and SubDroneB eventually reach the 'AllSectionsDone' location, which indicates that all sections have been inspected by both drones. This matches the constraint 'All sections eventually inspected' by ensuring that the system will eventually reach a state where both drones have completed inspecting all sections.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)"
+          },
+          "total_time": 2.3224451541900635,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If visibility < 30%, both start returning to surface ",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.9768893718719482,
+            "tokens": 1899,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"returns to\", \"eventually\"],\n  \"cues\": [\"if\", \"<\"],\n  \"trigger_text\": \"visibility < 30%\",\n  \"response_text\": \"both start returning to surface\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.2826666831970215,
+            "tokens": 3588,
+            "prompt_chars": 12144,
+            "raw_text": "{\n  \"query\": \"visibility < MIN_VISIBILITY --> (SubDroneA.Returning && SubDroneB.Returning)\",\n  \"explanation\": \"The constraint specifies that if visibility drops below 30%, both SubDroneA and SubDroneB should start returning to the surface. In the UPPAAL model, the condition 'visibility < 30%' is represented by 'visibility < MIN_VISIBILITY'. The response 'both start returning to surface' is captured by both SubDroneA and SubDroneB being in the 'Returning' location. The 'conditional_response' pattern is used here, with the '-->' operator indicating that the response takes time and must eventually happen after the condition is met.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "visibility < MIN_VISIBILITY --> (SubDroneA.Returning && SubDroneB.Returning)",
+              "explanation": "The constraint specifies that if visibility drops below 30%, both SubDroneA and SubDroneB should start returning to the surface. In the UPPAAL model, the condition 'visibility < 30%' is represented by 'visibility < MIN_VISIBILITY'. The response 'both start returning to surface' is captured by both SubDroneA and SubDroneB being in the 'Returning' location. The 'conditional_response' pattern is used here, with the '-->' operator indicating that the response takes time and must eventually happen after the condition is met.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "visibility < MIN_VISIBILITY --> (SubDroneA.Returning && SubDroneB.Returning)"
+          },
+          "total_time": 3.298146963119507,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "Both drones maintain communication range at all times",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.934124231338501,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"maintain\",\"keeps\",\"at all times\",\"communication range\"],\"cues\":[\"maintain\",\"at all times\"],\"trigger_text\":\"(Drone1.Operating || Drone2.Operating)\",\"response_text\":\"Drone1-Drone2 distance <= MAX_COMM_RANGE\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.1516225337982178,
+            "tokens": 0,
+            "prompt_chars": 14001,
+            "raw_text": "{\"query\":\"A[] (abs(posA - posB) <= MAX_RANGE)\",\"explanation\":\"The constraint says both drones must maintain communication range \\\"at all times\\\", not only while in specific operating locations. In the model, the communication range is represented by the difference between the global positions posA and posB, and MAX_RANGE is the maximum allowed section gap. Therefore the invariant A[] (abs(posA - posB) <= MAX_RANGE) directly encodes that in every reachable state of the system the distance between SubDroneA and SubDroneB never exceeds the communication range limit.\",\"confidence\":0.88,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\"]}",
+            "uppaal_result": {
+              "query": "A[] (abs(posA - posB) <= MAX_RANGE)",
+              "explanation": "The constraint says both drones must maintain communication range \"at all times\", not only while in specific operating locations. In the model, the communication range is represented by the difference between the global positions posA and posB, and MAX_RANGE is the maximum allowed section gap. Therefore the invariant A[] (abs(posA - posB) <= MAX_RANGE) directly encodes that in every reachable state of the system the distance between SubDroneA and SubDroneB never exceeds the communication range limit.",
+              "confidence": 0.88,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (abs(posA - posB) <= MAX_RANGE)"
+          },
+          "total_time": 4.1140501499176025,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "All sections eventually inspected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.1679158210754395,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"inspected\",\"must complete\",\"finish\"],\"cues\":[\"eventually\"],\"trigger_text\":null,\"response_text\":\"All sections inspected\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.5826218128204346,
+            "tokens": 0,
+            "prompt_chars": 11234,
+            "raw_text": "{\"query\":\"A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)\",\"explanation\":\"\\\"All sections eventually inspected\\\" is a liveness requirement that the inspection task completes for both drones. In the model, completion of all sections is represented by each drone reaching its AllSectionsDone location. Using the eventual-completion pattern, we therefore assert that on all executions the system will eventually reach a state where SubDroneA is in AllSectionsDone and SubDroneB is in AllSectionsDone.\",\"confidence\":0.9,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+              "explanation": "\"All sections eventually inspected\" is a liveness requirement that the inspection task completes for both drones. In the model, completion of all sections is represented by each drone reaching its AllSectionsDone location. Using the eventual-completion pattern, we therefore assert that on all executions the system will eventually reach a state where SubDroneA is in AllSectionsDone and SubDroneB is in AllSectionsDone.",
+              "confidence": 0.9,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)"
+          },
+          "total_time": 5.781853437423706,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If visibility < 30%, both start returning to surface ",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.0326242446899414,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"if\",\"visibility < 30%\",\"returning to surface\",\"returns\"],\"cues\":[\"if\",\"<\",\"then (implied)\"],\"trigger_text\":\"visibility < 30%\",\"response_text\":\"both start returning to surface\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.01162052154541,
+            "tokens": 0,
+            "prompt_chars": 12195,
+            "raw_text": "{\"query\":\"visibility < MIN_VISIBILITY --> (SubDroneA.Returning && SubDroneB.Returning)\",\"explanation\":\"The constraint says: if visibility drops below 30%, then both drones must start returning to the surface. In the model, low visibility is represented by the global variable `visibility` being less than `MIN_VISIBILITY` (which is 30). The action of starting to return corresponds to each drone being in its `Returning` location. Using the conditional response pattern `p --> q`, we encode that whenever the condition `visibility < MIN_VISIBILITY` holds, it must eventually lead to the state where both `SubDroneA` and `SubDroneB` are in `Returning`. This matches the intended \\\"if visibility < 30%, both start returning to surface\\\" requirement.\",\"confidence\":0.86,\"pattern_used\":\"conditional_response\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "visibility < MIN_VISIBILITY --> (SubDroneA.Returning && SubDroneB.Returning)",
+              "explanation": "The constraint says: if visibility drops below 30%, then both drones must start returning to the surface. In the model, low visibility is represented by the global variable `visibility` being less than `MIN_VISIBILITY` (which is 30). The action of starting to return corresponds to each drone being in its `Returning` location. Using the conditional response pattern `p --> q`, we encode that whenever the condition `visibility < MIN_VISIBILITY` holds, it must eventually lead to the state where both `SubDroneA` and `SubDroneB` are in `Returning`. This matches the intended \"if visibility < 30%, both start returning to surface\" requirement.",
+              "confidence": 0.86,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "visibility < MIN_VISIBILITY --> (SubDroneA.Returning && SubDroneB.Returning)"
+          },
+          "total_time": 5.078136920928955,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "Both drones maintain communication range at all times",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.129666566848755,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"maintains\",\"keeps\",\"communication range\",\"at all times\",\"both drones\",\"invariant\"],\"cues\":[\"maintains\",\"at all times\"],\"trigger_text\":\"at all times\",\"response_text\":\"Both drones maintain communication range\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.958592176437378,
+            "tokens": 0,
+            "prompt_chars": 14005,
+            "raw_text": "{\"query\": \"A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)\", \"explanation\": \"The constraint states the acoustic communication link must be kept by both drones at all times; in the model that link holds exactly when the section gap between the two drones is within MAX_RANGE, i.e. |posA - posB| <= MAX_RANGE. Since the text says 'at all times' (not merely while in a particular operating location), the pattern's decision rules prescribe the plain invariant form A[] condition, with the model constant MAX_RANGE rather than a literal number. Both directions of the difference are included because either drone may be ahead: SubDroneA advancing checks posA + 1 - posB <= MAX_RANGE and SubDroneB advancing checks posB + 1 - posA <= MAX_RANGE.\", \"confidence\": 0.85, \"pattern_used\": \"safety_immediate_response\", \"operator_used\": [\"A[]\"]}",
+            "uppaal_result": {
+              "query": "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)",
+              "explanation": "The constraint states the acoustic communication link must be kept by both drones at all times; in the model that link holds exactly when the section gap between the two drones is within MAX_RANGE, i.e. |posA - posB| <= MAX_RANGE. Since the text says 'at all times' (not merely while in a particular operating location), the pattern's decision rules prescribe the plain invariant form A[] condition, with the model constant MAX_RANGE rather than a literal number. Both directions of the difference are included because either drone may be ahead: SubDroneA advancing checks posA + 1 - posB <= MAX_RANGE and SubDroneB advancing checks posB + 1 - posA <= MAX_RANGE.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)"
+          },
+          "total_time": 6.12608528137207,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "All sections eventually inspected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8193130493164062,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"all sections\",\"inspected\",\"must complete\",\"final state\"],\"cues\":[\"eventually\",\"all\"],\"trigger_text\":\"All sections\",\"response_text\":\"inspected\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.9423608779907227,
+            "tokens": 0,
+            "prompt_chars": 11257,
+            "raw_text": "{\"query\": \"A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)\", \"explanation\": \"The constraint says every section must eventually be inspected, i.e. both drones must at some point finish all their sections. The model represents this completed state with the location AllSectionsDone in each drone template (reached when posA/posB == NUM_SECTIONS - 1 and finished is set). Using the eventual_completion pattern with the A<> operator expresses that along all paths, the combined final state where both SubDroneA and SubDroneB are in AllSectionsDone is eventually reached.\", \"confidence\": 0.88, \"pattern_used\": \"eventual_completion\", \"operator_used\": [\"A<>\"]}",
+            "uppaal_result": {
+              "query": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+              "explanation": "The constraint says every section must eventually be inspected, i.e. both drones must at some point finish all their sections. The model represents this completed state with the location AllSectionsDone in each drone template (reached when posA/posB == NUM_SECTIONS - 1 and finished is set). Using the eventual_completion pattern with the A<> operator expresses that along all paths, the combined final state where both SubDroneA and SubDroneB are in AllSectionsDone is eventually reached.",
+              "confidence": 0.88,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)"
+          },
+          "total_time": 3.799628496170044,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If visibility < 30%, both start returning to surface ",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.9270198345184326,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"if\",\"visibility\",\"< 30%\",\"returning to surface\",\"both\"],\"cues\":[\"if\",\"<\"],\"trigger_text\":\"visibility < 30%\",\"response_text\":\"both start returning to surface\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.0980911254882812,
+            "tokens": 0,
+            "prompt_chars": 12173,
+            "raw_text": "{\"query\": \"(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)\", \"explanation\": \"The constraint is a conditional response that takes time: once visibility drops below the 30% threshold (the model's MIN_VISIBILITY), both drones must eventually enter their Returning location (the state representing 'returning to surface'). Using the top-level '-->' operator with the condition on the left and the conjunction of both drones' Returning locations on the right matches the conditional_response pattern (cf. example c007), and the threshold is expressed with the model's MIN_VISIBILITY constant rather than a literal.\", \"confidence\": 0.85, \"pattern_used\": \"conditional_response\", \"operator_used\": [\"-->\"]}",
+            "uppaal_result": {
+              "query": "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)",
+              "explanation": "The constraint is a conditional response that takes time: once visibility drops below the 30% threshold (the model's MIN_VISIBILITY), both drones must eventually enter their Returning location (the state representing 'returning to surface'). Using the top-level '-->' operator with the condition on the left and the conjunction of both drones' Returning locations on the right matches the conditional_response pattern (cf. example c007), and the threshold is expressed with the model's MIN_VISIBILITY constant rather than a literal.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)"
+          },
+          "total_time": 4.060471773147583,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "Both drones maintain communication range at all times",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 0.9970283508300781,
+            "tokens": 2132,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintain\", \"communication range\", \"at all times\"],\n  \"cues\": [\"maintains\", \"keeps\", \"while operating\"],\n  \"trigger_text\": \"drones are operating\",\n  \"response_text\": \"communication range must be maintained\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.308957099914551,
+            "tokens": 4650,
+            "prompt_chars": 13985,
+            "raw_text": "```json\n{\n  \"query\": \"A[] ((SubDroneA.Inspecting || SubDroneA.WaitingForPartner || SubDroneA.AllSectionsDone) || (SubDroneB.Inspecting || SubDroneB.WaitingForPartner || SubDroneB.AllSectionsDone)) imply (abs(posA - posB) <= MAX_RANGE)\",\n  \"explanation\": \"The constraint requires both drones to maintain communication range at all times while operating. The 'operating' states are when either drone is Inspecting, WaitingForPartner, or AllSectionsDone (the working phases before returning). The communication range is maintained when the absolute distance between drone positions does not exceed MAX_RANGE (which is 1 section gap). The query enforces that whenever at least one drone is in an operating state, the range condition must hold. This is a same-state invariant using A[] with imply, following the 'maintains condition while operating' pattern.\",\n  \"confidence\": 0.78,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] ((SubDroneA.Inspecting || SubDroneA.WaitingForPartner || SubDroneA.AllSectionsDone) || (SubDroneB.Inspecting || SubDroneB.WaitingForPartner || SubDroneB.AllSectionsDone)) imply (abs(posA - posB) <= MAX_RANGE)",
+              "explanation": "The constraint requires both drones to maintain communication range at all times while operating. The 'operating' states are when either drone is Inspecting, WaitingForPartner, or AllSectionsDone (the working phases before returning). The communication range is maintained when the absolute distance between drone positions does not exceed MAX_RANGE (which is 1 section gap). The query enforces that whenever at least one drone is in an operating state, the range condition must hold. This is a same-state invariant using A[] with imply, following the 'maintains condition while operating' pattern.",
+              "confidence": 0.78,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] ((SubDroneA.Inspecting || SubDroneA.WaitingForPartner || SubDroneA.AllSectionsDone) || (SubDroneB.Inspecting || SubDroneB.WaitingForPartner || SubDroneB.AllSectionsDone)) imply (abs(posA - posB) <= MAX_RANGE)"
+          },
+          "total_time": 4.345271825790405,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "All sections eventually inspected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1097509860992432,
+            "tokens": 2113,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"must eventually\", \"will complete\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": null,\n  \"response_text\": \"All sections inspected\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.52461314201355,
+            "tokens": 3790,
+            "prompt_chars": 11230,
+            "raw_text": "```json\n{\n  \"query\": \"A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)\",\n  \"explanation\": \"The constraint 'All sections eventually inspected' requires both drones to complete inspection of all NUM_SECTIONS sections. In the model, each drone reaches its AllSectionsDone location when posA or posB equals NUM_SECTIONS - 1 and the finished flag is set. The A<> operator expresses the liveness requirement that this state must eventually be reached in all execution paths. Both drones must reach AllSectionsDone to satisfy 'all sections inspected'.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+              "explanation": "The constraint 'All sections eventually inspected' requires both drones to complete inspection of all NUM_SECTIONS sections. In the model, each drone reaches its AllSectionsDone location when posA or posB equals NUM_SECTIONS - 1 and the finished flag is set. The A<> operator expresses the liveness requirement that this state must eventually be reached in all execution paths. Both drones must reach AllSectionsDone to satisfy 'all sections inspected'.",
+              "confidence": 0.92,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)"
+          },
+          "total_time": 3.667753219604492,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If visibility < 30%, both start returning to surface ",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 2.004793405532837,
+            "tokens": 2131,
+            "raw_text": "```json\n{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"returning\", \"visibility\", \"condition triggers response\"],\n  \"cues\": [\"if\", \"returning to\", \"<\"],\n  \"trigger_text\": \"visibility < 30%\",\n  \"response_text\": \"both start returning to surface\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.291943073272705,
+            "tokens": 4160,
+            "prompt_chars": 12197,
+            "raw_text": "```json\n{\n  \"query\": \"(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)\",\n  \"explanation\": \"The constraint specifies a conditional_response pattern: 'If visibility < 30%, both start returning to surface'. The condition is 'visibility < 30%', which maps to 'visibility < MIN_VISIBILITY' (MIN_VISIBILITY = 30). The response is 'both start returning to surface', which means both drones must eventually reach their Returning states. The --> operator is used because returning to surface is a time-taking activity (ASCENT_TIME = 5). When visibility drops below the threshold, the Environment broadcasts visibility_low, which triggers transitions id11, id12, id13 for SubDroneA and id28, id29, id30 for SubDroneB, moving them to the Returning location. The query asserts that whenever the visibility condition holds, both drones will eventually reach their Returning states.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}\n```",
+            "uppaal_result": {
+              "query": "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)",
+              "explanation": "The constraint specifies a conditional_response pattern: 'If visibility < 30%, both start returning to surface'. The condition is 'visibility < 30%', which maps to 'visibility < MIN_VISIBILITY' (MIN_VISIBILITY = 30). The response is 'both start returning to surface', which means both drones must eventually reach their Returning states. The --> operator is used because returning to surface is a time-taking activity (ASCENT_TIME = 5). When visibility drops below the threshold, the Environment broadcasts visibility_low, which triggers transitions id11, id12, id13 for SubDroneA and id28, id29, id30 for SubDroneB, moving them to the Returning location. The query asserts that whenever the visibility condition holds, both drones will eventually reach their Returning states.",
+              "confidence": 0.92,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)"
+          },
+          "total_time": 5.323992729187012,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "Both drones maintain communication range at all times",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3698959350585938,
+            "tokens": 2844,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintain\", \"communication range\", \"both drones\", \"at all times\", \"invariant\"],\n  \"cues\": [\"maintain\", \"at all times\"],\n  \"trigger_text\": \"\",\n  \"response_text\": \"Both drones maintain communication range at all times\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.05997109413147,
+            "tokens": 6063,
+            "prompt_chars": 13995,
+            "raw_text": "{\n  \"query\": \"A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)\",\n  \"explanation\": \"The text says 'at all times', so the pattern's rule calls for a plain invariant, not an implication limited to operating locations. In the model, communication range is the section gap between the drones, and MAX_RANGE is the largest gap that keeps the acoustic link. Both drones stay in range exactly when the absolute difference of posA and posB is at most MAX_RANGE. UPPAAL has no built-in abs, so the query states this as two one-sided inequalities.\",\n  \"confidence\": 0.88,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"&&\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)",
+              "explanation": "The text says 'at all times', so the pattern's rule calls for a plain invariant, not an implication limited to operating locations. In the model, communication range is the section gap between the drones, and MAX_RANGE is the largest gap that keeps the acoustic link. Both drones stay in range exactly when the absolute difference of posA and posB is at most MAX_RANGE. UPPAAL has no built-in abs, so the query states this as two one-sided inequalities.",
+              "confidence": 0.88,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)"
+          },
+          "total_time": 5.4734132289886475,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "All sections eventually inspected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.4460654258728027,
+            "tokens": 2829,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"all sections\", \"eventually\", \"inspected\", \"liveness\", \"must eventually happen\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"\",\n  \"response_text\": \"all sections inspected\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.42045259475708,
+            "tokens": 4849,
+            "prompt_chars": 11257,
+            "raw_text": "{\n  \"query\": \"A<> SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone\",\n  \"explanation\": \"The constraint is a liveness property, so it uses the A<> pattern. The model has no single 'all sections inspected' location. Each drone has an AllSectionsDone location, entered once it has inspected the last section (pos == NUM_SECTIONS - 1, with finished set to true). The query requires both drones to be in AllSectionsDone at the same time. A drone can leave AllSectionsDone for Returning when visibility drops, and later return to it, so each drone's finished flag is also true at that point. Because the Environment allows at most one visibility drop, both drones end up in AllSectionsDone together.\",\n  \"confidence\": 0.7,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone",
+              "explanation": "The constraint is a liveness property, so it uses the A<> pattern. The model has no single 'all sections inspected' location. Each drone has an AllSectionsDone location, entered once it has inspected the last section (pos == NUM_SECTIONS - 1, with finished set to true). The query requires both drones to be in AllSectionsDone at the same time. A drone can leave AllSectionsDone for Returning when visibility drops, and later return to it, so each drone's finished flag is also true at that point. Because the Environment allows at most one visibility drop, both drones end up in AllSectionsDone together.",
+              "confidence": 0.7,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone"
+          },
+          "total_time": 3.90688157081604,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If visibility < 30%, both start returning to surface ",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.301565408706665,
+            "tokens": 2853,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"visibility\", \"returning to surface\", \"both\", \"start returning\", \"if\", \"condition\", \"response\"],\n  \"cues\": [\"if\", \"<\", \"returning to surface\"],\n  \"trigger_text\": \"visibility < 30%\",\n  \"response_text\": \"both start returning to surface\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.255506753921509,
+            "tokens": 5564,
+            "prompt_chars": 12232,
+            "raw_text": "{\n  \"query\": \"(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)\",\n  \"explanation\": \"Returning to the surface takes time, so the conditional_response pattern applies (condition --> response). The trigger is visibility < 30%, written with the model's constant MIN_VISIBILITY (30). The response is that both drones are in their Returning location, which they enter when the visibility_low broadcast fires. The --> operator is used at top level only, as the pattern requires.\",\n  \"confidence\": 0.88,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)",
+              "explanation": "Returning to the surface takes time, so the conditional_response pattern applies (condition --> response). The trigger is visibility < 30%, written with the model's constant MIN_VISIBILITY (30). The response is that both drones are in their Returning location, which they enter when the visibility_low broadcast fires. The --> operator is used at top level only, as the pattern requires.",
+              "confidence": 0.88,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)"
+          },
+          "total_time": 6.593428611755371,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "Both drones maintain communication range at all times",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.301146984100342,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintain\", \"communication range\", \"at all times\"],\n  \"cues\": [\"maintain\", \"at all times\"],\n  \"trigger_text\": \"Both drones maintain communication range\",\n  \"response_text\": \"at all times\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.975483417510986,
+            "tokens": 0,
+            "prompt_chars": 13966,
+            "raw_text": "{\n  \"query\": \"A[] (abs(posA - posB) <= MAX_RANGE)\",\n  \"explanation\": \"The constraint requires the communication range condition to hold globally at all times (plain A[] invariant per decision rule for 'at all times'), using the model's global positions and MAX_RANGE constant; no operating-location restriction needed.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (abs(posA - posB) <= MAX_RANGE)",
+              "explanation": "The constraint requires the communication range condition to hold globally at all times (plain A[] invariant per decision rule for 'at all times'), using the model's global positions and MAX_RANGE constant; no operating-location restriction needed.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (abs(posA - posB) <= MAX_RANGE)"
+          },
+          "total_time": 19.31375002861023,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "All sections eventually inspected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.048472166061401,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"inspected\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"All sections eventually inspected\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.666300058364868,
+            "tokens": 0,
+            "prompt_chars": 11218,
+            "raw_text": "{\n  \"query\": \"A<> SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone\",\n  \"explanation\": \"Matches eventual_completion pattern A<> final_state; AllSectionsDone is the location both drones reach exactly when pos==NUM_SECTIONS-1 (i.e., all sections inspected).\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone",
+              "explanation": "Matches eventual_completion pattern A<> final_state; AllSectionsDone is the location both drones reach exactly when pos==NUM_SECTIONS-1 (i.e., all sections inspected).",
+              "confidence": 0.8,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone"
+          },
+          "total_time": 16.75387740135193,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If visibility < 30%, both start returning to surface ",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.403516054153442,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"if\", \"visibility\", \"returning to\"],\n  \"cues\": [\"if\", \"<\", \"returning to\"],\n  \"trigger_text\": \"visibility < 30%\",\n  \"response_text\": \"both start returning to surface\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.13932204246521,
+            "tokens": 0,
+            "prompt_chars": 12164,
+            "raw_text": "{\n  \"query\": \"(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)\",\n  \"explanation\": \"Matches conditional_response: visibility drop below threshold is the condition that must lead to both drones entering the Returning location (the timed response of ascending to surface). Uses top-level --> per pattern rules and model identifiers only.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)",
+              "explanation": "Matches conditional_response: visibility drop below threshold is the condition that must lead to both drones entering the Returning location (the timed response of ascending to surface). Uses top-level --> per pattern rules and model identifiers only.",
+              "confidence": 0.8,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)"
+          },
+          "total_time": 18.582396745681763,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "Both drones maintain communication range at all times",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.876265525817871,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"maintain\",\n    \"at all times\"\n  ],\n  \"cues\": [\n    \"maintain\",\n    \"all times\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.68680214881897,
+            "tokens": 0,
+            "prompt_chars": 13896,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (abs(posA - posB) <= MAX_RANGE)\",\n  \"explanation\": \"The constraint \\\"Both drones maintain communication range at all times\\\" is a safety property requiring a condition to hold universally. The `safety_immediate_response` pattern is appropriate for 'maintains' constraints. The specific decision rule for 'X maintains <condition>' states that if the constraint applies 'at all times', the plain invariant `A[] condition` should be used. In this model, `MAX_RANGE` defines the maximum section gap for communication, and `posA` and `posB` track the drones' positions. Therefore, 'maintain communication range' translates to `abs(posA - posB) <= MAX_RANGE`. The `A[]` operator ensures this condition holds in all reachable states of the system.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (abs(posA - posB) <= MAX_RANGE)",
+              "explanation": "The constraint \"Both drones maintain communication range at all times\" is a safety property requiring a condition to hold universally. The `safety_immediate_response` pattern is appropriate for 'maintains' constraints. The specific decision rule for 'X maintains <condition>' states that if the constraint applies 'at all times', the plain invariant `A[] condition` should be used. In this model, `MAX_RANGE` defines the maximum section gap for communication, and `posA` and `posB` track the drones' positions. Therefore, 'maintain communication range' translates to `abs(posA - posB) <= MAX_RANGE`. The `A[]` operator ensures this condition holds in all reachable states of the system.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (abs(posA - posB) <= MAX_RANGE)"
+          },
+          "total_time": 9.602608442306519,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "All sections eventually inspected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.119661808013916,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"eventually\",\n    \"inspected\"\n  ],\n  \"cues\": [\n    \"All\",\n    \"eventually\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.177835464477539,
+            "tokens": 0,
+            "prompt_chars": 11196,
+            "raw_text": "```json\n{\n  \"query\": \"A<> (SubDroneA.AllSectionsDone || SubDroneB.AllSectionsDone)\",\n  \"explanation\": \"The constraint 'All sections eventually inspected' indicates a liveness property where a specific state must eventually be reached by the system. This aligns with the 'eventual_completion' pattern and the 'A<>' operator. In the UPPAAL model, each drone, SubDroneA and SubDroneB, has an `AllSectionsDone` location. A drone transitions to this location when its `pos` variable (representing the section it's inspecting) reaches `NUM_SECTIONS - 1`, and its `finished` flag is set to true. This signifies that the drone has completed its assigned sequence of inspections up to the final section. Therefore, the system-level completion of 'all sections inspected' occurs when at least one of the drones reaches its `AllSectionsDone` state. The query `A<> (SubDroneA.AllSectionsDone || SubDroneB.AllSectionsDone)` checks if it is always the case that eventually, either SubDroneA or SubDroneB reaches its respective `AllSectionsDone` location.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> (SubDroneA.AllSectionsDone || SubDroneB.AllSectionsDone)",
+              "explanation": "The constraint 'All sections eventually inspected' indicates a liveness property where a specific state must eventually be reached by the system. This aligns with the 'eventual_completion' pattern and the 'A<>' operator. In the UPPAAL model, each drone, SubDroneA and SubDroneB, has an `AllSectionsDone` location. A drone transitions to this location when its `pos` variable (representing the section it's inspecting) reaches `NUM_SECTIONS - 1`, and its `finished` flag is set to true. This signifies that the drone has completed its assigned sequence of inspections up to the final section. Therefore, the system-level completion of 'all sections inspected' occurs when at least one of the drones reaches its `AllSectionsDone` state. The query `A<> (SubDroneA.AllSectionsDone || SubDroneB.AllSectionsDone)` checks if it is always the case that eventually, either SubDroneA or SubDroneB reaches its respective `AllSectionsDone` location.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (SubDroneA.AllSectionsDone || SubDroneB.AllSectionsDone)"
+          },
+          "total_time": 21.333252668380737,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If visibility < 30%, both start returning to surface ",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.319135665893555,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\n    \"returning to\"\n  ],\n  \"cues\": [\n    \"If\",\n    \"<\"\n  ],\n  \"trigger_text\": \"visibility < 30%\",\n  \"response_text\": \"both start returning to surface\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.959509372711182,
+            "tokens": 0,
+            "prompt_chars": 12132,
+            "raw_text": "```json\n{\n  \"query\": \"(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)\",\n  \"explanation\": \"This query uses the 'conditional_response' pattern with the '-->' operator. The condition `(visibility < MIN_VISIBILITY)` directly translates to 'If visibility < 30%', using the constant `MIN_VISIBILITY` defined in the model. The response `(SubDroneA.Returning && SubDroneB.Returning)` signifies that both SubDroneA and SubDroneB must eventually enter their respective 'Returning' locations, which accurately represents 'both start returning to surface'. The `-->` operator is suitable because 'returning to surface' is an action that takes time, as indicated by the 'Returning' location having an invariant related to time (`x <= ASCENT_TIME`).\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}\n```",
+            "uppaal_result": {
+              "query": "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)",
+              "explanation": "This query uses the 'conditional_response' pattern with the '-->' operator. The condition `(visibility < MIN_VISIBILITY)` directly translates to 'If visibility < 30%', using the constant `MIN_VISIBILITY` defined in the model. The response `(SubDroneA.Returning && SubDroneB.Returning)` signifies that both SubDroneA and SubDroneB must eventually enter their respective 'Returning' locations, which accurately represents 'both start returning to surface'. The `-->` operator is suitable because 'returning to surface' is an action that takes time, as indicated by the 'Returning' location having an invariant related to time (`x <= ASCENT_TIME`).",
+              "confidence": 1.0,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)"
+          },
+          "total_time": 10.318377256393433,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "Both drones maintain communication range at all times",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.404328107833862,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"maintain\",\"maintains\",\"communication range\",\"at all times\",\"always\",\"both drones\"],\"cues\":[\"maintain\",\"at all times\",\"both\",\"communication\",\"range\",\"always\"],\"trigger_text\":null,\"response_text\":\"both drones are within communication range\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.136174201965332,
+            "tokens": 0,
+            "prompt_chars": 14042,
+            "raw_text": "{\"query\":\"A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)\",\"explanation\":\"The requirement is a global safety invariant: the two drones must always be within communication range. I express this as an A[] (always) property using the model's position variables posA and posB and the MAX_RANGE constant. UPPAAL has no abs(), so the absolute difference is written as the conjunction posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE. This enforces the communication-range condition at all times for the whole system.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\"]}",
+            "uppaal_result": {
+              "query": "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)",
+              "explanation": "The requirement is a global safety invariant: the two drones must always be within communication range. I express this as an A[] (always) property using the model's position variables posA and posB and the MAX_RANGE constant. UPPAAL has no abs(), so the absolute difference is written as the conjunction posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE. This enforces the communication-range condition at all times for the whole system.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)"
+          },
+          "total_time": 17.585376739501953,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "All sections eventually inspected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.416005373001099,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"inspected\",\"inspect\",\"all sections\",\"sections\"],\"cues\":[\"all\",\"sections\",\"eventually\",\"inspected\"],\"trigger_text\":null,\"response_text\":\"All sections inspected (each section is eventually inspected)\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.083481788635254,
+            "tokens": 0,
+            "prompt_chars": 11317,
+            "raw_text": "{\"query\":\"A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)\",\"explanation\":\"The property requires that all sections are eventually inspected. In this model each drone reaches its AllSectionsDone location when it has finished inspecting its assigned sections. Requiring both SubDroneA.AllSectionsDone and SubDroneB.AllSectionsDone to hold eventually ensures every section is inspected by the team.\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+              "explanation": "The property requires that all sections are eventually inspected. In this model each drone reaches its AllSectionsDone location when it has finished inspecting its assigned sections. Requiring both SubDroneA.AllSectionsDone and SubDroneB.AllSectionsDone to hold eventually ensures every section is inspected by the team.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)"
+          },
+          "total_time": 19.53998851776123,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If visibility < 30%, both start returning to surface ",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.6186769008636475,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"returns to\",\"returning to\",\"start returning\",\"if\",\"when\"],\"cues\":[\"If\",\"<\",\"30%\",\"visibility\",\"start returning to surface\",\"returning to surface\"],\"trigger_text\":\"visibility < 30%\",\"response_text\":\"both start returning to surface\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.564852476119995,
+            "tokens": 0,
+            "prompt_chars": 12254,
+            "raw_text": "{\"query\":\"visibility < MIN_VISIBILITY --> (SubDroneA.Returning && SubDroneB.Returning)\",\"explanation\":\"Maps the NL constraint: 'If visibility < 30%, both start returning to surface'. The condition is expressed as visibility < MIN_VISIBILITY (MIN_VISIBILITY = 30). The response requires both drones to reach their Returning locations (SubDroneA.Returning and SubDroneB.Returning). The top-level '-->' conditional_response operator expresses that whenever the condition holds, the timed response (starting to return) must eventually occur for both drones.\",\"confidence\":0.85,\"pattern_used\":\"conditional_response\",\"operator_used\":[\"-->\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "visibility < MIN_VISIBILITY --> (SubDroneA.Returning && SubDroneB.Returning)",
+              "explanation": "Maps the NL constraint: 'If visibility < 30%, both start returning to surface'. The condition is expressed as visibility < MIN_VISIBILITY (MIN_VISIBILITY = 30). The response requires both drones to reach their Returning locations (SubDroneA.Returning and SubDroneB.Returning). The top-level '-->' conditional_response operator expresses that whenever the condition holds, the timed response (starting to return) must eventually occur for both drones.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "visibility < MIN_VISIBILITY --> (SubDroneA.Returning && SubDroneB.Returning)"
+          },
+          "total_time": 18.227874517440796,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "Both drones maintain communication range at all times",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.875945568084717,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"maintains\",\"maintain\",\"always\",\"communication range\",\"keeps\"],\"cues\":[\"always\",\"maintains\",\"communication range\",\"at all times\"],\"trigger_text\":null,\"response_text\":null}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 23.64076328277588,
+            "tokens": 0,
+            "prompt_chars": 13972,
+            "raw_text": "{\"query\":\"A[] (SubDroneA.Inspecting || SubDroneA.SectionDone || SubDroneA.WaitingForPartner || SubDroneA.Returning || SubDroneB.Inspecting || SubDroneB.SectionDone || SubDroneB.WaitingForPartner || SubDroneB.Returning) imply (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)\",\"explanation\":\"The constraint says both drones maintain communication range at all times. We treat 'operating' locations of either SubDrone as triggering the requirement, so whenever any drone is in an operating location, abs(posA - posB) <= MAX_RANGE must hold. This is expressed as posA - posB <= MAX_RANGE and posB - posA <= MAX_RANGE. The MAX_RANGE constant is used, and the left side lists the relevant locations from both drones.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"||\",\"&&\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (SubDroneA.Inspecting || SubDroneA.SectionDone || SubDroneA.WaitingForPartner || SubDroneA.Returning || SubDroneB.Inspecting || SubDroneB.SectionDone || SubDroneB.WaitingForPartner || SubDroneB.Returning) imply (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)",
+              "explanation": "The constraint says both drones maintain communication range at all times. We treat 'operating' locations of either SubDrone as triggering the requirement, so whenever any drone is in an operating location, abs(posA - posB) <= MAX_RANGE must hold. This is expressed as posA - posB <= MAX_RANGE and posB - posA <= MAX_RANGE. The MAX_RANGE constant is used, and the left side lists the relevant locations from both drones.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "||",
+                "&&",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (SubDroneA.Inspecting || SubDroneA.SectionDone || SubDroneA.WaitingForPartner || SubDroneA.Returning || SubDroneB.Inspecting || SubDroneB.SectionDone || SubDroneB.WaitingForPartner || SubDroneB.Returning) imply (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)"
+          },
+          "total_time": 29.552348613739014,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "All sections eventually inspected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.575807571411133,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"eventual_completion\",\"keywords\":[\"eventually\",\"at some point has to\",\"must eventually\",\"finish\",\"will complete\"],\"cues\":[\"eventually\"],\"trigger_text\":\"All sections\",\"response_text\":\"All sections inspected\"}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.18981146812439,
+            "tokens": 0,
+            "prompt_chars": 11272,
+            "raw_text": "{\"query\":\"A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)\",\"explanation\":\"The constraint states all sections eventually inspected. In the model, each SubDrone's AllSectionsDone location denotes that drone's inspection of all sections is completed. Requiring that eventually both drones reach their AllSectionsDone states (conjoined) expresses that all sections are inspected by both drones, satisfying the liveness property.\",\"confidence\":0.85,\"pattern_used\":\"eventual_completion\",\"operator_used\":[\"A<>\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+              "explanation": "The constraint states all sections eventually inspected. In the model, each SubDrone's AllSectionsDone location denotes that drone's inspection of all sections is completed. Requiring that eventually both drones reach their AllSectionsDone states (conjoined) expresses that all sections are inspected by both drones, satisfying the liveness property.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)"
+          },
+          "total_time": 18.8080153465271,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If visibility < 30%, both start returning to surface ",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.72626543045044,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"conditional_response\",\"keywords\":[\"visibility < 30%\",\"returns to surface\",\"start returning to surface\"],\"cues\":[\"if\",\"<\",\"then\",\"returns to\",\"surface\"],\"trigger_text\":\"If visibility < 30%\",\"response_text\":\"start returning to surface\"}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 27.54238772392273,
+            "tokens": 0,
+            "prompt_chars": 12219,
+            "raw_text": "{\"query\":\"visibility < MIN_VISIBILITY --> SubDroneA.Returning && SubDroneB.Returning\",\"explanation\":\"Pattern: conditional_response. When the condition visibility < MIN_VISIBILITY holds (i.e., visibility below 30%), the response is that SubDroneA and SubDroneB will eventually enter the Returning location (start returning to surface). This directly encodes the constraint: if visibility < 30%, both drones begin returning (i.e., reach Returning). The right-hand side uses the model's Returning locations for both drones.\",\"confidence\":0.85,\"pattern_used\":\"conditional_response\",\"operator_used\":[\"<\",\"-->\",\"&&\"]}",
+            "uppaal_result": {
+              "query": "visibility < MIN_VISIBILITY --> SubDroneA.Returning && SubDroneB.Returning",
+              "explanation": "Pattern: conditional_response. When the condition visibility < MIN_VISIBILITY holds (i.e., visibility below 30%), the response is that SubDroneA and SubDroneB will eventually enter the Returning location (start returning to surface). This directly encodes the constraint: if visibility < 30%, both drones begin returning (i.e., reach Returning). The right-hand side uses the model's Returning locations for both drones.",
+              "confidence": 0.85,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "<",
+                "-->",
+                "&&"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "visibility < MIN_VISIBILITY --> SubDroneA.Returning && SubDroneB.Returning"
+          },
+          "total_time": 37.309792280197144,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "Both drones maintain communication range at all times",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 14.844467639923096,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"maintain\"\n  ],\n  \"cues\": [],\n  \"trigger_text\": null,\n  \"response_text\": null\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 11.734395742416382,
+            "tokens": 0,
+            "prompt_chars": 13857,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (posA - posB <= MAX_RANGE and posB - posA <= MAX_RANGE)\",\n  \"explanation\": \"The constraint requires that the two drones always maintain communication range. The phrase \\\"at all times\\\" indicates a safety property, which is expressed using the `A[]` (always) operator. In the model, the communication range is defined by the constant `MAX_RANGE` and the drones' positions are stored in `posA` and `posB`. The condition for being in range is that the absolute difference of their positions is less than or equal to `MAX_RANGE`. This absolute difference `abs(posA - posB) <= MAX_RANGE` is written as the conjunction `(posA - posB <= MAX_RANGE and posB - posA <= MAX_RANGE)`. The query therefore checks if this condition is invariantly true.\",\n  \"confidence\": 1.0,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (posA - posB <= MAX_RANGE and posB - posA <= MAX_RANGE)",
+              "explanation": "The constraint requires that the two drones always maintain communication range. The phrase \"at all times\" indicates a safety property, which is expressed using the `A[]` (always) operator. In the model, the communication range is defined by the constant `MAX_RANGE` and the drones' positions are stored in `posA` and `posB`. The condition for being in range is that the absolute difference of their positions is less than or equal to `MAX_RANGE`. This absolute difference `abs(posA - posB) <= MAX_RANGE` is written as the conjunction `(posA - posB <= MAX_RANGE and posB - posA <= MAX_RANGE)`. The query therefore checks if this condition is invariantly true.",
+              "confidence": 1.0,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (posA - posB <= MAX_RANGE and posB - posA <= MAX_RANGE)"
+          },
+          "total_time": 26.62056040763855,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "All sections eventually inspected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.819647073745728,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\n    \"all\",\n    \"eventually\",\n    \"inspected\"\n  ],\n  \"cues\": [\n    \"eventually\"\n  ]\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.974231481552124,
+            "tokens": 0,
+            "prompt_chars": 11196,
+            "raw_text": "```json\n{\n  \"query\": \"A<> (SubDroneA.AllSectionsDone and SubDroneB.AllSectionsDone)\",\n  \"explanation\": \"The constraint \\\"All sections eventually inspected\\\" is a liveness property requiring the system to always reach a state where the entire inspection task is complete. This matches the 'eventual_completion' pattern, which uses the `A<>` operator, meaning 'Always Eventually'. In the UPPAAL model, the inspection task is considered complete when both drones, SubDroneA and SubDroneB, have reached their respective `AllSectionsDone` locations. The query thus verifies that for all possible execution paths, the system will eventually reach a state where both drones are in their `AllSectionsDone` location.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\n    \"A<>\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A<> (SubDroneA.AllSectionsDone and SubDroneB.AllSectionsDone)",
+              "explanation": "The constraint \"All sections eventually inspected\" is a liveness property requiring the system to always reach a state where the entire inspection task is complete. This matches the 'eventual_completion' pattern, which uses the `A<>` operator, meaning 'Always Eventually'. In the UPPAAL model, the inspection task is considered complete when both drones, SubDroneA and SubDroneB, have reached their respective `AllSectionsDone` locations. The query thus verifies that for all possible execution paths, the system will eventually reach a state where both drones are in their `AllSectionsDone` location.",
+              "confidence": 0.95,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (SubDroneA.AllSectionsDone and SubDroneB.AllSectionsDone)"
+          },
+          "total_time": 23.83431601524353,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If visibility < 30%, both start returning to surface ",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 12.769711256027222,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\n    \"returning to\"\n  ],\n  \"cues\": [\n    \"If\",\n    \"<\"\n  ],\n  \"trigger_text\": \"visibility < 30%\",\n  \"response_text\": \"both start returning to surface\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.178136587142944,
+            "tokens": 0,
+            "prompt_chars": 12132,
+            "raw_text": "```json\n{\n  \"query\": \"(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning and SubDroneB.Returning)\",\n  \"explanation\": \"This query formalizes the conditional response pattern (p --> q). The condition `p` is `visibility < MIN_VISIBILITY`, which represents \\\"visibility < 30%\\\". The response `q` is `SubDroneA.Returning and SubDroneB.Returning`, which represents that \\\"both start returning to surface\\\". The `-->` operator checks that whenever the condition becomes true, the system must eventually reach a state where the response is true.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\n    \"-->\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning and SubDroneB.Returning)",
+              "explanation": "This query formalizes the conditional response pattern (p --> q). The condition `p` is `visibility < MIN_VISIBILITY`, which represents \"visibility < 30%\". The response `q` is `SubDroneA.Returning and SubDroneB.Returning`, which represents that \"both start returning to surface\". The `-->` operator checks that whenever the condition becomes true, the system must eventually reach a state where the response is true.",
+              "confidence": 0.95,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning and SubDroneB.Returning)"
+          },
+          "total_time": 24.985519886016846,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "Both drones maintain communication range at all times",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.485230445861816,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"maintains\", \"keeps\"],\n  \"cues\": [\"maintain\", \"at all times\"],\n  \"trigger_text\": null,\n  \"response_text\": null\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 28.77570676803589,
+            "tokens": 0,
+            "prompt_chars": 13893,
+            "raw_text": "{\n  \"query\": \"A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)\",\n  \"explanation\": \"The constraint specifies that communication range (acoustic link via position gap) must hold at all times, matching the safety_immediate_response pattern's rule to use a plain invariant A[] condition when 'at all times' is specified. This directly encodes that the drones' positions must always satisfy the model's MAX_RANGE limit for the link, without restricting to specific operating locations or adding extra conjuncts.\",\n  \"confidence\": 0.7,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)",
+              "explanation": "The constraint specifies that communication range (acoustic link via position gap) must hold at all times, matching the safety_immediate_response pattern's rule to use a plain invariant A[] condition when 'at all times' is specified. This directly encodes that the drones' positions must always satisfy the model's MAX_RANGE limit for the link, without restricting to specific operating locations or adding extra conjuncts.",
+              "confidence": 0.7,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)"
+          },
+          "total_time": 36.30757188796997,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "All sections eventually inspected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 24.51342511177063,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": null,\n  \"response_text\": \"All sections inspected\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 19.275821685791016,
+            "tokens": 0,
+            "prompt_chars": 11194,
+            "raw_text": "{\n  \"query\": \"A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)\",\n  \"explanation\": \"The eventual_completion pattern maps to A<> final_state per the template and decision rules (keywords: eventually). Both drones must reach AllSectionsDone (where pos==NUM_SECTIONS-1 and finished=true is set) to represent that all sections are inspected; the conjunction is the minimal model-grounded state satisfying the NL constraint without adding extra conjuncts.\",\n  \"confidence\": 0.7,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+              "explanation": "The eventual_completion pattern maps to A<> final_state per the template and decision rules (keywords: eventually). Both drones must reach AllSectionsDone (where pos==NUM_SECTIONS-1 and finished=true is set) to represent that all sections are inspected; the conjunction is the minimal model-grounded state satisfying the NL constraint without adding extra conjuncts.",
+              "confidence": 0.7,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)"
+          },
+          "total_time": 43.82679557800293,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If visibility < 30%, both start returning to surface ",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 27.620644092559814,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"if\", \"returns to\", \"start returning\"],\n  \"cues\": [\"If\", \"<\", \"returning to\"],\n  \"trigger_text\": \"visibility < 30%\",\n  \"response_text\": \"both start returning to surface\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 19.755597829818726,
+            "tokens": 0,
+            "prompt_chars": 12171,
+            "raw_text": "{\n  \"query\": \"visibility < MIN_VISIBILITY --> (SubDroneA.Returning && SubDroneB.Returning)\",\n  \"explanation\": \"The conditional_response pattern maps 'if condition then response that takes time' directly to p --> q. Here visibility < MIN_VISIBILITY encodes the trigger (using the model's constant for 30), while SubDroneA.Returning && SubDroneB.Returning encodes both drones entering the Returning location to start ascending, which matches the required non-instantaneous response; the leads-to operator ensures that whenever the condition holds the response eventually follows, per the pattern rules and model locations/transitions on visibility_low.\",\n  \"confidence\": 65,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "visibility < MIN_VISIBILITY --> (SubDroneA.Returning && SubDroneB.Returning)",
+              "explanation": "The conditional_response pattern maps 'if condition then response that takes time' directly to p --> q. Here visibility < MIN_VISIBILITY encodes the trigger (using the model's constant for 30), while SubDroneA.Returning && SubDroneB.Returning encodes both drones entering the Returning location to start ascending, which matches the required non-instantaneous response; the leads-to operator ensures that whenever the condition holds the response eventually follows, per the pattern rules and model locations/transitions on visibility_low.",
+              "confidence": 65,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "visibility < MIN_VISIBILITY --> (SubDroneA.Returning && SubDroneB.Returning)"
+          },
+          "total_time": 47.4160053730011,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "Both drones maintain communication range at all times",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 23.513370275497437,
+            "tokens": 2455,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"maintain\",\n    \"communication range\",\n    \"at all times\",\n    \"both drones\"\n  ],\n  \"cues\": [\n    \"maintain\",\n    \"at all times\",\n    \"range\"\n  ],\n  \"trigger_text\": \"Both drones maintain communication range at all times\",\n  \"response_text\": \"communication range is maintained\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 75.36304783821106,
+            "tokens": 6011,
+            "prompt_chars": 14024,
+            "raw_text": "{\n  \"query\": \"A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)\",\n  \"explanation\": \"The constraint says the communication range must hold at all times, so it is a plain safety invariant. The model defines MAX_RANGE as the maximum section gap that keeps the acoustic link, and posA/posB are the drones' current sections; requiring both one-sided differences to be <= MAX_RANGE is equivalent to abs(posA - posB) <= MAX_RANGE for both drones.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)",
+              "explanation": "The constraint says the communication range must hold at all times, so it is a plain safety invariant. The model defines MAX_RANGE as the maximum section gap that keeps the acoustic link, and posA/posB are the drones' current sections; requiring both one-sided differences to be <= MAX_RANGE is equivalent to abs(posA - posB) <= MAX_RANGE for both drones.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)"
+          },
+          "total_time": 98.92057013511658,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "All sections eventually inspected",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 12.245138168334961,
+            "tokens": 2182,
+            "raw_text": "{\n  \"pattern\": \"eventual_completion\",\n  \"keywords\": [\"eventually\", \"inspected\", \"all sections\"],\n  \"cues\": [\"eventually\"],\n  \"trigger_text\": \"All sections\",\n  \"response_text\": \"inspected\"\n}"
+          },
+          "graph_context": {
+            "pattern": "eventual_completion",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 538.8455154895782,
+            "tokens": 16202,
+            "prompt_chars": 11218,
+            "raw_text": "{\n  \"query\": \"A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)\",\n  \"explanation\": \"The AllSectionsDone location of each subdrone represents that it has inspected all sections. Requiring both SubDroneA and SubDroneB to eventually reach this location captures that all sections are eventually inspected by the system. A<> expresses the liveness requirement.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"eventual_completion\",\n  \"operator_used\": [\"A<>\"]\n}",
+            "uppaal_result": {
+              "query": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
+              "explanation": "The AllSectionsDone location of each subdrone represents that it has inspected all sections. Requiring both SubDroneA and SubDroneB to eventually reach this location captures that all sections are eventually inspected by the system. A<> expresses the liveness requirement.",
+              "confidence": 0.85,
+              "pattern_used": "eventual_completion",
+              "operator_used": [
+                "A<>"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)"
+          },
+          "total_time": 551.1325175762177,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "If visibility < 30%, both start returning to surface ",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 20.22774839401245,
+            "tokens": 2371,
+            "raw_text": "{\n  \"pattern\": \"conditional_response\",\n  \"keywords\": [\"visibility\", \"returning to surface\", \"both\"],\n  \"cues\": [\"if\", \"<\", \"returning to surface\"],\n  \"trigger_text\": \"visibility < 30%\",\n  \"response_text\": \"both start returning to surface\"\n}"
+          },
+          "graph_context": {
+            "pattern": "conditional_response",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 69.51678466796875,
+            "tokens": 5433,
+            "prompt_chars": 12193,
+            "raw_text": "{\n  \"query\": \"(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)\",\n  \"explanation\": \"The condition is the global visibility being below the model constant MIN_VISIBILITY (30%). The required response is that both drones enter/are in their Returning locations, which represent starting to return to the surface. The top-level --> encodes the conditional response obligation.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"conditional_response\",\n  \"operator_used\": [\"-->\"]\n}",
+            "uppaal_result": {
+              "query": "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)",
+              "explanation": "The condition is the global visibility being below the model constant MIN_VISIBILITY (30%). The required response is that both drones enter/are in their Returning locations, which represent starting to return to the surface. The top-level --> encodes the conditional response obligation.",
+              "confidence": 0.9,
+              "pattern_used": "conditional_response",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)"
+          },
+          "total_time": 89.78966236114502,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

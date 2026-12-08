@@ -1,0 +1,142 @@
+{
+  "id": "scenario_006",
+  "results": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "properties": [
+        "A[] (SprayDrone.Spraying imply wind_speed <= MAX_WIND)",
+        "A[] (SoilRover.t <= REPORT_PERIOD imply SoilRover.t >= 0) and A<> (SoilRover.t == REPORT_PERIOD)",
+        "A[] (SprayDrone.Spraying imply humidity >= MIN_HUMIDITY)"
+      ],
+      "timing": 2.5254173278808594,
+      "tokens": 0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "properties": [
+        "wind_high --> A[] (SprayDrone.Spraying imply false)",
+        "A<> SoilRover.Monitoring",
+        "humidity_low --> A[] (SprayDrone.Spraying imply false)"
+      ],
+      "timing": 1.0862488746643066,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "properties": [
+        "A[] (Environment.Windy imply SprayDrone.Paused)",
+        "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)",
+        "A[] ((humidity < MIN_HUMIDITY and SprayDrone.Spraying) imply false)"
+      ],
+      "timing": 2.007920026779175,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "properties": [
+        "(SprayDrone.Spraying && wind_speed > MAX_WIND) --> SprayDrone.Paused",
+        "A<> (SoilRover.t == 0)",
+        "(SprayDrone.Spraying && humidity < MIN_HUMIDITY) --> SprayDrone.Paused"
+      ],
+      "timing": 16.74286961555481,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "properties": [
+        "A[] (SprayDrone.Spraying imply wind_speed <= MAX_WIND)",
+        "A[] (SoilRover.Monitoring imply t <= REPORT_PERIOD)",
+        "(SprayDrone.Spraying && humidity < MIN_HUMIDITY) --> SprayDrone.Paused"
+      ],
+      "timing": 78.4321961402893,
+      "tokens": 0
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "properties": [
+        "A[] (SprayDrone.Spraying imply wind_speed <= MAX_WIND)",
+        "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)",
+        "A[] (SprayDrone.Spraying imply humidity >= MIN_HUMIDITY)"
+      ],
+      "timing": 1.2353379726409912,
+      "tokens": 2355
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "properties": [
+        "A[] (SprayDrone.Spraying imply wind_speed <= MAX_WIND)",
+        "SoilRover.t >= REPORT_PERIOD --> SoilRover.t == 0",
+        "A[] (SprayDrone.Spraying imply humidity >= MIN_HUMIDITY)"
+      ],
+      "timing": 67.70214796066284,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.7",
+      "reasoning_effort": "low",
+      "properties": [
+        "A[] (SprayDrone.Spraying imply wind_speed <= MAX_WIND)",
+        "A[] (SoilRover.t <= REPORT_PERIOD)",
+        "A[] (SprayDrone.Spraying imply humidity >= MIN_HUMIDITY)"
+      ],
+      "timing": 39.27327489852905,
+      "tokens": 0
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (SprayDrone.Spraying imply wind_speed <= MAX_WIND)",
+        "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)",
+        "A[] (SprayDrone.Spraying imply humidity >= MIN_HUMIDITY)"
+      ],
+      "timing": 17.045042276382446,
+      "tokens": 0
+    },
+    {
+      "provider": "aviary",
+      "model": "Qwen3.8-27B-AIC",
+      "reasoning_effort": "none",
+      "properties": [
+        "A[] (Environment.Windy imply not SprayDrone.Spraying)",
+        "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)",
+        "A[] (humidity < MIN_HUMIDITY imply not SprayDrone.Spraying)"
+      ],
+      "timing": 3.0548062324523926,
+      "tokens": 2622
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "reasoning_effort": null,
+      "properties": [
+        "wind_speed > MAX_WIND --> SprayDrone.Paused",
+        "SoilRover.Monitoring and SoilRover.t == REPORT_PERIOD --> SoilRover.t == 0",
+        "humidity < MIN_HUMIDITY --> SprayDrone.Paused"
+      ],
+      "timing": 14.876464366912842,
+      "tokens": 0
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "reasoning_effort": null,
+      "properties": [
+        "A[] (wind_speed > MAX_WIND imply not SprayDrone.Spraying)",
+        "SoilRover.t >= REPORT_PERIOD --> SoilRover.t == 0",
+        "A[] (SprayDrone.Spraying imply humidity >= MIN_HUMIDITY)"
+      ],
+      "timing": 21.897456407546997,
+      "tokens": 0
+    }
+  ]
+}

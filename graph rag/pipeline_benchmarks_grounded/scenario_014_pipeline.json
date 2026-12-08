@@ -1,0 +1,1689 @@
+{
+  "id": "scenario_014",
+  "domain": "construction",
+  "prompt": "A maintenance drone inspects bridge cables while a repair robot seals cracks. The repair robot must wait until the inspection of the cable segment is completed. Both must stop if vibration exceeds threshold 5.0 g.",
+  "robots": [
+    "InspectionDrone",
+    "RepairBot"
+  ],
+  "constraints": [
+    "RepairBot starts after InspectionDrone finishes inspection",
+    "InspectionDrone stop when vibration exceeds 5 g",
+    "RepairBot stop when vibration exceeds 5 g"
+  ],
+  "reference_properties": [
+    "A[] RepairBot.Repairing imply InspectionDrone.Done",
+    "A[] vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting",
+    "A[] vibration > MAX_VIBRATION imply !RepairBot.Repairing"
+  ],
+  "uppaal_model": "scenario_014.xml",
+  "model_mode": "compact",
+  "results": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "results": [
+        {
+          "constraint": "RepairBot starts after InspectionDrone finishes inspection",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1201868057250977,
+            "tokens": 1911,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts after\", \"finishes\"],\n  \"cues\": [\"starts after\", \"finishes\"],\n  \"trigger_text/response_text\": {\n    \"trigger_text\": \"InspectionDrone finishes inspection\",\n    \"response_text\": \"RepairBot starts\"\n  }\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.6225950717926025,
+            "tokens": 2666,
+            "prompt_chars": 9682,
+            "raw_text": "{\n  \"query\": \"A[] RepairBot.Repairing imply InspectionDrone.Done\",\n  \"explanation\": \"The constraint specifies that the RepairBot can only start repairing after the InspectionDrone has finished its inspection. According to the UPPAAL model, 'Repairing' is the location where RepairBot performs its activity, and 'Done' is the location indicating that InspectionDrone has completed its task. The query uses the 'imply' operator within the 'A[]' operator to enforce this precedence requirement.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] RepairBot.Repairing imply InspectionDrone.Done",
+              "explanation": "The constraint specifies that the RepairBot can only start repairing after the InspectionDrone has finished its inspection. According to the UPPAAL model, 'Repairing' is the location where RepairBot performs its activity, and 'Done' is the location indicating that InspectionDrone has completed its task. The query uses the 'imply' operator within the 'A[]' operator to enforce this precedence requirement.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] RepairBot.Repairing imply InspectionDrone.Done"
+          },
+          "total_time": 2.775275707244873,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "InspectionDrone stop when vibration exceeds 5 g",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.020890712738037,
+            "tokens": 1912,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"when\"],\n  \"cues\": [\"stops\", \"when\"],\n  \"trigger_text/response_text\": {\n    \"trigger_text\": \"vibration exceeds 5 g\",\n    \"response_text\": \"InspectionDrone stop\"\n  }\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.5130391120910645,
+            "tokens": 2669,
+            "prompt_chars": 9620,
+            "raw_text": "{\n  \"query\": \"A[] vibration > 50 imply !InspectionDrone.Inspecting\",\n  \"explanation\": \"The constraint specifies that the InspectionDrone must stop when the vibration exceeds 5 g. In the UPPAAL model, vibration is measured in 0.1 g units, so 5 g corresponds to a vibration value of 50. The pattern 'safety_immediate_response' is used here to ensure that whenever the vibration exceeds this threshold, the InspectionDrone is not in the 'Inspecting' state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] vibration > 50 imply !InspectionDrone.Inspecting",
+              "explanation": "The constraint specifies that the InspectionDrone must stop when the vibration exceeds 5 g. In the UPPAAL model, vibration is measured in 0.1 g units, so 5 g corresponds to a vibration value of 50. The pattern 'safety_immediate_response' is used here to ensure that whenever the vibration exceeds this threshold, the InspectionDrone is not in the 'Inspecting' state.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] vibration > 50 imply !InspectionDrone.Inspecting"
+          },
+          "total_time": 2.564466714859009,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "RepairBot stop when vibration exceeds 5 g",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.0286922454833984,
+            "tokens": 1920,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"when\", \"exceeds\"],\n  \"cues\": [\"stops\", \"when\", \"exceeds\"],\n  \"trigger_text/response_text\": {\n    \"trigger_text\": \"vibration exceeds 5 g\",\n    \"response_text\": \"RepairBot stop\"\n  }\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 1.8676726818084717,
+            "tokens": 2703,
+            "prompt_chars": 9685,
+            "raw_text": "{\n  \"query\": \"A[] (vibration > 50 imply !RepairBot.Repairing)\",\n  \"explanation\": \"The constraint specifies that the RepairBot should stop when the vibration exceeds 5 g. In the UPPAAL model, vibration is measured in 0.1 g units, so 5 g corresponds to a vibration value of 50. The RepairBot is in the 'Repairing' location when it is actively repairing. Therefore, the query checks that whenever the vibration exceeds 50, the RepairBot is not in the 'Repairing' location, effectively stopping the repair activity.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (vibration > 50 imply !RepairBot.Repairing)",
+              "explanation": "The constraint specifies that the RepairBot should stop when the vibration exceeds 5 g. In the UPPAAL model, vibration is measured in 0.1 g units, so 5 g corresponds to a vibration value of 50. The RepairBot is in the 'Repairing' location when it is actively repairing. Therefore, the query checks that whenever the vibration exceeds 50, the RepairBot is not in the 'Repairing' location, effectively stopping the repair activity.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (vibration > 50 imply !RepairBot.Repairing)"
+          },
+          "total_time": 2.926652193069458,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5.1",
+      "results": [
+        {
+          "constraint": "RepairBot starts after InspectionDrone finishes inspection",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 3.60152006149292,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"starts after\",\"finishes\",\"only after\",\"before\"],\"cues\":[\"starts\",\"after\"],\"trigger_text\":\"RepairBot starts\",\"response_text\":\"InspectionDrone finishes inspection\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.3568828105926514,
+            "tokens": 0,
+            "prompt_chars": 9733,
+            "raw_text": "{\"query\":\"A[] RepairBot.Repairing imply InspectionDrone.Done\",\"explanation\":\"The constraint says that RepairBot may only start its repairing activity after InspectionDrone has finished the inspection. In the model, `RepairBot.Repairing` is the active working state of RepairBot, and `InspectionDrone.Done` is the state reached after the inspection is completed (after sending `inspection_done!`). Using the safety_immediate_response pattern, we encode this precedence as a same-state restriction: in all reachable states, whenever RepairBot is in `Repairing`, InspectionDrone must already be in `Done`. This forbids any execution where RepairBot is repairing before the inspection is finished.\",\"confidence\":0.9,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] RepairBot.Repairing imply InspectionDrone.Done",
+              "explanation": "The constraint says that RepairBot may only start its repairing activity after InspectionDrone has finished the inspection. In the model, `RepairBot.Repairing` is the active working state of RepairBot, and `InspectionDrone.Done` is the state reached after the inspection is completed (after sending `inspection_done!`). Using the safety_immediate_response pattern, we encode this precedence as a same-state restriction: in all reachable states, whenever RepairBot is in `Repairing`, InspectionDrone must already be in `Done`. This forbids any execution where RepairBot is repairing before the inspection is finished.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] RepairBot.Repairing imply InspectionDrone.Done"
+          },
+          "total_time": 6.988527059555054,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "InspectionDrone stop when vibration exceeds 5 g",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.8045220375061035,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stop\",\"when\",\"exceeds\"],\"cues\":[\"when\",\"exceeds\"],\"trigger_text\":\"vibration exceeds 5 g\",\"response_text\":\"InspectionDrone stop\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.878659963607788,
+            "tokens": 0,
+            "prompt_chars": 9715,
+            "raw_text": "{\"query\":\"A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)\",\"explanation\":\"The constraint says the InspectionDrone must stop (i.e., not be in its active inspecting state) whenever vibration exceeds 5 g. In the model, vibration is measured in 0.1 g units and the constant MAX_VIBRATION = 50 corresponds to 5.0 g. The drone\u2019s working activity is represented by the location InspectionDrone.Inspecting. Using the safety_immediate_response pattern, we encode that in all reachable states, if the condition vibration > MAX_VIBRATION holds (vibration exceeds 5 g), then the drone is not inspecting: !InspectionDrone.Inspecting.\",\"confidence\":0.9,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"!\"]}",
+            "uppaal_result": {
+              "query": "A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)",
+              "explanation": "The constraint says the InspectionDrone must stop (i.e., not be in its active inspecting state) whenever vibration exceeds 5 g. In the model, vibration is measured in 0.1 g units and the constant MAX_VIBRATION = 50 corresponds to 5.0 g. The drone\u2019s working activity is represented by the location InspectionDrone.Inspecting. Using the safety_immediate_response pattern, we encode that in all reachable states, if the condition vibration > MAX_VIBRATION holds (vibration exceeds 5 g), then the drone is not inspecting: !InspectionDrone.Inspecting.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)"
+          },
+          "total_time": 4.716996908187866,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "RepairBot stop when vibration exceeds 5 g",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.909057378768921,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stop\",\"when\",\"exceeds\"],\"cues\":[\"when\"],\"trigger_text\":\"vibration exceeds 5 g\",\"response_text\":\"RepairBot stop\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.875640392303467,
+            "tokens": 0,
+            "prompt_chars": 9692,
+            "raw_text": "{\"query\":\"A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)\",\"explanation\":\"The constraint says that whenever vibration exceeds 5 g, RepairBot must stop. In the model, vibration is measured in 0.1 g units and the constant MAX_VIBRATION = 50 corresponds to 5.0 g. Exceeding 5 g is therefore modeled as vibration > MAX_VIBRATION. RepairBot is actively working only in location Repairing, so \u201cstop\u201d means it must not be in RepairBot.Repairing under that condition. Following the safety_immediate_response pattern for immediate stops, we use A[] (condition imply !ActivityLocation), yielding A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing).\",\"confidence\":0.9,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"!\"]}",
+            "uppaal_result": {
+              "query": "A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)",
+              "explanation": "The constraint says that whenever vibration exceeds 5 g, RepairBot must stop. In the model, vibration is measured in 0.1 g units and the constant MAX_VIBRATION = 50 corresponds to 5.0 g. Exceeding 5 g is therefore modeled as vibration > MAX_VIBRATION. RepairBot is actively working only in location Repairing, so \u201cstop\u201d means it must not be in RepairBot.Repairing under that condition. Following the safety_immediate_response pattern for immediate stops, we use A[] (condition imply !ActivityLocation), yielding A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing).",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)"
+          },
+          "total_time": 4.813146114349365,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-reasoner",
+      "results": [
+        {
+          "constraint": "RepairBot starts after InspectionDrone finishes inspection",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.2380244731903076,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"starts after\",\"after\",\"finishes\",\"inspection\",\"precedence\",\"start precondition\"],\"cues\":[\"after\",\"only after\",\"starts\"],\"trigger_text\":\"InspectionDrone finishes inspection\",\"response_text\":\"RepairBot starts\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.081486701965332,
+            "tokens": 0,
+            "prompt_chars": 9792,
+            "raw_text": "{\"query\":\"A[] RepairBot.Repairing imply InspectionDrone.Done\",\"explanation\":\"The constraint is a precedence/start precondition: RepairBot may start repairing only after InspectionDrone has finished inspection. In the model, RepairBot performs the restricted activity in Repairing, and InspectionDrone's completed inspection state is Done. Thus, whenever RepairBot is Repairing, InspectionDrone must already be Done.\",\"confidence\":0.95,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] RepairBot.Repairing imply InspectionDrone.Done",
+              "explanation": "The constraint is a precedence/start precondition: RepairBot may start repairing only after InspectionDrone has finished inspection. In the model, RepairBot performs the restricted activity in Repairing, and InspectionDrone's completed inspection state is Done. Thus, whenever RepairBot is Repairing, InspectionDrone must already be Done.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] RepairBot.Repairing imply InspectionDrone.Done"
+          },
+          "total_time": 3.355774164199829,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "InspectionDrone stop when vibration exceeds 5 g",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3656206130981445,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stop\",\"when\",\"exceeds\",\"vibration\",\"immediate reaction\"],\"cues\":[\"when\",\">\",\"stops\"],\"trigger_text\":\"vibration exceeds 5 g\",\"response_text\":\"InspectionDrone stops (is not performing its activity)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.94868540763855,
+            "tokens": 0,
+            "prompt_chars": 9787,
+            "raw_text": "{\n  \"query\": \"A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)\",\n  \"explanation\": \"The constraint says InspectionDrone must stop when vibration exceeds 5 g. In the model, MAX_VIBRATION = 50 represents 5.0 g, so vibration > MAX_VIBRATION means the vibration exceeds 5 g. InspectionDrone is actively working in location Inspecting, so the safety invariant requires that whenever vibration exceeds the limit, InspectionDrone is not in Inspecting.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)",
+              "explanation": "The constraint says InspectionDrone must stop when vibration exceeds 5 g. In the model, MAX_VIBRATION = 50 represents 5.0 g, so vibration > MAX_VIBRATION means the vibration exceeds 5 g. InspectionDrone is actively working in location Inspecting, so the safety invariant requires that whenever vibration exceeds the limit, InspectionDrone is not in Inspecting.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)"
+          },
+          "total_time": 5.349262714385986,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "RepairBot stop when vibration exceeds 5 g",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.4896280765533447,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stop\",\"when\",\"vibration exceeds\",\"immediate reaction\",\"stop activity\"],\"cues\":[\"when\",\"stop\"],\"trigger_text\":\"vibration exceeds 5 g\",\"response_text\":\"RepairBot stops\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.765554189682007,
+            "tokens": 0,
+            "prompt_chars": 9721,
+            "raw_text": "{\"query\":\"A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)\",\"explanation\":\"The constraint says RepairBot must stop when vibration exceeds 5 g. In the model, vibration is in 0.1 g and MAX_VIBRATION = 50 represents 5.0 g, so 'exceeds 5 g' is vibration > MAX_VIBRATION. The activity to be stopped is RepairBot.Repairing, so the safety invariant requires that whenever vibration is above the threshold, RepairBot is not in the Repairing location.\",\"confidence\":0.96,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)",
+              "explanation": "The constraint says RepairBot must stop when vibration exceeds 5 g. In the model, vibration is in 0.1 g and MAX_VIBRATION = 50 represents 5.0 g, so 'exceeds 5 g' is vibration > MAX_VIBRATION. The activity to be stopped is RepairBot.Repairing, so the safety invariant requires that whenever vibration is above the threshold, RepairBot is not in the Repairing location.",
+              "confidence": 0.96,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)"
+          },
+          "total_time": 4.2892866134643555,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "results": [
+        {
+          "constraint": "RepairBot starts after InspectionDrone finishes inspection",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.37156343460083,
+            "tokens": 2163,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"starts after\",\n    \"finishes\",\n    \"precedence\",\n    \"start precondition\"\n  ],\n  \"cues\": [\n    \"starts after\",\n    \"finishes\"\n  ],\n  \"trigger_text\": \"InspectionDrone finishes inspection\",\n  \"response_text\": \"RepairBot starts\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.6910922527313232,
+            "tokens": 3147,
+            "prompt_chars": 9761,
+            "raw_text": "```json\n{\n  \"query\": \"A[] RepairBot.Repairing imply InspectionDrone.Done\",\n  \"explanation\": \"This is a precedence constraint: RepairBot must start (enter Repairing state) only after InspectionDrone finishes (is in Done state). The pattern safety_immediate_response with template A[] (condition imply required_state) applies here. RepairBot.Repairing is the left side (the activity that is restricted), and InspectionDrone.Done is the right side (the completion state that must hold). The query ensures that whenever RepairBot is repairing, InspectionDrone must be done, which enforces the precedence that RepairBot cannot start before InspectionDrone finishes.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] RepairBot.Repairing imply InspectionDrone.Done",
+              "explanation": "This is a precedence constraint: RepairBot must start (enter Repairing state) only after InspectionDrone finishes (is in Done state). The pattern safety_immediate_response with template A[] (condition imply required_state) applies here. RepairBot.Repairing is the left side (the activity that is restricted), and InspectionDrone.Done is the right side (the completion state that must hold). The query ensures that whenever RepairBot is repairing, InspectionDrone must be done, which enforces the precedence that RepairBot cannot start before InspectionDrone finishes.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] RepairBot.Repairing imply InspectionDrone.Done"
+          },
+          "total_time": 4.09203028678894,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "InspectionDrone stop when vibration exceeds 5 g",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.054783821105957,
+            "tokens": 2140,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stop\", \"when\", \"condition\"],\n  \"cues\": [\"stop\", \"when\", \"exceeds\"],\n  \"trigger_text\": \"vibration exceeds 5 g\",\n  \"response_text\": \"InspectionDrone stop\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.362887144088745,
+            "tokens": 3143,
+            "prompt_chars": 9696,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (vibration > MAX_VIBRATION) imply !InspectionDrone.Inspecting\",\n  \"explanation\": \"The constraint states 'InspectionDrone stop when vibration exceeds 5 g'. This is an immediate stop reaction: whenever the condition 'vibration exceeds 5 g' (i.e., vibration > MAX_VIBRATION, where MAX_VIBRATION = 50 representing 5.0 g) becomes true, InspectionDrone must NOT be in its Inspecting state. The query uses the safety_immediate_response pattern with A[] (condition imply !ActivityLocation) to ensure that at any moment vibration exceeds the threshold, the drone is not performing its inspection activity.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (vibration > MAX_VIBRATION) imply !InspectionDrone.Inspecting",
+              "explanation": "The constraint states 'InspectionDrone stop when vibration exceeds 5 g'. This is an immediate stop reaction: whenever the condition 'vibration exceeds 5 g' (i.e., vibration > MAX_VIBRATION, where MAX_VIBRATION = 50 representing 5.0 g) becomes true, InspectionDrone must NOT be in its Inspecting state. The query uses the safety_immediate_response pattern with A[] (condition imply !ActivityLocation) to ensure that at any moment vibration exceeds the threshold, the drone is not performing its inspection activity.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (vibration > MAX_VIBRATION) imply !InspectionDrone.Inspecting"
+          },
+          "total_time": 3.454113721847534,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "RepairBot stop when vibration exceeds 5 g",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.1845853328704834,
+            "tokens": 2136,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stop\", \"when\", \"exceeds\"],\n  \"cues\": [\"stop\", \"when\", \">\"],\n  \"trigger_text\": \"vibration exceeds 5 g\",\n  \"response_text\": \"RepairBot stop\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.0256385803222656,
+            "tokens": 3159,
+            "prompt_chars": 9705,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)\",\n  \"explanation\": \"The constraint 'RepairBot stop when vibration exceeds 5 g' is an immediate stop reaction. It requires that RepairBot is NOT in its Repairing state whenever the vibration condition (vibration > MAX_VIBRATION, i.e., > 50 in units of 0.1 g) holds. The condition 'vibration > MAX_VIBRATION' is checked at every state, and whenever true, RepairBot must not be actively repairing. MAX_VIBRATION is 50 (representing 5.0 g), so the query uses it rather than a literal. The pattern is safety_immediate_response with the imply operator for same-state requirements.\",\n  \"confidence\": 0.92,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"!\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)",
+              "explanation": "The constraint 'RepairBot stop when vibration exceeds 5 g' is an immediate stop reaction. It requires that RepairBot is NOT in its Repairing state whenever the vibration condition (vibration > MAX_VIBRATION, i.e., > 50 in units of 0.1 g) holds. The condition 'vibration > MAX_VIBRATION' is checked at every state, and whenever true, RepairBot must not be actively repairing. MAX_VIBRATION is 50 (representing 5.0 g), so the query uses it rather than a literal. The pattern is safety_immediate_response with the imply operator for same-state requirements.",
+              "confidence": 0.92,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)"
+          },
+          "total_time": 4.242033004760742,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "results": [
+        {
+          "constraint": "RepairBot starts after InspectionDrone finishes inspection",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.4458801746368408,
+            "tokens": 2880,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"starts after\",\"finishes\",\"precedence\",\"start precondition\",\"RepairBot\",\"InspectionDrone\",\"inspection\"],\"cues\":[\"starts\",\"after\",\"finishes\"],\"trigger_text\":\"RepairBot starts\",\"response_text\":\"InspectionDrone has finished inspection (A[] RepairBot.Working imply InspectionDrone.Done)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.4238901138305664,
+            "tokens": 4078,
+            "prompt_chars": 9865,
+            "raw_text": "{\n  \"query\": \"A[] RepairBot.Repairing imply InspectionDrone.Done\",\n  \"explanation\": \"This is a precedence constraint, so it restricts RepairBot's working location. RepairBot performs its work in Repairing; WaitingForInspection is only the waiting state and is not used. InspectionDrone.Done is the state the drone enters after emitting inspection_done, which is the signal RepairBot waits for. The query therefore says RepairBot can be Repairing only when InspectionDrone is already Done. Stating this as an invariant is the right form here because the requirement is on the same state, not a delayed response.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] RepairBot.Repairing imply InspectionDrone.Done",
+              "explanation": "This is a precedence constraint, so it restricts RepairBot's working location. RepairBot performs its work in Repairing; WaitingForInspection is only the waiting state and is not used. InspectionDrone.Done is the state the drone enters after emitting inspection_done, which is the signal RepairBot waits for. The query therefore says RepairBot can be Repairing only when InspectionDrone is already Done. Stating this as an invariant is the right form here because the requirement is on the same state, not a delayed response.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] RepairBot.Repairing imply InspectionDrone.Done"
+          },
+          "total_time": 3.902986526489258,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "InspectionDrone stop when vibration exceeds 5 g",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.3907771110534668,
+            "tokens": 2889,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stop\", \"when\", \"vibration\", \"exceeds\", \"InspectionDrone\", \"immediate reaction\", \"5 g\"],\n  \"cues\": [\"stop\", \"when\", \">\", \"exceeds\"],\n  \"trigger_text\": \"vibration exceeds 5 g\",\n  \"response_text\": \"InspectionDrone stops (is not doing its activity)\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 3.6547491550445557,
+            "tokens": 4291,
+            "prompt_chars": 9818,
+            "raw_text": "{\n  \"query\": \"A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)\",\n  \"explanation\": \"This is an immediate stop reaction: whenever vibration exceeds the 5 g limit (MAX_VIBRATION = 50 in units of 0.1 g), InspectionDrone must not be doing its activity. That activity is the Inspecting location. The query does not force a particular Stopped location, as the pattern's decision rules require. The global variable vibration and the constant MAX_VIBRATION are both declared in the model.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"!\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)",
+              "explanation": "This is an immediate stop reaction: whenever vibration exceeds the 5 g limit (MAX_VIBRATION = 50 in units of 0.1 g), InspectionDrone must not be doing its activity. That activity is the Inspecting location. The query does not force a particular Stopped location, as the pattern's decision rules require. The global variable vibration and the constant MAX_VIBRATION are both declared in the model.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)"
+          },
+          "total_time": 5.074450254440308,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "RepairBot stop when vibration exceeds 5 g",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 1.4143717288970947,
+            "tokens": 2883,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stop\", \"when\", \"vibration\", \"exceeds\", \"5 g\", \"immediate reaction\", \"RepairBot\"],\n  \"cues\": [\"stop\", \"when\", \"exceeds\", \">\"],\n  \"trigger_text\": \"vibration exceeds 5 g\",\n  \"response_text\": \"RepairBot stops (is not doing the activity)\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 2.500844717025757,
+            "tokens": 4058,
+            "prompt_chars": 9800,
+            "raw_text": "{\n  \"query\": \"A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)\",\n  \"explanation\": \"The constraint says RepairBot must not be doing its activity whenever vibration exceeds 5 g. In the model, vibration is in units of 0.1 g, so MAX_VIBRATION = 50 stands for 5 g. RepairBot's only activity location is Repairing. The query therefore requires that RepairBot is not in Repairing whenever vibration > MAX_VIBRATION. It does not require any particular Stopped location, which matches the immediate-stop decision rule.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"!\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)",
+              "explanation": "The constraint says RepairBot must not be doing its activity whenever vibration exceeds 5 g. In the model, vibration is in units of 0.1 g, so MAX_VIBRATION = 50 stands for 5 g. RepairBot's only activity location is Repairing. The query therefore requires that RepairBot is not in Repairing whenever vibration > MAX_VIBRATION. It does not require any particular Stopped location, which matches the immediate-stop decision rule.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)"
+          },
+          "total_time": 3.947983980178833,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-flash",
+      "results": [
+        {
+          "constraint": "RepairBot starts after InspectionDrone finishes inspection",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.544812917709351,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"starts after\",\n    \"finishes\"\n  ],\n  \"cues\": [\n    \"starts\",\n    \"after\",\n    \"finishes\"\n  ],\n  \"trigger_text\": \"InspectionDrone finishes inspection\",\n  \"response_text\": \"RepairBot starts\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.523898363113403,
+            "tokens": 0,
+            "prompt_chars": 9728,
+            "raw_text": "```json\n{\n  \"query\": \"A[] RepairBot.Repairing imply InspectionDrone.Done\",\n  \"explanation\": \"The constraint \\\"RepairBot starts after InspectionDrone finishes inspection\\\" expresses a precedence requirement. According to the `safety_immediate_response` pattern and its decision rules for precedence, when 'B starts after A finishes', the query should be of the form `A[] B.DoingX imply A.Done`.\\n\\n- 'RepairBot starts' is mapped to `RepairBot.Repairing`, as this location signifies RepairBot actively performing its repair task.\\n- 'InspectionDrone finishes inspection' is mapped to `InspectionDrone.Done`, which is the state the InspectionDrone enters upon completing its inspection.\\n- The `A[]` operator ensures that this condition is globally invariant (always true).\\n- The `imply` operator states that if `RepairBot` is in the `Repairing` state, it must be true that `InspectionDrone` is already in the `Done` state. This correctly models the 'starts after' precedence by restricting `RepairBot`'s activity to only occur once `InspectionDrone` has finished.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] RepairBot.Repairing imply InspectionDrone.Done",
+              "explanation": "The constraint \"RepairBot starts after InspectionDrone finishes inspection\" expresses a precedence requirement. According to the `safety_immediate_response` pattern and its decision rules for precedence, when 'B starts after A finishes', the query should be of the form `A[] B.DoingX imply A.Done`.\n\n- 'RepairBot starts' is mapped to `RepairBot.Repairing`, as this location signifies RepairBot actively performing its repair task.\n- 'InspectionDrone finishes inspection' is mapped to `InspectionDrone.Done`, which is the state the InspectionDrone enters upon completing its inspection.\n- The `A[]` operator ensures that this condition is globally invariant (always true).\n- The `imply` operator states that if `RepairBot` is in the `Repairing` state, it must be true that `InspectionDrone` is already in the `Done` state. This correctly models the 'starts after' precedence by restricting `RepairBot`'s activity to only occur once `InspectionDrone` has finished.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] RepairBot.Repairing imply InspectionDrone.Done"
+          },
+          "total_time": 11.10401463508606,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "InspectionDrone stop when vibration exceeds 5 g",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 4.739861249923706,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"stop\",\n    \"when\",\n    \"exceeds\"\n  ],\n  \"cues\": [\n    \"stop\",\n    \"when\",\n    \">\"\n  ],\n  \"trigger_text\": \"vibration exceeds 5 g\",\n  \"response_text\": \"InspectionDrone stop\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.80765175819397,
+            "tokens": 0,
+            "prompt_chars": 9717,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)\",\n  \"explanation\": \"The constraint 'InspectionDrone stop when vibration exceeds 5 g' is an immediate safety response, directly matching the 'safety_immediate_response' pattern for 'X stops <activity> when C'. The pattern's rule for this scenario is 'A[] C imply !X.ActivityLocation'. Here, the condition 'vibration exceeds 5 g' translates to `vibration > MAX_VIBRATION` (since MAX_VIBRATION is 50, representing 5 g in 0.1 g units). The required state 'InspectionDrone stop' means the `InspectionDrone` must not be in its active `Inspecting` state, represented as `!InspectionDrone.Inspecting`. The `A[]` operator ensures this condition always holds.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"!\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)",
+              "explanation": "The constraint 'InspectionDrone stop when vibration exceeds 5 g' is an immediate safety response, directly matching the 'safety_immediate_response' pattern for 'X stops <activity> when C'. The pattern's rule for this scenario is 'A[] C imply !X.ActivityLocation'. Here, the condition 'vibration exceeds 5 g' translates to `vibration > MAX_VIBRATION` (since MAX_VIBRATION is 50, representing 5 g in 0.1 g units). The required state 'InspectionDrone stop' means the `InspectionDrone` must not be in its active `Inspecting` state, represented as `!InspectionDrone.Inspecting`. The `A[]` operator ensures this condition always holds.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)"
+          },
+          "total_time": 10.579360723495483,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "RepairBot stop when vibration exceeds 5 g",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.570036888122559,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"stop\",\n    \"when\",\n    \"exceeds\"\n  ],\n  \"cues\": [\n    \"stop\",\n    \"when\",\n    \">\"\n  ],\n  \"trigger_text\": \"vibration exceeds 5 g\",\n  \"response_text\": \"RepairBot stop\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 5.276697874069214,
+            "tokens": 0,
+            "prompt_chars": 9705,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)\",\n  \"explanation\": \"The constraint 'RepairBot stop when vibration exceeds 5 g' is an immediate stop reaction, which falls under the 'safety_immediate_response' pattern. The decision rule for such reactions states: 'A[] C imply !X.ActivityLocation'. Here, 'C' is the condition 'vibration exceeds 5 g', which translates to `vibration > MAX_VIBRATION` (where `MAX_VIBRATION` is 50, representing 5 g in 0.1 g units). 'X' is RepairBot, and its primary activity location is `Repairing`. Therefore, 'RepairBot stop' means `!RepairBot.Repairing` (RepairBot is not in its Repairing state). The query asserts that it is 'always true' (A[]) that if the vibration condition holds, then RepairBot must not be in the Repairing state.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\", \"!\"]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)",
+              "explanation": "The constraint 'RepairBot stop when vibration exceeds 5 g' is an immediate stop reaction, which falls under the 'safety_immediate_response' pattern. The decision rule for such reactions states: 'A[] C imply !X.ActivityLocation'. Here, 'C' is the condition 'vibration exceeds 5 g', which translates to `vibration > MAX_VIBRATION` (where `MAX_VIBRATION` is 50, representing 5 g in 0.1 g units). 'X' is RepairBot, and its primary activity location is `Repairing`. Therefore, 'RepairBot stop' means `!RepairBot.Repairing` (RepairBot is not in its Repairing state). The query asserts that it is 'always true' (A[]) that if the vibration condition holds, then RepairBot must not be in the Repairing state.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)"
+          },
+          "total_time": 10.8882577419281,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-3-mini",
+      "results": [
+        {
+          "constraint": "RepairBot starts after InspectionDrone finishes inspection",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.3583643436431885,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts after\", \"after\", \"finishes\"],\n  \"cues\": [\"after\", \"starts after\"],\n  \"trigger_text\": \"InspectionDrone finishes inspection\",\n  \"response_text\": \"RepairBot starts\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.409086465835571,
+            "tokens": 0,
+            "prompt_chars": 9734,
+            "raw_text": "{\n  \"query\": \"A[] RepairBot.Repairing imply InspectionDrone.Done\",\n  \"explanation\": \"Precedence constraint 'RepairBot starts after InspectionDrone finishes' maps to A[] B_working imply A_done per safety_immediate_response rules; RepairBot.Repairing is the activity location and InspectionDrone.Done is the completion state reached after the inspection_done! signal.\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] RepairBot.Repairing imply InspectionDrone.Done",
+              "explanation": "Precedence constraint 'RepairBot starts after InspectionDrone finishes' maps to A[] B_working imply A_done per safety_immediate_response rules; RepairBot.Repairing is the activity location and InspectionDrone.Done is the completion state reached after the inspection_done! signal.",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] RepairBot.Repairing imply InspectionDrone.Done"
+          },
+          "total_time": 11.800355434417725,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "InspectionDrone stop when vibration exceeds 5 g",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.555801868438721,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stop\", \"when\", \"exceeds\"],\n  \"cues\": [\"when\", \"stop\"],\n  \"trigger_text\": \"vibration exceeds 5 g\",\n  \"response_text\": \"InspectionDrone stop\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 4.158994436264038,
+            "tokens": 0,
+            "prompt_chars": 9712,
+            "raw_text": "{\n  \"query\": \"A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)\",\n  \"explanation\": \"safety_immediate_response: A[] C imply !X.ActivityLocation for immediate stop when vibration exceeds 5g (MAX_VIBRATION), with Inspecting as the activity location\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)",
+              "explanation": "safety_immediate_response: A[] C imply !X.ActivityLocation for immediate stop when vibration exceeds 5g (MAX_VIBRATION), with Inspecting as the activity location",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)"
+          },
+          "total_time": 11.751972198486328,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "RepairBot stop when vibration exceeds 5 g",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.228986501693726,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stop\", \"when\", \"exceeds\"],\n  \"cues\": [\"when\", \"stop\"],\n  \"trigger_text\": \"vibration exceeds 5 g\",\n  \"response_text\": \"RepairBot stop\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 8.000900030136108,
+            "tokens": 0,
+            "prompt_chars": 9700,
+            "raw_text": "{\n  \"query\": \"A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)\",\n  \"explanation\": \"Matches safety_immediate_response: immediate stop when condition holds, using A[] (C imply !X.ActivityLocation) with C=vibration>MAX_VIBRATION and X's activity location RepairBot.Repairing\",\n  \"confidence\": 0.9,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)",
+              "explanation": "Matches safety_immediate_response: immediate stop when condition holds, using A[] (C imply !X.ActivityLocation) with C=vibration>MAX_VIBRATION and X's activity location RepairBot.Repairing",
+              "confidence": 0.9,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)"
+          },
+          "total_time": 15.2672860622406,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-mini",
+      "results": [
+        {
+          "constraint": "RepairBot starts after InspectionDrone finishes inspection",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.156553506851196,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"starts after\",\"only after\",\"after\",\"finishes\",\"starts\",\"only when\",\"before\"],\"cues\":[\"starts\",\"after\",\"finishes\",\"only after\",\"when\",\"before\"],\"trigger_text\":\"InspectionDrone finishes inspection\",\"response_text\":\"RepairBot starts (begins Repairing)\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 7.601229906082153,
+            "tokens": 0,
+            "prompt_chars": 9827,
+            "raw_text": "{\"query\":\"A[] (RepairBot.Repairing imply InspectionDrone.Done)\",\"explanation\":\"The requirement is a precedence/safety immediate-response: RepairBot may only be in its Repairing location after InspectionDrone has finished. Following the pattern, the left side is the activity state where RepairBot is performing the repair (Repairing) and the right side is the completed state of the inspector (InspectionDrone.Done). The invariant A[] (RepairBot.Repairing imply InspectionDrone.Done) enforces that whenever RepairBot is repairing, InspectionDrone is already in Done.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\"]}",
+            "uppaal_result": {
+              "query": "A[] (RepairBot.Repairing imply InspectionDrone.Done)",
+              "explanation": "The requirement is a precedence/safety immediate-response: RepairBot may only be in its Repairing location after InspectionDrone has finished. Following the pattern, the left side is the activity state where RepairBot is performing the repair (Repairing) and the right side is the completed state of the inspector (InspectionDrone.Done). The invariant A[] (RepairBot.Repairing imply InspectionDrone.Done) enforces that whenever RepairBot is repairing, InspectionDrone is already in Done.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (RepairBot.Repairing imply InspectionDrone.Done)"
+          },
+          "total_time": 15.791232824325562,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "InspectionDrone stop when vibration exceeds 5 g",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.268145322799683,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stop\",\"stops\",\"when\",\"exceeds\",\"vibration\",\"threshold\",\"immediate\",\"halt\",\"suspend\"],\"cues\":[\"stop\",\"when\",\"exceeds\",\">\",\"vibration\",\"5 g\"],\"trigger_text\":\"vibration > 5 g\",\"response_text\":\"InspectionDrone stops\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.578657865524292,
+            "tokens": 0,
+            "prompt_chars": 9810,
+            "raw_text": "{\"query\":\"A[] (vibration > 50 imply !InspectionDrone.Inspecting)\",\"explanation\":\"The model records vibration in 0.1 g units (50 = 5.0 g). The constraint 'InspectionDrone stop when vibration exceeds 5 g' is a safety immediate-response: whenever vibration > 5 g (vibration > 50 in the model) the drone must not be in its Inspecting location. This is encoded as a global invariant using A[] with an implication to forbid the Inspecting location when the condition holds.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"!\"]}",
+            "uppaal_result": {
+              "query": "A[] (vibration > 50 imply !InspectionDrone.Inspecting)",
+              "explanation": "The model records vibration in 0.1 g units (50 = 5.0 g). The constraint 'InspectionDrone stop when vibration exceeds 5 g' is a safety immediate-response: whenever vibration > 5 g (vibration > 50 in the model) the drone must not be in its Inspecting location. This is encoded as a global invariant using A[] with an implication to forbid the Inspecting location when the condition holds.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (vibration > 50 imply !InspectionDrone.Inspecting)"
+          },
+          "total_time": 16.884552001953125,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "RepairBot stop when vibration exceeds 5 g",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 6.9803667068481445,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"stops\",\n    \"stop\",\n    \"when\",\n    \"exceeds\",\n    \"vibration\",\n    \">\"\n  ],\n  \"cues\": [\n    \"when\",\n    \"stops\",\n    \"stop\",\n    \"exceeds\",\n    \">\"\n  ],\n  \"trigger_text\": \"vibration > 5 g\",\n  \"response_text\": \"RepairBot is stopped (RepairBot.Stopped)\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 9.051146030426025,
+            "tokens": 0,
+            "prompt_chars": 9772,
+            "raw_text": "{\"query\":\"A[] (vibration > MAX_VIBRATION imply RepairBot.Stopped)\",\"explanation\":\"This encodes the safety immediate-response: whenever the global vibration variable exceeds 5 g (vibration > MAX_VIBRATION, where MAX_VIBRATION = 50 corresponds to 5.0 g) RepairBot must be in its Stopped location at the same time. It uses the RepairBot.Stopped location from the model and enforces the invariant with A[] and imply.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\">\"]}",
+            "uppaal_result": {
+              "query": "A[] (vibration > MAX_VIBRATION imply RepairBot.Stopped)",
+              "explanation": "This encodes the safety immediate-response: whenever the global vibration variable exceeds 5 g (vibration > MAX_VIBRATION, where MAX_VIBRATION = 50 corresponds to 5.0 g) RepairBot must be in its Stopped location at the same time. It uses the RepairBot.Stopped location from the model and enforces the invariant with A[] and imply.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                ">"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (vibration > MAX_VIBRATION imply RepairBot.Stopped)"
+          },
+          "total_time": 16.072073221206665,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "results": [
+        {
+          "constraint": "RepairBot starts after InspectionDrone finishes inspection",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.347339391708374,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"starts after\",\n    \"finishes\"\n  ],\n  \"cues\": [\n    \"after\"\n  ],\n  \"trigger_text\": null,\n  \"response_text\": null\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.779109239578247,
+            "tokens": 0,
+            "prompt_chars": 9663,
+            "raw_text": "```json\n{\n  \"query\": \"A[] RepairBot.Repairing imply InspectionDrone.Done\",\n  \"explanation\": \"The constraint \\\"RepairBot starts after InspectionDrone finishes inspection\\\" is a safety precedence property. The 'safety_immediate_response' pattern applies with the template A[] (condition imply required_state). This means that whenever the RepairBot is performing its action (the 'condition'), the prerequisite must hold (the 'required_state'). Here, the RepairBot's action state is its 'Repairing' location. The prerequisite is that the InspectionDrone has finished, which corresponds to its 'Done' location. Therefore, the query A[] RepairBot.Repairing imply InspectionDrone.Done correctly states that it must always be true that if the RepairBot is repairing, the InspectionDrone must be done.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] RepairBot.Repairing imply InspectionDrone.Done",
+              "explanation": "The constraint \"RepairBot starts after InspectionDrone finishes inspection\" is a safety precedence property. The 'safety_immediate_response' pattern applies with the template A[] (condition imply required_state). This means that whenever the RepairBot is performing its action (the 'condition'), the prerequisite must hold (the 'required_state'). Here, the RepairBot's action state is its 'Repairing' location. The prerequisite is that the InspectionDrone has finished, which corresponds to its 'Done' location. Therefore, the query A[] RepairBot.Repairing imply InspectionDrone.Done correctly states that it must always be true that if the RepairBot is repairing, the InspectionDrone must be done.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] RepairBot.Repairing imply InspectionDrone.Done"
+          },
+          "total_time": 24.164424419403076,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "InspectionDrone stop when vibration exceeds 5 g",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 11.374774932861328,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"stop\",\n    \"when\"\n  ],\n  \"cues\": [\n    \"when\",\n    \">\"\n  ],\n  \"trigger_text\": \"vibration exceeds 5 g\",\n  \"response_text\": \"InspectionDrone stop\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.691093921661377,
+            "tokens": 0,
+            "prompt_chars": 9669,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)\",\n  \"explanation\": \"This query formalizes a safety property. 'A[]' ensures it is checked in all reachable states. The condition 'vibration > MAX_VIBRATION' corresponds to 'vibration exceeds 5 g', based on the model's declaration that vibration is in 0.1 g units and MAX_VIBRATION is 50. The implication '!InspectionDrone.Inspecting' enforces the response 'InspectionDrone stop' by requiring that whenever the vibration is high, the drone must not be in its active 'Inspecting' state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)",
+              "explanation": "This query formalizes a safety property. 'A[]' ensures it is checked in all reachable states. The condition 'vibration > MAX_VIBRATION' corresponds to 'vibration exceeds 5 g', based on the model's declaration that vibration is in 0.1 g units and MAX_VIBRATION is 50. The implication '!InspectionDrone.Inspecting' enforces the response 'InspectionDrone stop' by requiring that whenever the vibration is high, the drone must not be in its active 'Inspecting' state.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)"
+          },
+          "total_time": 24.103917598724365,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "RepairBot stop when vibration exceeds 5 g",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.972750663757324,
+            "tokens": 0,
+            "raw_text": "```json\n{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\n    \"stop\",\n    \"when\"\n  ],\n  \"cues\": [\n    \"when\"\n  ],\n  \"trigger_text\": \"vibration exceeds 5 g\",\n  \"response_text\": \"RepairBot stop\"\n}\n```"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 12.226425647735596,
+            "tokens": 0,
+            "prompt_chars": 9652,
+            "raw_text": "```json\n{\n  \"query\": \"A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)\",\n  \"explanation\": \"This query formalizes a safety property using the 'A[] (condition imply required_state)' template. 'A[]' ensures the property holds for all reachable states. The condition 'vibration > MAX_VIBRATION' directly translates 'vibration exceeds 5 g', as the model defines MAX_VIBRATION as 50, and units are in 0.1 g. The required state '!RepairBot.Repairing' enforces that when the condition is true, the RepairBot must not be in its 'Repairing' location, effectively meaning it has stopped its activity, as per the constraint.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}\n```",
+            "uppaal_result": {
+              "query": "A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)",
+              "explanation": "This query formalizes a safety property using the 'A[] (condition imply required_state)' template. 'A[]' ensures the property holds for all reachable states. The condition 'vibration > MAX_VIBRATION' directly translates 'vibration exceeds 5 g', as the model defines MAX_VIBRATION as 50, and units are in 0.1 g. The required state '!RepairBot.Repairing' enforces that when the condition is true, the RepairBot must not be in its 'Repairing' location, effectively meaning it has stopped its activity, as per the constraint.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)"
+          },
+          "total_time": 21.23794436454773,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-5-nano",
+      "results": [
+        {
+          "constraint": "RepairBot starts after InspectionDrone finishes inspection",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.590350866317749,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"sequential_workflow\",\"keywords\":[\"after\",\"then\",\"eventually\",\"finishes\",\"starts\"],\"cues\":[\"after\",\"then\",\"eventually\",\"finishes\",\"starts\"],\"trigger_text\":\"InspectionDrone finishes inspection\",\"response_text\":\"RepairBot starts\"}"
+          },
+          "graph_context": {
+            "pattern": "sequential_workflow",
+            "operators_count": 1,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 15.454399108886719,
+            "tokens": 0,
+            "prompt_chars": 7726,
+            "raw_text": "{\"query\":\"InspectionDrone.Done --> RepairBot.Repairing\",\"explanation\":\"Pattern: sequential_workflow. After InspectionDrone finishes inspection (Done), RepairBot starts repairing (Repairing). The model synchronizes on inspection_done!, so once the drone reaches Done, the RepairBot will eventually transition to Repairing.\",\"confidence\":0.85,\"pattern_used\":\"sequential_workflow\",\"operator_used\":[\"-->\"]}",
+            "uppaal_result": {
+              "query": "InspectionDrone.Done --> RepairBot.Repairing",
+              "explanation": "Pattern: sequential_workflow. After InspectionDrone finishes inspection (Done), RepairBot starts repairing (Repairing). The model synchronizes on inspection_done!, so once the drone reaches Done, the RepairBot will eventually transition to Repairing.",
+              "confidence": 0.85,
+              "pattern_used": "sequential_workflow",
+              "operator_used": [
+                "-->"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "InspectionDrone.Done --> RepairBot.Repairing"
+          },
+          "total_time": 21.084084272384644,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "InspectionDrone stop when vibration exceeds 5 g",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 10.099253416061401,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stops\",\"stopping\",\"stop\",\"when\",\"condition\",\"immediate\",\"exceeds\",\"vibration\",\"g\"],\"cues\":[\"when\",\"stops\",\"condition\",\"exceeds\"],\"trigger_text\":\"vibration exceeds 5 g\",\"response_text\":\"stop\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 23.714376211166382,
+            "tokens": 0,
+            "prompt_chars": 9786,
+            "raw_text": "{\"query\":\"A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)\",\"explanation\":\"The constraint says: when vibration exceeds 5 g (MAX_VIBRATION), the InspectionDrone must stop performing its activity. In the model the drone's ongoing activity is located at Inspecting. The safe-immediate-response pattern requires that if the condition holds, the agent is not in the activity location, i.e., not Inspecting. This is encoded as A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting).\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"!\"]}",
+            "uppaal_result": {
+              "query": "A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)",
+              "explanation": "The constraint says: when vibration exceeds 5 g (MAX_VIBRATION), the InspectionDrone must stop performing its activity. In the model the drone's ongoing activity is located at Inspecting. The safe-immediate-response pattern requires that if the condition holds, the agent is not in the activity location, i.e., not Inspecting. This is encoded as A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting).",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)"
+          },
+          "total_time": 33.84972786903381,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "RepairBot stop when vibration exceeds 5 g",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 5.4306135177612305,
+            "tokens": 0,
+            "raw_text": "{\"pattern\":\"safety_immediate_response\",\"keywords\":[\"stops\",\"stop\",\"only when\"],\"cues\":[\"when\",\"stops\",\"exceeds\",\"5 g\"],\"trigger_text\":\"vibration exceeds 5 g\",\"response_text\":\"RepairBot stops\"}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 24.678487062454224,
+            "tokens": 0,
+            "prompt_chars": 9710,
+            "raw_text": "{\"query\":\"A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)\",\"explanation\":\"The constraint says: RepairBot must stop when vibration exceeds 5 g. In the model, MAX_VIBRATION corresponds to 5.0 g, and a high-vibration event drives the RepairBot from Repairing to Stopped via the vibration_high? transition. The UPPAAL property uses a safety-immediate-response form: if the condition vibration > MAX_VIBRATION holds (C), then RepairBot must not be in the Repairing location (i.e., not performing the activity) at that moment. This captures the immediate stop behavior: as soon as vibration surpasses the threshold, RepairBot is not Repairing anymore.\",\"confidence\":0.85,\"pattern_used\":\"safety_immediate_response\",\"operator_used\":[\"A[]\",\"imply\",\"!\"]}",
+            "uppaal_result": {
+              "query": "A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)",
+              "explanation": "The constraint says: RepairBot must stop when vibration exceeds 5 g. In the model, MAX_VIBRATION corresponds to 5.0 g, and a high-vibration event drives the RepairBot from Repairing to Stopped via the vibration_high? transition. The UPPAAL property uses a safety-immediate-response form: if the condition vibration > MAX_VIBRATION holds (C), then RepairBot must not be in the Repairing location (i.e., not performing the activity) at that moment. This captures the immediate stop behavior: as soon as vibration surpasses the threshold, RepairBot is not Repairing anymore.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply",
+                "!"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)"
+          },
+          "total_time": 30.146371841430664,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "results": [
+        {
+          "constraint": "RepairBot starts after InspectionDrone finishes inspection",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 8.968479871749878,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts after\"],\n  \"cues\": [\"starts after\", \"after\", \"finishes\"],\n  \"trigger_text\": \"RepairBot starts\",\n  \"response_text\": \"InspectionDrone finishes inspection\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 10.336705446243286,
+            "tokens": 0,
+            "prompt_chars": 9709,
+            "raw_text": "{\n  \"query\": \"A[] RepairBot.Repairing imply InspectionDrone.Done\",\n  \"explanation\": \"The constraint is a precedence requiring RepairBot to start (perform) repair only after InspectionDrone finishes: per pattern decision rules, this is encoded as A[] (B's working location imply A's completed location), using RepairBot.Repairing as the activity location and InspectionDrone.Done as the post-completion state.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] RepairBot.Repairing imply InspectionDrone.Done",
+              "explanation": "The constraint is a precedence requiring RepairBot to start (perform) repair only after InspectionDrone finishes: per pattern decision rules, this is encoded as A[] (B's working location imply A's completed location), using RepairBot.Repairing as the activity location and InspectionDrone.Done as the post-completion state.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] RepairBot.Repairing imply InspectionDrone.Done"
+          },
+          "total_time": 19.34296441078186,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "InspectionDrone stop when vibration exceeds 5 g",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 9.07904314994812,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"when\"],\n  \"cues\": [\"stop\", \"when\", \"exceeds\"],\n  \"trigger_text\": \"vibration exceeds 5 g\",\n  \"response_text\": \"stop\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.9185049533844,
+            "tokens": 0,
+            "prompt_chars": 9647,
+            "raw_text": "{\n  \"query\": \"A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)\",\n  \"explanation\": \"The constraint is an immediate stop reaction requiring the drone not be in its activity location (Inspecting) at the same time vibration exceeds 5g. Per the safety_immediate_response pattern, this is encoded as the same-state invariant A[] (condition imply !X.ActivityLocation) using the model's vibration variable and MAX_VIBRATION constant.\",\n  \"confidence\": 0.8,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)",
+              "explanation": "The constraint is an immediate stop reaction requiring the drone not be in its activity location (Inspecting) at the same time vibration exceeds 5g. Per the safety_immediate_response pattern, this is encoded as the same-state invariant A[] (condition imply !X.ActivityLocation) using the model's vibration variable and MAX_VIBRATION constant.",
+              "confidence": 0.8,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)"
+          },
+          "total_time": 23.03689670562744,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "RepairBot stop when vibration exceeds 5 g",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 7.874452114105225,
+            "tokens": 0,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stops\", \"when\"],\n  \"cues\": [\"stop\", \"when\", \"exceeds\"],\n  \"trigger_text\": \"vibration exceeds 5 g\",\n  \"response_text\": \"stop\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 13.4876229763031,
+            "tokens": 0,
+            "prompt_chars": 9641,
+            "raw_text": "{\n  \"query\": \"A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)\",\n  \"explanation\": \"The constraint is an immediate stop reaction ('RepairBot stops when vibration exceeds 5g'). Per the safety_immediate_response pattern and decision rules, this translates to A[] (C imply !X.Activity) where C is vibration > MAX_VIBRATION (model threshold for 5g) and Activity is the Repairing location.\",\n  \"confidence\": 0.85,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\"A[]\", \"imply\"]\n}",
+            "uppaal_result": {
+              "query": "A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)",
+              "explanation": "The constraint is an immediate stop reaction ('RepairBot stops when vibration exceeds 5g'). Per the safety_immediate_response pattern and decision rules, this translates to A[] (C imply !X.Activity) where C is vibration > MAX_VIBRATION (model threshold for 5g) and Activity is the Repairing location.",
+              "confidence": 0.85,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)"
+          },
+          "total_time": 21.400928258895874,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "provider": "aviary",
+      "model": "qwen3.8-27b-aic",
+      "results": [
+        {
+          "constraint": "RepairBot starts after InspectionDrone finishes inspection",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 33.344128131866455,
+            "tokens": 2594,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"starts after\", \"finishes inspection\", \"after\", \"starts\"],\n  \"cues\": [\"after\", \"starts\", \"finishes\"]\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 31.862061500549316,
+            "tokens": 3502,
+            "prompt_chars": 9718,
+            "raw_text": "{\n  \"query\": \"A[] RepairBot.Repairing imply InspectionDrone.Done\",\n  \"explanation\": \"The constraint is a precedence requirement: RepairBot may be in its starting/working state only after InspectionDrone has finished inspection. Following the safety_immediate_response pattern, the left side is RepairBot's active location (Repairing) and the right side is InspectionDrone's completed location (Done), giving the same-state invariant A[] RepairBot.Repairing imply InspectionDrone.Done.\",\n  \"confidence\": 0.98,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] RepairBot.Repairing imply InspectionDrone.Done",
+              "explanation": "The constraint is a precedence requirement: RepairBot may be in its starting/working state only after InspectionDrone has finished inspection. Following the safety_immediate_response pattern, the left side is RepairBot's active location (Repairing) and the right side is InspectionDrone's completed location (Done), giving the same-state invariant A[] RepairBot.Repairing imply InspectionDrone.Done.",
+              "confidence": 0.98,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] RepairBot.Repairing imply InspectionDrone.Done"
+          },
+          "total_time": 65.2450819015503,
+          "success": true,
+          "error": null,
+          "constraint_index": 0,
+          "attempt": 1
+        },
+        {
+          "constraint": "InspectionDrone stop when vibration exceeds 5 g",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 15.708439826965332,
+            "tokens": 2276,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stop\", \"when\", \"vibration\", \"exceeds\", \"5 g\"],\n  \"cues\": [\"when\", \"stop\", \"exceeds\", \">\"],\n  \"trigger_text\": \"vibration exceeds 5 g\",\n  \"response_text\": \"InspectionDrone stop\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 54.77769899368286,
+            "tokens": 4087,
+            "prompt_chars": 9748,
+            "raw_text": "{\n  \"query\": \"A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)\",\n  \"explanation\": \"The constraint requires an immediate safety response: whenever vibration exceeds 5.0 g, the InspectionDrone must not be actively inspecting. In the model, vibration is measured in 0.1 g and MAX_VIBRATION = 50 represents 5.0 g, so the condition is vibration > MAX_VIBRATION. The active activity location is InspectionDrone.Inspecting, so the same-state safety property is expressed as A[] (condition imply !activity).\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)",
+              "explanation": "The constraint requires an immediate safety response: whenever vibration exceeds 5.0 g, the InspectionDrone must not be actively inspecting. In the model, vibration is measured in 0.1 g and MAX_VIBRATION = 50 represents 5.0 g, so the condition is vibration > MAX_VIBRATION. The active activity location is InspectionDrone.Inspecting, so the same-state safety property is expressed as A[] (condition imply !activity).",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (vibration > MAX_VIBRATION imply !InspectionDrone.Inspecting)"
+          },
+          "total_time": 70.52564883232117,
+          "success": true,
+          "error": null,
+          "constraint_index": 1,
+          "attempt": 1
+        },
+        {
+          "constraint": "RepairBot stop when vibration exceeds 5 g",
+          "model_grounded": true,
+          "classification": {
+            "step": "classification",
+            "kg": "v2",
+            "timing": 14.807111740112305,
+            "tokens": 2249,
+            "raw_text": "{\n  \"pattern\": \"safety_immediate_response\",\n  \"keywords\": [\"stop\", \"when\", \"vibration\", \"exceeds\", \"5 g\"],\n  \"cues\": [\"when\", \"stop\", \"exceeds\", \">\"],\n  \"trigger_text\": \"vibration exceeds 5 g\",\n  \"response_text\": \"RepairBot stop\"\n}"
+          },
+          "graph_context": {
+            "pattern": "safety_immediate_response",
+            "operators_count": 2,
+            "examples_count": 3
+          },
+          "generation": {
+            "step": "generation",
+            "timing": 58.054500102996826,
+            "tokens": 4160,
+            "prompt_chars": 9736,
+            "raw_text": "{\n  \"query\": \"A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)\",\n  \"explanation\": \"The constraint requires an immediate safety response: whenever vibration exceeds 5 g, RepairBot must not be actively repairing. In the model, vibration is measured in 0.1 g and MAX_VIBRATION = 50 represents 5.0 g, so 'exceeds 5 g' is vibration > MAX_VIBRATION. The active activity location for RepairBot is Repairing, so the same-state safety property is that this location is false whenever the vibration condition holds. The query does not force RepairBot into a specific Stopped location, following the pattern rule for immediate stop reactions.\",\n  \"confidence\": 0.95,\n  \"pattern_used\": \"safety_immediate_response\",\n  \"operator_used\": [\n    \"A[]\",\n    \"imply\"\n  ]\n}",
+            "uppaal_result": {
+              "query": "A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)",
+              "explanation": "The constraint requires an immediate safety response: whenever vibration exceeds 5 g, RepairBot must not be actively repairing. In the model, vibration is measured in 0.1 g and MAX_VIBRATION = 50 represents 5.0 g, so 'exceeds 5 g' is vibration > MAX_VIBRATION. The active activity location for RepairBot is Repairing, so the same-state safety property is that this location is false whenever the vibration condition holds. The query does not force RepairBot into a specific Stopped location, following the pattern rule for immediate stop reactions.",
+              "confidence": 0.95,
+              "pattern_used": "safety_immediate_response",
+              "operator_used": [
+                "A[]",
+                "imply"
+              ]
+            }
+          },
+          "validation": {
+            "checker": "uppaal-mcp",
+            "valid": true,
+            "error": null,
+            "query": "A[] (vibration > MAX_VIBRATION imply !RepairBot.Repairing)"
+          },
+          "total_time": 72.90762734413147,
+          "success": true,
+          "error": null,
+          "constraint_index": 2,
+          "attempt": 1
+        }
+      ]
+    }
+  ]
+}

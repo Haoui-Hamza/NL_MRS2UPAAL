@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Units: meters, %, seconds
+const int MIN_ALTITUDE = 10;
+const int MAX_ALTITUDE = 50;
+const int MIN_VISIBILITY = 50;
+const int LANDING_TIME = 10;
+
+int visibility = 80;
+
+broadcast chan visibility_drop, visibility_rise, landing_started, landed;</declaration>
+	<template>
+		<name>SurveillanceDrone</name>
+		<declaration>clock x;
+int altitude = 0;</declaration>
+		<location id="id0" x="0" y="-120">
+			<name x="-10" y="-154">Landed</name>
+		</location>
+		<location id="id1" x="120" y="0">
+			<name x="110" y="-34">Flying</name>
+			<label kind="invariant" x="110" y="17">x &lt;= 5</label>
+		</location>
+		<location id="id2" x="0" y="120">
+			<name x="-10" y="86">LandingRequested</name>
+			<committed />
+		</location>
+		<location id="id3" x="-120" y="0">
+			<name x="-130" y="-34">Landing</name>
+			<label kind="invariant" x="-130" y="17">x &lt;= LANDING_TIME</label>
+		</location>
+		<init ref="id0" />
+		<transition id="id4">
+			<source ref="id0" />
+			<target ref="id1" />
+			<label kind="guard" x="66" y="-60">visibility &gt;= MIN_VISIBILITY &amp;&amp; x &gt;= 2</label>
+			<label kind="assignment" x="66" y="-43">altitude = MIN_ALTITUDE, x = 0</label>
+		</transition>
+		<transition id="id5">
+			<source ref="id1" />
+			<target ref="id1" />
+			<label kind="select" x="180" y="3">h : int[1, 5]</label>
+			<label kind="guard" x="180" y="20">x &gt;= 1</label>
+			<label kind="assignment" x="180" y="37">altitude = h * 10, x = 0</label>
+			<nail x="168" y="-36" />
+			<nail x="180" y="3" />
+		</transition>
+		<transition id="id6">
+			<source ref="id1" />
+			<target ref="id2" />
+			<label kind="synchronisation" x="66" y="60">visibility_drop?</label>
+		</transition>
+		<transition id="id7">
+			<source ref="id2" />
+			<target ref="id3" />
+			<label kind="synchronisation" x="-54" y="60">landing_started!</label>
+			<label kind="assignment" x="-54" y="77">x = 0</label>
+		</transition>
+		<transition id="id8">
+			<source ref="id3" />
+			<target ref="id0" />
+			<label kind="guard" x="-54" y="-60">x &gt;= 2</label>
+			<label kind="synchronisation" x="-54" y="-43">landed!</label>
+			<label kind="assignment" x="-54" y="-26">altitude = 0, x = 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>PatrolAGV</name>
+		<location id="id9" x="0" y="-120">
+			<name x="-10" y="-154">Moving</name>
+		</location>
+		<location id="id10" x="0" y="120">
+			<name x="-10" y="86">Stopped</name>
+		</location>
+		<init ref="id9" />
+		<transition id="id11">
+			<source ref="id9" />
+			<target ref="id10" />
+			<label kind="synchronisation" x="6" y="0">landing_started?</label>
+		</transition>
+		<transition id="id12">
+			<source ref="id10" />
+			<target ref="id9" />
+			<label kind="synchronisation" x="6" y="0">landed?</label>
+		</transition>
+	</template>
+	<template>
+		<name>Environment</name>
+		<declaration>clock t;</declaration>
+		<location id="id13" x="0" y="-120">
+			<name x="-10" y="-154">Good</name>
+		</location>
+		<location id="id14" x="0" y="120">
+			<name x="-10" y="86">Poor</name>
+		</location>
+		<init ref="id13" />
+		<transition id="id15">
+			<source ref="id13" />
+			<target ref="id14" />
+			<label kind="select" x="6" y="0">v : int[2, 4]</label>
+			<label kind="guard" x="6" y="17">t &gt;= 1</label>
+			<label kind="synchronisation" x="6" y="34">visibility_drop!</label>
+			<label kind="assignment" x="6" y="51">visibility = v * 10, t = 0</label>
+		</transition>
+		<transition id="id16">
+			<source ref="id14" />
+			<target ref="id13" />
+			<label kind="select" x="6" y="0">v : int[5, 9]</label>
+			<label kind="guard" x="6" y="17">t &gt;= 1</label>
+			<label kind="synchronisation" x="6" y="34">visibility_rise!</label>
+			<label kind="assignment" x="6" y="51">visibility = v * 10, t = 0</label>
+		</transition>
+	</template>
+	<system>system SurveillanceDrone, PatrolAGV, Environment;</system>
+	</nta>
