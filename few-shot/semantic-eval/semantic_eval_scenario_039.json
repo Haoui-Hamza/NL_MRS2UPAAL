@@ -1,6 +1,4 @@
 {
-  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
-  "evaluation_date": "2026-11-26T09:14:47+00:00",
   "scenario_id": "scenario_039",
   "constraints": [
     "OrbitalServicer aligns within ±2° before docking",
@@ -43,75 +41,35 @@
           "index": 0,
           "text": "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (radiation > RADIATION_THRESHOLD imply (OrbitalServicer.InShield || OrbitalServicer.Retreating))",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "A[] (OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 3
         },
         {
           "index": 4,
           "text": "A<> OrbitalServicer.AllSatellitesServiced",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 4
         }
       ],
@@ -134,32 +92,16 @@
           "index": 0,
           "text": "A[] (OrbitalServicer.Docking imply OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "(OrbitalServicer.Approaching || OrbitalServicer.Aligning || OrbitalServicer.Docking || OrbitalServicer.Maintenance) && radiation > RADIATION_THRESHOLD --> OrbitalServicer.Retreating",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -170,17 +112,9 @@
           "index": 2,
           "text": "A[] (OrbitalServicer.Diagnostics imply OrbitalServicer.maintained)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -191,17 +125,9 @@
           "index": 3,
           "text": "OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR --> OrbitalServicer.Docking",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -212,15 +138,7 @@
           "index": 4,
           "text": "A<> OrbitalServicer.AllSatellitesServiced",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 4
         }
       ],
@@ -240,32 +158,16 @@
           "index": 0,
           "text": "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (radiation > RADIATION_THRESHOLD imply OrbitalServicer.InShield)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -276,39 +178,21 @@
           "index": 2,
           "text": "A[] (OrbitalServicer.ServiceComplete imply (OrbitalServicer.diag_time >= MIN_DIAG_TIME || SpaceWeather.mission_done))",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 3,
           "text": "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 3
         },
         {
           "index": 4,
           "text": "A<> OrbitalServicer.AllSatellitesServiced",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 4
         }
       ],
@@ -329,32 +213,16 @@
           "index": 0,
           "text": "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "(radiation > RADIATION_THRESHOLD) --> OrbitalServicer.InShield",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -365,17 +233,9 @@
           "index": 2,
           "text": "OrbitalServicer.Maintenance --> (OrbitalServicer.ServiceComplete && OrbitalServicer.diag_time >= MIN_DIAG_TIME)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -386,17 +246,9 @@
           "index": 3,
           "text": "A[] (OrbitalServicer.Maintenance imply OrbitalServicer.dock_time <= DOCKING_LIMIT)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -407,15 +259,7 @@
           "index": 4,
           "text": "A<> OrbitalServicer.AllSatellitesServiced",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 4
         }
       ],
@@ -435,26 +279,16 @@
           "index": 0,
           "text": "A[] (OrbitalServicer.Docking imply alignment_error >= -MAX_ALIGN_ERROR && alignment_error <= MAX_ALIGN_ERROR)",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 1,
           "text": "radiation > RADIATION_THRESHOLD --> OrbitalServicer.Retreating",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -465,17 +299,9 @@
           "index": 2,
           "text": "OrbitalServicer.Maintenance --> OrbitalServicer.Diagnostics",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -486,24 +312,14 @@
           "index": 3,
           "text": "A[] (OrbitalServicer.Docking imply dock_time <= DOCKING_LIMIT)",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 4,
           "text": "A<> OrbitalServicer.AllSatellitesServiced",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 4
         }
       ],
@@ -522,32 +338,16 @@
           "index": 0,
           "text": "A[] (OrbitalServicer.Docking imply OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (OrbitalServicer.Retreating imply radiation > RADIATION_THRESHOLD)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -558,17 +358,9 @@
           "index": 2,
           "text": "A[] (OrbitalServicer.Diagnostics imply OrbitalServicer.maintained)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -579,24 +371,14 @@
           "index": 3,
           "text": "OrbitalServicer.Align --> OrbitalServicer.Docking",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 4,
           "text": "A<> OrbitalServicer.AllSatellitesServiced",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 4
         }
       ],
@@ -616,32 +398,16 @@
           "index": 0,
           "text": "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "radiation > RADIATION_THRESHOLD --> OrbitalServicer.InShield",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -652,45 +418,21 @@
           "index": 2,
           "text": "A[] (OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 3
         },
         {
           "index": 4,
           "text": "A<> OrbitalServicer.AllSatellitesServiced",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 4
         }
       ],
@@ -712,32 +454,16 @@
           "index": 0,
           "text": "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "radiation > RADIATION_THRESHOLD --> OrbitalServicer.InShield",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -748,17 +474,9 @@
           "index": 2,
           "text": "OrbitalServicer.Maintenance --> OrbitalServicer.diag_time >= MIN_DIAG_TIME",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -769,30 +487,14 @@
           "index": 3,
           "text": "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 3
         },
         {
           "index": 4,
           "text": "A<> OrbitalServicer.AllSatellitesServiced",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 4
         }
       ],
@@ -813,32 +515,16 @@
           "index": 0,
           "text": "A[] (OrbitalServicer.Docking imply OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR && OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (radiation > RADIATION_THRESHOLD imply OrbitalServicer.InShield)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -849,45 +535,21 @@
           "index": 2,
           "text": "A[] (OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "A[] (OrbitalServicer.Docking imply OrbitalServicer.dock_time <= DOCKING_LIMIT)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 3
         },
         {
           "index": 4,
           "text": "A<> OrbitalServicer.AllSatellitesServiced",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 4
         }
       ],
@@ -909,17 +571,9 @@
           "index": 0,
           "text": "A[] (OrbitalServicer.Docking imply OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)",
           "syntax_status": "valid",
-          "relations": [
-            "weaker",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -930,17 +584,9 @@
           "index": 1,
           "text": "radiation > RADIATION_THRESHOLD --> OrbitalServicer.InShield",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -951,17 +597,9 @@
           "index": 2,
           "text": "OrbitalServicer.Maintenance --> OrbitalServicer.diag_time >= MIN_DIAG_TIME",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -972,17 +610,9 @@
           "index": 3,
           "text": "OrbitalServicer.Docking --> OrbitalServicer.dock_time <= DOCKING_LIMIT",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -993,15 +623,7 @@
           "index": 4,
           "text": "A<> OrbitalServicer.AllSatellitesServiced",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 4
         }
       ],
@@ -1020,32 +642,16 @@
           "index": 0,
           "text": "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "SpaceWeather.Spike --> OrbitalServicer.InShield",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1056,45 +662,21 @@
           "index": 2,
           "text": "A[] (OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "A[] not (OrbitalServicer.Docking and OrbitalServicer.dock_time > DOCKING_LIMIT)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 3
         },
         {
           "index": 4,
           "text": "A<> OrbitalServicer.AllSatellitesServiced",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 4
         }
       ],
@@ -1116,32 +698,16 @@
           "index": 0,
           "text": "A[] (OrbitalServicer.Docking imply (OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR and OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR))",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "(radiation > RADIATION_THRESHOLD) --> OrbitalServicer.InShield",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1152,32 +718,16 @@
           "index": 2,
           "text": "A[] (OrbitalServicer.ServiceComplete imply OrbitalServicer.diag_time >= MIN_DIAG_TIME)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "OrbitalServicer.Docking --> OrbitalServicer.Maintenance",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1188,15 +738,7 @@
           "index": 4,
           "text": "A<> OrbitalServicer.AllSatellitesServiced",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 4
         }
       ],

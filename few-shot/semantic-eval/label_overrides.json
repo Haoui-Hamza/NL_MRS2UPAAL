@@ -1,5 +1,5 @@
 {
-  "instructions": "Labels here override the LLM judge; \"label_note\" says where each comes from. Items with an empty \"label\" are unlabelled: set it to \"correct\" or \"wrong\" (and \"gold_index\" for correct ones), then re-run semantic_check.py.",
+  "instructions": "Labels here override the hh evaluation; \"label_note\" says where each comes from. Items with an empty \"label\" are unlabelled: set it to \"correct\" or \"wrong\" (and \"gold_index\" for correct ones), then re-run semantic_check.py.",
   "pending": 0,
   "items": [
     {
@@ -19,7 +19,7 @@
         "xai::grok-4.7"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
-      "llm_judge_suggestion": "equivalent (gold 3, high confidence): mission_complete is set to true only on the transition into Controller.Complete, and Complete has no outgoing edges, so the flag is true exactly when Controller is in Complete. A<> mission_complete is therefore equivalent to A<> Controller.Complete.",
+      "hh_evaluation_suggestion": "equivalent (gold 3, high confidence): mission_complete is set to true only on the transition into Controller.Complete, and Complete has no outgoing edges, so the flag is true exactly when Controller is in Complete. A<> mission_complete is therefore equivalent to A<> Controller.Complete.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -56,7 +56,7 @@
         "aviary::Qwen3.8-27B-AIC"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2",
-      "llm_judge_suggestion": "equivalent (gold 0, high confidence): In this model the Environment is in Windy exactly when wind_speed has been set to a value in [26,40], i.e. wind_speed > MAX_WIND. In Calm it is always <= 25. So the generated property expresses the same invariant as gold [0].",
+      "hh_evaluation_suggestion": "equivalent (gold 0, high confidence): In this model the Environment is in Windy exactly when wind_speed has been set to a value in [26,40], i.e. wind_speed > MAX_WIND. In Calm it is always <= 25. So the generated property expresses the same invariant as gold [0].",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -88,7 +88,7 @@
         "google::gemini-2.5-pro"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; weaker than gold 3",
-      "llm_judge_suggestion": "equivalent (gold 3, low confidence): The generated property uses 'and' where gold [3] uses '||'. In this model both automata move to and from Stopped together through the broadcasts 'separated' and 'resynced', so Harvester.Stopped holds exactly when TrailerBot.Stopped holds and the two conditions coincide on reachable states. Syntactically, though, the generated formula is weaker, so the verdict depends on accepting this model-specific reasoning.",
+      "hh_evaluation_suggestion": "equivalent (gold 3, low confidence): The generated property uses 'and' where gold [3] uses '||'. In this model both automata move to and from Stopped together through the broadcasts 'separated' and 'resynced', so Harvester.Stopped holds exactly when TrailerBot.Stopped holds and the two conditions coincide on reachable states. Syntactically, though, the generated formula is weaker, so the verdict depends on accepting this model-specific reasoning.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -125,7 +125,7 @@
         "openai::gpt-4o"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; weaker than gold 3",
-      "llm_judge_suggestion": "equivalent (gold 3, low confidence): The generated property uses && where gold [3] uses ||, so syntactically it is weaker. However, in this model the Harvester and TrailerBot always enter Stopped together via the 'separated' broadcast and leave together via 'resynced', so in every reachable state the two conditions coincide and the properties are equivalent.",
+      "hh_evaluation_suggestion": "equivalent (gold 3, low confidence): The generated property uses && where gold [3] uses ||, so syntactically it is weaker. However, in this model the Harvester and TrailerBot always enter Stopped together via the 'separated' broadcast and leave together via 'resynced', so in every reachable state the two conditions coincide and the properties are equivalent.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -162,7 +162,7 @@
         "openai::gpt-5.1"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; weaker than gold 3",
-      "llm_judge_suggestion": "equivalent (gold 3, low confidence): The generated property uses a conjunction where gold [3] uses a disjunction, so it is weaker in general. In this model, however, both robots enter and leave Stopped together via the broadcasts 'separated' and 'resynced'. While they are stopped, distance stays above 10, so 'separated' cannot fire again, which keeps their Stopped locations always coinciding and makes the two conditions equivalent.",
+      "hh_evaluation_suggestion": "equivalent (gold 3, low confidence): The generated property uses a conjunction where gold [3] uses a disjunction, so it is weaker in general. In this model, however, both robots enter and leave Stopped together via the broadcasts 'separated' and 'resynced'. While they are stopped, distance stays above 10, so 'separated' cannot fire again, which keeps their Stopped locations always coinciding and makes the two conditions equivalent.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -199,7 +199,7 @@
         "anthropic::claude-sonnet-4-5-20250929"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; weaker than gold 3",
-      "llm_judge_suggestion": "equivalent (gold 3, low confidence): In this model the Harvester and TrailerBot always enter and leave Stopped together: the broadcast 'separated' moves both, and 'resynced' returns both. Terrain cannot fire again while they are stopped because distance stays above 5, so Harvester.Stopped is equivalent to (Harvester.Stopped || TrailerBot.Stopped) in all reachable states. Syntactically, though, the generated property drops one disjunct.",
+      "hh_evaluation_suggestion": "equivalent (gold 3, low confidence): In this model the Harvester and TrailerBot always enter and leave Stopped together: the broadcast 'separated' moves both, and 'resynced' returns both. Terrain cannot fire again while they are stopped because distance stays above 5, so Harvester.Stopped is equivalent to (Harvester.Stopped || TrailerBot.Stopped) in all reachable states. Syntactically, though, the generated property drops one disjunct.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -236,7 +236,7 @@
         "google::gemini-2.5-flash"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; weaker than gold 3",
-      "llm_judge_suggestion": "equivalent (gold 3, low confidence): Both stop on the same broadcast 'separated' (Terrain only fires it when distance <= 5, so never while stopped), and both resume on the same broadcast 'resynced'. So Harvester.Stopped holds exactly when TrailerBot.Stopped holds, making the conjunction equivalent to the gold's disjunction in this model. Confidence is low because this relies on that model-specific reasoning; syntactically the generated property is weaker.",
+      "hh_evaluation_suggestion": "equivalent (gold 3, low confidence): Both stop on the same broadcast 'separated' (Terrain only fires it when distance <= 5, so never while stopped), and both resume on the same broadcast 'resynced'. So Harvester.Stopped holds exactly when TrailerBot.Stopped holds, making the conjunction equivalent to the gold's disjunction in this model. Confidence is low because this relies on that model-specific reasoning; syntactically the generated property is weaker.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -273,7 +273,7 @@
         "aviary::Qwen3.8-27B-AIC"
       ],
       "automatic_comparison": "different from gold 0; weaker than gold 1; different from gold 2",
-      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property accepts reaching either Landing or Landed, which is formally weaker than gold [1]'s `--> SurveillanceDrone.Landed`. In this model Landing always progresses to Landed, so the two may have the same truth value, but the requirement is stated differently.",
+      "hh_evaluation_suggestion": "not_equivalent (gold -1, low confidence): The generated property accepts reaching either Landing or Landed, which is formally weaker than gold [1]'s `--> SurveillanceDrone.Landed`. In this model Landing always progresses to Landed, so the two may have the same truth value, but the requirement is stated differently.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -305,7 +305,7 @@
         "anthropic::claude-haiku-4-5-20251001"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4",
-      "llm_judge_suggestion": "equivalent (gold 1, low confidence): SorterA and SorterB always switch between Sorting and their other location together, via the broadcast channels stop_belt and corrected. So in every reachable state SorterA.Sorting holds exactly when SorterB.Sorting does, and the generated property matches gold [1] for this model. Confidence is low because this rests on that reachable-state correspondence rather than on the two names denoting the same location.",
+      "hh_evaluation_suggestion": "equivalent (gold 1, low confidence): SorterA and SorterB always switch between Sorting and their other location together, via the broadcast channels stop_belt and corrected. So in every reachable state SorterA.Sorting holds exactly when SorterB.Sorting does, and the generated property matches gold [1] for this model. Confidence is low because this rests on that reachable-state correspondence rather than on the two names denoting the same location.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -347,7 +347,7 @@
         "openai::gpt-5.1"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4",
-      "llm_judge_suggestion": "equivalent (gold 3, high confidence): SorterA and SorterB change location together, via the stop_belt and corrected broadcasts. package_misaligned is set false exactly when SorterB goes from Repositioning to Sorting, so in every reachable state !package_misaligned holds iff SorterB.Sorting. The generated leads-to property therefore matches gold [3].",
+      "hh_evaluation_suggestion": "equivalent (gold 3, high confidence): SorterA and SorterB change location together, via the stop_belt and corrected broadcasts. package_misaligned is set false exactly when SorterB goes from Repositioning to Sorting, so in every reachable state !package_misaligned holds iff SorterB.Sorting. The generated leads-to property therefore matches gold [3].",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -390,7 +390,7 @@
         "openai::gpt-5.1"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4",
-      "llm_judge_suggestion": "equivalent (gold 3, low confidence): Because of the broadcast synchronisations, SorterB.Repositioning holds exactly when SorterA.MisalignmentDetected holds, and SorterA.Sorting holds exactly when SorterB.Sorting holds. So in this model the property has the same meaning as gold [3] (and [2]). Confidence is low because the match rests on that reachable-state correspondence rather than identical locations.",
+      "hh_evaluation_suggestion": "equivalent (gold 3, low confidence): Because of the broadcast synchronisations, SorterB.Repositioning holds exactly when SorterA.MisalignmentDetected holds, and SorterA.Sorting holds exactly when SorterB.Sorting holds. So in this model the property has the same meaning as gold [3] (and [2]). Confidence is low because the match rests on that reachable-state correspondence rather than identical locations.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -432,7 +432,7 @@
         "anthropic::claude-haiku-4-5-20251001"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4",
-      "llm_judge_suggestion": "equivalent (gold 3, low confidence): The consequent '(package_misaligned imply !package_misaligned)' simplifies to !package_misaligned, so the property reads SorterB.Repositioning --> !package_misaligned. In this model the flag is set exactly when SorterB enters Repositioning (via the stop_belt broadcast) and cleared exactly when it returns to Sorting, so !package_misaligned holds iff SorterB.Sorting, matching gold [3]; the verdict rests on that model invariant and on reading 'imply' as part of the right-hand side of '-->'.",
+      "hh_evaluation_suggestion": "equivalent (gold 3, low confidence): The consequent '(package_misaligned imply !package_misaligned)' simplifies to !package_misaligned, so the property reads SorterB.Repositioning --> !package_misaligned. In this model the flag is set exactly when SorterB enters Repositioning (via the stop_belt broadcast) and cleared exactly when it returns to Sorting, so !package_misaligned holds iff SorterB.Sorting, matching gold [3]; the verdict rests on that model invariant and on reading 'imply' as part of the right-hand side of '-->'.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -482,7 +482,7 @@
         "xai::grok-4.7"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2",
-      "llm_judge_suggestion": "equivalent (gold 0, high confidence): AgriDrone is the only process that increments zones_inspected. When the count reaches NUM_ZONES it sits in the committed ZoneFinished location, whose only enabled edge leads to Done, so Done is reached on every path where the count reaches NUM_ZONES, and Done implies the count equals NUM_ZONES. Both A<> formulas therefore hold or fail on exactly the same paths.",
+      "hh_evaluation_suggestion": "equivalent (gold 0, high confidence): AgriDrone is the only process that increments zones_inspected. When the count reaches NUM_ZONES it sits in the committed ZoneFinished location, whose only enabled edge leads to Done, so Done is reached on every path where the count reaches NUM_ZONES, and Done implies the count equals NUM_ZONES. Both A<> formulas therefore hold or fail on exactly the same paths.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -514,7 +514,7 @@
         "aviary::Qwen3.8-27B-AIC"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; stronger than gold 2",
-      "llm_judge_suggestion": "equivalent (gold 2, low confidence): The generated property states that zone is always 0, 1 or 2. The model declares zones 0–3 and only ever assigns 0, 1 or 2, so within that domain this means the same as zone never being 3 (RESTRICTED_ZONE). As a formula, though, it is strictly stronger than the gold property, so equivalence depends on reading zone as limited to 0–3.",
+      "hh_evaluation_suggestion": "equivalent (gold 2, low confidence): The generated property states that zone is always 0, 1 or 2. The model declares zones 0–3 and only ever assigns 0, 1 or 2, so within that domain this means the same as zone never being 3 (RESTRICTED_ZONE). As a formula, though, it is strictly stronger than the gold property, so equivalence depends on reading zone as limited to 0–3.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -547,7 +547,7 @@
         "xai::grok-4.7"
       ],
       "automatic_comparison": "different from gold 0; weaker than gold 1; different from gold 2; different from gold 3",
-      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property adds `level == FULL_CHARGE` to the antecedent, so it is weaker than gold [1] `DockAMR1.Charging --> DockAMR1.Operating` and the two antecedents do not denote the same situation. In this model the charging self-loops force the level to reach full, so the two may have the same truth value, which is why confidence is low.",
+      "hh_evaluation_suggestion": "not_equivalent (gold -1, low confidence): The generated property adds `level == FULL_CHARGE` to the antecedent, so it is weaker than gold [1] `DockAMR1.Charging --> DockAMR1.Operating` and the two antecedents do not denote the same situation. In this model the charging self-loops force the level to reach full, so the two may have the same truth value, which is why confidence is low.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -585,7 +585,7 @@
         "xai::grok-4.7"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; weaker than gold 2; different from gold 3",
-      "llm_judge_suggestion": "equivalent (gold 2, low confidence): The generated property adds level == FULL_CHARGE to the antecedent of gold [2]. In this model, DockAMR2 can only leave Charging once level == FULL_CHARGE, and the invariant forces level to rise until it reaches full charge. Every Charging state therefore inevitably leads to Charging with full charge, so by transitivity of leads-to the two properties have the same truth value.",
+      "hh_evaluation_suggestion": "equivalent (gold 2, low confidence): The generated property adds level == FULL_CHARGE to the antecedent of gold [2]. In this model, DockAMR2 can only leave Charging once level == FULL_CHARGE, and the invariant forces level to rise until it reaches full charge. Every Charging state therefore inevitably leads to Charging with full charge, so by transitivity of leads-to the two properties have the same truth value.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -625,7 +625,7 @@
         "openai::gpt-4o"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
-      "llm_judge_suggestion": "equivalent (gold 0, high confidence): charging_count starts at 1, matching the single AMR (DockAMR1) that starts in Charging. It is incremented on every edge into Charging and decremented on every edge out of it, so it always equals the number of AMRs in Charging. Hence charging_count >= 1 holds exactly when at least one AMR is charging.",
+      "hh_evaluation_suggestion": "equivalent (gold 0, high confidence): charging_count starts at 1, matching the single AMR (DockAMR1) that starts in Charging. It is incremented on every edge into Charging and decremented on every edge out of it, so it always equals the number of AMRs in Charging. Hence charging_count >= 1 holds exactly when at least one AMR is charging.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -662,7 +662,7 @@
         "xai::grok-3-mini"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
-      "llm_judge_suggestion": "equivalent (gold 0, high confidence): charging_count starts at 1 with only DockAMR1 in Charging, is incremented on every entry into Charging and decremented on every exit. So it always equals the number of AMRs in Charging, and charging_count >= 1 holds exactly when at least one AMR is charging.",
+      "hh_evaluation_suggestion": "equivalent (gold 0, high confidence): charging_count starts at 1 with only DockAMR1 in Charging, is incremented on every entry into Charging and decremented on every exit. So it always equals the number of AMRs in Charging, and charging_count >= 1 holds exactly when at least one AMR is charging.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -699,7 +699,7 @@
         "openai::gpt-5-nano"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
-      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated premise is DockAMR1.level == FULL_CHARGE, while gold [1] uses DockAMR1.Charging. These are different state conditions: level also equals FULL_CHARGE in Operating, and Charging includes states with level below full. The two leads-to properties may share a truth value in this model, but they state different requirements.",
+      "hh_evaluation_suggestion": "not_equivalent (gold -1, low confidence): The generated premise is DockAMR1.level == FULL_CHARGE, while gold [1] uses DockAMR1.Charging. These are different state conditions: level also equals FULL_CHARGE in Operating, and Charging includes states with level below full. The two leads-to properties may share a truth value in this model, but they state different requirements.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -738,7 +738,7 @@
         "openai::gpt-5.1"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
-      "llm_judge_suggestion": "equivalent (gold 2, high confidence): In this model painting_complete is set to true only on the transition into PainterBot.Idle, starts false, and Idle has no outgoing edges. So painting_complete holds exactly when PainterBot.Idle does, making the property identical to gold [2].",
+      "hh_evaluation_suggestion": "equivalent (gold 2, high confidence): In this model painting_complete is set to true only on the transition into PainterBot.Idle, starts false, and Idle has no outgoing edges. So painting_complete holds exactly when PainterBot.Idle does, making the property identical to gold [2].",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -777,7 +777,7 @@
         "openai::gpt-5.1"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
-      "llm_judge_suggestion": "equivalent (gold 1, high confidence): welding_complete is set to true exactly on WelderBot's transition into Idle, and WelderBot never leaves Idle. So in every reachable state welding_complete holds iff WelderBot.Idle, which makes the generated property the same as gold [1].",
+      "hh_evaluation_suggestion": "equivalent (gold 1, high confidence): welding_complete is set to true exactly on WelderBot's transition into Idle, and WelderBot never leaves Idle. So in every reachable state welding_complete holds iff WelderBot.Idle, which makes the generated property the same as gold [1].",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -816,7 +816,7 @@
         "openai::gpt-5.1"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
-      "llm_judge_suggestion": "equivalent (gold 0, high confidence): assembly_complete is set to true exactly on AssemblerBot's transition into Idle and is never reset, and Idle has no outgoing edges. So assembly_complete holds exactly when AssemblerBot.Idle holds in every reachable state, which makes the generated property the same as gold [0].",
+      "hh_evaluation_suggestion": "equivalent (gold 0, high confidence): assembly_complete is set to true exactly on AssemblerBot's transition into Idle and is never reset, and Idle has no outgoing edges. So assembly_complete holds exactly when AssemblerBot.Idle holds in every reachable state, which makes the generated property the same as gold [0].",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -853,7 +853,7 @@
         "xai::grok-4.7"
       ],
       "automatic_comparison": "stronger than gold 0; different from gold 1; different from gold 2; different from gold 3",
-      "llm_judge_suggestion": "equivalent (gold 0, low confidence): The generated property adds AtTransferZone to the antecedent. In this model AtTransferZone is only reachable through Transporting, and unloading_complete is never reset, so it holds exactly when gold [0] holds. It is syntactically stronger, though, which is why confidence is low.",
+      "hh_evaluation_suggestion": "equivalent (gold 0, low confidence): The generated property adds AtTransferZone to the antecedent. In this model AtTransferZone is only reachable through Transporting, and unloading_complete is never reset, so it holds exactly when gold [0] holds. It is syntactically stronger, though, which is why confidence is low.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -890,7 +890,7 @@
         "openai::gpt-5-nano"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
-      "llm_judge_suggestion": "equivalent (gold 1, high confidence): transfer_reached is set exactly when an AGV enters AtTransferZone, and AtTransferZone has no outgoing edges, so transfer_reached is equivalent to (AGV1.AtTransferZone || AGV2.AtTransferZone). Because imply binds more loosely than ||, the generated formula expresses the same invariant as gold [1].",
+      "hh_evaluation_suggestion": "equivalent (gold 1, high confidence): transfer_reached is set exactly when an AGV enters AtTransferZone, and AtTransferZone has no outgoing edges, so transfer_reached is equivalent to (AGV1.AtTransferZone || AGV2.AtTransferZone). Because imply binds more loosely than ||, the generated formula expresses the same invariant as gold [1].",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -927,7 +927,7 @@
         "openai::gpt-5-nano"
       ],
       "automatic_comparison": "different from gold 0; stronger than gold 1; different from gold 2; different from gold 3",
-      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property drops the SampleRover1.Sampling condition, so it also requires distinct zones when only Rover2 is sampling, which makes it strictly stronger than gold [1]. Both formulas happen to hold in this model because zone claims are unique, but they state different requirements.",
+      "hh_evaluation_suggestion": "not_equivalent (gold -1, low confidence): The generated property drops the SampleRover1.Sampling condition, so it also requires distinct zones when only Rover2 is sampling, which makes it strictly stronger than gold [1]. Both formulas happen to hold in this model because zone claims are unique, but they state different requirements.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -972,7 +972,7 @@
         "xai::grok-3-mini"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
-      "llm_judge_suggestion": "equivalent (gold 2, high confidence): rovers_done is incremented exactly once, on each rover's edge into its absorbing Done location, so rovers_done == 2 holds exactly when both rovers are in Done. The generated property therefore states the same invariant as gold [2].",
+      "hh_evaluation_suggestion": "equivalent (gold 2, high confidence): rovers_done is incremented exactly once, on each rover's edge into its absorbing Done location, so rovers_done == 2 holds exactly when both rovers are in Done. The generated property therefore states the same invariant as gold [2].",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -1014,7 +1014,7 @@
         "xai::grok-4.7"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
-      "llm_judge_suggestion": "equivalent (gold 3, high confidence): In the model, beams_welded reaches NUM_BEAMS (2) exactly on the edge into WelderBot.AllBeamsWelded and never changes afterwards. So WelderBot.AllBeamsWelded holds exactly when beams_welded == NUM_BEAMS, and the A<> conjunction with MonitorDrone.ReportSent is the same.",
+      "hh_evaluation_suggestion": "equivalent (gold 3, high confidence): In the model, beams_welded reaches NUM_BEAMS (2) exactly on the edge into WelderBot.AllBeamsWelded and never changes afterwards. So WelderBot.AllBeamsWelded holds exactly when beams_welded == NUM_BEAMS, and the A<> conjunction with MonitorDrone.ReportSent is the same.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -1053,7 +1053,7 @@
         "google::gemini-2.5-pro"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
-      "llm_judge_suggestion": "equivalent (gold 3, high confidence): In the model, beams_welded reaches NUM_BEAMS only on the final edge into WelderBot.AllBeamsWelded, and it never changes afterwards. So beams_welded == NUM_BEAMS holds exactly when WelderBot is in AllBeamsWelded, and the generated A<> property matches gold [3].",
+      "hh_evaluation_suggestion": "equivalent (gold 3, high confidence): In the model, beams_welded reaches NUM_BEAMS only on the final edge into WelderBot.AllBeamsWelded, and it never changes afterwards. So beams_welded == NUM_BEAMS holds exactly when WelderBot is in AllBeamsWelded, and the generated A<> property matches gold [3].",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -1090,7 +1090,7 @@
         "openai::gpt-5-nano"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; weaker than gold 3",
-      "llm_judge_suggestion": "equivalent (gold 3, high confidence): MonitorDrone can reach ReportSent only by receiving the all_beams_welded broadcast. That same transition sets beams_welded to NUM_BEAMS, and the value never changes afterwards, so ReportSent implies beams_welded == NUM_BEAMS in every reachable state. The generated property is therefore equivalent to gold [3] for this model.",
+      "hh_evaluation_suggestion": "equivalent (gold 3, high confidence): MonitorDrone can reach ReportSent only by receiving the all_beams_welded broadcast. That same transition sets beams_welded to NUM_BEAMS, and the value never changes afterwards, so ReportSent implies beams_welded == NUM_BEAMS in every reachable state. The generated property is therefore equivalent to gold [3] for this model.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -1127,7 +1127,7 @@
         "google::gemini-2.5-flash"
       ],
       "automatic_comparison": "different from gold 0; weaker than gold 1; different from gold 2; different from gold 3",
-      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): Gold [1] requires both distances to stay within MAX_RADIUS in every state. The generated property only requires this while MonitorDrone is in Monitoring, which is a weaker formula. In this model the distances are not changed after ReportSent, so both properties happen to hold, but the formulas still express different requirements.",
+      "hh_evaluation_suggestion": "not_equivalent (gold -1, low confidence): Gold [1] requires both distances to stay within MAX_RADIUS in every state. The generated property only requires this while MonitorDrone is in Monitoring, which is a weaker formula. In this model the distances are not changed after ReportSent, so both properties happen to hold, but the formulas still express different requirements.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -1164,7 +1164,7 @@
         "openai::gpt-5-mini"
       ],
       "automatic_comparison": "different from gold 0; weaker than gold 1; different from gold 2; different from gold 3",
-      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property only requires the distance bound while MonitorDrone is in Monitoring, which is weaker than gold [1], which requires it in every state. In this model the distances never change after ReportSent, so both properties happen to hold, but the formulas still express different requirements.",
+      "hh_evaluation_suggestion": "not_equivalent (gold -1, low confidence): The generated property only requires the distance bound while MonitorDrone is in Monitoring, which is weaker than gold [1], which requires it in every state. In this model the distances never change after ReportSent, so both properties happen to hold, but the formulas still express different requirements.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -1203,7 +1203,7 @@
         "xai::grok-3-mini"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
-      "llm_judge_suggestion": "equivalent (gold 0, high confidence): cranes_done is incremented exactly once by each crane, on its transition into Done, and is never otherwise modified. So cranes_done == 2 holds exactly when CraneA.Done && CraneB.Done, which makes the generated property match gold [0].",
+      "hh_evaluation_suggestion": "equivalent (gold 0, high confidence): cranes_done is incremented exactly once by each crane, on its transition into Done, and is never otherwise modified. So cranes_done == 2 holds exactly when CraneA.Done && CraneB.Done, which makes the generated property match gold [0].",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -1240,7 +1240,7 @@
         "google::gemini-2.5-flash"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
-      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): Gold [0] only forbids equal zones while both bots are in Searching. The generated property constrains every state where both zone variables are not -1. Since zone keeps its old value when a bot returns to ChoosingZone, that covers non-searching states too, so it is a different and stronger condition, even though both hold in this model.",
+      "hh_evaluation_suggestion": "not_equivalent (gold -1, low confidence): Gold [0] only forbids equal zones while both bots are in Searching. The generated property constrains every state where both zone variables are not -1. Since zone keeps its old value when a bot returns to ChoosingZone, that covers non-searching states too, so it is a different and stronger condition, even though both hold in this model.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -1277,7 +1277,7 @@
         "openai::gpt-5-nano"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
-      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property compares the zone variables in every location, not only when both bots are in Searching. The zone variable keeps its value in ChoosingZone, so the generated formula is a stronger state condition than gold [0]. Both happen to hold in this model, since each zone is claimed only once.",
+      "hh_evaluation_suggestion": "not_equivalent (gold -1, low confidence): The generated property compares the zone variables in every location, not only when both bots are in Searching. The zone variable keeps its value in ChoosingZone, so the generated formula is a stronger state condition than gold [0]. Both happen to hold in this model, since each zone is claimed only once.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -1314,7 +1314,7 @@
         "openai::gpt-5-nano"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
-      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property requires survivors_found > survivors_aided whenever aid is delivered. That is a stronger state condition than gold [1]'s survivors_found > 0. Both happen to hold in this model, but the conditions do not mean the same thing, so the property is strictly stronger rather than equivalent.",
+      "hh_evaluation_suggestion": "not_equivalent (gold -1, low confidence): The generated property requires survivors_found > survivors_aided whenever aid is delivered. That is a stronger state condition than gold [1]'s survivors_found > 0. Both happen to hold in this model, but the conditions do not mean the same thing, so the property is strictly stronger rather than equivalent.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -1351,7 +1351,7 @@
         "anthropic::claude-sonnet-4-5-20250929"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
-      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property only requires SearchBot1.Searching, not SearchBot2.Searching, so it also demands distinct zones while SearchBot2 is outside Searching. That makes it a stronger formula than gold [0]. Both properties happen to hold in this model because zones are claimed exclusively, so the verdict depends on judging the formula rather than the model's behaviour.",
+      "hh_evaluation_suggestion": "not_equivalent (gold -1, low confidence): The generated property only requires SearchBot1.Searching, not SearchBot2.Searching, so it also demands distinct zones while SearchBot2 is outside Searching. That makes it a stronger formula than gold [0]. Both properties happen to hold in this model because zones are claimed exclusively, so the verdict depends on judging the formula rather than the model's behaviour.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -1390,7 +1390,7 @@
         "openai::gpt-5.1"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3",
-      "llm_judge_suggestion": "equivalent (gold 2, high confidence): In this model MedicalBot reaches Done only via the edge that makes survivors_aided equal TOTAL_SURVIVORS, and Done has no outgoing edges. The only other increment keeps survivors_aided below TOTAL_SURVIVORS, so MedicalBot.Done holds exactly when survivors_aided == TOTAL_SURVIVORS, making the generated property match gold [2].",
+      "hh_evaluation_suggestion": "equivalent (gold 2, high confidence): In this model MedicalBot reaches Done only via the edge that makes survivors_aided equal TOTAL_SURVIVORS, and Done has no outgoing edges. The only other increment keeps survivors_aided below TOTAL_SURVIVORS, so MedicalBot.Done holds exactly when survivors_aided == TOTAL_SURVIVORS, making the generated property match gold [2].",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -1427,7 +1427,7 @@
         "openai::gpt-5.1"
       ],
       "automatic_comparison": "could not be analysed automatically (unexpected text: ':int[0, NUM_ZON')",
-      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property drops the requirement that both bots are in Searching and only checks zone values. In this model a bot keeps its zone value after returning to ChoosingZone, so zone != -1 does not mean Searching, and the generated invariant is strictly stronger. Both properties happen to hold here because zone claims are exclusive, which is why confidence is low.",
+      "hh_evaluation_suggestion": "not_equivalent (gold -1, low confidence): The generated property drops the requirement that both bots are in Searching and only checks zone values. In this model a bot keeps its zone value after returning to ChoosingZone, so zone != -1 does not mean Searching, and the generated invariant is strictly stronger. Both properties happen to hold here because zone claims are exclusive, which is why confidence is low.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -1464,7 +1464,7 @@
         "xai::grok-4.7"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; weaker than gold 2; different from gold 3; different from gold 4; different from gold 5; different from gold 6",
-      "llm_judge_suggestion": "equivalent (gold 2, high confidence): The altitude variable only ever takes the values 0, 20, 60 or 80, and SAFE_ALTITUDE is 80, so altitude >= SAFE_ALTITUDE and altitude == SAFE_ALTITUDE hold in exactly the same states. The A[] invariant therefore matches gold [2] for this model.",
+      "hh_evaluation_suggestion": "equivalent (gold 2, high confidence): The altitude variable only ever takes the values 0, 20, 60 or 80, and SAFE_ALTITUDE is 80, so altitude >= SAFE_ALTITUDE and altitude == SAFE_ALTITUDE hold in exactly the same states. The A[] invariant therefore matches gold [2] for this model.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -1517,7 +1517,7 @@
         "google::gemini-2.5-pro"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; weaker than gold 2; different from gold 3; different from gold 4; different from gold 5; different from gold 6",
-      "llm_judge_suggestion": "equivalent (gold 2, high confidence): In this model altitude only ever takes the values 0, 20, 60 or 80, and SAFE_ALTITUDE is 80. So altitude >= SAFE_ALTITUDE holds exactly when altitude == SAFE_ALTITUDE, and the generated A[] implication matches gold [2].",
+      "hh_evaluation_suggestion": "equivalent (gold 2, high confidence): In this model altitude only ever takes the values 0, 20, 60 or 80, and SAFE_ALTITUDE is 80. So altitude >= SAFE_ALTITUDE holds exactly when altitude == SAFE_ALTITUDE, and the generated A[] implication matches gold [2].",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -1570,7 +1570,7 @@
         "xai::grok-3-mini"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; weaker than gold 2; different from gold 3; different from gold 4; different from gold 5; different from gold 6",
-      "llm_judge_suggestion": "equivalent (gold 2, high confidence): In this model altitude only ever takes the values 0, 20, 60 or 80, and SAFE_ALTITUDE is 80, so altitude >= SAFE_ALTITUDE holds exactly when altitude == SAFE_ALTITUDE. Because imply binds more loosely than &&, the generated formula parses as (wind && alt) imply Hovering, which is the same as gold [2].",
+      "hh_evaluation_suggestion": "equivalent (gold 2, high confidence): In this model altitude only ever takes the values 0, 20, 60 or 80, and SAFE_ALTITUDE is 80, so altitude >= SAFE_ALTITUDE holds exactly when altitude == SAFE_ALTITUDE. Because imply binds more loosely than &&, the generated formula parses as (wind && alt) imply Hovering, which is the same as gold [2].",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -1622,7 +1622,7 @@
         "xai::grok-4.7"
       ],
       "automatic_comparison": "different from gold 0; stronger than gold 1; different from gold 2; different from gold 3; different from gold 4; different from gold 5; different from gold 6",
-      "llm_judge_suggestion": "equivalent (gold 1, high confidence): Altitude in the model only takes the values 0, 20, 60 and 80, and SAFE_ALTITUDE is 80. So altitude >= SAFE_ALTITUDE holds exactly when altitude == SAFE_ALTITUDE, and the leads-to property means the same as gold [1].",
+      "hh_evaluation_suggestion": "equivalent (gold 1, high confidence): Altitude in the model only takes the values 0, 20, 60 and 80, and SAFE_ALTITUDE is 80. So altitude >= SAFE_ALTITUDE holds exactly when altitude == SAFE_ALTITUDE, and the leads-to property means the same as gold [1].",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -1674,7 +1674,7 @@
         "anthropic::claude-haiku-4-5-20251001"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4; different from gold 5; different from gold 6",
-      "llm_judge_suggestion": "equivalent (gold 5, high confidence): In the model, orders_done reaches NUM_ORDERS only on the transition into AllOrdersDone, and it never changes afterwards. So eventually reaching orders_done == NUM_ORDERS is the same as eventually reaching AllOrdersDone.",
+      "hh_evaluation_suggestion": "equivalent (gold 5, high confidence): In the model, orders_done reaches NUM_ORDERS only on the transition into AllOrdersDone, and it never changes afterwards. So eventually reaching orders_done == NUM_ORDERS is the same as eventually reaching AllOrdersDone.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -1726,7 +1726,7 @@
         "openai::gpt-5.1"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; stronger than gold 3; different from gold 4; different from gold 5; different from gold 6",
-      "llm_judge_suggestion": "equivalent (gold 3, low confidence): In this model `speed` only ever takes the values NORMAL_SPEED (100) and REDUCED_SPEED (30), so `speed <= REDUCED_SPEED` and `speed == REDUCED_SPEED` hold in exactly the same reachable states. Syntactically, though, `==` is a stronger condition than `<=`, which is why confidence is low.",
+      "hh_evaluation_suggestion": "equivalent (gold 3, low confidence): In this model `speed` only ever takes the values NORMAL_SPEED (100) and REDUCED_SPEED (30), so `speed <= REDUCED_SPEED` and `speed == REDUCED_SPEED` hold in exactly the same reachable states. Syntactically, though, `==` is a stronger condition than `<=`, which is why confidence is low.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -1778,7 +1778,7 @@
         "anthropic::claude-sonnet-4-5-20250929"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4; different from gold 5; different from gold 6",
-      "llm_judge_suggestion": "equivalent (gold 3, low confidence): In this model human_distance < 2 holds exactly when HumanDetector is in HumanNear, since entering it sets d∈{0,1} and leaving it resets the distance to 5. Speed only ever takes the values 30 or 100, so speed <= REDUCED_SPEED is the same as speed == REDUCED_SPEED, although syntactically the generated property is stronger.",
+      "hh_evaluation_suggestion": "equivalent (gold 3, low confidence): In this model human_distance < 2 holds exactly when HumanDetector is in HumanNear, since entering it sets d∈{0,1} and leaving it resets the distance to 5. Speed only ever takes the values 30 or 100, so speed <= REDUCED_SPEED is the same as speed == REDUCED_SPEED, although syntactically the generated property is stronger.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -1836,7 +1836,7 @@
         "xai::grok-4.7"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; stronger than gold 3; different from gold 4; different from gold 5; different from gold 6",
-      "llm_judge_suggestion": "equivalent (gold 3, low confidence): In this model speed only ever takes the values NORMAL_SPEED (100) and REDUCED_SPEED (30), so speed <= REDUCED_SPEED holds exactly when speed == REDUCED_SPEED. The generated property therefore matches gold [3] for this model, although it is syntactically stronger.",
+      "hh_evaluation_suggestion": "equivalent (gold 3, low confidence): In this model speed only ever takes the values NORMAL_SPEED (100) and REDUCED_SPEED (30), so speed <= REDUCED_SPEED holds exactly when speed == REDUCED_SPEED. The generated property therefore matches gold [3] for this model, although it is syntactically stronger.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -1890,7 +1890,7 @@
         "xai::grok-3-mini"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4; different from gold 5; different from gold 6",
-      "llm_judge_suggestion": "equivalent (gold 2, low confidence): In this model item_weight > MAX_PAYLOAD holds exactly in Aborting and NotifyingSupervisor: it is set on entering Aborting and reset when leaving NotifyingSupervisor. NotifyingSupervisor satisfies the leads-to target trivially, so gold [2] reduces to Aborting --> NotifyingSupervisor, though the state conditions are written differently.",
+      "hh_evaluation_suggestion": "equivalent (gold 2, low confidence): In this model item_weight > MAX_PAYLOAD holds exactly in Aborting and NotifyingSupervisor: it is set on entering Aborting and reset when leaving NotifyingSupervisor. NotifyingSupervisor satisfies the leads-to target trivially, so gold [2] reduces to Aborting --> NotifyingSupervisor, though the state conditions are written differently.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -1942,7 +1942,7 @@
         "deepseek::deepseek-reasoner"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4; stronger than gold 5; different from gold 6",
-      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): Gold [6] requires reaching the MissionComplete location with packets_sent*100 >= 900. The generated property replaces MissionComplete with checkpoints_reached == NUM_CHECKPOINTS, which already holds in Transmitting and LoggingFailure before mission completion, so it is a weaker state condition. It also effectively merges gold [5] with the success-rate part of [6].",
+      "hh_evaluation_suggestion": "not_equivalent (gold -1, low confidence): Gold [6] requires reaching the MissionComplete location with packets_sent*100 >= 900. The generated property replaces MissionComplete with checkpoints_reached == NUM_CHECKPOINTS, which already holds in Transmitting and LoggingFailure before mission completion, so it is a weaker state condition. It also effectively merges gold [5] with the success-rate part of [6].",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -1995,7 +1995,7 @@
         "openai::gpt-4o"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4; different from gold 5; different from gold 6",
-      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property is the converse of gold [0]. Gold [0] says CollectingData implies distance == SAMPLE_INTERVAL; the generated one says distance == SAMPLE_INTERVAL implies CollectingData. In this model both happen to hold, but as requirements they are logically different.",
+      "hh_evaluation_suggestion": "not_equivalent (gold -1, low confidence): The generated property is the converse of gold [0]. Gold [0] says CollectingData implies distance == SAMPLE_INTERVAL; the generated one says distance == SAMPLE_INTERVAL implies CollectingData. In this model both happen to hold, but as requirements they are logically different.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -2047,7 +2047,7 @@
         "anthropic::claude-sonnet-4-5-20250929"
       ],
       "automatic_comparison": "different from gold 0; weaker than gold 1; different from gold 2; different from gold 3; different from gold 4; different from gold 5; different from gold 6",
-      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property weakens gold [1] by allowing distance_to_lava below MIN_LAVA_DISTANCE while in Detouring, so it no longer requires the clearance to hold in every state. In this particular model distance_to_lava never actually drops below 5, so both properties would have the same truth value, which is why confidence is low.",
+      "hh_evaluation_suggestion": "not_equivalent (gold -1, low confidence): The generated property weakens gold [1] by allowing distance_to_lava below MIN_LAVA_DISTANCE while in Detouring, so it no longer requires the clearance to hold in every state. In this particular model distance_to_lava never actually drops below 5, so both properties would have the same truth value, which is why confidence is low.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -2099,7 +2099,7 @@
         "google::gemini-2.5-pro"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4; different from gold 5; different from gold 6",
-      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): Gold [4] requires that LoggingFailure leads to Driving or MissionComplete, while the generated property targets PlanningStep instead of Driving. PlanningStep is a committed intermediate location, not the same situation as Driving, even though in this model it eventually leads to Driving.",
+      "hh_evaluation_suggestion": "not_equivalent (gold -1, low confidence): Gold [4] requires that LoggingFailure leads to Driving or MissionComplete, while the generated property targets PlanningStep instead of Driving. PlanningStep is a committed intermediate location, not the same situation as Driving, even though in this model it eventually leads to Driving.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -2152,7 +2152,7 @@
         "google::gemini-2.5-flash"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4; different from gold 5; different from gold 6",
-      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): Gold [4] requires that after LoggingFailure the rover eventually reaches Driving or MissionComplete. The generated property uses PlanningStep instead of Driving, which is a different location and so states a different requirement, even though in this model PlanningStep always leads on to Driving and both properties happen to hold.",
+      "hh_evaluation_suggestion": "not_equivalent (gold -1, low confidence): Gold [4] requires that after LoggingFailure the rover eventually reaches Driving or MissionComplete. The generated property uses PlanningStep instead of Driving, which is a different location and so states a different requirement, even though in this model PlanningStep always leads on to Driving and both properties happen to hold.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -2204,7 +2204,7 @@
         "xai::grok-4.7"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4; different from gold 5; different from gold 6",
-      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The premise matches gold [4], because tx_failures==MAX_TX_FAILURES holds exactly in LoggingFailure. The target state differs, though: PlanningStep versus Driving. These are different locations, even if both leads-to properties happen to hold in this model.",
+      "hh_evaluation_suggestion": "not_equivalent (gold -1, low confidence): The premise matches gold [4], because tx_failures==MAX_TX_FAILURES holds exactly in LoggingFailure. The target state differs, though: PlanningStep versus Driving. These are different locations, even if both leads-to properties happen to hold in this model.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -2256,7 +2256,7 @@
         "deepseek::deepseek-reasoner"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; weaker than gold 2; different from gold 3; different from gold 4; weaker than gold 5",
-      "llm_judge_suggestion": "equivalent (gold 2, high confidence): In this model Standby can only be left via edges to WarmingUp or LoggingAnomaly, and those locations are not Standby, so eventually reaching !Standby is the same as eventually reaching WarmingUp || LoggingAnomaly. The premise is identical to gold [2].",
+      "hh_evaluation_suggestion": "equivalent (gold 2, high confidence): In this model Standby can only be left via edges to WarmingUp or LoggingAnomaly, and those locations are not Standby, so eventually reaching !Standby is the same as eventually reaching WarmingUp || LoggingAnomaly. The premise is identical to gold [2].",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -2303,7 +2303,7 @@
         "google::gemini-2.5-pro"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; weaker than gold 2; different from gold 3; different from gold 4; weaker than gold 5",
-      "llm_judge_suggestion": "equivalent (gold 2, high confidence): In the model, Standby can only be left via edges to WarmingUp or LoggingAnomaly. So on any path starting in Standby, eventually reaching a non-Standby state is the same as eventually reaching WarmingUp or LoggingAnomaly, which makes the property match gold [2].",
+      "hh_evaluation_suggestion": "equivalent (gold 2, high confidence): In the model, Standby can only be left via edges to WarmingUp or LoggingAnomaly. So on any path starting in Standby, eventually reaching a non-Standby state is the same as eventually reaching WarmingUp or LoggingAnomaly, which makes the property match gold [2].",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -2350,7 +2350,7 @@
         "deepseek::deepseek-reasoner"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4; weaker than gold 5",
-      "llm_judge_suggestion": "equivalent (gold 5, high confidence): In the model, Standby can only be left via edges to WarmingUp or LoggingAnomaly; its self-loop stays in Standby. So eventually reaching !Standby from Standby is the same as reaching WarmingUp or LoggingAnomaly, which matches gold [5].",
+      "hh_evaluation_suggestion": "equivalent (gold 5, high confidence): In the model, Standby can only be left via edges to WarmingUp or LoggingAnomaly; its self-loop stays in Standby. So eventually reaching !Standby from Standby is the same as reaching WarmingUp or LoggingAnomaly, which matches gold [5].",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -2398,7 +2398,7 @@
         "google::gemini-2.5-pro"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4; weaker than gold 5",
-      "llm_judge_suggestion": "equivalent (gold 5, high confidence): The only edges leaving Standby (other than the self-loop) go to WarmingUp or LoggingAnomaly. So, on every path, eventually leaving Standby is the same as eventually reaching one of those two locations, which makes the property match gold [5].",
+      "hh_evaluation_suggestion": "equivalent (gold 5, high confidence): The only edges leaving Standby (other than the self-loop) go to WarmingUp or LoggingAnomaly. So, on every path, eventually leaving Standby is the same as eventually reaching one of those two locations, which makes the property match gold [5].",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -2445,7 +2445,7 @@
         "google::gemini-2.5-flash"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; weaker than gold 2; different from gold 3; different from gold 4; weaker than gold 5",
-      "llm_judge_suggestion": "equivalent (gold 2, high confidence): In the model, Standby can only be left via edges to WarmingUp or LoggingAnomaly. Eventually reaching !Standby from the premise state therefore means first reaching WarmingUp or LoggingAnomaly, and the converse also holds, so this matches gold [2].",
+      "hh_evaluation_suggestion": "equivalent (gold 2, high confidence): In the model, Standby can only be left via edges to WarmingUp or LoggingAnomaly. Eventually reaching !Standby from the premise state therefore means first reaching WarmingUp or LoggingAnomaly, and the converse also holds, so this matches gold [2].",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -2492,7 +2492,7 @@
         "xai::grok-4.7"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4; different from gold 5",
-      "llm_judge_suggestion": "equivalent (gold 2, low confidence): In this model, states with temperature > RESUME_TEMP outside Standby satisfy the consequent trivially. From Standby, the only exits lead to WarmingUp or LoggingAnomaly, so 'eventually !Standby' matches gold [2]'s consequent. However, the formula is syntactically weaker in form, so equivalence relies on the model's structure.",
+      "hh_evaluation_suggestion": "equivalent (gold 2, low confidence): In this model, states with temperature > RESUME_TEMP outside Standby satisfy the consequent trivially. From Standby, the only exits lead to WarmingUp or LoggingAnomaly, so 'eventually !Standby' matches gold [2]'s consequent. However, the formula is syntactically weaker in form, so equivalence relies on the model's structure.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -2539,7 +2539,7 @@
         "openai::gpt-5.1"
       ],
       "automatic_comparison": "different from gold 0; stronger than gold 1; different from gold 2; different from gold 3; different from gold 4",
-      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property drops gold [1]'s TransitToNextSection condition, so it is a stronger invariant. via_corridor stays true in Ascending and HoldingHighAltitude after an interference during transit, so the two state conditions do not coincide in this model. Both formulas happen to hold, which is why confidence is low.",
+      "hh_evaluation_suggestion": "not_equivalent (gold -1, low confidence): The generated property drops gold [1]'s TransitToNextSection condition, so it is a stronger invariant. via_corridor stays true in Ascending and HoldingHighAltitude after an interference during transit, so the two state conditions do not coincide in this model. Both formulas happen to hold, which is why confidence is low.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -2586,7 +2586,7 @@
         "xai::grok-4.7"
       ],
       "automatic_comparison": "different from gold 0; stronger than gold 1; different from gold 2; different from gold 3; different from gold 4",
-      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property drops the TransitToNextSection condition, so it is stronger than gold [1]. In this model via_corridor stays true in Ascending and HoldingHighAltitude after interference during transit, so it constrains states the gold property does not. Both properties happen to hold here, which is why confidence is low.",
+      "hh_evaluation_suggestion": "not_equivalent (gold -1, low confidence): The generated property drops the TransitToNextSection condition, so it is stronger than gold [1]. In this model via_corridor stays true in Ascending and HoldingHighAltitude after interference during transit, so it constrains states the gold property does not. Both properties happen to hold here, which is why confidence is low.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -2628,7 +2628,7 @@
         "google::gemini-2.5-pro"
       ],
       "automatic_comparison": "different from gold 0; stronger than gold 1; different from gold 2; different from gold 3; different from gold 4",
-      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property drops the HarborDrone.TransitToNextSection condition, so it is formally stronger than gold [1]. In this model via_corridor stays true in Ascending and HoldingHighAltitude after an interference during transit, so the two state conditions are not identical. Both properties likely hold, because corridor_restricted is fixed at take-off.",
+      "hh_evaluation_suggestion": "not_equivalent (gold -1, low confidence): The generated property drops the HarborDrone.TransitToNextSection condition, so it is formally stronger than gold [1]. In this model via_corridor stays true in Ascending and HoldingHighAltitude after an interference during transit, so the two state conditions are not identical. Both properties likely hold, because corridor_restricted is fixed at take-off.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -2670,7 +2670,7 @@
         "anthropic::claude-sonnet-4-5-20250929"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; weaker than gold 2; different from gold 3; different from gold 4",
-      "llm_judge_suggestion": "equivalent (gold 2, low confidence): The generated property uses >= 25 where gold [2] uses > 25, but altitude in this model only ever takes the values 0, 12, 8–20 or 30, never 25. The two leads-to properties therefore hold in exactly the same states, though the operator difference is formally stricter than the model alone shows.",
+      "hh_evaluation_suggestion": "equivalent (gold 2, low confidence): The generated property uses >= 25 where gold [2] uses > 25, but altitude in this model only ever takes the values 0, 12, 8–20 or 30, never 25. The two leads-to properties therefore hold in exactly the same states, though the operator difference is formally stricter than the model alone shows.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -2712,7 +2712,7 @@
         "openai::gpt-5-mini"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4",
-      "llm_judge_suggestion": "equivalent (gold 2, high confidence): In this model altitude is set to HIGH_ALTITUDE (30) only on entering HoldingHighAltitude and is reset to PATROL_ALTITUDE (12) on every exit from it. Elsewhere altitude is 0, 12 or 8–20, so 'altitude > 25' holds exactly when the drone is in HoldingHighAltitude, making the two leads-to properties equivalent.",
+      "hh_evaluation_suggestion": "equivalent (gold 2, high confidence): In this model altitude is set to HIGH_ALTITUDE (30) only on entering HoldingHighAltitude and is reset to PATROL_ALTITUDE (12) on every exit from it. Elsewhere altitude is 0, 12 or 8–20, so 'altitude > 25' holds exactly when the drone is in HoldingHighAltitude, making the two leads-to properties equivalent.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
@@ -2754,7 +2754,7 @@
         "aviary::Qwen3.8-27B-AIC"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4",
-      "llm_judge_suggestion": "equivalent (gold 4, low confidence): In this model every run leaves PreFlight and sets on_patrol to true, and AtBase is absorbing. So 'on_patrol --> AtBase' holds exactly when every path eventually reaches AtBase, which is gold [4] (A<> AtBase). The formulas differ in form, so this equivalence depends on that reading of the model.",
+      "hh_evaluation_suggestion": "equivalent (gold 4, low confidence): In this model every run leaves PreFlight and sets on_patrol to true, and AtBase is absorbing. So 'on_patrol --> AtBase' holds exactly when every path eventually reaches AtBase, which is gold [4] (A<> AtBase). The formulas differ in form, so this equivalence depends on that reading of the model.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -2796,7 +2796,7 @@
         "openai::gpt-5-mini"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4",
-      "llm_judge_suggestion": "not_equivalent (gold -1, low confidence): The generated property uses leads-to (on_patrol == false --> AtBase), while gold [4] is A<> HarborDrone.AtBase, and the instructions treat these operators as not interchangeable. In this model on_patrol is false initially, so the two may coincide, which is why confidence is low.",
+      "hh_evaluation_suggestion": "not_equivalent (gold -1, low confidence): The generated property uses leads-to (on_patrol == false --> AtBase), while gold [4] is A<> HarborDrone.AtBase, and the instructions treat these operators as not interchangeable. In this model on_patrol is false initially, so the two may coincide, which is why confidence is low.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
@@ -2847,7 +2847,7 @@
         "xai::grok-4.7"
       ],
       "automatic_comparison": "different from gold 0; different from gold 1; different from gold 2; different from gold 3; different from gold 4; different from gold 5",
-      "llm_judge_suggestion": "equivalent (gold 5, high confidence): deliveries_complete is set to true only on the edge into AllDeliveriesDone. That location is absorbing apart from comm self-loops, so the flag is true exactly when MediRover is in AllDeliveriesDone. A<> deliveries_complete therefore matches A<> MediRover.AllDeliveriesDone.",
+      "hh_evaluation_suggestion": "equivalent (gold 5, high confidence): deliveries_complete is set to true only on the edge into AllDeliveriesDone. That location is absorbing apart from comm self-loops, so the flag is true exactly when MediRover is in AllDeliveriesDone. A<> deliveries_complete therefore matches A<> MediRover.AllDeliveriesDone.",
       "label": "wrong",
       "gold_index": null,
       "label_note": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",

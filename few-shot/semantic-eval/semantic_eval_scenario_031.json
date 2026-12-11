@@ -1,6 +1,4 @@
 {
-  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
-  "evaluation_date": "2026-11-26T09:14:44+00:00",
   "scenario_id": "scenario_031",
   "constraints": [
     "MaintenanceRover completes zone inspection before moving to the next",
@@ -48,66 +46,30 @@
           "index": 0,
           "text": "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "MaintenanceRover.VentilationMode and gas_level < GAS_CLEAR --> not MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "A[] (MaintenanceRover.battery < LOW_BATTERY imply (MaintenanceRover.ReturningToDock or MaintenanceRover.Charging or MaintenanceRover.ReturningToZone))",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -118,18 +80,9 @@
           "index": 4,
           "text": "A[] (MaintenanceRover.anomaly_pending imply (MaintenanceRover.RecordingAnomaly or MaintenanceRover.VentilationMode))",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -140,16 +93,7 @@
           "index": 5,
           "text": "A<> MaintenanceRover.ReportsUploaded",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         }
       ],
@@ -171,50 +115,23 @@
           "index": 0,
           "text": "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "gas_level < GAS_CLEAR --> MaintenanceRover.Inspecting",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -225,18 +142,9 @@
           "index": 3,
           "text": "A[] (MaintenanceRover.battery < LOW_BATTERY imply MaintenanceRover.ReturningToDock)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -247,18 +155,9 @@
           "index": 4,
           "text": "A[] (MaintenanceRover.RecordingAnomaly imply MaintenanceRover.anomaly_pending)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -269,16 +168,7 @@
           "index": 5,
           "text": "A<> MaintenanceRover.ReportsUploaded",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         }
       ],
@@ -299,50 +189,23 @@
           "index": 0,
           "text": "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "A[] (MaintenanceRover.VentilationMode imply gas_level > GAS_CLEAR)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -353,18 +216,9 @@
           "index": 3,
           "text": "A[] (MaintenanceRover.ReturningToDock imply MaintenanceRover.battery < LOW_BATTERY)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -375,18 +229,9 @@
           "index": 4,
           "text": "A[] (MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "weaker",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -397,16 +242,7 @@
           "index": 5,
           "text": "A<> MaintenanceRover.ReportsUploaded",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         }
       ],
@@ -427,34 +263,16 @@
           "index": 0,
           "text": "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "gas_level > GAS_ALARM --> MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -465,34 +283,16 @@
           "index": 2,
           "text": "(MaintenanceRover.VentilationMode && gas_level < GAS_CLEAR) --> !MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "MaintenanceRover.battery < LOW_BATTERY --> MaintenanceRover.ReturningToDock",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -503,18 +303,9 @@
           "index": 4,
           "text": "A[] (MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "weaker",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -525,16 +316,7 @@
           "index": 5,
           "text": "A<> MaintenanceRover.ReportsUploaded",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         }
       ],
@@ -555,27 +337,16 @@
           "index": 0,
           "text": "A[] (MaintenanceRover.MovingToNextZone imply zone_inspected)",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 1,
           "text": "gas_level > GAS_ALARM --> MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -586,18 +357,9 @@
           "index": 2,
           "text": "gas_level < GAS_CLEAR --> MaintenanceRover.Inspecting",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -608,34 +370,21 @@
           "index": 3,
           "text": "battery < LOW_BATTERY --> MaintenanceRover.Charging",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 4,
           "text": "anomaly_found --> MaintenanceRover.RecordingAnomaly",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 5,
           "text": "A<> MaintenanceRover.ReportsUploaded",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         }
       ],
@@ -654,50 +403,23 @@
           "index": 0,
           "text": "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "A[] (MaintenanceRover.VentilationMode imply gas_level < GAS_CLEAR)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -708,18 +430,9 @@
           "index": 3,
           "text": "A[] (MaintenanceRover.battery < LOW_BATTERY imply MaintenanceRover.ReturningToDock)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -730,18 +443,9 @@
           "index": 4,
           "text": "A[] (MaintenanceRover.Inspecting imply !MaintenanceRover.anomaly_pending)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -752,16 +456,7 @@
           "index": 5,
           "text": "A<> MaintenanceRover.ReportsUploaded",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         }
       ],
@@ -782,66 +477,30 @@
           "index": 0,
           "text": "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "(MaintenanceRover.VentilationMode && gas_level < GAS_CLEAR) --> !MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "MaintenanceRover.battery < LOW_BATTERY --> MaintenanceRover.Charging",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -852,18 +511,9 @@
           "index": 4,
           "text": "A[] (MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "weaker",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -874,16 +524,7 @@
           "index": 5,
           "text": "A<> MaintenanceRover.ReportsUploaded",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         }
       ],
@@ -905,34 +546,16 @@
           "index": 0,
           "text": "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "gas_level > GAS_ALARM --> MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -943,34 +566,16 @@
           "index": 2,
           "text": "MaintenanceRover.VentilationMode && gas_level < GAS_CLEAR --> not MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "MaintenanceRover.battery < LOW_BATTERY --> MaintenanceRover.Charging",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -981,32 +586,14 @@
           "index": 4,
           "text": "A[] ((MaintenanceRover.MovingToNextZone || MaintenanceRover.UploadingReports) imply not MaintenanceRover.anomaly_pending)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 4
         },
         {
           "index": 5,
           "text": "A<> MaintenanceRover.ReportsUploaded",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         }
       ],
@@ -1028,34 +615,16 @@
           "index": 0,
           "text": "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "gas_level > GAS_ALARM --> MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1066,18 +635,9 @@
           "index": 2,
           "text": "A[] (MaintenanceRover.VentilationMode imply gas_level >= GAS_CLEAR)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1088,18 +648,9 @@
           "index": 3,
           "text": "MaintenanceRover.MovingToNextZone && MaintenanceRover.battery - MOVE_COST < LOW_BATTERY --> MaintenanceRover.ReturningToDock",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1110,18 +661,9 @@
           "index": 4,
           "text": "A[] (MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "weaker",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1132,16 +674,7 @@
           "index": 5,
           "text": "A<> MaintenanceRover.ReportsUploaded",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         }
       ],
@@ -1161,34 +694,16 @@
           "index": 0,
           "text": "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "gas_level > GAS_ALARM --> MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1199,18 +714,9 @@
           "index": 2,
           "text": "MaintenanceRover.VentilationMode --> gas_level < GAS_CLEAR",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1221,18 +727,9 @@
           "index": 3,
           "text": "MaintenanceRover.battery < LOW_BATTERY --> MaintenanceRover.ReturningToDock",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1243,18 +740,9 @@
           "index": 4,
           "text": "A[] (MaintenanceRover.anomaly_pending imply MaintenanceRover.RecordingAnomaly)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1265,16 +753,7 @@
           "index": 5,
           "text": "A<> MaintenanceRover.ReportsUploaded",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         }
       ],
@@ -1294,66 +773,30 @@
           "index": 0,
           "text": "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "(MaintenanceRover.VentilationMode and gas_level < GAS_CLEAR) --> !MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "MaintenanceRover.battery < LOW_BATTERY --> MaintenanceRover.ReturningToDock",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1364,32 +807,14 @@
           "index": 4,
           "text": "A[] ((MaintenanceRover.MovingToNextZone or MaintenanceRover.UploadingReports) imply !MaintenanceRover.anomaly_pending)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 4
         },
         {
           "index": 5,
           "text": "A<> MaintenanceRover.ReportsUploaded",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         }
       ],
@@ -1412,34 +837,16 @@
           "index": 0,
           "text": "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "(gas_level > GAS_ALARM) --> MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1450,34 +857,16 @@
           "index": 2,
           "text": "(MaintenanceRover.VentilationMode and gas_level < GAS_CLEAR) --> not MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "(MaintenanceRover.battery < LOW_BATTERY) --> MaintenanceRover.Charging",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1488,32 +877,14 @@
           "index": 4,
           "text": "A[] ((MaintenanceRover.MovingToNextZone or MaintenanceRover.UploadingReports) imply not MaintenanceRover.anomaly_pending)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 4
         },
         {
           "index": 5,
           "text": "A<> MaintenanceRover.ReportsUploaded",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         }
       ],

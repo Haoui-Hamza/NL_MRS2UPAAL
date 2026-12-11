@@ -1,5 +1,3 @@
-#!/usr/bin/env bash
-# Runs the generation for all 12 models in parallel (logs in pipeline_benchmarks_grounded/logs).
 cd "$(dirname "$0")"
 OUT=pipeline_benchmarks_grounded
 mkdir -p $OUT/logs

@@ -1,6 +1,3 @@
-#!/usr/bin/env bash
-# Opens 12 gnome-terminal windows, one per model, each running the
-# generation. Every window stays open when its run ends, so you can read the output.
 cd "$(dirname "$0")" || exit 1
 DIR=$(pwd)
 

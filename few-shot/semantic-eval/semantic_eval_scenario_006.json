@@ -1,6 +1,4 @@
 {
-  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
-  "evaluation_date": "2026-11-26T09:14:37+00:00",
   "scenario_id": "scenario_006",
   "constraints": [
     "SprayDrone stops spraying when wind speed exceeds 25 km/h",
@@ -33,35 +31,21 @@
           "index": 0,
           "text": "A[] (SprayDrone.Spraying imply wind_speed <= MAX_WIND)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (SoilRover.t <= REPORT_PERIOD imply SoilRover.t >= 0) and A<> (SoilRover.t == REPORT_PERIOD)",
           "syntax_status": "syntax",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (SprayDrone.Spraying imply humidity >= MIN_HUMIDITY)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         }
       ],
@@ -81,24 +65,16 @@
           "index": 0,
           "text": "wind_high --> A[] (SprayDrone.Spraying imply false)",
           "syntax_status": "syntax",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 1,
           "text": "A<> SoilRover.Monitoring",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -109,9 +85,7 @@
           "index": 2,
           "text": "humidity_low --> A[] (SprayDrone.Spraying imply false)",
           "syntax_status": "syntax",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         }
       ],
@@ -128,15 +102,9 @@
           "index": 0,
           "text": "A[] (Environment.Windy imply SprayDrone.Paused)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -147,26 +115,14 @@
           "index": 1,
           "text": "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "A[] ((humidity < MIN_HUMIDITY and SprayDrone.Spraying) imply false)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         }
       ],
@@ -186,15 +142,9 @@
           "index": 0,
           "text": "(SprayDrone.Spraying && wind_speed > MAX_WIND) --> SprayDrone.Paused",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -205,15 +155,9 @@
           "index": 1,
           "text": "A<> (SoilRover.t == 0)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -224,15 +168,9 @@
           "index": 2,
           "text": "(SprayDrone.Spraying && humidity < MIN_HUMIDITY) --> SprayDrone.Paused",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -253,37 +191,23 @@
           "index": 0,
           "text": "A[] (SprayDrone.Spraying imply wind_speed <= MAX_WIND)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (SoilRover.Monitoring imply t <= REPORT_PERIOD)",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 2,
           "text": "(SprayDrone.Spraying && humidity < MIN_HUMIDITY) --> SprayDrone.Paused",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -306,39 +230,21 @@
           "index": 0,
           "text": "A[] (SprayDrone.Spraying imply wind_speed <= MAX_WIND)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "A[] (SprayDrone.Spraying imply humidity >= MIN_HUMIDITY)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         }
       ],
@@ -359,28 +265,16 @@
           "index": 0,
           "text": "A[] (SprayDrone.Spraying imply wind_speed <= MAX_WIND)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "SoilRover.t >= REPORT_PERIOD --> SoilRover.t == 0",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -391,13 +285,7 @@
           "index": 2,
           "text": "A[] (SprayDrone.Spraying imply humidity >= MIN_HUMIDITY)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         }
       ],
@@ -417,39 +305,21 @@
           "index": 0,
           "text": "A[] (SprayDrone.Spraying imply wind_speed <= MAX_WIND)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (SoilRover.t <= REPORT_PERIOD)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "A[] (SprayDrone.Spraying imply humidity >= MIN_HUMIDITY)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         }
       ],
@@ -470,39 +340,21 @@
           "index": 0,
           "text": "A[] (SprayDrone.Spraying imply wind_speed <= MAX_WIND)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "A[] (SprayDrone.Spraying imply humidity >= MIN_HUMIDITY)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         }
       ],
@@ -523,15 +375,9 @@
           "index": 0,
           "text": "A[] (Environment.Windy imply not SprayDrone.Spraying)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 0,
             "confidence": "high",
@@ -542,26 +388,14 @@
           "index": 1,
           "text": "A[] (SoilRover.Monitoring imply SoilRover.t <= REPORT_PERIOD)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "A[] (humidity < MIN_HUMIDITY imply not SprayDrone.Spraying)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         }
       ],
@@ -581,15 +415,9 @@
           "index": 0,
           "text": "wind_speed > MAX_WIND --> SprayDrone.Paused",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -600,15 +428,9 @@
           "index": 1,
           "text": "SoilRover.Monitoring and SoilRover.t == REPORT_PERIOD --> SoilRover.t == 0",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -619,15 +441,9 @@
           "index": 2,
           "text": "humidity < MIN_HUMIDITY --> SprayDrone.Paused",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -648,28 +464,16 @@
           "index": 0,
           "text": "A[] (wind_speed > MAX_WIND imply not SprayDrone.Spraying)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "SoilRover.t >= REPORT_PERIOD --> SoilRover.t == 0",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -680,13 +484,7 @@
           "index": 2,
           "text": "A[] (SprayDrone.Spraying imply humidity >= MIN_HUMIDITY)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         }
       ],

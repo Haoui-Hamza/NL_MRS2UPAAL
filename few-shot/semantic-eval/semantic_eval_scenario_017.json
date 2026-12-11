@@ -1,6 +1,4 @@
 {
-  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
-  "evaluation_date": "2026-11-26T09:14:39+00:00",
   "scenario_id": "scenario_017",
   "constraints": [
     "Drone inspects all zones eventually",
@@ -33,15 +31,9 @@
           "index": 0,
           "text": "A<> AgriDrone.Done",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 0,
             "confidence": "high",
@@ -52,28 +44,16 @@
           "index": 1,
           "text": "A[] (SoilRover.Sampling imply zones_inspected > SoilRover.zone)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "A[] (comm_lost imply (AgriDrone.Halted or AgriDrone.Done) and (SoilRover.Halted or SoilRover.Done))",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "stronger"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -96,15 +76,9 @@
           "index": 0,
           "text": "A<> AgriDrone.Done",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 0,
             "confidence": "high",
@@ -115,15 +89,9 @@
           "index": 1,
           "text": "A[] (SoilRover.Sampling imply AgriDrone.ZoneFinished)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -134,18 +102,14 @@
           "index": 2,
           "text": "comm_lost --> (AgriDrone.Halted imply A<> AgriDrone.Halted)",
           "syntax_status": "syntax",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 3,
           "text": "comm_lost --> (SoilRover.Halted imply A<> SoilRover.Halted)",
           "syntax_status": "syntax",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         }
       ],
@@ -162,41 +126,23 @@
           "index": 0,
           "text": "A<> (zones_inspected == NUM_ZONES)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (SoilRover.Sampling imply SoilRover.zone < zones_inspected)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "A[] (comm_lost imply (AgriDrone.Halted and SoilRover.Halted))",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "stronger"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -220,15 +166,9 @@
           "index": 0,
           "text": "A<> AgriDrone.Done",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 0,
             "confidence": "high",
@@ -239,28 +179,16 @@
           "index": 1,
           "text": "A[] (SoilRover.Sampling imply SoilRover.zone < zones_inspected)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "comm_lost --> (AgriDrone.Halted && SoilRover.Halted)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -283,15 +211,9 @@
           "index": 0,
           "text": "A<> AgriDrone.Done",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 0,
             "confidence": "high",
@@ -302,15 +224,9 @@
           "index": 1,
           "text": "A[] (SoilRover.Sampling imply AgriDrone.ZoneFinished)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -321,15 +237,9 @@
           "index": 2,
           "text": "comm_lost --> (AgriDrone.Halted && SoilRover.Halted)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -350,15 +260,9 @@
           "index": 0,
           "text": "A<> AgriDrone.Done",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 0,
             "confidence": "high",
@@ -369,15 +273,9 @@
           "index": 1,
           "text": "A[] (SoilRover.Sampling imply AgriDrone.ZoneFinished)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -388,15 +286,9 @@
           "index": 2,
           "text": "A[] (comm_lost imply (AgriDrone.Halted and SoilRover.Halted))",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "stronger"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -417,39 +309,21 @@
           "index": 0,
           "text": "A<> (zones_inspected == NUM_ZONES)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (SoilRover.Sampling imply (zones_inspected > SoilRover.zone))",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "A[] (comm_lost imply (!AgriDrone.Surveying && !SoilRover.Sampling))",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         }
       ],
@@ -470,15 +344,9 @@
           "index": 0,
           "text": "A<> AgriDrone.Done",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 0,
             "confidence": "high",
@@ -489,28 +357,16 @@
           "index": 1,
           "text": "A[] (SoilRover.Sampling imply SoilRover.zone < zones_inspected)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "comm_lost --> (AgriDrone.Halted && SoilRover.Halted)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -533,15 +389,9 @@
           "index": 0,
           "text": "A<> AgriDrone.Done",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 0,
             "confidence": "high",
@@ -552,28 +402,16 @@
           "index": 1,
           "text": "A[] (SoilRover.Sampling imply SoilRover.zone < zones_inspected)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "A[] (comm_lost imply (AgriDrone.Halted && SoilRover.Halted))",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "stronger"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -596,15 +434,9 @@
           "index": 0,
           "text": "A<> AgriDrone.Done",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 0,
             "confidence": "high",
@@ -615,15 +447,9 @@
           "index": 1,
           "text": "A[] (SoilRover.Sampling imply zones_inspected > 0)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -634,15 +460,9 @@
           "index": 2,
           "text": "comm_lost --> AgriDrone.Halted && SoilRover.Halted",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -663,41 +483,23 @@
           "index": 0,
           "text": "A<> (zones_inspected == NUM_ZONES)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (SoilRover.Sampling imply SoilRover.zone < zones_inspected)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "comm_lost == true --> (AgriDrone.Halted and SoilRover.Halted)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -721,15 +523,9 @@
           "index": 0,
           "text": "A<> AgriDrone.Done",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 0,
             "confidence": "high",
@@ -740,26 +536,14 @@
           "index": 1,
           "text": "A[] (SoilRover.Sampling imply SoilRover.zone < zones_inspected)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "A[] (comm_lost imply (not AgriDrone.Surveying and not SoilRover.Sampling))",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         }
       ],

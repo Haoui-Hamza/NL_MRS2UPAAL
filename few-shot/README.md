@@ -15,11 +15,10 @@ dataset/
 generate_properties.py  # runs the LLMs (reuses LLMClient from ../multi_llm_property_generator.py)
 check_properties.py     # syntax evaluation: verifyta type-check of each property
 semantic_check.py       # semantic evaluation against the gold reference_properties
-llm_judge.py            # LLM judge (claude-opus-5-5) for what semantic_check cannot decide
 check_dataset.py        # checks reference properties only use names that exist in the model
 outputs/                # generated properties (created on first run)
 syntax-eval/            # syntax_eval_scenario_XXX.json: syntax status of every property
-semantic-eval/          # semantic_eval_scenario_XXX.json, llm_judge.json, label_overrides.json
+semantic-eval/          # semantic_eval_scenario_XXX.json and label_overrides.json
 exports/                # syntax_summary.json, semantic_summary.json
 ```
 
@@ -45,9 +44,8 @@ python check_properties.py                         # → syntax-eval/, exports/s
 
 ```bash
 # 3. semantic evaluation against the gold reference_properties
-python semantic_check.py     # Z3 equivalence; lists what it cannot decide in semantic-eval/label_overrides.json
-python llm_judge.py          # judges the undecided properties (needs ANTHROPIC_API_KEY)
-python semantic_check.py     # applies the verdicts → exports/semantic_summary.json
+python semantic_check.py     # Z3 equivalence; lists unresolved items in semantic-eval/label_overrides.json
+python semantic_check.py     # applies label overrides → exports/semantic_summary.json
 ```
 
 ### Semantic evaluation
@@ -66,15 +64,14 @@ Each property is labelled by the first step that decides it:
 |------|---------|--------------|
 | syntax check | fails `check_properties.py` → wrong | `auto: fails syntax check` |
 | Z3 (`semantic_check.py`) | logically equivalent to a gold property → correct | `auto: equivalent to gold` |
-| label overrides | labels in `semantic-eval/label_overrides.json` (always win over the judge); currently the strict-equivalence policy | `policy: ...` |
-| LLM judge (`llm_judge.py`) | high-confidence verdicts; low-confidence ones stay unlabelled until an override decides them | `llm judge (claude-opus-5-5)` |
+| label overrides | labels in `semantic-eval/label_overrides.json` are applied after automatic Z3 evaluation | `policy: ...` |
 
 Per LLM: **precision** = correct / generated, **recall** = gold properties covered
 by a correct property, **F1**. Identical properties (same scenario and text) are
-judged once, whichever LLMs produced them.
+evaluated once, whichever LLMs produced them.
 
 `check_properties.py` evaluates syntax only. It does not verify the properties
-(whether they hold does not matter) and does not judge whether they are the right
+(whether they hold does not matter) and does not determine whether they are the right
 properties; it classifies each one as:
 
 | status      | meaning                                                          |
