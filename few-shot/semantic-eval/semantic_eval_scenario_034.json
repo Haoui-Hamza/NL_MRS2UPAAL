@@ -1,6 +1,4 @@
 {
-  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
-  "evaluation_date": "2026-11-26T09:14:45+00:00",
   "scenario_id": "scenario_034",
   "constraints": [
     "PickerBot verifies item via QR before grasping",
@@ -53,36 +51,16 @@
           "index": 0,
           "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (PickerBot.Aborting imply PickerBot.item_weight > MAX_PAYLOAD)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -93,36 +71,16 @@
           "index": 2,
           "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "A[] (HumanDetector.HumanNear imply speed == REDUCED_SPEED)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 3,
             "confidence": "low",
@@ -133,19 +91,9 @@
           "index": 4,
           "text": "PickerBot.blocked_time >= HELP_TIMEOUT --> PickerBot.RequestingAssistance",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -156,34 +104,14 @@
           "index": 5,
           "text": "A<> PickerBot.AllOrdersDone",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> PickerBot.ReportSent",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 6
         }
       ],
@@ -205,45 +133,23 @@
           "index": 0,
           "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (PickerBot.Transporting imply item_weight <= MAX_PAYLOAD)",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 2,
           "text": "PickerBot.Aborting --> PickerBot.NotifyingSupervisor",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 2,
             "confidence": "low",
@@ -254,19 +160,9 @@
           "index": 3,
           "text": "A[] (speed == REDUCED_SPEED imply human_distance < SAFE_HUMAN_DISTANCE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -277,28 +173,16 @@
           "index": 4,
           "text": "PickerBot.Blocked && blocked_time >= HELP_TIMEOUT --> PickerBot.RequestingAssistance",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 5,
           "text": "A<> PickerBot.orders_done == NUM_ORDERS",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 5,
             "confidence": "high",
@@ -309,17 +193,7 @@
           "index": 6,
           "text": "A<> PickerBot.ReportSent",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 6
         }
       ],
@@ -339,36 +213,16 @@
           "index": 0,
           "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] ((PickerBot.item_weight > MAX_PAYLOAD) imply PickerBot.Aborting)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -379,19 +233,9 @@
           "index": 2,
           "text": "E<> (PickerBot.item_weight > MAX_PAYLOAD and PickerBot.NotifyingSupervisor)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -402,19 +246,9 @@
           "index": 3,
           "text": "A[] ((human_distance < SAFE_HUMAN_DISTANCE) imply speed == REDUCED_SPEED)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 3,
             "confidence": "low",
@@ -425,19 +259,9 @@
           "index": 4,
           "text": "A[] ((PickerBot.Blocked and PickerBot.blocked_time >= HELP_TIMEOUT) imply PickerBot.RequestingAssistance)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -448,34 +272,14 @@
           "index": 5,
           "text": "A<> PickerBot.AllOrdersDone",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> PickerBot.ReportSent",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 6
         }
       ],
@@ -496,36 +300,16 @@
           "index": 0,
           "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.Aborting",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -536,36 +320,16 @@
           "index": 2,
           "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "human_distance < SAFE_HUMAN_DISTANCE --> speed == REDUCED_SPEED",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -576,19 +340,9 @@
           "index": 4,
           "text": "(PickerBot.Blocked && PickerBot.blocked_time >= HELP_TIMEOUT) --> PickerBot.RequestingAssistance",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -599,34 +353,14 @@
           "index": 5,
           "text": "A<> PickerBot.AllOrdersDone",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> PickerBot.ReportSent",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 6
         }
       ],
@@ -648,36 +382,16 @@
           "index": 0,
           "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.Aborting",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -688,36 +402,16 @@
           "index": 2,
           "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "HumanDetector.HumanNear --> speed == REDUCED_SPEED",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -728,43 +422,21 @@
           "index": 4,
           "text": "PickerBot.Blocked && blocked_time >= HELP_TIMEOUT --> PickerBot.RequestingAssistance",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 5,
           "text": "A<> PickerBot.AllOrdersDone",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> PickerBot.ReportSent",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 6
         }
       ],
@@ -786,36 +458,16 @@
           "index": 0,
           "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (PickerBot.Aborting imply PickerBot.item_weight > MAX_PAYLOAD)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -826,19 +478,9 @@
           "index": 2,
           "text": "A[] (PickerBot.NotifyingSupervisor imply PickerBot.item_weight > MAX_PAYLOAD)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -849,19 +491,9 @@
           "index": 3,
           "text": "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 3,
             "confidence": "low",
@@ -872,19 +504,9 @@
           "index": 4,
           "text": "PickerBot.Blocked --> PickerBot.RequestingAssistance",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -895,34 +517,14 @@
           "index": 5,
           "text": "A<> PickerBot.AllOrdersDone",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> PickerBot.ReportSent",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 6
         }
       ],
@@ -943,36 +545,16 @@
           "index": 0,
           "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (PickerBot.Aborting imply PickerBot.item_weight > MAX_PAYLOAD)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -983,36 +565,16 @@
           "index": 2,
           "text": "(PickerBot.item_weight > MAX_PAYLOAD) --> PickerBot.NotifyingSupervisor",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 3,
             "confidence": "low",
@@ -1023,19 +585,9 @@
           "index": 4,
           "text": "(PickerBot.Blocked && PickerBot.blocked_time >= HELP_TIMEOUT) --> PickerBot.RequestingAssistance",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1046,34 +598,14 @@
           "index": 5,
           "text": "A<> PickerBot.AllOrdersDone",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> PickerBot.ReportSent",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 6
         }
       ],
@@ -1095,36 +627,16 @@
           "index": 0,
           "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.Aborting",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1135,36 +647,16 @@
           "index": 2,
           "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 3,
             "confidence": "low",
@@ -1175,19 +667,9 @@
           "index": 4,
           "text": "PickerBot.blocked_time > HELP_TIMEOUT --> PickerBot.RequestingAssistance",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1198,34 +680,14 @@
           "index": 5,
           "text": "A<> PickerBot.AllOrdersDone",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> PickerBot.ReportSent",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 6
         }
       ],
@@ -1247,36 +709,16 @@
           "index": 0,
           "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (PickerBot.Aborting imply PickerBot.item_weight > MAX_PAYLOAD)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1287,19 +729,9 @@
           "index": 2,
           "text": "PickerBot.Aborting --> PickerBot.NotifyingSupervisor",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 2,
             "confidence": "low",
@@ -1310,19 +742,9 @@
           "index": 3,
           "text": "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 3,
             "confidence": "low",
@@ -1333,19 +755,9 @@
           "index": 4,
           "text": "A[] (PickerBot.RequestingAssistance imply PickerBot.blocked_time >= HELP_TIMEOUT)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1356,34 +768,14 @@
           "index": 5,
           "text": "A<> PickerBot.AllOrdersDone",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> PickerBot.ReportSent",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 6
         }
       ],
@@ -1404,36 +796,16 @@
           "index": 0,
           "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.Aborting",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1444,36 +816,16 @@
           "index": 2,
           "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 3,
             "confidence": "low",
@@ -1484,19 +836,9 @@
           "index": 4,
           "text": "PickerBot.blocked_time >= HELP_TIMEOUT --> PickerBot.RequestingAssistance",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1507,34 +849,14 @@
           "index": 5,
           "text": "A<> PickerBot.AllOrdersDone",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> PickerBot.ReportSent",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 6
         }
       ],
@@ -1556,36 +878,16 @@
           "index": 0,
           "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "PickerBot.item_weight > MAX_PAYLOAD --> (PickerBot.Aborting or PickerBot.NotifyingSupervisor)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "weaker",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1596,36 +898,16 @@
           "index": 2,
           "text": "PickerBot.item_weight > MAX_PAYLOAD --> PickerBot.NotifyingSupervisor",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 3,
             "confidence": "low",
@@ -1636,19 +918,9 @@
           "index": 4,
           "text": "(PickerBot.Blocked && PickerBot.blocked_time >= HELP_TIMEOUT) --> PickerBot.RequestingAssistance",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1659,34 +931,14 @@
           "index": 5,
           "text": "A<> PickerBot.AllOrdersDone",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> PickerBot.ReportSent",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 6
         }
       ],
@@ -1708,53 +960,23 @@
           "index": 0,
           "text": "A[] (PickerBot.Grasping imply PickerBot.item_verified)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (PickerBot.Transporting imply PickerBot.item_weight <= MAX_PAYLOAD)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "PickerBot.Aborting --> PickerBot.NotifyingSupervisor",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 2,
             "confidence": "low",
@@ -1765,19 +987,9 @@
           "index": 3,
           "text": "A[] (human_distance < SAFE_HUMAN_DISTANCE imply speed == REDUCED_SPEED)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 3,
             "confidence": "low",
@@ -1788,19 +1000,9 @@
           "index": 4,
           "text": "(PickerBot.Blocked and PickerBot.blocked_time >= HELP_TIMEOUT) --> PickerBot.RequestingAssistance",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1811,34 +1013,14 @@
           "index": 5,
           "text": "A<> PickerBot.AllOrdersDone",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> PickerBot.ReportSent",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 6
         }
       ],

@@ -1,6 +1,4 @@
 {
-  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
-  "evaluation_date": "2026-11-26T09:14:46+00:00",
   "scenario_id": "scenario_035",
   "constraints": [
     "ExploroRover collects data every 200 m",
@@ -53,19 +51,9 @@
           "index": 0,
           "text": "A[] (ExploroRover.distance_since_sample == SAMPLE_INTERVAL imply ExploroRover.CollectingData)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "low",
@@ -76,19 +64,9 @@
           "index": 1,
           "text": "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE or ExploroRover.Detouring)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "weaker",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "low",
@@ -99,53 +77,23 @@
           "index": 2,
           "text": "A[] (ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "A[] (ExploroRover.tx_failures == MAX_TX_FAILURES imply ExploroRover.LoggingFailure)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 3
         },
         {
           "index": 4,
           "text": "ExploroRover.tx_failures == MAX_TX_FAILURES --> (ExploroRover.PlanningStep or ExploroRover.Driving or ExploroRover.CollectingData)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -156,36 +104,16 @@
           "index": 5,
           "text": "A<> ExploroRover.checkpoints_reached == NUM_CHECKPOINTS",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> ExploroRover.packets_sent * 100 >= NUM_CHECKPOINTS * MIN_SUCCESS_RATE",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "weaker"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -210,53 +138,23 @@
           "index": 0,
           "text": "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 1,
           "text": "A[] (ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 2,
           "text": "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.LoggingFailure",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -267,36 +165,16 @@
           "index": 3,
           "text": "A<> ExploroRover.checkpoints_reached == NUM_CHECKPOINTS",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 4,
           "text": "A<> (ExploroRover.packets_sent * 100 >= NUM_CHECKPOINTS * MIN_SUCCESS_RATE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "weaker"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -321,63 +199,49 @@
           "index": 0,
           "text": "A[] (ExploroRover.Driving imply distance_since_sample < SAMPLE_INTERVAL)",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (distance_to_lava >= MIN_LAVA_DISTANCE)",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (slope > MAX_SLOPE imply stabilizers_on)",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 3,
           "text": "A[] (tx_failures == MAX_TX_FAILURES imply ExploroRover.LoggingFailure)",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 4,
           "text": "(tx_failures == MAX_TX_FAILURES) --> (ExploroRover.PlanningStep or ExploroRover.Driving or ExploroRover.Detouring or ExploroRover.ActivatingStabilizers or ExploroRover.CollectingData or ExploroRover.Transmitting or ExploroRover.MissionComplete)",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 5,
           "text": "A<> (checkpoints_reached == NUM_CHECKPOINTS)",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 6,
           "text": "A<> (100 * (packets_sent - tx_failures) >= MIN_SUCCESS_RATE * packets_sent)",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         }
       ],
@@ -394,53 +258,23 @@
           "index": 0,
           "text": "A[] (ExploroRover.CollectingData imply ExploroRover.distance_since_sample == SAMPLE_INTERVAL)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "ExploroRover.slope > MAX_SLOPE --> ExploroRover.stabilizers_on",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -451,19 +285,9 @@
           "index": 3,
           "text": "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.LoggingFailure",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -474,19 +298,9 @@
           "index": 4,
           "text": "ExploroRover.tx_failures == MAX_TX_FAILURES --> (ExploroRover.PlanningStep or ExploroRover.MissionComplete)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -497,36 +311,16 @@
           "index": 5,
           "text": "A<> (ExploroRover.checkpoints_reached == NUM_CHECKPOINTS)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> (ExploroRover.packets_sent * 100 >= ExploroRover.checkpoints_reached * MIN_SUCCESS_RATE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -551,19 +345,9 @@
           "index": 0,
           "text": "ExploroRover.distance_since_sample == SAMPLE_INTERVAL --> ExploroRover.CollectingData",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -574,36 +358,16 @@
           "index": 1,
           "text": "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "ExploroRover.slope > MAX_SLOPE --> ExploroRover.ActivatingStabilizers",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -614,19 +378,9 @@
           "index": 3,
           "text": "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.LoggingFailure",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -637,19 +391,9 @@
           "index": 4,
           "text": "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.Driving",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -660,36 +404,16 @@
           "index": 5,
           "text": "A<> (ExploroRover.checkpoints_reached == NUM_CHECKPOINTS)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> (ExploroRover.packets_sent >= MIN_SUCCESS_RATE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -713,19 +437,9 @@
           "index": 0,
           "text": "A[] (ExploroRover.distance_since_sample == SAMPLE_INTERVAL imply ExploroRover.CollectingData)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "low",
@@ -736,70 +450,30 @@
           "index": 1,
           "text": "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "A[] (ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "A[] (ExploroRover.tx_failures == MAX_TX_FAILURES imply ExploroRover.LoggingFailure)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 3
         },
         {
           "index": 4,
           "text": "ExploroRover.LoggingFailure --> ExploroRover.PlanningStep",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -810,36 +484,16 @@
           "index": 5,
           "text": "A<> (ExploroRover.checkpoints_reached == NUM_CHECKPOINTS)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> (100 * ExploroRover.packets_sent / (ExploroRover.checkpoints_reached * SAMPLE_INTERVAL / DRIVE_STEP) >= MIN_SUCCESS_RATE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -865,70 +519,30 @@
           "index": 0,
           "text": "A[] (ExploroRover.CollectingData imply ExploroRover.distance_since_sample == SAMPLE_INTERVAL)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "A[] (ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "A[] (ExploroRover.LoggingFailure imply ExploroRover.tx_failures == MAX_TX_FAILURES)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -939,19 +553,9 @@
           "index": 4,
           "text": "ExploroRover.LoggingFailure --> (ExploroRover.PlanningStep || ExploroRover.MissionComplete)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "low",
@@ -962,36 +566,16 @@
           "index": 5,
           "text": "A<> (ExploroRover.checkpoints_reached == NUM_CHECKPOINTS)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> (ExploroRover.checkpoints_reached == NUM_CHECKPOINTS && ExploroRover.packets_sent * 100 >= ExploroRover.checkpoints_reached * MIN_SUCCESS_RATE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "low",
@@ -1017,19 +601,9 @@
           "index": 0,
           "text": "ExploroRover.distance_since_sample == SAMPLE_INTERVAL --> ExploroRover.CollectingData",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1040,53 +614,23 @@
           "index": 1,
           "text": "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "A[] (ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.LoggingFailure",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1097,19 +641,9 @@
           "index": 4,
           "text": "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.PlanningStep || ExploroRover.MissionComplete",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "low",
@@ -1120,36 +654,16 @@
           "index": 5,
           "text": "A<> ExploroRover.checkpoints_reached == NUM_CHECKPOINTS",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> ExploroRover.packets_sent * 100 >= MIN_SUCCESS_RATE * NUM_CHECKPOINTS",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "weaker"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1174,36 +688,16 @@
           "index": 0,
           "text": "A[] (ExploroRover.CollectingData imply ExploroRover.distance_since_sample == SAMPLE_INTERVAL)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (ExploroRover.distance_to_lava < MIN_LAVA_DISTANCE imply ExploroRover.Detouring)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "weaker",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1214,19 +708,9 @@
           "index": 2,
           "text": "A[] (ExploroRover.ActivatingStabilizers imply ExploroRover.next_slope > MAX_SLOPE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1237,19 +721,9 @@
           "index": 3,
           "text": "A[] (ExploroRover.LoggingFailure imply ExploroRover.tx_failures == MAX_TX_FAILURES)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1260,19 +734,9 @@
           "index": 4,
           "text": "ExploroRover.LoggingFailure --> ExploroRover.PlanningStep",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1283,36 +747,16 @@
           "index": 5,
           "text": "A<> ExploroRover.checkpoints_reached == NUM_CHECKPOINTS",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> ExploroRover.MissionComplete",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "weaker"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1336,36 +780,16 @@
           "index": 0,
           "text": "A[] (ExploroRover.CollectingData imply ExploroRover.distance_since_sample == SAMPLE_INTERVAL)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (ExploroRover.Detouring imply ExploroRover.distance_to_lava < MIN_LAVA_DISTANCE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1376,19 +800,9 @@
           "index": 2,
           "text": "A[] (ExploroRover.ActivatingStabilizers imply ExploroRover.slope > MAX_SLOPE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1399,19 +813,9 @@
           "index": 3,
           "text": "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.LoggingFailure",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1422,38 +826,24 @@
           "index": 4,
           "text": "ExploroRover.tx_failures == MAX_TX_FAILURES --> A[] (ExploroRover.tx_failures < MAX_TX_FAILURES)",
           "syntax_status": "syntax",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 5,
           "text": "A<> ExploroRover.checkpoints_reached == NUM_CHECKPOINTS",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> (ExploroRover.packets_sent * 100 / (ExploroRover.checkpoints_reached > 0 ? ExploroRover.checkpoints_reached : 1) >= MIN_SUCCESS_RATE)",
           "syntax_status": "valid",
-          "relations": null,
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
           "analysis_error": "unexpected text: ' ? ExploroRover'",
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1477,19 +867,9 @@
           "index": 0,
           "text": "(ExploroRover.Driving && ExploroRover.distance_since_sample + DRIVE_STEP == SAMPLE_INTERVAL) --> ExploroRover.CollectingData",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1500,53 +880,23 @@
           "index": 1,
           "text": "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "A[] (ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "(ExploroRover.Transmitting && ExploroRover.tx_failures == MAX_TX_FAILURES - 1) --> ExploroRover.LoggingFailure",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1557,19 +907,9 @@
           "index": 4,
           "text": "ExploroRover.LoggingFailure --> (ExploroRover.PlanningStep || ExploroRover.MissionComplete)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "low",
@@ -1580,36 +920,16 @@
           "index": 5,
           "text": "A<> (ExploroRover.checkpoints_reached == NUM_CHECKPOINTS)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> ((ExploroRover.packets_sent * 100) / NUM_CHECKPOINTS >= MIN_SUCCESS_RATE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "weaker"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1634,53 +954,23 @@
           "index": 0,
           "text": "A[] (ExploroRover.CollectingData imply ExploroRover.distance_since_sample == SAMPLE_INTERVAL)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (ExploroRover.distance_to_lava >= MIN_LAVA_DISTANCE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "A[] (ExploroRover.Driving and ExploroRover.slope > MAX_SLOPE imply ExploroRover.stabilizers_on)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "weaker",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1691,19 +981,9 @@
           "index": 3,
           "text": "ExploroRover.tx_failures == MAX_TX_FAILURES --> ExploroRover.LoggingFailure",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1714,19 +994,9 @@
           "index": 4,
           "text": "ExploroRover.LoggingFailure --> (ExploroRover.PlanningStep or ExploroRover.MissionComplete)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "low",
@@ -1737,19 +1007,9 @@
           "index": 5,
           "text": "A<> ExploroRover.MissionComplete",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "weaker"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1760,17 +1020,7 @@
           "index": 6,
           "text": "A<> (ExploroRover.MissionComplete and ExploroRover.packets_sent * 100 / NUM_CHECKPOINTS >= MIN_SUCCESS_RATE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 6
         }
       ],

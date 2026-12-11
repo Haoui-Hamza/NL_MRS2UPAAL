@@ -1,6 +1,4 @@
 {
-  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
-  "evaluation_date": "2026-11-26T09:14:37+00:00",
   "scenario_id": "scenario_011",
   "constraints": [
     "TrailerBot maintains distance ≤ 5 meters from Harvester",
@@ -38,16 +36,9 @@
           "index": 0,
           "text": "A[] (distance <= MAX_SEPARATION imply distance <= FOLLOW_DISTANCE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -58,44 +49,23 @@
           "index": 1,
           "text": "A[] (distance > MAX_SEPARATION imply Harvester.Stopped)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)",
           "syntax_status": "valid",
-          "relations": [
-            "weaker",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "A[] (Harvester.Stopped imply resync_clock <= RESYNC_LIMIT)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "weaker"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 3,
             "confidence": "low",
@@ -119,16 +89,9 @@
           "index": 0,
           "text": "A[] (distance <= FOLLOW_DISTANCE imply distance <= 5)",
           "syntax_status": "valid",
-          "relations": [
-            "weaker",
-            "weaker",
-            "weaker",
-            "weaker"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -139,16 +102,9 @@
           "index": 1,
           "text": "distance > MAX_SEPARATION --> Harvester.Stopped",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -159,16 +115,9 @@
           "index": 2,
           "text": "distance > MAX_SEPARATION --> TrailerBot.Stopped",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -179,9 +128,7 @@
           "index": 3,
           "text": "(Harvester.Stopped && TrailerBot.Stopped) --> (resync_clock <= RESYNC_LIMIT imply A<> (Harvester.Harvesting && TrailerBot.Following))",
           "syntax_status": "syntax",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         }
       ],
@@ -198,16 +145,9 @@
           "index": 0,
           "text": "A[] (distance <= FOLLOW_DISTANCE)",
           "syntax_status": "valid",
-          "relations": [
-            "stronger",
-            "stronger",
-            "stronger",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -218,44 +158,23 @@
           "index": 1,
           "text": "A[] (distance > MAX_SEPARATION imply Harvester.Stopped)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)",
           "syntax_status": "valid",
-          "relations": [
-            "weaker",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "A[] (Harvester.Stopped and TrailerBot.Stopped imply resync_clock <= RESYNC_LIMIT)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "weaker"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 3,
             "confidence": "low",
@@ -279,16 +198,9 @@
           "index": 0,
           "text": "A[] (distance <= FOLLOW_DISTANCE)",
           "syntax_status": "valid",
-          "relations": [
-            "stronger",
-            "stronger",
-            "stronger",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -299,44 +211,23 @@
           "index": 1,
           "text": "A[] (distance > MAX_SEPARATION imply Harvester.Stopped)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)",
           "syntax_status": "valid",
-          "relations": [
-            "weaker",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "(Harvester.Stopped && TrailerBot.Stopped) --> (Harvester.Harvesting && TrailerBot.Following && resync_clock <= RESYNC_LIMIT)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -360,16 +251,9 @@
           "index": 0,
           "text": "A[] (distance <= FOLLOW_DISTANCE)",
           "syntax_status": "valid",
-          "relations": [
-            "stronger",
-            "stronger",
-            "stronger",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -380,16 +264,9 @@
           "index": 1,
           "text": "distance > MAX_SEPARATION --> Harvester.Stopped",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -400,16 +277,9 @@
           "index": 2,
           "text": "distance > MAX_SEPARATION --> TrailerBot.Stopped",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -420,9 +290,7 @@
           "index": 3,
           "text": "distance > MAX_SEPARATION --> E<> (Harvester.Harvesting && TrailerBot.Following && resync_clock <= RESYNC_LIMIT)",
           "syntax_status": "syntax",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         }
       ],
@@ -439,16 +307,9 @@
           "index": 0,
           "text": "A[] (distance <= FOLLOW_DISTANCE)",
           "syntax_status": "valid",
-          "relations": [
-            "stronger",
-            "stronger",
-            "stronger",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -459,44 +320,23 @@
           "index": 1,
           "text": "A[] (distance > MAX_SEPARATION imply Harvester.Stopped)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)",
           "syntax_status": "valid",
-          "relations": [
-            "weaker",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "A[] (Harvester.Stopped && TrailerBot.Stopped imply resync_clock <= RESYNC_LIMIT)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "weaker"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 3,
             "confidence": "low",
@@ -520,58 +360,30 @@
           "index": 0,
           "text": "A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "stronger",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (distance > MAX_SEPARATION imply Harvester.Stopped)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)",
           "syntax_status": "valid",
-          "relations": [
-            "weaker",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "Harvester.Stopped --> (Harvester.Harvesting && TrailerBot.Following && resync_clock <= RESYNC_LIMIT)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -596,58 +408,30 @@
           "index": 0,
           "text": "A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "stronger",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (distance > MAX_SEPARATION imply Harvester.Stopped)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)",
           "syntax_status": "valid",
-          "relations": [
-            "weaker",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "(Harvester.Stopped && TrailerBot.Stopped) --> (Harvester.Harvesting && TrailerBot.Following && resync_clock <= RESYNC_LIMIT)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -672,16 +456,9 @@
           "index": 0,
           "text": "A[] (distance <= FOLLOW_DISTANCE)",
           "syntax_status": "valid",
-          "relations": [
-            "stronger",
-            "stronger",
-            "stronger",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -692,44 +469,23 @@
           "index": 1,
           "text": "A[] (distance > MAX_SEPARATION imply Harvester.Stopped)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 1
         },
         {
           "index": 2,
           "text": "A[] (distance > MAX_SEPARATION imply TrailerBot.Stopped)",
           "syntax_status": "valid",
-          "relations": [
-            "weaker",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "Harvester.Stopped --> Harvester.Harvesting",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -753,30 +509,16 @@
           "index": 0,
           "text": "A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "stronger",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "distance > MAX_SEPARATION --> Harvester.Stopped",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -787,16 +529,9 @@
           "index": 2,
           "text": "distance > MAX_SEPARATION --> TrailerBot.Stopped",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -807,9 +542,7 @@
           "index": 3,
           "text": "distance > MAX_SEPARATION --> resynced",
           "syntax_status": "type",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         }
       ],
@@ -828,30 +561,16 @@
           "index": 0,
           "text": "A[] (TrailerBot.Following imply distance <= FOLLOW_DISTANCE)",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "stronger",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "(distance > MAX_SEPARATION) --> Harvester.Stopped",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -862,16 +581,9 @@
           "index": 2,
           "text": "(distance > MAX_SEPARATION) --> TrailerBot.Stopped",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -882,16 +594,9 @@
           "index": 3,
           "text": "A[] not ((Harvester.Stopped and TrailerBot.Stopped) and resync_clock > RESYNC_LIMIT)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "weaker"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 3,
             "confidence": "low",
@@ -914,16 +619,9 @@
           "index": 0,
           "text": "A[] (distance <= FOLLOW_DISTANCE)",
           "syntax_status": "valid",
-          "relations": [
-            "stronger",
-            "stronger",
-            "stronger",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -934,16 +632,9 @@
           "index": 1,
           "text": "(distance > MAX_SEPARATION) --> Harvester.Stopped",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -954,16 +645,9 @@
           "index": 2,
           "text": "(distance > MAX_SEPARATION) --> TrailerBot.Stopped",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -974,16 +658,9 @@
           "index": 3,
           "text": "A[] ((Harvester.Stopped and TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "weaker"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 3,
             "confidence": "low",

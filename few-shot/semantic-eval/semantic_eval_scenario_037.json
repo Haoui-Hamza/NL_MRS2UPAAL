@@ -1,6 +1,4 @@
 {
-  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
-  "evaluation_date": "2026-11-26T09:14:47+00:00",
   "scenario_id": "scenario_037",
   "constraints": [
     "HarborDrone altitude between 8–20 m",
@@ -43,26 +41,16 @@
           "index": 0,
           "text": "A[] (HarborDrone.on_patrol imply (HarborDrone.altitude >= MIN_ALTITUDE and HarborDrone.altitude <= MAX_ALTITUDE) or HarborDrone.altitude >= INTERFERENCE_ALTITUDE)",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (HarborDrone.via_corridor imply not corridor_restricted)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -73,17 +61,9 @@
           "index": 2,
           "text": "magnetic_interference --> (HarborDrone.altitude >= INTERFERENCE_ALTITUDE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "weaker",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 2,
             "confidence": "low",
@@ -94,17 +74,9 @@
           "index": 3,
           "text": "A[] (HarborDrone.section > 0 imply HarborDrone.footage_uploaded)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -115,9 +87,7 @@
           "index": 4,
           "text": "HarborDrone.on_patrol --> HarborDrone.AtBase",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         }
       ],
@@ -134,17 +104,9 @@
           "index": 0,
           "text": "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE || HarborDrone.altitude >= INTERFERENCE_ALTITUDE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -155,17 +117,9 @@
           "index": 1,
           "text": "A[] (HarborDrone.via_corridor imply !corridor_restricted)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "low",
@@ -176,17 +130,9 @@
           "index": 2,
           "text": "magnetic_interference --> HarborDrone.altitude >= INTERFERENCE_ALTITUDE",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "weaker",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -197,17 +143,9 @@
           "index": 3,
           "text": "A[] (HarborDrone.section > 0 imply HarborDrone.footage_uploaded)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -218,15 +156,7 @@
           "index": 4,
           "text": "A<> HarborDrone.AtBase",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 4
         }
       ],
@@ -245,17 +175,9 @@
           "index": 0,
           "text": "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
           "syntax_status": "valid",
-          "relations": [
-            "stronger",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -266,17 +188,9 @@
           "index": 1,
           "text": "A[] (!HarborDrone.via_corridor || !corridor_restricted)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "low",
@@ -287,17 +201,9 @@
           "index": 2,
           "text": "A[] (magnetic_interference imply (HarborDrone.altitude >= INTERFERENCE_ALTITUDE))",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -308,30 +214,14 @@
           "index": 3,
           "text": "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 3
         },
         {
           "index": 4,
           "text": "A<> HarborDrone.AtBase",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 4
         }
       ],
@@ -351,17 +241,9 @@
           "index": 0,
           "text": "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
           "syntax_status": "valid",
-          "relations": [
-            "stronger",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -372,17 +254,9 @@
           "index": 1,
           "text": "A[] (HarborDrone.via_corridor imply !corridor_restricted)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "low",
@@ -393,17 +267,9 @@
           "index": 2,
           "text": "magnetic_interference --> HarborDrone.HoldingHighAltitude",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 2,
             "confidence": "high",
@@ -414,32 +280,16 @@
           "index": 3,
           "text": "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 3
         },
         {
           "index": 4,
           "text": "on_patrol == false --> HarborDrone.AtBase",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "low",
@@ -462,17 +312,9 @@
           "index": 0,
           "text": "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
           "syntax_status": "valid",
-          "relations": [
-            "stronger",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -483,48 +325,28 @@
           "index": 1,
           "text": "A[] (HarborDrone.corridor_restricted imply !HarborDrone.via_corridor)",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (HarborDrone.magnetic_interference imply HarborDrone.altitude > INTERFERENCE_ALTITUDE)",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 3,
           "text": "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 3
         },
         {
           "index": 4,
           "text": "A<> HarborDrone.AtBase",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 4
         }
       ],
@@ -544,17 +366,9 @@
           "index": 0,
           "text": "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
           "syntax_status": "valid",
-          "relations": [
-            "stronger",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -565,17 +379,9 @@
           "index": 1,
           "text": "A[] (!HarborDrone.via_corridor)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -586,17 +392,9 @@
           "index": 2,
           "text": "A[] (magnetic_interference imply HarborDrone.altitude > INTERFERENCE_ALTITUDE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -607,32 +405,16 @@
           "index": 3,
           "text": "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 3
         },
         {
           "index": 4,
           "text": "A[] (HarborDrone.AtBase imply !on_patrol)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -655,17 +437,9 @@
           "index": 0,
           "text": "A[] (on_patrol && !magnetic_interference imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE))",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -676,17 +450,9 @@
           "index": 1,
           "text": "A[] (HarborDrone.via_corridor imply !corridor_restricted)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "low",
@@ -697,47 +463,23 @@
           "index": 2,
           "text": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 3
         },
         {
           "index": 4,
           "text": "HarborDrone.ReturningToBase --> HarborDrone.AtBase",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -761,17 +503,9 @@
           "index": 0,
           "text": "A[] ((HarborDrone.Filming || HarborDrone.Uploading || HarborDrone.TransitToNextSection || HarborDrone.ReturningToBase) imply (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE))",
           "syntax_status": "valid",
-          "relations": [
-            "stronger",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -782,17 +516,9 @@
           "index": 1,
           "text": "A[] (HarborDrone.via_corridor imply !corridor_restricted)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "low",
@@ -803,45 +529,21 @@
           "index": 2,
           "text": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 3
         },
         {
           "index": 4,
           "text": "A<> HarborDrone.AtBase",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 4
         }
       ],
@@ -862,17 +564,9 @@
           "index": 0,
           "text": "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
           "syntax_status": "valid",
-          "relations": [
-            "stronger",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -883,17 +577,9 @@
           "index": 1,
           "text": "A[] !HarborDrone.via_corridor",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -904,17 +590,9 @@
           "index": 2,
           "text": "magnetic_interference --> HarborDrone.altitude >= INTERFERENCE_ALTITUDE",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "weaker",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -925,30 +603,14 @@
           "index": 3,
           "text": "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 3
         },
         {
           "index": 4,
           "text": "A<> HarborDrone.AtBase",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 4
         }
       ],
@@ -968,17 +630,9 @@
           "index": 0,
           "text": "A[] (HarborDrone.altitude >= MIN_ALTITUDE && HarborDrone.altitude <= MAX_ALTITUDE)",
           "syntax_status": "valid",
-          "relations": [
-            "stronger",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -989,17 +643,9 @@
           "index": 1,
           "text": "A[] (HarborDrone.via_corridor imply !corridor_restricted)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "low",
@@ -1010,17 +656,9 @@
           "index": 2,
           "text": "magnetic_interference --> (HarborDrone.HoldingHighAltitude || HarborDrone.Ascending)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1031,17 +669,9 @@
           "index": 3,
           "text": "HarborDrone.Filming --> HarborDrone.footage_uploaded",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1052,17 +682,9 @@
           "index": 4,
           "text": "on_patrol --> HarborDrone.AtBase",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 4,
             "confidence": "low",
@@ -1083,32 +705,16 @@
           "index": 0,
           "text": "A[] ((HarborDrone.Filming or HarborDrone.Uploading or HarborDrone.TransitToNextSection) imply (HarborDrone.altitude >= MIN_ALTITUDE and HarborDrone.altitude <= MAX_ALTITUDE))",
           "syntax_status": "valid",
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 0
         },
         {
           "index": 1,
           "text": "A[] (HarborDrone.via_corridor imply !corridor_restricted)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "low",
@@ -1119,47 +725,23 @@
           "index": 2,
           "text": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 3
         },
         {
           "index": 4,
           "text": "(HarborDrone.Uploading and HarborDrone.section == NUM_SECTIONS - 1) --> HarborDrone.AtBase",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1184,17 +766,9 @@
           "index": 0,
           "text": "A[] (on_patrol and not magnetic_interference imply HarborDrone.altitude >= MIN_ALTITUDE and HarborDrone.altitude <= MAX_ALTITUDE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1205,17 +779,9 @@
           "index": 1,
           "text": "A[] (corridor_restricted imply not HarborDrone.via_corridor)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (formally different from gold; model-specific equivalence not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "low",
@@ -1226,45 +792,21 @@
           "index": 2,
           "text": "magnetic_interference --> HarborDrone.altitude > INTERFERENCE_ALTITUDE",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 2
         },
         {
           "index": 3,
           "text": "A[] (HarborDrone.TransitToNextSection imply HarborDrone.footage_uploaded)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 3
         },
         {
           "index": 4,
           "text": "A<> HarborDrone.AtBase",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 4
         }
       ],

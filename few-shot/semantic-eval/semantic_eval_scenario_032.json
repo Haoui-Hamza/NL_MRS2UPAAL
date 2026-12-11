@@ -1,6 +1,4 @@
 {
-  "evaluation": "semantics (Z3 equivalence with gold over the model vocabulary + LLM judge + label overrides)",
-  "evaluation_date": "2026-11-26T09:14:44+00:00",
   "scenario_id": "scenario_032",
   "constraints": [
     "AgroDrone maintains altitude ≥ 40 m except during calibration",
@@ -53,19 +51,9 @@
           "index": 0,
           "text": "A[] (AgroDrone.altitude >= MIN_ALTITUDE or AgroDrone.Calibrating)",
           "syntax_status": "valid",
-          "relations": [
-            "stronger",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -76,37 +64,23 @@
           "index": 1,
           "text": "AgroDrone.wind_speed > MAX_WIND --> AgroDrone.ClimbingToSafeAltitude",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (AgroDrone.Hovering imply (AgroDrone.wind_speed > MAX_WIND and AgroDrone.altitude == SAFE_ALTITUDE))",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 3,
           "text": "AgroDrone.Hovering --> AgroDrone.Surveying",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -117,19 +91,9 @@
           "index": 4,
           "text": "A[] (AgroDrone.battery < LOW_BATTERY imply AgroDrone.return_time <= RETURN_LIMIT)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -140,34 +104,14 @@
           "index": 5,
           "text": "A<> AgroDrone.DataTransmitted",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> AgroDrone.zones_scanned == NUM_ZONES",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 6
         }
       ],
@@ -187,19 +131,9 @@
           "index": 0,
           "text": "A[] (AgroDrone.Calibrating imply AgroDrone.altitude == CALIBRATION_ALTITUDE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -210,19 +144,9 @@
           "index": 1,
           "text": "A[] (AgroDrone.Surveying imply AgroDrone.altitude >= MIN_ALTITUDE)",
           "syntax_status": "valid",
-          "relations": [
-            "weaker",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -233,19 +157,9 @@
           "index": 2,
           "text": "wind_speed > MAX_WIND --> AgroDrone.ClimbingToSafeAltitude",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -256,19 +170,9 @@
           "index": 3,
           "text": "A[] (AgroDrone.Hovering imply AgroDrone.altitude == SAFE_ALTITUDE)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -279,19 +183,9 @@
           "index": 4,
           "text": "AgroDrone.Hovering --> (wind_speed <= MAX_WIND imply AgroDrone.Surveying)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -302,19 +196,9 @@
           "index": 5,
           "text": "A[] (AgroDrone.battery < LOW_BATTERY imply AgroDrone.ReturningToBase)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -325,34 +209,14 @@
           "index": 6,
           "text": "A<> AgroDrone.DataTransmitted",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 7,
           "text": "A<> (AgroDrone.zones_scanned == NUM_ZONES)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 6
         }
       ],
@@ -372,79 +236,49 @@
           "index": 0,
           "text": "A[] (AgroDrone.altitude &gt;= MIN_ALTITUDE || AgroDrone.altitude == CALIBRATION_ALTITUDE)",
           "syntax_status": "syntax",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (wind_speed &gt; MAX_WIND imply AgroDrone.ClimbingToSafeAltitude)",
           "syntax_status": "syntax",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] ((wind_speed &gt; MAX_WIND &amp;&amp; AgroDrone.altitude == SAFE_ALTITUDE) imply AgroDrone.Hovering)",
           "syntax_status": "syntax",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 3,
           "text": "AgroDrone.Hovering --> (wind_speed &lt;= MAX_WIND &amp;&amp; AgroDrone.Surveying)",
           "syntax_status": "syntax",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 4,
           "text": "A[] (AgroDrone.ReturningToBase imply AgroDrone.return_time &lt;= RETURN_LIMIT)",
           "syntax_status": "syntax",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 5,
           "text": "A<> AgroDrone.DataTransmitted",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> (AgroDrone.zones_scanned == NUM_ZONES)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 6
         }
       ],
@@ -464,19 +298,9 @@
           "index": 0,
           "text": "A[] ((not AgroDrone.Calibrating) imply AgroDrone.altitude >= MIN_ALTITUDE)",
           "syntax_status": "valid",
-          "relations": [
-            "stronger",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -487,19 +311,9 @@
           "index": 1,
           "text": "(wind_speed > MAX_WIND) --> AgroDrone.ClimbingToSafeAltitude",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -510,19 +324,9 @@
           "index": 2,
           "text": "(wind_speed > MAX_WIND && AgroDrone.altitude == SAFE_ALTITUDE) --> AgroDrone.Hovering",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -533,36 +337,16 @@
           "index": 3,
           "text": "(AgroDrone.Hovering && wind_speed <= MAX_WIND) --> AgroDrone.Surveying",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 3
         },
         {
           "index": 4,
           "text": "(AgroDrone.battery < LOW_BATTERY) --> AgroDrone.ReturningToBase",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -573,34 +357,14 @@
           "index": 5,
           "text": "A<> AgroDrone.DataTransmitted",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> (AgroDrone.zones_scanned == NUM_ZONES)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 6
         }
       ],
@@ -621,19 +385,9 @@
           "index": 0,
           "text": "A[] (AgroDrone.altitude < MIN_ALTITUDE imply AgroDrone.Calibrating)",
           "syntax_status": "valid",
-          "relations": [
-            "stronger",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -644,46 +398,30 @@
           "index": 1,
           "text": "Weather.wind_speed > MAX_WIND --> AgroDrone.altitude = SAFE_ALTITUDE",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 2,
           "text": "(Weather.wind_speed > MAX_WIND && AgroDrone.altitude = SAFE_ALTITUDE) --> AgroDrone.Hovering",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 3,
           "text": "(AgroDrone.Hovering && Weather.wind_speed <= MAX_WIND) --> AgroDrone.Surveying",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 4,
           "text": "AgroDrone.battery < LOW_BATTERY --> AgroDrone.ReturningToBase",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -694,34 +432,14 @@
           "index": 5,
           "text": "A<> AgroDrone.DataTransmitted",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> AgroDrone.zones_scanned == NUM_ZONES",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 6
         }
       ],
@@ -741,19 +459,9 @@
           "index": 0,
           "text": "A[] (AgroDrone.altitude < MIN_ALTITUDE imply AgroDrone.Calibrating)",
           "syntax_status": "valid",
-          "relations": [
-            "stronger",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -764,19 +472,9 @@
           "index": 1,
           "text": "A[] (wind_speed > MAX_WIND imply AgroDrone.ClimbingToSafeAltitude)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -787,19 +485,9 @@
           "index": 2,
           "text": "A[] (wind_speed > MAX_WIND && AgroDrone.altitude == SAFE_ALTITUDE imply AgroDrone.Hovering)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "weaker",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 2,
             "confidence": "high",
@@ -810,19 +498,9 @@
           "index": 3,
           "text": "AgroDrone.Hovering --> wind_speed <= MAX_WIND",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -833,19 +511,9 @@
           "index": 4,
           "text": "A[] (AgroDrone.battery < LOW_BATTERY imply AgroDrone.ReturningToBase)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -856,26 +524,14 @@
           "index": 5,
           "text": "A<> AgroDrone.DataTransmitted",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> zones_scanned == NUM_ZONES",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         }
       ],
@@ -894,63 +550,49 @@
           "index": 0,
           "text": "A[] ((!AgroDrone.Calibrating) imply (AgroDrone.altitude >= MIN_ALTITUDE));",
           "syntax_status": "syntax",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 1,
           "text": "wind_speed > MAX_WIND --> (AgroDrone.altitude == SAFE_ALTITUDE);",
           "syntax_status": "syntax",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] ((wind_speed > MAX_WIND && AgroDrone.altitude == SAFE_ALTITUDE) imply AgroDrone.Hovering);",
           "syntax_status": "syntax",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 3,
           "text": "(AgroDrone.Hovering && wind_speed <= MAX_WIND) --> AgroDrone.Surveying;",
           "syntax_status": "syntax",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 4,
           "text": "AgroDrone.battery < LOW_BATTERY --> (AgroDrone.AtBase && AgroDrone.return_time <= RETURN_LIMIT);",
           "syntax_status": "syntax",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 5,
           "text": "A<> AgroDrone.DataTransmitted;",
           "syntax_status": "syntax",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 6,
           "text": "A<> (AgroDrone.zones_scanned == NUM_ZONES);",
           "syntax_status": "syntax",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         }
       ],
@@ -967,19 +609,9 @@
           "index": 0,
           "text": "A[] (AgroDrone.altitude >= MIN_ALTITUDE || AgroDrone.Calibrating)",
           "syntax_status": "valid",
-          "relations": [
-            "stronger",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -990,19 +622,9 @@
           "index": 1,
           "text": "wind_speed > MAX_WIND --> AgroDrone.altitude == SAFE_ALTITUDE",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 1,
             "confidence": "high",
@@ -1013,19 +635,9 @@
           "index": 2,
           "text": "A[] ((wind_speed > MAX_WIND && AgroDrone.altitude == SAFE_ALTITUDE) imply AgroDrone.Hovering)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "weaker",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 2,
             "confidence": "high",
@@ -1036,36 +648,16 @@
           "index": 3,
           "text": "(AgroDrone.Hovering && wind_speed <= MAX_WIND) --> AgroDrone.Surveying",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 3
         },
         {
           "index": 4,
           "text": "AgroDrone.battery < LOW_BATTERY --> AgroDrone.AtBase",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1076,34 +668,14 @@
           "index": 5,
           "text": "A<> AgroDrone.DataTransmitted",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> AgroDrone.zones_scanned == NUM_ZONES",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 6
         }
       ],
@@ -1124,19 +696,9 @@
           "index": 0,
           "text": "A[] (AgroDrone.altitude < MIN_ALTITUDE imply AgroDrone.Calibrating)",
           "syntax_status": "valid",
-          "relations": [
-            "stronger",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1147,19 +709,9 @@
           "index": 1,
           "text": "A[] (wind_speed > MAX_WIND imply AgroDrone.ClimbingToSafeAltitude || AgroDrone.Hovering)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1170,19 +722,9 @@
           "index": 2,
           "text": "A[] (wind_speed > MAX_WIND && AgroDrone.altitude == SAFE_ALTITUDE imply AgroDrone.Hovering)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "weaker",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 2,
             "confidence": "high",
@@ -1193,36 +735,16 @@
           "index": 3,
           "text": "AgroDrone.Hovering && wind_speed <= MAX_WIND --> AgroDrone.Surveying",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 3
         },
         {
           "index": 4,
           "text": "AgroDrone.battery < LOW_BATTERY --> AgroDrone.AtBase",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1233,34 +755,14 @@
           "index": 5,
           "text": "A<> AgroDrone.DataTransmitted",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> (AgroDrone.zones_scanned == NUM_ZONES)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 6
         }
       ],
@@ -1281,19 +783,9 @@
           "index": 0,
           "text": "A[] !(AgroDrone.Calibrating) imply AgroDrone.altitude >= MIN_ALTITUDE",
           "syntax_status": "valid",
-          "relations": [
-            "stronger",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1304,19 +796,9 @@
           "index": 1,
           "text": "A[] (AgroDrone.Surveying && wind_speed > MAX_WIND) imply AgroDrone.altitude <= SAFE_ALTITUDE",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "weaker",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1327,19 +809,9 @@
           "index": 2,
           "text": "AgroDrone.Surveying && wind_speed > MAX_WIND --> AgroDrone.Hovering",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1350,19 +822,9 @@
           "index": 3,
           "text": "AgroDrone.Hovering --> AgroDrone.Surveying",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1373,43 +835,21 @@
           "index": 4,
           "text": "AgroDrone.Surveying && battery < LOW_BATTERY --> AgroDrone.ReturningToBase",
           "syntax_status": "grounding",
-          "relations": null,
           "label": "wrong",
-          "label_source": "auto: fails syntax check",
           "gold_index": null
         },
         {
           "index": 5,
           "text": "A<> AgroDrone.DataTransmitted",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> AgroDrone.zones_scanned == NUM_ZONES",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 6
         }
       ],
@@ -1429,19 +869,9 @@
           "index": 0,
           "text": "A[] (AgroDrone.Calibrating or AgroDrone.altitude >= MIN_ALTITUDE)",
           "syntax_status": "valid",
-          "relations": [
-            "stronger",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1452,19 +882,9 @@
           "index": 1,
           "text": "wind_speed > MAX_WIND --> AgroDrone.ClimbingToSafeAltitude",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1475,19 +895,9 @@
           "index": 2,
           "text": "A[] ((wind_speed > MAX_WIND and AgroDrone.altitude == SAFE_ALTITUDE) imply AgroDrone.Hovering)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "weaker",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 2,
             "confidence": "high",
@@ -1498,36 +908,16 @@
           "index": 3,
           "text": "AgroDrone.Hovering and wind_speed <= MAX_WIND --> AgroDrone.Surveying",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 3
         },
         {
           "index": 4,
           "text": "AgroDrone.battery < LOW_BATTERY --> AgroDrone.AtBase",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1538,34 +928,14 @@
           "index": 5,
           "text": "A<> AgroDrone.DataTransmitted",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> (AgroDrone.zones_scanned == NUM_ZONES)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 6
         }
       ],
@@ -1586,19 +956,9 @@
           "index": 0,
           "text": "A[] (not AgroDrone.Calibrating imply AgroDrone.altitude >= MIN_ALTITUDE)",
           "syntax_status": "valid",
-          "relations": [
-            "stronger",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1609,19 +969,9 @@
           "index": 1,
           "text": "(wind_speed > MAX_WIND) --> AgroDrone.ClimbingToSafeAltitude",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1632,19 +982,9 @@
           "index": 2,
           "text": "A[] ((wind_speed > MAX_WIND and AgroDrone.altitude == SAFE_ALTITUDE) imply AgroDrone.Hovering)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "weaker",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "policy: strict equivalence (equivalent only through model behaviour, e.g. a flag set on entering a location; not accepted)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "equivalent",
             "gold_index": 2,
             "confidence": "high",
@@ -1655,36 +995,16 @@
           "index": 3,
           "text": "(AgroDrone.Hovering and wind_speed <= MAX_WIND) --> AgroDrone.Surveying",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 3
         },
         {
           "index": 4,
           "text": "AgroDrone.ReturningToBase --> AgroDrone.AtBase",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "llm judge (claude-opus-5-5)",
           "gold_index": null,
-          "llm_judge": {
+          "hh_evaluation": {
             "verdict": "not_equivalent",
             "gold_index": -1,
             "confidence": "high",
@@ -1695,34 +1015,14 @@
           "index": 5,
           "text": "A<> AgroDrone.DataTransmitted",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 5
         },
         {
           "index": 6,
           "text": "A<> (AgroDrone.zones_scanned == NUM_ZONES)",
           "syntax_status": "valid",
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "auto: equivalent to gold",
           "gold_index": 6
         }
       ],

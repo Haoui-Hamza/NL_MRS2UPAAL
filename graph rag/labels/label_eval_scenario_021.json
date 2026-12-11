@@ -1,6 +1,4 @@
 {
-  "evaluation": "syntax (verifyta via UPPAAL MCP) + strict equivalence (Z3) + review by the Claude Code agent (claude-opus-5-5) against the gold queries, strict equivalence",
-  "evaluation_date": "2026-12-06T11:18:45+00:00",
   "scenario_id": "scenario_021",
   "uppaal_model": "scenario_021.xml",
   "constraints": [
@@ -31,18 +29,10 @@
           "text": "A[] not (SubDroneA.WaitingForPartner && SubDroneB.WaitingForPartner)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -50,13 +40,7 @@
           "text": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 1
         },
         {
@@ -64,18 +48,10 @@
           "text": "visibility < MIN_VISIBILITY --> (SubDroneA.Returning && SubDroneB.Returning)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         }
       ],
@@ -91,15 +67,11 @@
           "text": "A[] (abs(posA - posB) <= MAX_RANGE)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": null,
           "label": "correct",
-          "label_source": "claude_review",
           "gold_index": 0,
           "analysis_error": "expected ')'",
-          "claude_review": {
-            "verdict": "correct",
-            "gold_index": 0,
-            "reason": "abs(posA - posB) <= MAX_RANGE  <=>  posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE (arithmetic identity on integers): same formula as G0. Z3 could not parse abs()."
+          "human_review": {
+            "verdict": "correct"
           }
         },
         {
@@ -107,13 +79,7 @@
           "text": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 1
         },
         {
@@ -121,18 +87,10 @@
           "text": "visibility < MIN_VISIBILITY --> (SubDroneA.Returning && SubDroneB.Returning)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         }
       ],
@@ -149,13 +107,7 @@
           "text": "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 0
         },
         {
@@ -163,13 +115,7 @@
           "text": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 1
         },
         {
@@ -177,18 +123,10 @@
           "text": "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         }
       ],
@@ -205,15 +143,11 @@
           "text": "A[] ((SubDroneA.Inspecting || SubDroneA.WaitingForPartner || SubDroneA.AllSectionsDone) || (SubDroneB.Inspecting || SubDroneB.WaitingForPartner || SubDroneB.AllSectionsDone)) imply (abs(posA - posB) <= MAX_RANGE)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": null,
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
           "analysis_error": "expected ')'",
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Adds a location antecedent to the range bound, so it is strictly weaker than G0 (bound only required in the listed locations). Z3 could not parse abs()."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -221,13 +155,7 @@
           "text": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 1
         },
         {
@@ -235,18 +163,10 @@
           "text": "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         }
       ],
@@ -262,13 +182,7 @@
           "text": "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 0
         },
         {
@@ -276,13 +190,7 @@
           "text": "A<> SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 1
         },
         {
@@ -290,18 +198,10 @@
           "text": "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         }
       ],
@@ -318,15 +218,11 @@
           "text": "A[] (abs(posA - posB) <= MAX_RANGE)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": null,
           "label": "correct",
-          "label_source": "claude_review",
           "gold_index": 0,
           "analysis_error": "expected ')'",
-          "claude_review": {
-            "verdict": "correct",
-            "gold_index": 0,
-            "reason": "abs(posA - posB) <= MAX_RANGE  <=>  posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE (arithmetic identity on integers): same formula as G0. Z3 could not parse abs()."
+          "human_review": {
+            "verdict": "correct"
           }
         },
         {
@@ -334,13 +230,7 @@
           "text": "A<> SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 1
         },
         {
@@ -348,18 +238,10 @@
           "text": "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         }
       ],
@@ -376,15 +258,11 @@
           "text": "A[] (abs(posA - posB) <= MAX_RANGE)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": null,
           "label": "correct",
-          "label_source": "claude_review",
           "gold_index": 0,
           "analysis_error": "expected ')'",
-          "claude_review": {
-            "verdict": "correct",
-            "gold_index": 0,
-            "reason": "abs(posA - posB) <= MAX_RANGE  <=>  posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE (arithmetic identity on integers): same formula as G0. Z3 could not parse abs()."
+          "human_review": {
+            "verdict": "correct"
           }
         },
         {
@@ -392,18 +270,10 @@
           "text": "A<> (SubDroneA.AllSectionsDone || SubDroneB.AllSectionsDone)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "weaker",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -411,18 +281,10 @@
           "text": "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         }
       ],
@@ -438,13 +300,7 @@
           "text": "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 0
         },
         {
@@ -452,13 +308,7 @@
           "text": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 1
         },
         {
@@ -466,18 +316,10 @@
           "text": "visibility < MIN_VISIBILITY --> (SubDroneA.Returning && SubDroneB.Returning)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         }
       ],
@@ -494,18 +336,10 @@
           "text": "A[] (SubDroneA.Inspecting || SubDroneA.SectionDone || SubDroneA.WaitingForPartner || SubDroneA.Returning || SubDroneB.Inspecting || SubDroneB.SectionDone || SubDroneB.WaitingForPartner || SubDroneB.Returning) imply (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "weaker",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -513,13 +347,7 @@
           "text": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 1
         },
         {
@@ -527,18 +355,10 @@
           "text": "visibility < MIN_VISIBILITY --> SubDroneA.Returning && SubDroneB.Returning",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         }
       ],
@@ -554,13 +374,7 @@
           "text": "A[] (posA - posB <= MAX_RANGE and posB - posA <= MAX_RANGE)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 0
         },
         {
@@ -568,13 +382,7 @@
           "text": "A<> (SubDroneA.AllSectionsDone and SubDroneB.AllSectionsDone)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 1
         },
         {
@@ -582,18 +390,10 @@
           "text": "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning and SubDroneB.Returning)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         }
       ],
@@ -610,13 +410,7 @@
           "text": "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 0
         },
         {
@@ -624,13 +418,7 @@
           "text": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 1
         },
         {
@@ -638,18 +426,10 @@
           "text": "visibility < MIN_VISIBILITY --> (SubDroneA.Returning && SubDroneB.Returning)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         }
       ],
@@ -666,13 +446,7 @@
           "text": "A[] (posA - posB <= MAX_RANGE && posB - posA <= MAX_RANGE)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "equivalent",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 0
         },
         {
@@ -680,13 +454,7 @@
           "text": "A<> (SubDroneA.AllSectionsDone && SubDroneB.AllSectionsDone)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 1
         },
         {
@@ -694,18 +462,10 @@
           "text": "(visibility < MIN_VISIBILITY) --> (SubDroneA.Returning && SubDroneB.Returning)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         }
       ],

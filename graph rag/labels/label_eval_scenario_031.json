@@ -1,6 +1,4 @@
 {
-  "evaluation": "syntax (verifyta via UPPAAL MCP) + strict equivalence (Z3) + review by the Claude Code agent (claude-opus-5-5) against the gold queries, strict equivalence",
-  "evaluation_date": "2026-12-06T11:18:45+00:00",
   "scenario_id": "scenario_031",
   "uppaal_model": "scenario_031.xml",
   "constraints": [
@@ -46,16 +44,7 @@
           "text": "A[] MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 0
         },
         {
@@ -63,16 +52,7 @@
           "text": "A[] gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 1
         },
         {
@@ -80,21 +60,10 @@
           "text": "(MaintenanceRover.VentilationMode && gas_level < GAS_CLEAR) --> MaintenanceRover.Inspecting",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -102,21 +71,10 @@
           "text": "A[] MaintenanceRover.battery < LOW_BATTERY imply (MaintenanceRover.ReturningToDock || MaintenanceRover.Charging)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -124,21 +82,10 @@
           "text": "MaintenanceRover.RecordingAnomaly --> MaintenanceRover.MovingToNextZone",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -146,16 +93,7 @@
           "text": "A<> MaintenanceRover.ReportsUploaded",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 5
         }
       ],
@@ -173,16 +111,7 @@
           "text": "A[] MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 0
         },
         {
@@ -190,16 +119,7 @@
           "text": "A[] (gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 1
         },
         {
@@ -207,21 +127,10 @@
           "text": "(gas_level < GAS_CLEAR && MaintenanceRover.VentilationMode) --> (MaintenanceRover.Inspecting || MaintenanceRover.RecordingAnomaly || MaintenanceRover.MovingToNextZone || MaintenanceRover.ReturningToDock || MaintenanceRover.Charging || MaintenanceRover.ReturningToZone || MaintenanceRover.UploadingReports)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -229,21 +138,10 @@
           "text": "A[] (MaintenanceRover.battery < LOW_BATTERY imply (MaintenanceRover.ReturningToDock || MaintenanceRover.Charging))",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (it is strictly stronger than G3); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -251,21 +149,10 @@
           "text": "A[] MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "weaker",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -273,16 +160,7 @@
           "text": "A<> MaintenanceRover.ReportsUploaded",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 5
         }
       ],
@@ -300,16 +178,7 @@
           "text": "A[] MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 0
         },
         {
@@ -317,16 +186,7 @@
           "text": "A[] gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 1
         },
         {
@@ -334,21 +194,10 @@
           "text": "(gas_level < GAS_CLEAR && MaintenanceRover.VentilationMode) --> MaintenanceRover.Inspecting",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -356,21 +205,10 @@
           "text": "A[] (MaintenanceRover.battery < LOW_BATTERY imply (MaintenanceRover.ReturningToDock || MaintenanceRover.Charging))",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (it is strictly stronger than G3); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -378,21 +216,10 @@
           "text": "A[] MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "weaker",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -400,16 +227,7 @@
           "text": "A<> MaintenanceRover.ReportsUploaded",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 5
         }
       ],
@@ -427,16 +245,7 @@
           "text": "A[] MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 0
         },
         {
@@ -444,16 +253,7 @@
           "text": "A[] gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 1
         },
         {
@@ -461,16 +261,7 @@
           "text": "(MaintenanceRover.VentilationMode && gas_level < GAS_CLEAR) --> !MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 2
         },
         {
@@ -478,21 +269,10 @@
           "text": "A[] (MaintenanceRover.battery < LOW_BATTERY imply (MaintenanceRover.ReturningToDock || MaintenanceRover.Charging))",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (it is strictly stronger than G3); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -500,16 +280,7 @@
           "text": "A[] ((MaintenanceRover.MovingToNextZone || MaintenanceRover.UploadingReports) imply !MaintenanceRover.anomaly_pending)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 4
         },
         {
@@ -517,16 +288,7 @@
           "text": "A<> MaintenanceRover.ReportsUploaded",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 5
         }
       ],
@@ -546,16 +308,7 @@
           "text": "A[] MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 0
         },
         {
@@ -563,16 +316,7 @@
           "text": "A[] gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 1
         },
         {
@@ -580,16 +324,7 @@
           "text": "(MaintenanceRover.VentilationMode && gas_level < GAS_CLEAR) --> !MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 2
         },
         {
@@ -597,21 +332,10 @@
           "text": "A[] (MaintenanceRover.battery < LOW_BATTERY imply (MaintenanceRover.ReturningToDock || MaintenanceRover.Charging))",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (it is strictly stronger than G3); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -619,21 +343,10 @@
           "text": "A[] MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "weaker",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -641,16 +354,7 @@
           "text": "A<> MaintenanceRover.ReportsUploaded",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 5
         }
       ],
@@ -669,16 +373,7 @@
           "text": "A[] MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 0
         },
         {
@@ -686,16 +381,7 @@
           "text": "A[] (gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 1
         },
         {
@@ -703,16 +389,7 @@
           "text": "(MaintenanceRover.VentilationMode && gas_level < GAS_CLEAR) --> !MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 2
         },
         {
@@ -720,21 +397,10 @@
           "text": "A[] MaintenanceRover.battery < LOW_BATTERY imply (MaintenanceRover.ReturningToDock || MaintenanceRover.Charging)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -742,21 +408,10 @@
           "text": "A[] MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "weaker",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -764,16 +419,7 @@
           "text": "A<> MaintenanceRover.ReportsUploaded",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 5
         }
       ],
@@ -792,16 +438,7 @@
           "text": "A[] MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 0
         },
         {
@@ -809,16 +446,7 @@
           "text": "A[] (gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 1
         },
         {
@@ -826,16 +454,7 @@
           "text": "MaintenanceRover.VentilationMode && gas_level < GAS_CLEAR --> !MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 2
         },
         {
@@ -843,21 +462,10 @@
           "text": "A[] (MaintenanceRover.battery < LOW_BATTERY imply (MaintenanceRover.ReturningToDock || MaintenanceRover.Charging))",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (it is strictly stronger than G3); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -865,16 +473,7 @@
           "text": "A[] (MaintenanceRover.MovingToNextZone || MaintenanceRover.UploadingReports) imply (MaintenanceRover.anomaly_pending == false)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 4
         },
         {
@@ -882,16 +481,7 @@
           "text": "A<> MaintenanceRover.ReportsUploaded",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 5
         }
       ],
@@ -911,16 +501,7 @@
           "text": "A[] (MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 0
         },
         {
@@ -928,16 +509,7 @@
           "text": "A[] (gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 1
         },
         {
@@ -945,21 +517,10 @@
           "text": "gas_level < GAS_CLEAR --> (MaintenanceRover.Inspecting || MaintenanceRover.RecordingAnomaly || MaintenanceRover.MovingToNextZone || MaintenanceRover.ReturningToDock || MaintenanceRover.Charging || MaintenanceRover.ReturningToZone || MaintenanceRover.UploadingReports)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -967,21 +528,10 @@
           "text": "A[] MaintenanceRover.battery < LOW_BATTERY imply (MaintenanceRover.ReturningToDock || MaintenanceRover.Charging)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -989,21 +539,10 @@
           "text": "A[] (MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "weaker",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -1011,16 +550,7 @@
           "text": "A<> MaintenanceRover.ReportsUploaded",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 5
         }
       ],
@@ -1038,21 +568,10 @@
           "text": "MaintenanceRover.MovingToNextZone --> MaintenanceRover.Inspecting",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -1060,16 +579,7 @@
           "text": "A[] gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 1
         },
         {
@@ -1077,21 +587,10 @@
           "text": "MaintenanceRover.VentilationMode && gas_level < GAS_CLEAR --> MaintenanceRover.Inspecting",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -1099,21 +598,10 @@
           "text": "MaintenanceRover.battery < LOW_BATTERY --> MaintenanceRover.Charging",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -1121,21 +609,10 @@
           "text": "MaintenanceRover.RecordingAnomaly --> MaintenanceRover.Inspecting",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (no implication with any gold); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -1143,16 +620,7 @@
           "text": "A<> MaintenanceRover.ReportsUploaded",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 5
         }
       ],
@@ -1169,16 +637,7 @@
           "text": "A[] MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 0
         },
         {
@@ -1186,16 +645,7 @@
           "text": "A[] (gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 1
         },
         {
@@ -1203,16 +653,7 @@
           "text": "(MaintenanceRover.VentilationMode and gas_level < GAS_CLEAR) --> not MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 2
         },
         {
@@ -1220,21 +661,10 @@
           "text": "A[] (MaintenanceRover.battery < LOW_BATTERY imply MaintenanceRover.ReturningToDock || MaintenanceRover.Charging)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -1242,16 +672,7 @@
           "text": "A[] (MaintenanceRover.MovingToNextZone or MaintenanceRover.UploadingReports) imply !MaintenanceRover.anomaly_pending",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 4
         },
         {
@@ -1259,16 +680,7 @@
           "text": "A<> MaintenanceRover.ReportsUploaded",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 5
         }
       ],
@@ -1288,16 +700,7 @@
           "text": "A[] MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 0
         },
         {
@@ -1305,16 +708,7 @@
           "text": "A[] (gas_level > GAS_ALARM imply MaintenanceRover.VentilationMode)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 1
         },
         {
@@ -1322,16 +716,7 @@
           "text": "(MaintenanceRover.VentilationMode && gas_level < GAS_CLEAR) --> !MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 2
         },
         {
@@ -1339,21 +724,10 @@
           "text": "A[] (MaintenanceRover.battery < LOW_BATTERY imply (MaintenanceRover.ReturningToDock || MaintenanceRover.Charging))",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (it is strictly stronger than G3); checked by reading it against the gold queries, which also show a different operator, location, variable or condition. Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -1361,21 +735,10 @@
           "text": "A[] (MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "weaker",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -1383,16 +746,7 @@
           "text": "A<> MaintenanceRover.ReportsUploaded",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 5
         }
       ],
@@ -1411,16 +765,7 @@
           "text": "A[] MaintenanceRover.MovingToNextZone imply MaintenanceRover.zone_inspected",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 0
         },
         {
@@ -1428,16 +773,7 @@
           "text": "A[] (gas_level > GAS_ALARM) imply MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 1
         },
         {
@@ -1445,16 +781,7 @@
           "text": "(MaintenanceRover.VentilationMode && gas_level < GAS_CLEAR) --> !MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "equivalent",
-            "different",
-            "different",
-            "different"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 2
         },
         {
@@ -1462,21 +789,10 @@
           "text": "A[] MaintenanceRover.battery < LOW_BATTERY imply (MaintenanceRover.ReturningToDock || MaintenanceRover.Charging)",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "stronger",
-            "different",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -1484,21 +800,10 @@
           "text": "A[] MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "weaker",
-            "different"
-          ],
           "label": "wrong",
-          "label_source": "claude_review",
           "gold_index": null,
-          "claude_review": {
-            "verdict": "wrong",
-            "gold_index": null,
-            "reason": "Not equivalent to any gold query: Z3 proves the formulas differ (stronger, weaker or unrelated); checked by reading it against the gold queries (different operator, location set, variable, comparison or condition). Any agreement would rely on model behaviour."
+          "human_review": {
+            "verdict": "wrong"
           }
         },
         {
@@ -1506,16 +811,7 @@
           "text": "A<> MaintenanceRover.ReportsUploaded",
           "syntax_status": "valid",
           "syntax_error": null,
-          "relations": [
-            "different",
-            "different",
-            "different",
-            "different",
-            "different",
-            "equivalent"
-          ],
           "label": "correct",
-          "label_source": "z3",
           "gold_index": 5
         }
       ],
