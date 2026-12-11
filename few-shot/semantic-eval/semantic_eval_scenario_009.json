@@ -32,39 +32,21 @@
           "text": "A[] (GroundBot.Bolting imply CraneBot.PlacementConfirmed or CraneBot.Stopped)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property adds 'or CraneBot.Stopped' to the consequent, making it weaker than gold [0], which requires CraneBot.PlacementConfirmed alone. A weaker property is not the same requirement, even if both properties happen to hold in this model."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "human_in_zone --> (CraneBot.Halting or CraneBot.Stopped)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is an untimed leads-to with no 5-second bound, and it would also require the crane to reach Halting or Stopped even if it was Idle or in PlacementConfirmed. Gold [1] is a timed safety invariant: once the human has been in the zone longer than HALT_TIME, the crane is neither Lifting nor Halting."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "human_in_zone --> (GroundBot.Halting or GroundBot.Stopped)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to liveness claim with no time bound, and it also requires GroundBot to reach Halting or Stopped. Gold [2] is an A[] safety property saying GroundBot is neither Bolting nor Halting once human_timer exceeds HALT_TIME while the human is in the zone, so the two express different requirements."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": []
@@ -81,39 +63,21 @@
           "text": "CraneBot.PlacementConfirmed --> GroundBot.Bolting",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator in the opposite direction: PlacementConfirmed eventually leads to Bolting. Gold [0] is an A[] invariant that Bolting implies PlacementConfirmed, so the operator and the requirement both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "human_in_zone --> CraneBot.Halting",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated leads-to property says that whenever a human is in the zone, CraneBot eventually reaches Halting. Gold [1] is a safety invariant requiring that after HALT_TIME, CraneBot is neither Lifting nor Halting. These use different operators and state different requirements."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "human_in_zone --> GroundBot.Halting",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator to say that a human in the zone eventually puts GroundBot in Halting. Gold [2] is an invariant (A[]) saying that once human_timer exceeds HALT_TIME, GroundBot is neither Bolting nor Halting, so the operator and the requirement both differ."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": []
@@ -137,26 +101,14 @@
           "text": "A[] (Environment.HumanInZone imply human_timer <= HALT_TIME and (CraneBot.Halting or CraneBot.Stopped))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property makes a different claim: whenever a human is in the zone, human_timer stays <= 5 and CraneBot is in Halting or Stopped. Gold [1] only says that once human_timer exceeds HALT_TIME, CraneBot is neither Lifting nor Halting, which allows states such as Idle or PlacementConfirmed and puts no bound on the timer."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (Environment.HumanInZone imply human_timer <= HALT_TIME and (GroundBot.Halting or GroundBot.Stopped))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property requires GroundBot to be in Halting or Stopped, with human_timer <= 5, whenever a human is in the zone. That is a much stronger and different requirement than gold [2], which only forbids Bolting/Halting after the halt time has elapsed. It would fail, for example, when a human enters while GroundBot is WaitingForPlacement."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -182,26 +134,14 @@
           "text": "Environment.HumanInZone --> (CraneBot.Halting and human_timer <= HALT_TIME)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (-->) liveness claim that CraneBot eventually reaches Halting within the time bound. Gold [1] is instead an A[] safety invariant saying CraneBot is neither Lifting nor Halting once human_timer exceeds HALT_TIME, so the operator and the requirement both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "Environment.HumanInZone --> (GroundBot.Halting and human_timer <= HALT_TIME)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to liveness claim that GroundBot reaches Halting with human_timer <= HALT_TIME. Gold [2] is an A[] safety invariant saying GroundBot is not Bolting or Halting once human_timer exceeds HALT_TIME while the human is in the zone, so the operator and the meaning both differ."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -220,39 +160,21 @@
           "text": "CraneBot.PlacementConfirmed --> GroundBot.Bolting",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator in the opposite direction: PlacementConfirmed eventually leads to Bolting. Gold [0] is an A[] invariant that Bolting implies PlacementConfirmed, so the operator and the requirement both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "human_in_zone --> CraneBot.Halting",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated leads-to property says that whenever a human is in the zone, CraneBot eventually reaches Halting. Gold [1] is a safety invariant requiring that after HALT_TIME, CraneBot is neither Lifting nor Halting. These use different operators and state different requirements."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "human_in_zone --> GroundBot.Halting",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator to say that a human in the zone eventually puts GroundBot in Halting. Gold [2] is an invariant (A[]) saying that once human_timer exceeds HALT_TIME, GroundBot is neither Bolting nor Halting, so the operator and the requirement both differ."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": []
@@ -269,39 +191,21 @@
           "text": "CraneBot.PlacementConfirmed --> GroundBot.Bolting",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator in the opposite direction: PlacementConfirmed eventually leads to Bolting. Gold [0] is an A[] invariant that Bolting implies PlacementConfirmed, so the operator and the requirement both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (CraneBot.Halting imply human_timer <= HALT_TIME)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property only bounds how long CraneBot stays in Halting, which the invariant already guarantees, and it says nothing about Lifting. Gold [1] requires that CraneBot is neither Lifting nor Halting once the human has been in the zone longer than HALT_TIME, which is a different and stronger requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (GroundBot.Halting imply human_timer <= HALT_TIME)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property only bounds human_timer while GroundBot is in Halting, and that bound already follows from the location invariant. Gold [2] instead forbids GroundBot from being in Bolting or Halting once the human has been in the zone longer than HALT_TIME, so it also covers Bolting and depends on human_in_zone; the requirements differ."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": []
@@ -325,26 +229,14 @@
           "text": "human_in_zone --> CraneBot.Stopped",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (-->) liveness property with no 5-second bound. It also requires reaching CraneBot.Stopped, which is false when CraneBot is Idle. Gold [1] is an A[] safety invariant that uses human_timer > HALT_TIME to enforce the time bound."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "human_in_zone --> GroundBot.Stopped",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to liveness claim with no time bound, and it requires GroundBot to reach Stopped. Gold [2] is an A[] safety invariant saying GroundBot is not Bolting or Halting once more than HALT_TIME has passed with a human in the zone, so the operator and the condition both differ."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -370,26 +262,14 @@
           "text": "A[] (human_in_zone && human_timer > HALT_TIME imply CraneBot.Stopped)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [1] only requires CraneBot not to be in Lifting or Halting. The generated property demands CraneBot.Stopped, which is stronger: CraneBot can legitimately be in Idle or PlacementConfirmed while a human has been in the zone for more than 5 seconds."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (human_in_zone && human_timer > HALT_TIME imply GroundBot.Stopped)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property requires GroundBot to be in Stopped, which is stronger than gold [2]: gold [2] only requires it not to be in Bolting or Halting. GroundBot can also be in WaitingForPlacement or Done while a human has been in the zone for more than 5 seconds."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -408,39 +288,21 @@
           "text": "CraneBot.PlacementConfirmed --> GroundBot.Bolting",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator in the opposite direction: PlacementConfirmed eventually leads to Bolting. Gold [0] is an A[] invariant that Bolting implies PlacementConfirmed, so the operator and the requirement both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "(Environment.HumanInZone && human_timer == 0) --> (CraneBot.Halting && human_timer <= HALT_TIME)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (-->) liveness property requiring CraneBot to reach Halting, whereas gold [1] is an A[] safety invariant that CraneBot is neither Lifting nor Halting after HALT_TIME. The operators differ and the requirements are different; for example, a human may enter when CraneBot is not Lifting, so it never reaches Halting."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "(Environment.HumanInZone && human_timer == 0) --> (GroundBot.Halting && human_timer <= HALT_TIME)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to liveness property requiring GroundBot to reach Halting after every human entry. Gold [2] is an A[] safety invariant forbidding Bolting or Halting once human_timer exceeds HALT_TIME. The operators and the requirements differ, and the generated property is even false when GroundBot is not Bolting at the moment the human enters."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": []
@@ -464,26 +326,14 @@
           "text": "A[] (CraneBot.Halting imply human_timer <= HALT_TIME)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property only bounds how long CraneBot stays in Halting, which the invariant already guarantees, and it says nothing about Lifting. Gold [1] requires that CraneBot is neither Lifting nor Halting once the human has been in the zone longer than HALT_TIME, which is a different and stronger requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (GroundBot.Halting imply human_timer <= HALT_TIME)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property only bounds human_timer while GroundBot is in Halting, and that bound already follows from the location invariant. Gold [2] instead forbids GroundBot from being in Bolting or Halting once the human has been in the zone longer than HALT_TIME, so it also covers Bolting and depends on human_in_zone; the requirements differ."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -502,39 +352,21 @@
           "text": "CraneBot.PlacementConfirmed --> GroundBot.Bolting",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator in the opposite direction: PlacementConfirmed eventually leads to Bolting. Gold [0] is an A[] invariant that Bolting implies PlacementConfirmed, so the operator and the requirement both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "Environment.HumanInZone --> CraneBot.Halting",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator to say that a human entering eventually leads to CraneBot being in Halting, with no time bound. Gold [1] is a safety invariant: once human_timer > HALT_TIME, CraneBot is in neither Lifting nor Halting, so the operator and the requirement both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "Environment.HumanInZone --> GroundBot.Halting",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator, saying a human in the zone eventually leads to GroundBot being in Halting, with no time bound. Gold [2] is an A[] safety property stating that once more than HALT_TIME has passed, GroundBot is neither Bolting nor Halting, which is a different requirement."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": []
@@ -558,26 +390,14 @@
           "text": "Environment.HumanInZone --> CraneBot.Stopped",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to liveness property with no time bound, and it requires CraneBot to reach Stopped. Gold [1] is an A[] safety invariant forbidding Lifting/Halting once human_timer exceeds HALT_TIME, so the operator and the meaning differ (and CraneBot may be Idle or PlacementConfirmed, never reaching Stopped)."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "Environment.HumanInZone --> GroundBot.Stopped",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated leads-to property says that a human entering always eventually leads to GroundBot being Stopped, with no 5-second bound and no exemption for when GroundBot is not bolting. Gold [2] is an A[] safety invariant: once human_timer exceeds HALT_TIME with a human present, GroundBot is neither Bolting nor Halting. These are different operators and different requirements."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [

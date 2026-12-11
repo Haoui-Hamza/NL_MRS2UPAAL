@@ -37,26 +37,14 @@
           "text": "A[] (AGV1.Transporting imply unloading_complete)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property covers only AGV1, whereas gold [0] requires both AGV1.Transporting and AGV2.Transporting to imply unloading_complete. Because it omits AGV2, the generated property is weaker than gold [0]."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (AGV2.Transporting imply unloading_complete)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property only checks AGV2. Gold [0] requires the condition for both AGV1 and AGV2, so the generated property is weaker and only a partial version of it."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
@@ -98,26 +86,14 @@
           "text": "AGV1.Loaded imply unloading_complete --> AGV1.Transporting",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (-->) liveness property, which does not match gold [0]. Gold [0] is an A[] safety invariant requiring unloading_complete whenever either AGV is Transporting, and it also covers AGV2."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "AGV2.Loaded imply unloading_complete --> AGV2.Transporting",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (liveness) property about AGV2 moving from Loaded to Transporting. Gold [0] is an invariant (A[]) saying that transporting implies unloading is complete, so the operator and the meaning both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
@@ -201,13 +177,7 @@
           "text": "A[] ((AGV1.Transporting imply CraneBot.SignalComplete) && (AGV2.Transporting imply CraneBot.SignalComplete))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property requires CraneBot to be in the committed SignalComplete location whenever an AGV is Transporting. The AGVs only start transporting after CraneBot has moved on to Done, so the property is false, whereas gold [0] only requires the unloading_complete flag to be true."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -249,26 +219,14 @@
           "text": "A[] ((AGV1.Loaded imply unloading_complete) && (AGV2.Loaded imply unloading_complete))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is about the Loaded locations, not Transporting, and it is actually false: AGV1 is Loaded before unloading_complete is set. Gold [0] constrains the Transporting locations, so the two express different requirements."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (Forklift.Transporting imply AGV1.AtTransferZone || AGV2.AtTransferZone)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 1,
-            "confidence": "high",
-            "reason": "transfer_reached is set exactly when an AGV enters AtTransferZone, and AtTransferZone has no outgoing edges, so transfer_reached is equivalent to (AGV1.AtTransferZone || AGV2.AtTransferZone). Because imply binds more loosely than ||, the generated formula expresses the same invariant as gold [1]."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
@@ -302,26 +260,14 @@
           "text": "A[] (AGV1.Transporting imply CraneBot.Done)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "CraneBot.Done does correspond to unloading_complete. However, the generated property only constrains AGV1, whereas gold [0] requires the condition whenever either AGV1 or AGV2 is Transporting, so the generated property is weaker."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (AGV2.Transporting imply CraneBot.Done)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property constrains only AGV2, while gold [0] covers both AGV1 and AGV2, so it is weaker than gold [0]. Even though CraneBot.Done coincides with unloading_complete, the missing AGV1 condition makes it not equivalent."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
@@ -406,13 +352,7 @@
           "text": "A[] ((AGV1.Transporting || AGV1.AtTransferZone || AGV2.Transporting || AGV2.AtTransferZone) imply unloading_complete)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 0,
-            "confidence": "low",
-            "reason": "The generated property adds AtTransferZone to the antecedent. In this model AtTransferZone is only reachable through Transporting, and unloading_complete is never reset, so it holds exactly when gold [0] holds. It is syntactically stronger, though, which is why confidence is low."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -454,26 +394,14 @@
           "text": "A[] (AGV1.Transporting imply unloading_complete)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property covers only AGV1, whereas gold [0] requires both AGV1.Transporting and AGV2.Transporting to imply unloading_complete. Because it omits AGV2, the generated property is weaker than gold [0]."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (AGV2.Transporting imply unloading_complete)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property only checks AGV2. Gold [0] requires the condition for both AGV1 and AGV2, so the generated property is weaker and only a partial version of it."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
@@ -515,26 +443,14 @@
           "text": "A[] (AGV1.Transporting imply unloading_complete)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property covers only AGV1, whereas gold [0] requires both AGV1.Transporting and AGV2.Transporting to imply unloading_complete. Because it omits AGV2, the generated property is weaker than gold [0]."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (AGV2.Transporting imply unloading_complete)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property only checks AGV2. Gold [0] requires the condition for both AGV1 and AGV2, so the generated property is weaker and only a partial version of it."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
@@ -576,26 +492,14 @@
           "text": "A[] (AGV1.Transporting imply unloading_complete)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property covers only AGV1, whereas gold [0] requires both AGV1.Transporting and AGV2.Transporting to imply unloading_complete. Because it omits AGV2, the generated property is weaker than gold [0]."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (AGV2.Transporting imply unloading_complete)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property only checks AGV2. Gold [0] requires the condition for both AGV1 and AGV2, so the generated property is weaker and only a partial version of it."
-          }
+          "gold_index": null
         },
         {
           "index": 2,

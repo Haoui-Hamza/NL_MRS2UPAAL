@@ -100,39 +100,21 @@
           "text": "(OrbitalServicer.Approaching || OrbitalServicer.Aligning || OrbitalServicer.Docking || OrbitalServicer.Maintenance) && radiation > RADIATION_THRESHOLD --> OrbitalServicer.Retreating",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (-->) liveness claim that high radiation in certain working locations is eventually followed by Retreating. Gold [1] is an invariant (A[]) requiring that whenever radiation exceeds the threshold the servicer is already in Retreating or InShield, so the operator and the requirement differ."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (OrbitalServicer.Diagnostics imply OrbitalServicer.maintained)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property only checks that the maintained flag is set whenever the servicer is in Diagnostics; it says nothing about diag_time >= MIN_DIAG_TIME when ServiceComplete is reached. It therefore expresses a different requirement from gold [2] and from every other gold property."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "OrbitalServicer.alignment_error >= -MAX_ALIGN_ERROR && OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR --> OrbitalServicer.Docking",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (-->) claiming that a small alignment error eventually leads to Docking. Gold [0] is a safety invariant A[] saying that Docking implies the alignment error is within bounds, so the operator differs and the direction of the implication is reversed."
-          }
+          "gold_index": null
         },
         {
           "index": 4,
@@ -166,13 +148,7 @@
           "text": "A[] (radiation > RADIATION_THRESHOLD imply OrbitalServicer.InShield)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [1] allows either Retreating or InShield when radiation is high, but the generated property requires InShield only. That is strictly stronger and false in the model, since the servicer is in Retreating right after a spike."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
@@ -221,39 +197,21 @@
           "text": "(radiation > RADIATION_THRESHOLD) --> OrbitalServicer.InShield",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (liveness) saying high radiation eventually leads to InShield. Gold [1] is an invariant (A[]) requiring that whenever radiation is high the servicer is already in Retreating or InShield, so the operator and the requirement both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "OrbitalServicer.Maintenance --> (OrbitalServicer.ServiceComplete && OrbitalServicer.diag_time >= MIN_DIAG_TIME)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to liveness claim: Maintenance eventually reaches ServiceComplete with diag_time >= MIN_DIAG_TIME. Gold [2] is a safety invariant (A[] ServiceComplete imply diag_time >= MIN_DIAG_TIME), so the two use different operators and express different requirements."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "A[] (OrbitalServicer.Maintenance imply OrbitalServicer.dock_time <= DOCKING_LIMIT)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property bounds dock_time in the Maintenance location, whereas gold [3] bounds it in Docking. These are different locations, and dock_time keeps increasing during Maintenance, so it can exceed 300 there."
-          }
+          "gold_index": null
         },
         {
           "index": 4,
@@ -287,26 +245,14 @@
           "text": "radiation > RADIATION_THRESHOLD --> OrbitalServicer.Retreating",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator, so it only requires that Retreating is eventually reached after high radiation. Gold [1] is an invariant (A[]) requiring the servicer to be in Retreating or InShield whenever radiation is above the threshold, which is a different temporal meaning."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "OrbitalServicer.Maintenance --> OrbitalServicer.Diagnostics",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to liveness claim from Maintenance to Diagnostics. None of the gold properties express this. The closest, gold [2], is a safety invariant requiring diag_time >= MIN_DIAG_TIME at ServiceComplete, which is a different requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
@@ -346,26 +292,14 @@
           "text": "A[] (OrbitalServicer.Retreating imply radiation > RADIATION_THRESHOLD)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is the converse of gold [1]: it says Retreating implies high radiation. Gold [1] says high radiation implies Retreating or InShield, which is a different requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (OrbitalServicer.Diagnostics imply OrbitalServicer.maintained)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property only checks that the maintained flag is set whenever the servicer is in Diagnostics; it says nothing about diag_time >= MIN_DIAG_TIME when ServiceComplete is reached. It therefore expresses a different requirement from gold [2] and from every other gold property."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
@@ -406,13 +340,7 @@
           "text": "radiation > RADIATION_THRESHOLD --> OrbitalServicer.InShield",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to liveness property, saying high radiation eventually leads to InShield. Gold [1] is an A[] safety invariant requiring the servicer to be in Retreating or InShield whenever radiation is above the threshold, so the operator and meaning differ."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
@@ -462,26 +390,14 @@
           "text": "radiation > RADIATION_THRESHOLD --> OrbitalServicer.InShield",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to liveness property, saying high radiation eventually leads to InShield. Gold [1] is an A[] safety invariant requiring the servicer to be in Retreating or InShield whenever radiation is above the threshold, so the operator and meaning differ."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "OrbitalServicer.Maintenance --> OrbitalServicer.diag_time >= MIN_DIAG_TIME",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to liveness property from Maintenance to diag_time >= MIN_DIAG_TIME. Gold [2] is an invariant (A[]) requiring diag_time >= MIN_DIAG_TIME whenever the servicer is in ServiceComplete, so the operator and the condition both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
@@ -523,13 +439,7 @@
           "text": "A[] (radiation > RADIATION_THRESHOLD imply OrbitalServicer.InShield)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [1] allows either Retreating or InShield when radiation is high, but the generated property requires InShield only. That is strictly stronger and false in the model, since the servicer is in Retreating right after a spike."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
@@ -572,52 +482,28 @@
           "text": "A[] (OrbitalServicer.Docking imply OrbitalServicer.alignment_error <= MAX_ALIGN_ERROR)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property only checks the upper bound (alignment_error <= MAX_ALIGN_ERROR). It drops the lower bound (>= -MAX_ALIGN_ERROR) required by gold [0], so it is a weaker property."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "radiation > RADIATION_THRESHOLD --> OrbitalServicer.InShield",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to liveness property, saying high radiation eventually leads to InShield. Gold [1] is an A[] safety invariant requiring the servicer to be in Retreating or InShield whenever radiation is above the threshold, so the operator and meaning differ."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "OrbitalServicer.Maintenance --> OrbitalServicer.diag_time >= MIN_DIAG_TIME",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to liveness property from Maintenance to diag_time >= MIN_DIAG_TIME. Gold [2] is an invariant (A[]) requiring diag_time >= MIN_DIAG_TIME whenever the servicer is in ServiceComplete, so the operator and the condition both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "OrbitalServicer.Docking --> OrbitalServicer.dock_time <= DOCKING_LIMIT",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator (-->), which only requires that some state with dock_time <= DOCKING_LIMIT is eventually reached. Gold [3] instead uses A[] ... imply, an invariant that must hold in every Docking state, so the two express different temporal requirements."
-          }
+          "gold_index": null
         },
         {
           "index": 4,
@@ -650,13 +536,7 @@
           "text": "SpaceWeather.Spike --> OrbitalServicer.InShield",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator to say that every spike is eventually followed by the servicer being InShield. Gold [1] is a safety invariant (A[]) requiring the servicer to be Retreating or InShield whenever radiation exceeds the threshold, which is a different operator and a different condition."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
@@ -706,13 +586,7 @@
           "text": "(radiation > RADIATION_THRESHOLD) --> OrbitalServicer.InShield",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (liveness) saying high radiation eventually leads to InShield. Gold [1] is an invariant (A[]) requiring that whenever radiation is high the servicer is already in Retreating or InShield, so the operator and the requirement both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
@@ -726,13 +600,7 @@
           "text": "OrbitalServicer.Docking --> OrbitalServicer.Maintenance",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated leads-to property (Docking --> Maintenance) has a different operator and expresses a different requirement than any gold property. The closest gold is [3], an A[] invariant bounding dock_time while in Docking."
-          }
+          "gold_index": null
         },
         {
           "index": 4,

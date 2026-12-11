@@ -39,26 +39,14 @@
           "text": "A[] (DeliveryDrone.battery < LOW_BATTERY imply (DeliveryDrone.Landing || DeliveryDrone.Charging || DeliveryDrone.Delivered))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property adds DeliveryDrone.Delivered as a third allowed location, which makes it weaker than gold [1]. Gold [1] only allows Landing or Charging when the battery is below LOW_BATTERY."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "E<> LiftBot.Done",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property E<> LiftBot.Done is only a reachability check that LiftBot can finish stacking. It matches none of the gold properties, which are two A[] invariants and one A<> liveness property about DeliveryDrone.Delivered."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -84,26 +72,14 @@
           "text": "A[] (DeliveryDrone.battery < LOW_BATTERY imply DeliveryDrone.Landing)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is stronger than gold [1] because it drops the Charging disjunct. In the model the battery stays below LOW_BATTERY while the drone is in Charging, since it is only reset to 100 on leaving, so the two properties differ."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A<> LiftBot.Done",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property asserts that LiftBot eventually reaches Done, whereas gold [2] asserts that DeliveryDrone eventually reaches Delivered. These are different locations of different processes. LiftBot.Done additionally requires stacking to finish, so the requirement is different and stronger."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -129,26 +105,14 @@
           "text": "A[] (DeliveryDrone.battery < LOW_BATTERY imply DeliveryDrone.Landing)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is stronger than gold [1] because it drops the Charging disjunct. In the model the battery stays below LOW_BATTERY while the drone is in Charging, since it is only reset to 100 on leaving, so the two properties differ."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "E<> LiftBot.Done",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property E<> LiftBot.Done is only a reachability check that LiftBot can finish stacking. It matches none of the gold properties, which are two A[] invariants and one A<> liveness property about DeliveryDrone.Delivered."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -174,26 +138,14 @@
           "text": "DeliveryDrone.battery < LOW_BATTERY --> DeliveryDrone.Landing",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator (-->), which says low battery is eventually followed by Landing. Gold [1] is an invariant (A[]) requiring that whenever battery is low the drone is already in Landing or Charging, so the two differ in both operator and condition."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "E<> DeliveryDrone.Delivered",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses E<>, which only requires that some path reaches Delivered. Gold [2] uses A<>, which requires that every path eventually reaches Delivered, so the generated property is strictly weaker."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -219,13 +171,7 @@
           "text": "DeliveryDrone.battery < LOW_BATTERY --> DeliveryDrone.Landing",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator (-->), which says low battery is eventually followed by Landing. Gold [1] is an invariant (A[]) requiring that whenever battery is low the drone is already in Landing or Charging, so the two differ in both operator and condition."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
@@ -259,13 +205,7 @@
           "text": "A[] (DeliveryDrone.Landing imply DeliveryDrone.battery < LOW_BATTERY)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is the converse of gold [1]. Gold [1] says low battery implies Landing or Charging, while the generated one says Landing implies low battery, which is a different requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
@@ -299,26 +239,14 @@
           "text": "A[] (DeliveryDrone.Landing imply DeliveryDrone.battery < LOW_BATTERY)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is the converse of gold [1]. Gold [1] says low battery implies Landing or Charging, while the generated one says Landing implies low battery, which is a different requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "E<> DeliveryDrone.Delivered",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses E<>, which only requires that some path reaches Delivered. Gold [2] uses A<>, which requires that every path eventually reaches Delivered, so the generated property is strictly weaker."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -344,26 +272,14 @@
           "text": "DeliveryDrone.battery < LOW_BATTERY --> DeliveryDrone.Landing",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator (-->), which says low battery is eventually followed by Landing. Gold [1] is an invariant (A[]) requiring that whenever battery is low the drone is already in Landing or Charging, so the two differ in both operator and condition."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "E<> DeliveryDrone.Delivered",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses E<>, which only requires that some path reaches Delivered. Gold [2] uses A<>, which requires that every path eventually reaches Delivered, so the generated property is strictly weaker."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -389,13 +305,7 @@
           "text": "A[] (DeliveryDrone.battery < LOW_BATTERY imply DeliveryDrone.Landing)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is stronger than gold [1] because it drops the Charging disjunct. In the model the battery stays below LOW_BATTERY while the drone is in Charging, since it is only reset to 100 on leaving, so the two properties differ."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
@@ -429,13 +339,7 @@
           "text": "DeliveryDrone.battery < LOW_BATTERY --> DeliveryDrone.Landing",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator (-->), which says low battery is eventually followed by Landing. Gold [1] is an invariant (A[]) requiring that whenever battery is low the drone is already in Landing or Charging, so the two differ in both operator and condition."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
@@ -469,26 +373,14 @@
           "text": "A[] (DeliveryDrone.Landing imply DeliveryDrone.battery < LOW_BATTERY)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is the converse of gold [1]. Gold [1] says low battery implies Landing or Charging, while the generated one says Landing implies low battery, which is a different requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "E<> DeliveryDrone.Delivered",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses E<>, which only requires that some path reaches Delivered. Gold [2] uses A<>, which requires that every path eventually reaches Delivered, so the generated property is strictly weaker."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -521,13 +413,7 @@
           "text": "E<> LiftBot.Done",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property E<> LiftBot.Done is only a reachability check that LiftBot can finish stacking. It matches none of the gold properties, which are two A[] invariants and one A<> liveness property about DeliveryDrone.Delivered."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [

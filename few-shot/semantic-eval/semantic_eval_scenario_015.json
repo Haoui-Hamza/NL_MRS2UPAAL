@@ -27,26 +27,14 @@
           "text": "A[] (MonitorDrone.Inspecting imply (LoaderBot.stacked >= BATCH_SIZE and LoaderBot.stacked % BATCH_SIZE == 0))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant: whenever the drone is inspecting, the stacked count is a positive multiple of the batch size. Gold [0] is a leads-to liveness property (BatchStacked --> Inspecting), and gold [1] concerns tilt, so the generated property matches neither."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (tilt > MAX_TILT imply LoaderBot.Stopped)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property requires LoaderBot to be in Stopped whenever tilt exceeds MAX_TILT, while the gold only requires it not to be in Stacking. This is strictly stronger: LoaderBot can be in Done when a tilt alarm occurs, which satisfies the gold but violates the generated property."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": []
@@ -89,13 +77,7 @@
           "text": "LoaderBot.stacked % BATCH_SIZE == 0 --> MonitorDrone.Inspecting",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The condition stacked % BATCH_SIZE == 0 also holds in states other than BatchStacked, such as the initial state with stacked=0 and Done with stacked=10 after inspection ends. From those states Inspecting is not guaranteed, so this is a different, stronger requirement than gold [0]."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -128,13 +110,7 @@
           "text": "tilt > MAX_TILT --> LoaderBot.Stopped",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (liveness) saying that excessive tilt is eventually followed by LoaderBot being Stopped. Gold [1] is an A[] safety invariant saying LoaderBot is never in Stacking while tilt exceeds the limit, so the operators and the requirements differ."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -187,13 +163,7 @@
           "text": "A[] (LoaderBot.Stopped imply tilt > MAX_TILT)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property says that being Stopped implies the tilt is too high. Gold [1] says the converse: a high tilt implies the bot is not Stacking. These are different requirements, and the generated one is false here because tilt can be cleared to 0 while LoaderBot is still in Stopped."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -246,13 +216,7 @@
           "text": "tilt > MAX_TILT --> LoaderBot.Stopped",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (liveness) saying that excessive tilt is eventually followed by LoaderBot being Stopped. Gold [1] is an A[] safety invariant saying LoaderBot is never in Stacking while tilt exceeds the limit, so the operators and the requirements differ."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -298,26 +262,14 @@
           "text": "A[] (LoaderBot.BatchStacked imply MonitorDrone.Inspecting)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is an invariant (A[]) requiring the drone to be inspecting in the same state as BatchStacked, whereas gold [0] is a leads-to (-->) requiring inspection to eventually follow. Since inspection starts only after BatchStacked via batch_ready, the A[] version is a different and much stronger requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (tilt > MAX_TILT imply LoaderBot.Stopped)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property requires LoaderBot to be in Stopped whenever tilt exceeds MAX_TILT, while the gold only requires it not to be in Stacking. This is strictly stronger: LoaderBot can be in Done when a tilt alarm occurs, which satisfies the gold but violates the generated property."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": []

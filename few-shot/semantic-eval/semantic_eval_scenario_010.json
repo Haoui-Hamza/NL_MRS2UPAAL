@@ -27,39 +27,21 @@
           "text": "A[] (Drone.Scanning imply Amr.Idle or Amr.SignalingIdle or Amr.Done)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is weaker than gold [0]: besides Amr.Idle it also allows Amr.SignalingIdle and Amr.Done while the drone scans. These are different locations of the AMR, so the extra disjuncts change the requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (Amr.Stopped or Amr.Idle or Amr.SignalingIdle or Amr.Done))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property says nothing about Drone.Scanning, which gold [1] requires. It also forbids Amr.ShelvFound when an obstacle is near, which the gold does not, so it is a different requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (Drone.Stopped or Drone.Idle or Drone.Done))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [1] requires that, when an obstacle is within the threshold, the AMR is neither MovingToShelf nor Restocking and the Drone is not Scanning. The generated property constrains only the Drone and also excludes WaitingForAMRIdle, so it expresses a different requirement."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": []
@@ -83,13 +65,7 @@
           "text": "A[] ((obstacle_distance <= OBSTACLE_THRESHOLD) imply (Amr.Stopped || Drone.Stopped))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property requires that Amr or Drone be in Stopped whenever an obstacle is near. Gold [1] instead requires that neither robot be in an active location (MovingToShelf, Restocking, Scanning). These differ: for example, Amr Idle and Drone WaitingForAMRIdle satisfy gold [1] but violate the generated property, and the generated property uses 'or' rather than requiring both robots to stop."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -115,13 +91,7 @@
           "text": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (Amr.Stopped && Drone.Stopped))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property requires both robots to be in their Stopped locations whenever the obstacle is close. Gold [1] only requires that they are not in an active location, which is weaker, since Idle, Done and similar locations would also satisfy it."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -147,13 +117,7 @@
           "text": "(obstacle_distance <= OBSTACLE_THRESHOLD) --> (Amr.Stopped && Drone.Stopped)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (liveness) requirement that both robots eventually reach Stopped. Gold [1] is an invariant (A[]) saying that whenever the obstacle distance is <= 1, neither robot is in a moving or scanning location; these are different operators and different conditions."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -179,13 +143,7 @@
           "text": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (Drone.Stopped && Amr.Stopped))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property requires both robots to be in their Stopped locations whenever the obstacle is close. Gold [1] only requires that neither robot is in an active location (MovingToShelf, Restocking, Scanning), which still allows Idle, Done and other locations. The generated property is therefore strictly stronger and not equivalent."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -211,26 +169,14 @@
           "text": "A[] (Amr.Stopped imply obstacle_distance <= OBSTACLE_THRESHOLD)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property says that whenever Amr is Stopped the obstacle is close, which is the converse direction of gold [1]. Gold [1] says that when the obstacle is close, Amr is not moving or restocking and the drone is not scanning, so the two express different requirements."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (Drone.Stopped imply obstacle_distance <= OBSTACLE_THRESHOLD)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property says that being in Drone.Stopped implies an obstacle is near, which is the reverse direction of gold [1] (obstacle near implies the robots are not active). It also concerns only the drone's Stopped location, so it matches neither gold property."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -283,13 +229,7 @@
           "text": "obstacle_distance <= OBSTACLE_THRESHOLD --> Amr.Stopped && Drone.Stopped",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator (-->), which requires that both robots eventually reach Stopped. Gold [1] is an A[] safety invariant saying the moving/scanning locations are never active while an obstacle is within the threshold, so the operator and the requirement both differ."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -315,13 +255,7 @@
           "text": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (Amr.Stopped && Drone.Stopped))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property requires both robots to be in their Stopped locations whenever the obstacle is close. Gold [1] only requires that they are not in an active location, which is weaker, since Idle, Done and similar locations would also satisfy it."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -347,13 +281,7 @@
           "text": "A[] (obstacle_distance <= OBSTACLE_THRESHOLD imply (Amr.Stopped && Drone.Stopped))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property requires both robots to be in their Stopped locations whenever the obstacle is close. Gold [1] only requires that they are not in an active location, which is weaker, since Idle, Done and similar locations would also satisfy it."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -379,13 +307,7 @@
           "text": "(obstacle_distance <= OBSTACLE_THRESHOLD) --> (Amr.Stopped and Drone.Stopped)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to liveness property requiring both robots to eventually be in Stopped. Gold [1] is an A[] safety invariant saying that whenever an obstacle is within 1, neither robot is in a moving or scanning location. The operators and the state conditions both differ."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [

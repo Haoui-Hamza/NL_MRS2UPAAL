@@ -32,13 +32,7 @@
           "text": "A<> AgriDrone.Done",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 0,
-            "confidence": "high",
-            "reason": "AgriDrone is the only process that increments zones_inspected. When the count reaches NUM_ZONES it sits in the committed ZoneFinished location, whose only enabled edge leads to Done, so Done is reached on every path where the count reaches NUM_ZONES, and Done implies the count equals NUM_ZONES. Both A<> formulas therefore hold or fail on exactly the same paths."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -52,13 +46,7 @@
           "text": "A[] (comm_lost imply (AgriDrone.Halted or AgriDrone.Done) and (SoilRover.Halted or SoilRover.Done))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is stronger than gold [2]: it requires the rover to be in Halted or Done whenever comm_lost holds. A rover in WaitingForZone when communication drops stays there, which the gold property allows but the generated one forbids."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -77,26 +65,14 @@
           "text": "A<> AgriDrone.Done",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 0,
-            "confidence": "high",
-            "reason": "AgriDrone is the only process that increments zones_inspected. When the count reaches NUM_ZONES it sits in the committed ZoneFinished location, whose only enabled edge leads to Done, so Done is reached on every path where the count reaches NUM_ZONES, and Done implies the count equals NUM_ZONES. Both A<> formulas therefore hold or fail on exactly the same paths."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (SoilRover.Sampling imply AgriDrone.ZoneFinished)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property requires the drone to be in the committed ZoneFinished location whenever the rover is sampling. The gold property [1] instead requires the rover's zone index to be less than zones_inspected. These are different requirements, and the generated one is false in this model."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
@@ -141,13 +117,7 @@
           "text": "A[] (comm_lost imply (AgriDrone.Halted and SoilRover.Halted))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property requires both processes to be in Halted whenever comm_lost holds, which is stronger than gold [2]. Gold [2] only requires the drone not to be Surveying and the rover not to be Sampling; for example, the rover may sit in WaitingForZone or Done while communication is lost."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -167,13 +137,7 @@
           "text": "A<> AgriDrone.Done",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 0,
-            "confidence": "high",
-            "reason": "AgriDrone is the only process that increments zones_inspected. When the count reaches NUM_ZONES it sits in the committed ZoneFinished location, whose only enabled edge leads to Done, so Done is reached on every path where the count reaches NUM_ZONES, and Done implies the count equals NUM_ZONES. Both A<> formulas therefore hold or fail on exactly the same paths."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -187,13 +151,7 @@
           "text": "comm_lost --> (AgriDrone.Halted && SoilRover.Halted)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (-->) liveness claim requiring both processes to eventually be in Halted. Gold [2] is an A[] safety invariant saying that while comm_lost holds, the drone is not Surveying and the rover is not Sampling. The operators and the conditions both differ."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -212,39 +170,21 @@
           "text": "A<> AgriDrone.Done",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 0,
-            "confidence": "high",
-            "reason": "AgriDrone is the only process that increments zones_inspected. When the count reaches NUM_ZONES it sits in the committed ZoneFinished location, whose only enabled edge leads to Done, so Done is reached on every path where the count reaches NUM_ZONES, and Done implies the count equals NUM_ZONES. Both A<> formulas therefore hold or fail on exactly the same paths."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (SoilRover.Sampling imply AgriDrone.ZoneFinished)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property requires the drone to be in the committed ZoneFinished location whenever the rover is sampling. The gold property [1] instead requires the rover's zone index to be less than zones_inspected. These are different requirements, and the generated one is false in this model."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "comm_lost --> (AgriDrone.Halted && SoilRover.Halted)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (-->) liveness claim requiring both processes to eventually be in Halted. Gold [2] is an A[] safety invariant saying that while comm_lost holds, the drone is not Surveying and the rover is not Sampling. The operators and the conditions both differ."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": []
@@ -261,39 +201,21 @@
           "text": "A<> AgriDrone.Done",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 0,
-            "confidence": "high",
-            "reason": "AgriDrone is the only process that increments zones_inspected. When the count reaches NUM_ZONES it sits in the committed ZoneFinished location, whose only enabled edge leads to Done, so Done is reached on every path where the count reaches NUM_ZONES, and Done implies the count equals NUM_ZONES. Both A<> formulas therefore hold or fail on exactly the same paths."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (SoilRover.Sampling imply AgriDrone.ZoneFinished)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property requires the drone to be in the committed ZoneFinished location whenever the rover is sampling. The gold property [1] instead requires the rover's zone index to be less than zones_inspected. These are different requirements, and the generated one is false in this model."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (comm_lost imply (AgriDrone.Halted and SoilRover.Halted))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property requires both processes to be in Halted whenever comm_lost holds, which is stronger than gold [2]. Gold [2] only requires the drone not to be Surveying and the rover not to be Sampling; for example, the rover may sit in WaitingForZone or Done while communication is lost."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": []
@@ -345,13 +267,7 @@
           "text": "A<> AgriDrone.Done",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 0,
-            "confidence": "high",
-            "reason": "AgriDrone is the only process that increments zones_inspected. When the count reaches NUM_ZONES it sits in the committed ZoneFinished location, whose only enabled edge leads to Done, so Done is reached on every path where the count reaches NUM_ZONES, and Done implies the count equals NUM_ZONES. Both A<> formulas therefore hold or fail on exactly the same paths."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -365,13 +281,7 @@
           "text": "comm_lost --> (AgriDrone.Halted && SoilRover.Halted)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (-->) liveness claim requiring both processes to eventually be in Halted. Gold [2] is an A[] safety invariant saying that while comm_lost holds, the drone is not Surveying and the rover is not Sampling. The operators and the conditions both differ."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -390,13 +300,7 @@
           "text": "A<> AgriDrone.Done",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 0,
-            "confidence": "high",
-            "reason": "AgriDrone is the only process that increments zones_inspected. When the count reaches NUM_ZONES it sits in the committed ZoneFinished location, whose only enabled edge leads to Done, so Done is reached on every path where the count reaches NUM_ZONES, and Done implies the count equals NUM_ZONES. Both A<> formulas therefore hold or fail on exactly the same paths."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -410,13 +314,7 @@
           "text": "A[] (comm_lost imply (AgriDrone.Halted && SoilRover.Halted))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property requires both processes to be in Halted whenever comm_lost holds. Gold [2] only forbids Surveying and Sampling, so it still allows states such as AgriDrone.Done or SoilRover.WaitingForZone during an outage, which the model can reach. The generated property is therefore strictly stronger."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -435,39 +333,21 @@
           "text": "A<> AgriDrone.Done",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 0,
-            "confidence": "high",
-            "reason": "AgriDrone is the only process that increments zones_inspected. When the count reaches NUM_ZONES it sits in the committed ZoneFinished location, whose only enabled edge leads to Done, so Done is reached on every path where the count reaches NUM_ZONES, and Done implies the count equals NUM_ZONES. Both A<> formulas therefore hold or fail on exactly the same paths."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (SoilRover.Sampling imply zones_inspected > 0)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [1] requires zones_inspected to exceed the specific zone being sampled (SoilRover.zone < zones_inspected). The generated property only requires zones_inspected > 0, which is weaker for zone >= 1."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "comm_lost --> AgriDrone.Halted && SoilRover.Halted",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (-->) liveness property requiring both processes to eventually reach Halted. Gold [2] is an invariant (A[]) saying that whenever comm_lost holds, the drone is not Surveying and the rover is not Sampling. The operators and the state conditions both differ."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": []
@@ -498,13 +378,7 @@
           "text": "comm_lost == true --> (AgriDrone.Halted and SoilRover.Halted)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator, which is a liveness claim that both processes eventually reach Halted. Gold [2] is a safety invariant (A[]) saying neither process is Surveying or Sampling while comm_lost holds. These are different operators with different conditions; for example, Done is not Halted."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -524,13 +398,7 @@
           "text": "A<> AgriDrone.Done",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 0,
-            "confidence": "high",
-            "reason": "AgriDrone is the only process that increments zones_inspected. When the count reaches NUM_ZONES it sits in the committed ZoneFinished location, whose only enabled edge leads to Done, so Done is reached on every path where the count reaches NUM_ZONES, and Done implies the count equals NUM_ZONES. Both A<> formulas therefore hold or fail on exactly the same paths."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
