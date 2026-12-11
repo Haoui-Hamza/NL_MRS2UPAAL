@@ -68,26 +68,14 @@
           "text": "A[] (MaintenanceRover.battery < LOW_BATTERY imply (MaintenanceRover.ReturningToDock or MaintenanceRover.Charging or MaintenanceRover.ReturningToZone))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [3] allows VentilationMode as an acceptable location when the battery is low, while the generated property allows ReturningToZone instead. The rover can enter VentilationMode with battery 20 from ReturningToDock or Charging, so the generated property is stronger and fails where the gold holds."
-          }
+          "gold_index": null
         },
         {
           "index": 4,
           "text": "A[] (MaintenanceRover.anomaly_pending imply (MaintenanceRover.RecordingAnomaly or MaintenanceRover.VentilationMode))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property says anomaly_pending can only hold in RecordingAnomaly or VentilationMode, which forbids it in every other location (Inspecting, ReturningToDock, etc.). Gold [4] only forbids anomaly_pending in MovingToNextZone and UploadingReports, so the generated property is strictly stronger and expresses a different requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
@@ -130,39 +118,21 @@
           "text": "gas_level < GAS_CLEAR --> MaintenanceRover.Inspecting",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property says that whenever the gas level is below GAS_CLEAR the rover eventually reaches Inspecting. Gold [2] instead says that being in VentilationMode with gas below GAS_CLEAR leads to leaving VentilationMode, so the premise and the conclusion both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "A[] (MaintenanceRover.battery < LOW_BATTERY imply MaintenanceRover.ReturningToDock)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [3] allows ReturningToDock, Charging, or VentilationMode when the battery is low. The generated property requires ReturningToDock only, which is stronger, and it fails in the model because battery stays low in Charging until the reset."
-          }
+          "gold_index": null
         },
         {
           "index": 4,
           "text": "A[] (MaintenanceRover.RecordingAnomaly imply MaintenanceRover.anomaly_pending)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property says that whenever the rover is in RecordingAnomaly, anomaly_pending is set. Gold [4] instead requires that anomaly_pending is false in MovingToNextZone and UploadingReports, which is a different requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
@@ -204,39 +174,21 @@
           "text": "A[] (MaintenanceRover.VentilationMode imply gas_level > GAS_CLEAR)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property says that whenever the rover is in VentilationMode the gas level is above GAS_CLEAR. That is a different requirement from gold [1], which says high gas implies VentilationMode, and from gold [2], which says the rover eventually leaves ventilation once gas clears. No gold property expresses this invariant."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "A[] (MaintenanceRover.ReturningToDock imply MaintenanceRover.battery < LOW_BATTERY)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is the converse of gold [3]. It says being in ReturningToDock implies low battery, while gold [3] says low battery implies being in ReturningToDock, Charging or VentilationMode, so it expresses a different requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 4,
           "text": "A[] (MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [4] requires !anomaly_pending in both MovingToNextZone and UploadingReports; the generated property only covers MovingToNextZone, so it is weaker."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
@@ -271,13 +223,7 @@
           "text": "gas_level > GAS_ALARM --> MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator, which only says ventilation is eventually reached after gas exceeds the alarm level. Gold [1] uses A[] imply, an invariant requiring the rover to be in VentilationMode whenever gas_level > GAS_ALARM, so the operators and meanings differ."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
@@ -291,26 +237,14 @@
           "text": "MaintenanceRover.battery < LOW_BATTERY --> MaintenanceRover.ReturningToDock",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (-->) liveness property requiring the rover to eventually reach ReturningToDock. Gold [3] is an A[] invariant requiring that whenever battery is low the rover is already in ReturningToDock, Charging or VentilationMode, so the operator and the state conditions both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 4,
           "text": "A[] (MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [4] requires !anomaly_pending in both MovingToNextZone and UploadingReports; the generated property only covers MovingToNextZone, so it is weaker."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
@@ -345,26 +279,14 @@
           "text": "gas_level > GAS_ALARM --> MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator, which only says ventilation is eventually reached after gas exceeds the alarm level. Gold [1] uses A[] imply, an invariant requiring the rover to be in VentilationMode whenever gas_level > GAS_ALARM, so the operators and meanings differ."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "gas_level < GAS_CLEAR --> MaintenanceRover.Inspecting",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property says that whenever the gas level is below GAS_CLEAR the rover eventually reaches Inspecting. Gold [2] instead says that being in VentilationMode with gas below GAS_CLEAR leads to leaving VentilationMode, so the premise and the conclusion both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
@@ -418,39 +340,21 @@
           "text": "A[] (MaintenanceRover.VentilationMode imply gas_level < GAS_CLEAR)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property claims gas is always below the clear threshold whenever the rover is in VentilationMode. That is a different requirement from gold [1], which says high gas implies ventilation, and from gold [2], a leads-to property about resuming once gas clears."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "A[] (MaintenanceRover.battery < LOW_BATTERY imply MaintenanceRover.ReturningToDock)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [3] allows ReturningToDock, Charging, or VentilationMode when the battery is low. The generated property requires ReturningToDock only, which is stronger, and it fails in the model because battery stays low in Charging until the reset."
-          }
+          "gold_index": null
         },
         {
           "index": 4,
           "text": "A[] (MaintenanceRover.Inspecting imply !MaintenanceRover.anomaly_pending)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property constrains the Inspecting location, whereas gold [4] constrains MovingToNextZone and UploadingReports. These are different requirements, and the generated one is actually false in the model, since RecordingAnomaly can be exited via ventilation and the rover returns to Inspecting with anomaly_pending still true."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
@@ -499,26 +403,14 @@
           "text": "MaintenanceRover.battery < LOW_BATTERY --> MaintenanceRover.Charging",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [3] is an A[] safety invariant: whenever the battery is low, the rover is in ReturningToDock, Charging or VentilationMode. The generated property is a leads-to liveness property requiring that a low battery eventually leads to Charging, which uses a different operator and expresses a different requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 4,
           "text": "A[] (MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [4] requires !anomaly_pending in both MovingToNextZone and UploadingReports; the generated property only covers MovingToNextZone, so it is weaker."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
@@ -554,13 +446,7 @@
           "text": "gas_level > GAS_ALARM --> MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator, which only says ventilation is eventually reached after gas exceeds the alarm level. Gold [1] uses A[] imply, an invariant requiring the rover to be in VentilationMode whenever gas_level > GAS_ALARM, so the operators and meanings differ."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
@@ -574,13 +460,7 @@
           "text": "MaintenanceRover.battery < LOW_BATTERY --> MaintenanceRover.Charging",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [3] is an A[] safety invariant: whenever the battery is low, the rover is in ReturningToDock, Charging or VentilationMode. The generated property is a leads-to liveness property requiring that a low battery eventually leads to Charging, which uses a different operator and expresses a different requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 4,
@@ -623,52 +503,28 @@
           "text": "gas_level > GAS_ALARM --> MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator, which only says ventilation is eventually reached after gas exceeds the alarm level. Gold [1] uses A[] imply, an invariant requiring the rover to be in VentilationMode whenever gas_level > GAS_ALARM, so the operators and meanings differ."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (MaintenanceRover.VentilationMode imply gas_level >= GAS_CLEAR)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant saying the rover is only ever in ventilation mode while gas_level >= 1. Gold [1] instead says high gas implies ventilation mode, and gold [2] is a leads-to liveness property about leaving ventilation once gas clears, so neither matches."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "MaintenanceRover.MovingToNextZone && MaintenanceRover.battery - MOVE_COST < LOW_BATTERY --> MaintenanceRover.ReturningToDock",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (-->) about MovingToNextZone with insufficient battery eventually reaching ReturningToDock. Gold [3] is instead an A[] invariant saying that battery below LOW_BATTERY implies being in ReturningToDock, Charging or VentilationMode, so the operator and conditions differ."
-          }
+          "gold_index": null
         },
         {
           "index": 4,
           "text": "A[] (MaintenanceRover.MovingToNextZone imply !MaintenanceRover.anomaly_pending)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [4] requires !anomaly_pending in both MovingToNextZone and UploadingReports; the generated property only covers MovingToNextZone, so it is weaker."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
@@ -702,52 +558,28 @@
           "text": "gas_level > GAS_ALARM --> MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator, which only says ventilation is eventually reached after gas exceeds the alarm level. Gold [1] uses A[] imply, an invariant requiring the rover to be in VentilationMode whenever gas_level > GAS_ALARM, so the operators and meanings differ."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "MaintenanceRover.VentilationMode --> gas_level < GAS_CLEAR",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property says that ventilation mode always leads to the gas level dropping below GAS_CLEAR. Gold [2] says something different: being in ventilation mode with gas below GAS_CLEAR leads to leaving ventilation mode, i.e. the rover resumes."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "MaintenanceRover.battery < LOW_BATTERY --> MaintenanceRover.ReturningToDock",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (-->) liveness property requiring the rover to eventually reach ReturningToDock. Gold [3] is an A[] invariant requiring that whenever battery is low the rover is already in ReturningToDock, Charging or VentilationMode, so the operator and the state conditions both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 4,
           "text": "A[] (MaintenanceRover.anomaly_pending imply MaintenanceRover.RecordingAnomaly)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [4] says anomaly_pending must be false in MovingToNextZone or UploadingReports. The generated property instead requires anomaly_pending to hold only in RecordingAnomaly, which is a stronger, different requirement. It is in fact violated in VentilationMode, which can be entered from RecordingAnomaly while anomaly_pending is still true."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
@@ -795,13 +627,7 @@
           "text": "MaintenanceRover.battery < LOW_BATTERY --> MaintenanceRover.ReturningToDock",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (-->) liveness property requiring the rover to eventually reach ReturningToDock. Gold [3] is an A[] invariant requiring that whenever battery is low the rover is already in ReturningToDock, Charging or VentilationMode, so the operator and the state conditions both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 4,
@@ -845,13 +671,7 @@
           "text": "(gas_level > GAS_ALARM) --> MaintenanceRover.VentilationMode",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [1] is an invariant (A[]) requiring ventilation mode whenever gas exceeds the alarm level. The generated leads-to property only requires that ventilation mode is eventually reached, which is a weaker requirement and uses a different operator."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
@@ -865,13 +685,7 @@
           "text": "(MaintenanceRover.battery < LOW_BATTERY) --> MaintenanceRover.Charging",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [3] is an A[] invariant requiring low battery to imply the rover is in ReturningToDock, Charging or VentilationMode. The generated property is a leads-to (-->) liveness requirement that low battery eventually reaches Charging, which is a different operator and a different requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 4,

@@ -37,13 +37,7 @@
           "text": "A[] (SearchBot1.Searching imply SearchBot1.zone == -1 || SearchBot2.zone == -1 || SearchBot1.zone != SearchBot2.zone)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "low",
-            "reason": "The generated property only requires SearchBot1.Searching, not SearchBot2.Searching, so it also demands distinct zones while SearchBot2 is outside Searching. That makes it a stronger formula than gold [0]. Both properties happen to hold in this model because zones are claimed exclusively, so the verdict depends on judging the formula rather than the model's behaviour."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -64,13 +58,7 @@
           "text": "E<> survivors_rescued == TOTAL_SURVIVORS",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses E<> (some path reaches full rescue), while gold [3] uses A<> (all paths eventually reach it). These are different operators, and E<> is the weaker requirement."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -90,39 +78,21 @@
           "text": "A[] (SearchBot1.Searching imply !SearchBot2.Searching)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property forbids both SearchBots from searching at the same time, whatever their zones, so it is stronger than gold [0], which only forbids simultaneous searching of the same zone. Concurrent searching of different zones is reachable in this model, so the generated property fails where gold [0] holds."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "MedicalBot.DeliveringAid --> survivors_aided == TOTAL_SURVIVORS",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to liveness claim from DeliveringAid to all survivors being aided. None of the gold properties express this: gold [1] is a safety invariant about survivors_found > 0, and gold [3] is A<> on survivors_rescued."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "MedicalBot.Done --> TransportAMR.Transporting",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to liveness claim (MedicalBot done eventually leads to transport), whereas gold [2] is a safety invariant that Transporting implies MedicalBot.Done. These are different operators and different requirements."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
@@ -149,13 +119,7 @@
           "syntax_status": "valid",
           "label": "wrong",
           "gold_index": null,
-          "analysis_error": "unexpected text: ':int[0, NUM_ZON'",
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "low",
-            "reason": "The generated property drops the requirement that both bots are in Searching and only checks zone values. In this model a bot keeps its zone value after returning to ChoosingZone, so zone != -1 does not mean Searching, and the generated invariant is strictly stronger. Both properties happen to hold here because zone claims are exclusive, which is why confidence is low."
-          }
+          "analysis_error": "unexpected text: ':int[0, NUM_ZON'"
         },
         {
           "index": 1,
@@ -169,13 +133,7 @@
           "text": "A[] (TransportAMR.Transporting imply survivors_aided == TOTAL_SURVIVORS)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 2,
-            "confidence": "high",
-            "reason": "In this model MedicalBot reaches Done only via the edge that makes survivors_aided equal TOTAL_SURVIVORS, and Done has no outgoing edges. The only other increment keeps survivors_aided below TOTAL_SURVIVORS, so MedicalBot.Done holds exactly when survivors_aided == TOTAL_SURVIVORS, making the generated property match gold [2]."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
@@ -223,13 +181,7 @@
           "text": "E<> (survivors_rescued == TOTAL_SURVIVORS)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses E<> (some path reaches the state), while gold [3] uses A<> (all paths eventually reach it). These are different operators, and E<> is the weaker property."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -250,26 +202,14 @@
           "text": "A[] ((SearchBot1.zone == -1) || (SearchBot2.zone == -1) || (SearchBot1.zone != SearchBot2.zone))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "low",
-            "reason": "The generated property compares the zone variables in every location, not only when both bots are in Searching. The zone variable keeps its value in ChoosingZone, so the generated formula is a stronger state condition than gold [0]. Both happen to hold in this model, since each zone is claimed only once."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (MedicalBot.DeliveringAid imply survivors_found > survivors_aided)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "low",
-            "reason": "The generated property requires survivors_found > survivors_aided whenever aid is delivered. That is a stronger state condition than gold [1]'s survivors_found > 0. Both happen to hold in this model, but the conditions do not mean the same thing, so the property is strictly stronger rather than equivalent."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
@@ -283,13 +223,7 @@
           "text": "E<> (survivors_rescued == TOTAL_SURVIVORS)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses E<> (some path reaches the state), while gold [3] uses A<> (all paths eventually reach it). These are different operators, and E<> is the weaker property."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -308,13 +242,7 @@
           "text": "A[] (SearchBot1.zone != SearchBot2.zone)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property demands that the zones differ in every state, with no condition on both bots being in Searching. Both zones start at -1 and are reset to -1 in Done, so this property is strictly stronger than gold [0] and is in fact violated initially."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -335,13 +263,7 @@
           "text": "E<> survivors_rescued == TOTAL_SURVIVORS",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses E<> (some path reaches full rescue), while gold [3] uses A<> (all paths eventually reach it). These are different operators, and E<> is the weaker requirement."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -425,13 +347,7 @@
           "text": "E<> survivors_rescued == TOTAL_SURVIVORS",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses E<> (some path reaches full rescue), while gold [3] uses A<> (all paths eventually reach it). These are different operators, and E<> is the weaker requirement."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -473,13 +389,7 @@
           "text": "E<> survivors_rescued == TOTAL_SURVIVORS",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses E<> (some path reaches full rescue), while gold [3] uses A<> (all paths eventually reach it). These are different operators, and E<> is the weaker requirement."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -514,26 +424,14 @@
           "text": "A[] (TransportAMR.Transporting imply survivors_aided == TOTAL_SURVIVORS)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 2,
-            "confidence": "high",
-            "reason": "In this model MedicalBot reaches Done only via the edge that makes survivors_aided equal TOTAL_SURVIVORS, and Done has no outgoing edges. The only other increment keeps survivors_aided below TOTAL_SURVIVORS, so MedicalBot.Done holds exactly when survivors_aided == TOTAL_SURVIVORS, making the generated property match gold [2]."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "E<> survivors_rescued == TOTAL_SURVIVORS",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses E<> (some path reaches full rescue), while gold [3] uses A<> (all paths eventually reach it). These are different operators, and E<> is the weaker requirement."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -553,13 +451,7 @@
           "text": "A[] ((SearchBot1.zone != -1 && SearchBot2.zone != -1) imply SearchBot1.zone != SearchBot2.zone)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "low",
-            "reason": "Gold [0] only forbids equal zones while both bots are in Searching. The generated property constrains every state where both zone variables are not -1. Since zone keeps its old value when a bot returns to ChoosingZone, that covers non-searching states too, so it is a different and stronger condition, even though both hold in this model."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -573,26 +465,14 @@
           "text": "A[] (TransportAMR.Transporting imply survivors_aided == TOTAL_SURVIVORS)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 2,
-            "confidence": "high",
-            "reason": "In this model MedicalBot reaches Done only via the edge that makes survivors_aided equal TOTAL_SURVIVORS, and Done has no outgoing edges. The only other increment keeps survivors_aided below TOTAL_SURVIVORS, so MedicalBot.Done holds exactly when survivors_aided == TOTAL_SURVIVORS, making the generated property match gold [2]."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "E<> (survivors_rescued == TOTAL_SURVIVORS)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses E<> (some path reaches the state), while gold [3] uses A<> (all paths eventually reach it). These are different operators, and E<> is the weaker property."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -632,13 +512,7 @@
           "text": "E<> (survivors_rescued == TOTAL_SURVIVORS)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses E<> (some path reaches the state), while gold [3] uses A<> (all paths eventually reach it). These are different operators, and E<> is the weaker property."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [

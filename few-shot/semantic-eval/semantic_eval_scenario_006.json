@@ -73,13 +73,7 @@
           "text": "A<> SoilRover.Monitoring",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property A<> SoilRover.Monitoring only says the rover's single location is eventually reached, which holds trivially. It does not bound the clock t by REPORT_PERIOD as gold [1] does, and it uses a different operator (A<> instead of A[])."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
@@ -103,13 +97,7 @@
           "text": "A[] (Environment.Windy imply SprayDrone.Paused)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property requires the drone to be in Paused whenever the environment is Windy. That is much stronger than gold [0], which only forbids Spraying while wind exceeds the limit. The drone can be Idle or Done while Windy, which the generated property rules out."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -143,39 +131,21 @@
           "text": "(SprayDrone.Spraying && wind_speed > MAX_WIND) --> SprayDrone.Paused",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (liveness) requirement that spraying under high wind eventually leads to Paused. Gold [0] is a safety invariant that Spraying never holds while wind exceeds the limit, so the operator and the requirement both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A<> (SoilRover.t == 0)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a liveness claim (A<>) that the rover clock is eventually reset to 0. Gold [1] is a safety invariant (A[]) bounding SoilRover.t by REPORT_PERIOD, which is a different operator and a different requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "(SprayDrone.Spraying && humidity < MIN_HUMIDITY) --> SprayDrone.Paused",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (response) property, which allows the low-humidity-while-spraying state to occur as long as Paused follows eventually. Gold [2] is an A[] safety invariant forbidding that state outright, so the operators and meanings differ."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": []
@@ -206,13 +176,7 @@
           "text": "(SprayDrone.Spraying && humidity < MIN_HUMIDITY) --> SprayDrone.Paused",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (response) property, which allows the low-humidity-while-spraying state to occur as long as Paused follows eventually. Gold [2] is an A[] safety invariant forbidding that state outright, so the operators and meanings differ."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -273,13 +237,7 @@
           "text": "SoilRover.t >= REPORT_PERIOD --> SoilRover.t == 0",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to liveness property (t reaching the period leads to a reset), whereas gold [1] is an A[] safety invariant bounding t by REPORT_PERIOD. They use different operators and express different requirements."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
@@ -376,13 +334,7 @@
           "text": "A[] (Environment.Windy imply not SprayDrone.Spraying)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 0,
-            "confidence": "high",
-            "reason": "In this model the Environment is in Windy exactly when wind_speed has been set to a value in [26,40], i.e. wind_speed > MAX_WIND. In Calm it is always <= 25. So the generated property expresses the same invariant as gold [0]."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -416,39 +368,21 @@
           "text": "wind_speed > MAX_WIND --> SprayDrone.Paused",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (-->) liveness property requiring eventual Paused after high wind. Gold [0] is a safety invariant (A[]) forbidding high wind while Spraying, so the operator and the requirement both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "SoilRover.Monitoring and SoilRover.t == REPORT_PERIOD --> SoilRover.t == 0",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to liveness property, saying that a report (clock reset) eventually follows once t reaches the period. Gold [1] is an A[] safety invariant bounding t by REPORT_PERIOD, so the operators and meanings differ."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "humidity < MIN_HUMIDITY --> SprayDrone.Paused",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to liveness property: whenever humidity drops below the minimum, the drone eventually reaches Paused. Gold [2] is an A[] safety invariant forbidding Spraying while humidity is low, so the operator and meaning differ."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": []
@@ -472,13 +406,7 @@
           "text": "SoilRover.t >= REPORT_PERIOD --> SoilRover.t == 0",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to liveness property (t reaching the period leads to a reset), whereas gold [1] is an A[] safety invariant bounding t by REPORT_PERIOD. They use different operators and express different requirements."
-          }
+          "gold_index": null
         },
         {
           "index": 2,

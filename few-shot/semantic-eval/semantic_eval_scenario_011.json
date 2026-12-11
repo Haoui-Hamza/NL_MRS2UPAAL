@@ -37,13 +37,7 @@
           "text": "A[] (distance <= MAX_SEPARATION imply distance <= FOLLOW_DISTANCE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property says that whenever distance is at most MAX_SEPARATION it is also at most FOLLOW_DISTANCE, with no reference to TrailerBot.Following. That is a different requirement from gold [0], which conditions on TrailerBot being in Following, and it matches none of the other gold properties."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -64,13 +58,7 @@
           "text": "A[] (Harvester.Stopped imply resync_clock <= RESYNC_LIMIT)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 3,
-            "confidence": "low",
-            "reason": "In this model the Harvester and TrailerBot always enter and leave Stopped together: the broadcast 'separated' moves both, and 'resynced' returns both. Terrain cannot fire again while they are stopped because distance stays above 5, so Harvester.Stopped is equivalent to (Harvester.Stopped || TrailerBot.Stopped) in all reachable states. Syntactically, though, the generated property drops one disjunct."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -90,39 +78,21 @@
           "text": "A[] (distance <= FOLLOW_DISTANCE imply distance <= 5)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a tautology because FOLLOW_DISTANCE = 5, so it constrains nothing. Gold [0] requires that whenever TrailerBot is in Following, distance <= FOLLOW_DISTANCE, which is a different requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "distance > MAX_SEPARATION --> Harvester.Stopped",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator (-->), which only requires that Harvester.Stopped is eventually reached. Gold [1] uses A[] ... imply, which requires Harvester.Stopped to hold in every state where distance > MAX_SEPARATION, so the two operators express different requirements."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "distance > MAX_SEPARATION --> TrailerBot.Stopped",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator (-->), which only requires that TrailerBot.Stopped is eventually reached after distance exceeds MAX_SEPARATION. Gold [2] uses A[] ... imply, which requires TrailerBot.Stopped to hold in every state where distance > MAX_SEPARATION, so the two operators express different requirements."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
@@ -146,13 +116,7 @@
           "text": "A[] (distance <= FOLLOW_DISTANCE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property drops the TrailerBot.Following antecedent and requires distance <= 5 in every state. That is stronger than gold [0], and it is false in this model because distance is set to 11-15 on separation."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -173,13 +137,7 @@
           "text": "A[] (Harvester.Stopped and TrailerBot.Stopped imply resync_clock <= RESYNC_LIMIT)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 3,
-            "confidence": "low",
-            "reason": "The generated property uses a conjunction where gold [3] uses a disjunction, so it is weaker in general. In this model, however, both robots enter and leave Stopped together via the broadcasts 'separated' and 'resynced'. While they are stopped, distance stays above 10, so 'separated' cannot fire again, which keeps their Stopped locations always coinciding and makes the two conditions equivalent."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -199,13 +157,7 @@
           "text": "A[] (distance <= FOLLOW_DISTANCE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property drops the TrailerBot.Following antecedent and requires distance <= 5 in every state. That is stronger than gold [0], and it is false in this model because distance is set to 11-15 on separation."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -226,13 +178,7 @@
           "text": "(Harvester.Stopped && TrailerBot.Stopped) --> (Harvester.Harvesting && TrailerBot.Following && resync_clock <= RESYNC_LIMIT)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (-->) liveness property, while gold [3] is an A[] safety invariant bounding resync_clock whenever either robot is stopped. The operators differ, and so do the conditions: the generated property requires both robots stopped and asks for eventual recovery."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -252,39 +198,21 @@
           "text": "A[] (distance <= FOLLOW_DISTANCE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property drops the TrailerBot.Following antecedent and requires distance <= 5 in every state. That is stronger than gold [0], and it is false in this model because distance is set to 11-15 on separation."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "distance > MAX_SEPARATION --> Harvester.Stopped",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator (-->), which only requires that Harvester.Stopped is eventually reached. Gold [1] uses A[] ... imply, which requires Harvester.Stopped to hold in every state where distance > MAX_SEPARATION, so the two operators express different requirements."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "distance > MAX_SEPARATION --> TrailerBot.Stopped",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator (-->), which only requires that TrailerBot.Stopped is eventually reached after distance exceeds MAX_SEPARATION. Gold [2] uses A[] ... imply, which requires TrailerBot.Stopped to hold in every state where distance > MAX_SEPARATION, so the two operators express different requirements."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
@@ -308,13 +236,7 @@
           "text": "A[] (distance <= FOLLOW_DISTANCE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property drops the TrailerBot.Following antecedent and requires distance <= 5 in every state. That is stronger than gold [0], and it is false in this model because distance is set to 11-15 on separation."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -335,13 +257,7 @@
           "text": "A[] (Harvester.Stopped && TrailerBot.Stopped imply resync_clock <= RESYNC_LIMIT)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 3,
-            "confidence": "low",
-            "reason": "The generated property uses && where gold [3] uses ||, so syntactically it is weaker. However, in this model the Harvester and TrailerBot always enter Stopped together via the 'separated' broadcast and leave together via 'resynced', so in every reachable state the two conditions coincide and the properties are equivalent."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -382,13 +298,7 @@
           "text": "Harvester.Stopped --> (Harvester.Harvesting && TrailerBot.Following && resync_clock <= RESYNC_LIMIT)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (liveness) property saying a stopped Harvester eventually returns to harvesting. Gold [3] is an A[] safety invariant bounding resync_clock while stopped. These are different operators and express different requirements."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -430,13 +340,7 @@
           "text": "(Harvester.Stopped && TrailerBot.Stopped) --> (Harvester.Harvesting && TrailerBot.Following && resync_clock <= RESYNC_LIMIT)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (-->) liveness property, while gold [3] is an A[] safety invariant bounding resync_clock whenever either robot is stopped. The operators differ, and so do the conditions: the generated property requires both robots stopped and asks for eventual recovery."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -457,13 +361,7 @@
           "text": "A[] (distance <= FOLLOW_DISTANCE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property drops the TrailerBot.Following antecedent and requires distance <= 5 in every state. That is stronger than gold [0], and it is false in this model because distance is set to 11-15 on separation."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -484,13 +382,7 @@
           "text": "Harvester.Stopped --> Harvester.Harvesting",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to liveness property that only says Harvester eventually returns to Harvesting. It has no time bound, whereas gold [3] is an A[] safety property bounding resync_clock by RESYNC_LIMIT whenever either robot is stopped."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -517,26 +409,14 @@
           "text": "distance > MAX_SEPARATION --> Harvester.Stopped",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator (-->), which only requires that Harvester.Stopped is eventually reached. Gold [1] uses A[] ... imply, which requires Harvester.Stopped to hold in every state where distance > MAX_SEPARATION, so the two operators express different requirements."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "distance > MAX_SEPARATION --> TrailerBot.Stopped",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the leads-to operator (-->), which only requires that TrailerBot.Stopped is eventually reached after distance exceeds MAX_SEPARATION. Gold [2] uses A[] ... imply, which requires TrailerBot.Stopped to hold in every state where distance > MAX_SEPARATION, so the two operators express different requirements."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
@@ -569,39 +449,21 @@
           "text": "(distance > MAX_SEPARATION) --> Harvester.Stopped",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses leads-to (-->), which only requires the Harvester to be Stopped eventually after the distance exceeds the limit. Gold [1] uses A[] ... imply, which requires the Harvester to be Stopped in every state where distance > MAX_SEPARATION, so the operators differ."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "(distance > MAX_SEPARATION) --> TrailerBot.Stopped",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses leads-to (-->), which only requires TrailerBot.Stopped to hold eventually after the distance exceeds the limit. Gold [2] is an invariant (A[] ... imply) requiring TrailerBot.Stopped to hold in every state where distance > MAX_SEPARATION, so the temporal operators differ."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "A[] not ((Harvester.Stopped and TrailerBot.Stopped) and resync_clock > RESYNC_LIMIT)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 3,
-            "confidence": "low",
-            "reason": "Both stop on the same broadcast 'separated' (Terrain only fires it when distance <= 5, so never while stopped), and both resume on the same broadcast 'resynced'. So Harvester.Stopped holds exactly when TrailerBot.Stopped holds, making the conjunction equivalent to the gold's disjunction in this model. Confidence is low because this relies on that model-specific reasoning; syntactically the generated property is weaker."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -620,52 +482,28 @@
           "text": "A[] (distance <= FOLLOW_DISTANCE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property drops the TrailerBot.Following antecedent and requires distance <= 5 in every state. That is stronger than gold [0], and it is false in this model because distance is set to 11-15 on separation."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "(distance > MAX_SEPARATION) --> Harvester.Stopped",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses leads-to (-->), which only requires the Harvester to be Stopped eventually after the distance exceeds the limit. Gold [1] uses A[] ... imply, which requires the Harvester to be Stopped in every state where distance > MAX_SEPARATION, so the operators differ."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "(distance > MAX_SEPARATION) --> TrailerBot.Stopped",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses leads-to (-->), which only requires TrailerBot.Stopped to hold eventually after the distance exceeds the limit. Gold [2] is an invariant (A[] ... imply) requiring TrailerBot.Stopped to hold in every state where distance > MAX_SEPARATION, so the temporal operators differ."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "A[] ((Harvester.Stopped and TrailerBot.Stopped) imply resync_clock <= RESYNC_LIMIT)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 3,
-            "confidence": "low",
-            "reason": "The generated property uses 'and' where gold [3] uses '||'. In this model both automata move to and from Stopped together through the broadcasts 'separated' and 'resynced', so Harvester.Stopped holds exactly when TrailerBot.Stopped holds and the two conditions coincide on reachable states. Syntactically, though, the generated formula is weaker, so the verdict depends on accepting this model-specific reasoning."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": []

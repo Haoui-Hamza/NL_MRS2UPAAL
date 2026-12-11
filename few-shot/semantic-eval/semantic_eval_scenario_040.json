@@ -47,13 +47,7 @@
           "text": "A[] (pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE imply CleanBot.Paused)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property requires CleanBot to be in Paused whenever a pedestrian is near, which is stronger than gold [0]'s requirement of merely not being in Cleaning. In this model a pedestrian can come near while the bot is in other non-Cleaning locations such as ReturningToDepot or Sheltering, so the two properties differ."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -74,39 +68,21 @@
           "text": "A[] (rain_intensity > MAX_RAIN imply (CleanBot.MovingToShelter or CleanBot.Sheltering or CleanBot.AtDepot))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is an invariant (A[]) requiring that the bot is always in MovingToShelter, Sheltering or AtDepot while rain is above the threshold. Gold [4] is a leads-to (-->) property requiring that the bot eventually reaches Sheltering or AtDepot, and gold [3] only forbids Cleaning; the operators and conditions differ."
-          }
+          "gold_index": null
         },
         {
           "index": 4,
           "text": "A[] (rain_intensity > MAX_RAIN imply (CleanBot.Sheltering or CleanBot.MovingToShelter or CleanBot.AtDepot))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [4] is a leads-to property (rain eventually leads to Sheltering or AtDepot), while the generated property is an A[] invariant over a different set of locations that also includes MovingToShelter. The temporal operator and the state condition both differ, and neither matches gold [3]."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
           "text": "A<> CleanBot.AllRoutesCleaned",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [5] additionally requires night_clock <= SUNRISE_TIME, i.e. that all routes are cleaned before sunrise. The generated property drops this bound, so it is weaker."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": []
@@ -123,26 +99,14 @@
           "text": "A[] (pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE imply CleanBot.Paused)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property requires CleanBot to be in Paused whenever a pedestrian is near, which is stronger than gold [0]'s requirement of merely not being in Cleaning. In this model a pedestrian can come near while the bot is in other non-Cleaning locations such as ReturningToDepot or Sheltering, so the two properties differ."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (CleanBot.debris_full imply CleanBot.ReturningToDepot)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [1] is a leads-to property (debris_full --> AtDepot), whereas the generated one is an invariant requiring the bot to be in ReturningToDepot whenever debris_full holds. That uses a different operator and a different location, and it is false in the model because debris_full stays true while the bot is in AtDepot."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
@@ -156,39 +120,21 @@
           "text": "A[] (rain_intensity > MAX_RAIN imply CleanBot.Sheltering)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is an invariant requiring the bot to be in Sheltering whenever rain exceeds the threshold. Gold [4] is a leads-to (-->) property that also allows AtDepot, and gold [3] only forbids Cleaning. The generated property is strictly stronger and uses a different operator."
-          }
+          "gold_index": null
         },
         {
           "index": 4,
           "text": "A[] (rain_intensity > MAX_RAIN imply CleanBot.Sheltering)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is an invariant requiring the bot to be in Sheltering whenever rain exceeds the threshold. Gold [4] is a leads-to (-->) property that also allows AtDepot, and gold [3] only forbids Cleaning. The generated property is strictly stronger and uses a different operator."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
           "text": "A<> CleanBot.AllRoutesCleaned",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [5] additionally requires night_clock <= SUNRISE_TIME, i.e. that all routes are cleaned before sunrise. The generated property drops this bound, so it is weaker."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -207,78 +153,42 @@
           "text": "A[] (pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE imply CleanBot.Paused)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property requires CleanBot to be in Paused whenever a pedestrian is near, which is stronger than gold [0]'s requirement of merely not being in Cleaning. In this model a pedestrian can come near while the bot is in other non-Cleaning locations such as ReturningToDepot or Sheltering, so the two properties differ."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (CleanBot.debris_full imply (CleanBot.ReturningToDepot or CleanBot.AtDepot))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant saying that whenever debris_full holds, CleanBot is in ReturningToDepot or AtDepot. Gold [1] is a leads-to liveness property (debris_full --> AtDepot), so the operator and meaning differ."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "(CleanBot.AtDepot and !CleanBot.debris_full) --> CleanBot.ResumingRoute",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "In the model, debris_full is always true while CleanBot is in AtDepot: it is set on the only path into the depot and cleared only when leaving it. So the generated antecedent (AtDepot && !debris_full) is unreachable and the property is vacuous. It does not express gold [2], AtDepot --> ResumingRoute."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "A[] (rain_intensity > MAX_RAIN imply (CleanBot.MovingToShelter or CleanBot.Sheltering))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is an invariant requiring the bot to be in MovingToShelter or Sheltering whenever rain exceeds the threshold, which is far stronger than gold [3] (just not Cleaning). It also uses a different operator from gold [4], which is a leads-to property with Sheltering or AtDepot as the target."
-          }
+          "gold_index": null
         },
         {
           "index": 4,
           "text": "A[] (CleanBot.Sheltering imply rain_intensity > MAX_RAIN)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is an invariant saying that sheltering implies heavy rain. Gold [4] is a leads-to property saying that heavy rain is eventually followed by Sheltering or AtDepot, so the direction of implication and the temporal operator both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
           "text": "A<> CleanBot.AllRoutesCleaned",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [5] additionally requires night_clock <= SUNRISE_TIME, i.e. that all routes are cleaned before sunrise. The generated property drops this bound, so it is weaker."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": []
@@ -295,13 +205,7 @@
           "text": "pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE --> CleanBot.Paused",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [0] is an invariant (A[]) that the bot is never Cleaning while a pedestrian is too close. The generated property is a leads-to that the bot eventually reaches Paused, which is a different operator and a different requirement; in this model the bot may never reach Paused, for example when rain moves it to MovingToShelter."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -322,39 +226,21 @@
           "text": "rain_intensity > MAX_RAIN --> CleanBot.Sheltering",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property drops the AtDepot alternative from gold [4], so it is strictly stronger. In the model, rain can start while the robot is ReturningToDepot or AtDepot and stop before it leaves the depot. The robot then goes to ResumingRoute without ever reaching Sheltering."
-          }
+          "gold_index": null
         },
         {
           "index": 4,
           "text": "A[] (rain_intensity > MAX_RAIN imply CleanBot.Sheltering)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is an invariant requiring the bot to be in Sheltering whenever rain exceeds the threshold. Gold [4] is a leads-to (-->) property that also allows AtDepot, and gold [3] only forbids Cleaning. The generated property is strictly stronger and uses a different operator."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
           "text": "A<> CleanBot.AllRoutesCleaned",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [5] additionally requires night_clock <= SUNRISE_TIME, i.e. that all routes are cleaned before sunrise. The generated property drops this bound, so it is weaker."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": []
@@ -371,13 +257,7 @@
           "text": "pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE --> CleanBot.Paused",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [0] is an invariant (A[]) that the bot is never Cleaning while a pedestrian is too close. The generated property is a leads-to that the bot eventually reaches Paused, which is a different operator and a different requirement; in this model the bot may never reach Paused, for example when rain moves it to MovingToShelter."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -398,26 +278,14 @@
           "text": "rain_intensity > MAX_RAIN --> CleanBot.Sheltering",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property drops the AtDepot alternative from gold [4], so it is strictly stronger. In the model, rain can start while the robot is ReturningToDepot or AtDepot and stop before it leaves the depot. The robot then goes to ResumingRoute without ever reaching Sheltering."
-          }
+          "gold_index": null
         },
         {
           "index": 4,
           "text": "A[] (CleanBot.Sheltering imply rain_intensity > MAX_RAIN)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is an invariant saying that sheltering implies heavy rain. Gold [4] is a leads-to property saying that heavy rain is eventually followed by Sheltering or AtDepot, so the direction of implication and the temporal operator both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
@@ -441,13 +309,7 @@
           "text": "A[] (CleanBot.Paused imply pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property says that being Paused implies a pedestrian is near. Gold [0] states the converse: a near pedestrian implies the bot is not Cleaning. These are different requirements, and the generated one is not even true in the model, since the bot can stay Paused while the distance is safe before the urgent asap edge fires."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -468,39 +330,21 @@
           "text": "A[] (CleanBot.MovingToShelter imply rain_intensity > MAX_RAIN)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is an invariant stating that MovingToShelter implies rain above MAX_RAIN. No gold property says this: gold [3] is an invariant that rain implies not Cleaning, and gold [4] is a leads-to from rain to Sheltering or AtDepot, so the requirement and the operator both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 4,
           "text": "A[] (CleanBot.Sheltering imply rain_intensity > MAX_RAIN)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is an invariant saying that sheltering implies heavy rain. Gold [4] is a leads-to property saying that heavy rain is eventually followed by Sheltering or AtDepot, so the direction of implication and the temporal operator both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
           "text": "A<> CleanBot.AllRoutesCleaned",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [5] additionally requires night_clock <= SUNRISE_TIME, i.e. that all routes are cleaned before sunrise. The generated property drops this bound, so it is weaker."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -519,13 +363,7 @@
           "text": "A[] (pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE imply CleanBot.Paused)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property requires CleanBot to be in Paused whenever a pedestrian is near, which is stronger than gold [0]'s requirement of merely not being in Cleaning. In this model a pedestrian can come near while the bot is in other non-Cleaning locations such as ReturningToDepot or Sheltering, so the two properties differ."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -553,26 +391,14 @@
           "text": "A[] (rain_intensity > MAX_RAIN imply CleanBot.Sheltering)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is an invariant requiring the bot to be in Sheltering whenever rain exceeds the threshold. Gold [4] is a leads-to (-->) property that also allows AtDepot, and gold [3] only forbids Cleaning. The generated property is strictly stronger and uses a different operator."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
           "text": "A<> CleanBot.AllRoutesCleaned",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [5] additionally requires night_clock <= SUNRISE_TIME, i.e. that all routes are cleaned before sunrise. The generated property drops this bound, so it is weaker."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -593,13 +419,7 @@
           "text": "pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE --> CleanBot.Paused",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [0] is an invariant (A[]) that the bot is never Cleaning while a pedestrian is too close. The generated property is a leads-to that the bot eventually reaches Paused, which is a different operator and a different requirement; in this model the bot may never reach Paused, for example when rain moves it to MovingToShelter."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -620,39 +440,21 @@
           "text": "rain_intensity > MAX_RAIN --> (CleanBot.MovingToShelter || CleanBot.Sheltering)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [4] requires reaching Sheltering or AtDepot after heavy rain, while the generated property requires MovingToShelter or Sheltering. These are different target sets: if rain starts while the robot is returning to the depot, it can reach AtDepot without ever moving to or entering the shelter."
-          }
+          "gold_index": null
         },
         {
           "index": 4,
           "text": "rain_intensity > MAX_RAIN --> CleanBot.Sheltering",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property drops the AtDepot alternative from gold [4], so it is strictly stronger. In the model, rain can start while the robot is ReturningToDepot or AtDepot and stop before it leaves the depot. The robot then goes to ResumingRoute without ever reaching Sheltering."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
           "text": "A<> CleanBot.AllRoutesCleaned",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [5] additionally requires night_clock <= SUNRISE_TIME, i.e. that all routes are cleaned before sunrise. The generated property drops this bound, so it is weaker."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -672,13 +474,7 @@
           "text": "A[] (pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE imply CleanBot.Paused)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property requires CleanBot to be in Paused whenever a pedestrian is near, which is stronger than gold [0]'s requirement of merely not being in Cleaning. In this model a pedestrian can come near while the bot is in other non-Cleaning locations such as ReturningToDepot or Sheltering, so the two properties differ."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -692,13 +488,7 @@
           "text": "CleanBot.AtDepot --> CleanBot.Cleaning",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [2] requires that AtDepot leads to ResumingRoute. The generated property instead requires that AtDepot leads to Cleaning, which is a different target location and therefore a different requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
@@ -712,26 +502,14 @@
           "text": "A[] (rain_intensity > MAX_RAIN imply CleanBot.Sheltering)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is an invariant requiring the bot to be in Sheltering whenever rain exceeds the threshold. Gold [4] is a leads-to (-->) property that also allows AtDepot, and gold [3] only forbids Cleaning. The generated property is strictly stronger and uses a different operator."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
           "text": "A<> CleanBot.AllRoutesCleaned",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [5] additionally requires night_clock <= SUNRISE_TIME, i.e. that all routes are cleaned before sunrise. The generated property drops this bound, so it is weaker."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -751,13 +529,7 @@
           "text": "A[] (pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE imply CleanBot.Paused)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property requires CleanBot to be in Paused whenever a pedestrian is near, which is stronger than gold [0]'s requirement of merely not being in Cleaning. In this model a pedestrian can come near while the bot is in other non-Cleaning locations such as ReturningToDepot or Sheltering, so the two properties differ."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -771,13 +543,7 @@
           "text": "CleanBot.AtDepot --> CleanBot.Cleaning",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [2] requires that AtDepot leads to ResumingRoute. The generated property instead requires that AtDepot leads to Cleaning, which is a different target location and therefore a different requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
@@ -798,13 +564,7 @@
           "text": "A<> CleanBot.AllRoutesCleaned",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [5] additionally requires night_clock <= SUNRISE_TIME, i.e. that all routes are cleaned before sunrise. The generated property drops this bound, so it is weaker."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -823,26 +583,14 @@
           "text": "Pedestrians.Near --> CleanBot.Paused",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to from Pedestrians.Near to CleanBot.Paused, a liveness requirement that the bot eventually pauses. Gold [0] is a safety invariant saying the bot is never Cleaning while a pedestrian is too close, so the operators and the requirements differ."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (CleanBot.debris_full imply (CleanBot.ReturningToDepot or CleanBot.AtDepot or CleanBot.Sheltering))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant (A[]) restricting where the bot can be while debris_full holds, whereas gold [1] is a liveness leads-to property requiring that debris_full eventually leads to AtDepot. These are different temporal operators and different requirements."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
@@ -856,39 +604,21 @@
           "text": "A[] (rain_intensity > MAX_RAIN imply !(CleanBot.Cleaning or CleanBot.ReturningToDepot or CleanBot.ResumingRoute))",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property also forbids ReturningToDepot and ResumingRoute during heavy rain, so it is strictly stronger than gold [3], which only forbids Cleaning. In the model it can even fail: ReturningToDepot has no rain_start? edge, so the bot can be in that location while it is raining."
-          }
+          "gold_index": null
         },
         {
           "index": 4,
           "text": "rain_intensity > MAX_RAIN --> CleanBot.Sheltering",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property drops the AtDepot alternative from gold [4], so it is strictly stronger. In the model, rain can start while the robot is ReturningToDepot or AtDepot and stop before it leaves the depot. The robot then goes to ResumingRoute without ever reaching Sheltering."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
           "text": "A<> CleanBot.AllRoutesCleaned",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [5] additionally requires night_clock <= SUNRISE_TIME, i.e. that all routes are cleaned before sunrise. The generated property drops this bound, so it is weaker."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -907,26 +637,14 @@
           "text": "pedestrian_distance < PEDESTRIAN_SAFE_DISTANCE --> CleanBot.Paused",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [0] is an invariant (A[]) that the bot is never Cleaning while a pedestrian is too close. The generated property is a leads-to that the bot eventually reaches Paused, which is a different operator and a different requirement; in this model the bot may never reach Paused, for example when rain moves it to MovingToShelter."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "CleanBot.debris_full --> CleanBot.ReturningToDepot",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The gold property requires that a full container leads to reaching AtDepot. The generated one targets ReturningToDepot, a different location. debris_full is still true while the bot is in AtDepot, and from there the model never returns to ReturningToDepot, so the two properties differ."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
@@ -947,26 +665,14 @@
           "text": "rain_intensity > MAX_RAIN --> CleanBot.Sheltering",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property drops the AtDepot alternative from gold [4], so it is strictly stronger. In the model, rain can start while the robot is ReturningToDepot or AtDepot and stop before it leaves the depot. The robot then goes to ResumingRoute without ever reaching Sheltering."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
           "text": "A<> CleanBot.AllRoutesCleaned",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [5] additionally requires night_clock <= SUNRISE_TIME, i.e. that all routes are cleaned before sunrise. The generated property drops this bound, so it is weaker."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [

@@ -52,13 +52,7 @@
           "text": "A[] (AgroDrone.altitude >= MIN_ALTITUDE or AgroDrone.Calibrating)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [0] also allows altitude below the minimum while in AtBase. The generated property omits AtBase, so it is strictly stronger, and AtBase (altitude = 0) is reachable in the model."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -79,26 +73,14 @@
           "text": "AgroDrone.Hovering --> AgroDrone.Surveying",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property drops the `wind_speed <= MAX_WIND` condition from the premise of gold [3]. It therefore requires that every Hovering state leads to Surveying, which is a strictly stronger requirement than gold [3]."
-          }
+          "gold_index": null
         },
         {
           "index": 4,
           "text": "A[] (AgroDrone.battery < LOW_BATTERY imply AgroDrone.return_time <= RETURN_LIMIT)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [4] requires that low battery implies being in ReturningToBase with return_time <= RETURN_LIMIT, or being AtBase. The generated property only bounds the return_time clock and drops the location requirement, so it is weaker; it can also fail where gold holds, since return_time keeps growing while the drone is AtBase."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
@@ -132,78 +114,42 @@
           "text": "A[] (AgroDrone.Calibrating imply AgroDrone.altitude == CALIBRATION_ALTITUDE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property only says that calibration implies altitude 20. Gold [0] states the converse direction: altitude below the minimum implies the drone is Calibrating or AtBase. No gold property expresses the generated requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (AgroDrone.Surveying imply AgroDrone.altitude >= MIN_ALTITUDE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property only requires altitude >= MIN_ALTITUDE while the drone is Surveying. Gold [0] requires that whenever altitude is below the minimum, the drone is Calibrating or AtBase, which constrains every location, so the generated property is a much weaker requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "wind_speed > MAX_WIND --> AgroDrone.ClimbingToSafeAltitude",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [1] requires reaching altitude >= SAFE_ALTITUDE, which in this model holds only in Hovering after the climb completes. The generated property instead targets the ClimbingToSafeAltitude location, an intermediate state where altitude is not yet safe, so the two express different requirements."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "A[] (AgroDrone.Hovering imply AgroDrone.altitude == SAFE_ALTITUDE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property only says that hovering implies altitude equals SAFE_ALTITUDE. Gold [2] runs the other way: high wind together with safe altitude implies hovering. Gold [1] is a leads-to property, so the generated property matches none of the gold properties."
-          }
+          "gold_index": null
         },
         {
           "index": 4,
           "text": "AgroDrone.Hovering --> (wind_speed <= MAX_WIND imply AgroDrone.Surveying)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is Hovering --> (wind_speed > MAX_WIND || Surveying), which is satisfied immediately by any state where the wind exceeds the limit. It is therefore weaker than gold [3], which requires reaching Surveying from every Hovering state with wind_speed <= MAX_WIND."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
           "text": "A[] (AgroDrone.battery < LOW_BATTERY imply AgroDrone.ReturningToBase)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [4] allows the drone to be AtBase when the battery is low and also requires return_time <= RETURN_LIMIT. The generated property omits the AtBase case and the time bound, so it is a different and stronger requirement. In this model battery stays low while the drone is AtBase, so the generated property would actually be false."
-          }
+          "gold_index": null
         },
         {
           "index": 6,
@@ -299,39 +245,21 @@
           "text": "A[] ((not AgroDrone.Calibrating) imply AgroDrone.altitude >= MIN_ALTITUDE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is equivalent to A[] altitude < MIN_ALTITUDE imply Calibrating, which omits the AtBase exception in gold [0]. Since altitude is set to 0 in AtBase, the generated property is strictly stronger (and fails in this model) and is not the same requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "(wind_speed > MAX_WIND) --> AgroDrone.ClimbingToSafeAltitude",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [1] requires reaching altitude >= SAFE_ALTITUDE (set only on entering Hovering), whereas the generated property only requires reaching the ClimbingToSafeAltitude location, where altitude is still CRUISE_ALTITUDE. These are different state conditions, so the requirement is different (weaker)."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "(wind_speed > MAX_WIND && AgroDrone.altitude == SAFE_ALTITUDE) --> AgroDrone.Hovering",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to (-->) requirement, while gold [2] is an invariant (A[] ... imply) that requires hovering in the very same state. The generated version also uses == instead of >=. The operator difference alone makes it a different, weaker property."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
@@ -345,13 +273,7 @@
           "text": "(AgroDrone.battery < LOW_BATTERY) --> AgroDrone.ReturningToBase",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to liveness claim that ReturningToBase is eventually reached. Gold [4] is a safety invariant (A[]) requiring that whenever battery is low, the drone is either returning within the 60 s RETURN_LIMIT or already at base, so the operator differs and the time bound is missing."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
@@ -386,13 +308,7 @@
           "text": "A[] (AgroDrone.altitude < MIN_ALTITUDE imply AgroDrone.Calibrating)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [0] allows AtBase as an exception (altitude = 0 there), while the generated property only permits Calibrating, making it strictly stronger (and false in the model since AtBase has altitude 0)."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
@@ -420,13 +336,7 @@
           "text": "AgroDrone.battery < LOW_BATTERY --> AgroDrone.ReturningToBase",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [4] is an A[] invariant: whenever battery is low, the drone is either in ReturningToBase with return_time <= RETURN_LIMIT or AtBase. The generated property is a leads-to that only requires eventually reaching ReturningToBase, with no time bound and no AtBase alternative, so it expresses a different requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
@@ -460,65 +370,35 @@
           "text": "A[] (AgroDrone.altitude < MIN_ALTITUDE imply AgroDrone.Calibrating)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [0] allows AtBase as an exception (altitude = 0 there), while the generated property only permits Calibrating, making it strictly stronger (and false in the model since AtBase has altitude 0)."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (wind_speed > MAX_WIND imply AgroDrone.ClimbingToSafeAltitude)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is an invariant requiring the drone to be in ClimbingToSafeAltitude whenever wind is high. Gold [1] is a leads-to property saying that high wind eventually results in altitude >= SAFE_ALTITUDE, which is a different operator and a different condition."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (wind_speed > MAX_WIND && AgroDrone.altitude == SAFE_ALTITUDE imply AgroDrone.Hovering)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 2,
-            "confidence": "high",
-            "reason": "In this model altitude only ever takes the values 0, 20, 60 or 80, and SAFE_ALTITUDE is 80, so altitude >= SAFE_ALTITUDE holds exactly when altitude == SAFE_ALTITUDE. Because imply binds more loosely than &&, the generated formula parses as (wind && alt) imply Hovering, which is the same as gold [2]."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "AgroDrone.Hovering --> wind_speed <= MAX_WIND",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property says hovering eventually leads to calm wind, whereas gold [3] says that hovering together with wind <= MAX_WIND leads to Surveying. These are different requirements: the generated one never requires resuming the survey."
-          }
+          "gold_index": null
         },
         {
           "index": 4,
           "text": "A[] (AgroDrone.battery < LOW_BATTERY imply AgroDrone.ReturningToBase)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [4] allows the drone to be AtBase when the battery is low and also requires return_time <= RETURN_LIMIT. The generated property omits the AtBase case and the time bound, so it is a different and stronger requirement. In this model battery stays low while the drone is AtBase, so the generated property would actually be false."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
@@ -610,39 +490,21 @@
           "text": "A[] (AgroDrone.altitude >= MIN_ALTITUDE || AgroDrone.Calibrating)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property omits the AtBase exception from gold [0], which makes it strictly stronger. In the model, entering AtBase sets altitude to 0, so the generated property fails where gold [0] holds."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "wind_speed > MAX_WIND --> AgroDrone.altitude == SAFE_ALTITUDE",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 1,
-            "confidence": "high",
-            "reason": "Altitude in the model only takes the values 0, 20, 60 and 80, and SAFE_ALTITUDE is 80. So altitude >= SAFE_ALTITUDE holds exactly when altitude == SAFE_ALTITUDE, and the leads-to property means the same as gold [1]."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] ((wind_speed > MAX_WIND && AgroDrone.altitude == SAFE_ALTITUDE) imply AgroDrone.Hovering)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 2,
-            "confidence": "high",
-            "reason": "The altitude variable only ever takes the values 0, 20, 60 or 80, and SAFE_ALTITUDE is 80, so altitude >= SAFE_ALTITUDE and altitude == SAFE_ALTITUDE hold in exactly the same states. The A[] invariant therefore matches gold [2] for this model."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
@@ -656,13 +518,7 @@
           "text": "AgroDrone.battery < LOW_BATTERY --> AgroDrone.AtBase",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to stating that low battery eventually leads to AtBase. Gold [4] is an A[] invariant requiring the drone to be either ReturningToBase with return_time <= RETURN_LIMIT or AtBase, so the operator and the condition both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
@@ -697,39 +553,21 @@
           "text": "A[] (AgroDrone.altitude < MIN_ALTITUDE imply AgroDrone.Calibrating)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [0] allows AtBase as an exception (altitude = 0 there), while the generated property only permits Calibrating, making it strictly stronger (and false in the model since AtBase has altitude 0)."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (wind_speed > MAX_WIND imply AgroDrone.ClimbingToSafeAltitude || AgroDrone.Hovering)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is an A[] invariant requiring the drone to be climbing or hovering whenever wind is high. Gold [1] is a leads-to property (wind > MAX_WIND --> altitude >= SAFE_ALTITUDE) with a different operator and condition, and gold [2] says high wind plus safe altitude implies hovering, so neither matches."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (wind_speed > MAX_WIND && AgroDrone.altitude == SAFE_ALTITUDE imply AgroDrone.Hovering)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 2,
-            "confidence": "high",
-            "reason": "In this model altitude only ever takes the values 0, 20, 60 or 80, and SAFE_ALTITUDE is 80, so altitude >= SAFE_ALTITUDE holds exactly when altitude == SAFE_ALTITUDE. Because imply binds more loosely than &&, the generated formula parses as (wind && alt) imply Hovering, which is the same as gold [2]."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
@@ -743,13 +581,7 @@
           "text": "AgroDrone.battery < LOW_BATTERY --> AgroDrone.AtBase",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to stating that low battery eventually leads to AtBase. Gold [4] is an A[] invariant requiring the drone to be either ReturningToBase with return_time <= RETURN_LIMIT or AtBase, so the operator and the condition both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
@@ -784,52 +616,28 @@
           "text": "A[] !(AgroDrone.Calibrating) imply AgroDrone.altitude >= MIN_ALTITUDE",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is the contrapositive of 'altitude < MIN_ALTITUDE implies Calibrating', which is stronger than gold [0] because it drops the AtBase exception. In the model, AtBase sets altitude = 0, so the generated property fails where gold [0] holds."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (AgroDrone.Surveying && wind_speed > MAX_WIND) imply AgroDrone.altitude <= SAFE_ALTITUDE",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant: whenever the drone is Surveying in high wind, altitude is at most SAFE_ALTITUDE. This matches no gold property. Gold [1] is a leads-to requirement that high wind is eventually followed by altitude >= SAFE_ALTITUDE, and gold [2] requires Hovering, so they differ in operator, conditions and comparison direction."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "AgroDrone.Surveying && wind_speed > MAX_WIND --> AgroDrone.Hovering",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated leads-to property goes from Surveying with high wind to Hovering. Gold [1] requires reaching an altitude of at least SAFE_ALTITUDE whenever wind is high, and gold [2] is an A[] invariant that a high-wind, safe-altitude state implies Hovering, so neither expresses this requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "AgroDrone.Hovering --> AgroDrone.Surveying",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property drops the `wind_speed <= MAX_WIND` condition from the premise of gold [3]. It therefore requires that every Hovering state leads to Surveying, which is a strictly stronger requirement than gold [3]."
-          }
+          "gold_index": null
         },
         {
           "index": 4,
@@ -870,39 +678,21 @@
           "text": "A[] (AgroDrone.Calibrating or AgroDrone.altitude >= MIN_ALTITUDE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is equivalent to 'altitude < MIN_ALTITUDE imply Calibrating', which drops the AtBase exception from gold [0]. In AtBase the altitude is set to 0, so the generated property is strictly stronger and fails where the gold holds."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "wind_speed > MAX_WIND --> AgroDrone.ClimbingToSafeAltitude",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [1] requires reaching altitude >= SAFE_ALTITUDE, which in this model holds only in Hovering after the climb completes. The generated property instead targets the ClimbingToSafeAltitude location, an intermediate state where altitude is not yet safe, so the two express different requirements."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] ((wind_speed > MAX_WIND and AgroDrone.altitude == SAFE_ALTITUDE) imply AgroDrone.Hovering)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 2,
-            "confidence": "high",
-            "reason": "In this model altitude only ever takes the values 0, 20, 60 or 80, and SAFE_ALTITUDE is 80. So altitude >= SAFE_ALTITUDE holds exactly when altitude == SAFE_ALTITUDE, and the generated A[] implication matches gold [2]."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
@@ -916,13 +706,7 @@
           "text": "AgroDrone.battery < LOW_BATTERY --> AgroDrone.AtBase",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a leads-to stating that low battery eventually leads to AtBase. Gold [4] is an A[] invariant requiring the drone to be either ReturningToBase with return_time <= RETURN_LIMIT or AtBase, so the operator and the condition both differ."
-          }
+          "gold_index": null
         },
         {
           "index": 5,
@@ -957,39 +741,21 @@
           "text": "A[] (not AgroDrone.Calibrating imply AgroDrone.altitude >= MIN_ALTITUDE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property only exempts Calibrating, whereas gold [0] also exempts AtBase. In the model AtBase sets altitude = 0, so the generated property is strictly stronger and would fail where the gold holds."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "(wind_speed > MAX_WIND) --> AgroDrone.ClimbingToSafeAltitude",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [1] requires reaching altitude >= SAFE_ALTITUDE (set only on entering Hovering), whereas the generated property only requires reaching the ClimbingToSafeAltitude location, where altitude is still CRUISE_ALTITUDE. These are different state conditions, so the requirement is different (weaker)."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] ((wind_speed > MAX_WIND and AgroDrone.altitude == SAFE_ALTITUDE) imply AgroDrone.Hovering)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 2,
-            "confidence": "high",
-            "reason": "In this model altitude only ever takes the values 0, 20, 60 or 80, and SAFE_ALTITUDE is 80. So altitude >= SAFE_ALTITUDE holds exactly when altitude == SAFE_ALTITUDE, and the generated A[] implication matches gold [2]."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
@@ -1003,13 +769,7 @@
           "text": "AgroDrone.ReturningToBase --> AgroDrone.AtBase",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated leads-to property only says that ReturningToBase is eventually followed by AtBase. Gold [4] is a safety invariant: whenever battery is low, the drone is either ReturningToBase with return_time <= RETURN_LIMIT or AtBase, so the operator, conditions and time bound all differ."
-          }
+          "gold_index": null
         },
         {
           "index": 5,

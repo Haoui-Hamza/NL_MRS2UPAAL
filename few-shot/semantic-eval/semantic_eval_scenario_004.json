@@ -46,13 +46,7 @@
           "text": "WelderBot.Paused and WelderBot.temperature < RESUME_TEMP --> WelderBot.Welding",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [2] requires that from Paused the system eventually reaches Welding with temperature below RESUME_TEMP. The generated property moves the temperature condition into the premise (Paused with temp < 70 leads to Welding), which is a different requirement and is vacuous in this model because Paused never has temp < 70."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -113,26 +107,14 @@
           "text": "A[] (WelderBot.Welding imply WelderBot.temperature + 10 <= PAUSE_TEMP)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property says that whenever WelderBot is Welding its temperature is at most 80. Gold [1] instead says a temperature above 90 implies Paused, so the two express different requirements; the generated one is also likely false, since temperature can be 90 while Welding."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (WelderBot.Welding imply WelderBot.temperature < RESUME_TEMP)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant claiming the temperature is always below 70 while welding. Gold [2] is a leads-to property (Paused --> Welding with temperature < RESUME_TEMP), and gold [1] relates high temperature to Paused, so neither expresses the same requirement."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -165,13 +147,7 @@
           "text": "WelderBot.temperature < RESUME_TEMP --> WelderBot.Welding",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [2] says that from Paused the system always eventually reaches Welding with temperature < RESUME_TEMP. The generated property instead starts from 'temperature < RESUME_TEMP' and requires reaching Welding, so its premise and conclusion differ from the gold and it is a different requirement."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -191,39 +167,21 @@
           "text": "WelderBot.Done --> InspectorDrone.Scanning",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated leads-to property says that once WelderBot is Done, InspectorDrone eventually scans, which is a liveness requirement. Gold [0] is a safety invariant: whenever InspectorDrone is Scanning, WelderBot must already be Done. These express different requirements and use different operators."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (WelderBot.Paused imply WelderBot.temperature > PAUSE_TEMP)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is the converse of gold [1]: it says being Paused implies temperature > PAUSE_TEMP, while gold [1] says temperature > PAUSE_TEMP implies Paused. It is also false in the model, because Paused can be reached at temperature 80 after cooling."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "WelderBot.temperature < RESUME_TEMP --> WelderBot.Welding",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [2] says that from Paused the system always eventually reaches Welding with temperature < RESUME_TEMP. The generated property instead starts from 'temperature < RESUME_TEMP' and requires reaching Welding, so its premise and conclusion differ from the gold and it is a different requirement."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": []
@@ -247,26 +205,14 @@
           "text": "A[] (WelderBot.Welding imply WelderBot.temperature <= PAUSE_TEMP)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [1] says temperature > PAUSE_TEMP implies Paused. Its contrapositive is that any location other than Paused implies temperature <= PAUSE_TEMP, which covers Idle, Welding and Done. The generated property only constrains Welding, so it is weaker."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (WelderBot.Welding imply WelderBot.temperature < RESUME_TEMP)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant claiming the temperature is always below 70 while welding. Gold [2] is a leads-to property (Paused --> Welding with temperature < RESUME_TEMP), and gold [1] relates high temperature to Paused, so neither expresses the same requirement."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -292,26 +238,14 @@
           "text": "A[] (WelderBot.Welding imply WelderBot.temperature <= PAUSE_TEMP)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [1] says temperature > PAUSE_TEMP implies Paused. Its contrapositive is that any location other than Paused implies temperature <= PAUSE_TEMP, which covers Idle, Welding and Done. The generated property only constrains Welding, so it is weaker."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "(WelderBot.Paused && WelderBot.temperature <= RESUME_TEMP) --> WelderBot.Welding",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [2] says that from any Paused state the system eventually reaches Welding with temperature < RESUME_TEMP. The generated property adds the premise temperature <= RESUME_TEMP and drops the temperature condition from the conclusion, so it expresses a different requirement."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -337,26 +271,14 @@
           "text": "WelderBot.temperature > PAUSE_TEMP --> WelderBot.Paused",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [1] is an invariant (A[]) requiring that whenever the temperature exceeds 90 the bot is already in Paused. The generated leads-to (-->) only requires that Paused is eventually reached, which is a different temporal operator and a weaker requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "WelderBot.temperature < RESUME_TEMP --> WelderBot.Welding",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [2] says that from Paused the system always eventually reaches Welding with temperature < RESUME_TEMP. The generated property instead starts from 'temperature < RESUME_TEMP' and requires reaching Welding, so its premise and conclusion differ from the gold and it is a different requirement."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -389,13 +311,7 @@
           "text": "A[] (WelderBot.Paused imply WelderBot.temperature >= RESUME_TEMP)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is an A[] safety invariant saying the temperature stays at or above RESUME_TEMP while Paused. Gold [1] goes the other direction (temperature > PAUSE_TEMP implies Paused), and gold [2] is a leads-to liveness property, so neither matches."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -422,26 +338,14 @@
           "text": "WelderBot.temperature > PAUSE_TEMP --> WelderBot.Paused",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [1] is an invariant (A[]) requiring that whenever the temperature exceeds 90 the bot is already in Paused. The generated leads-to (-->) only requires that Paused is eventually reached, which is a different temporal operator and a weaker requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "WelderBot.temperature < RESUME_TEMP --> WelderBot.Welding",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [2] says that from Paused the system always eventually reaches Welding with temperature < RESUME_TEMP. The generated property instead starts from 'temperature < RESUME_TEMP' and requires reaching Welding, so its premise and conclusion differ from the gold and it is a different requirement."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -474,13 +378,7 @@
           "text": "(WelderBot.Paused && (WelderBot.temperature - 10 < RESUME_TEMP)) --> WelderBot.Welding",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [2] requires that every Paused state eventually leads to Welding with temperature < RESUME_TEMP. The generated property only covers Paused states where temperature - 10 < RESUME_TEMP (a stronger premise) and drops the temperature condition from the conclusion (a weaker conclusion), so it expresses a different requirement."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -507,26 +405,14 @@
           "text": "WelderBot.temperature > PAUSE_TEMP --> WelderBot.Paused",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [1] is an invariant (A[]) requiring that whenever the temperature exceeds 90 the bot is already in Paused. The generated leads-to (-->) only requires that Paused is eventually reached, which is a different temporal operator and a weaker requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "(WelderBot.Paused and WelderBot.temperature < RESUME_TEMP) --> WelderBot.Welding",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "Gold [2] says that from Paused the system eventually reaches Welding with temperature below RESUME_TEMP. The generated property has a different premise (Paused with temperature < RESUME_TEMP) and a weaker conclusion (just Welding), so it expresses a different leads-to requirement."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [

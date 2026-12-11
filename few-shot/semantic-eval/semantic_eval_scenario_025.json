@@ -37,52 +37,28 @@
           "text": "A[] (charging_count >= 1)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 0,
-            "confidence": "high",
-            "reason": "charging_count starts at 1, matching the single AMR (DockAMR1) that starts in Charging. It is incremented on every edge into Charging and decremented on every edge out of it, so it always equals the number of AMRs in Charging. Hence charging_count >= 1 holds exactly when at least one AMR is charging."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (DockAMR1.Operating imply DockAMR1.level == FULL_CHARGE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant: whenever DockAMR1 is Operating, its level is full. Gold [1] is a leads-to liveness property (Charging --> Operating), and the other gold properties concern different requirements, so none matches."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (DockAMR2.Operating imply DockAMR2.level == FULL_CHARGE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant saying DockAMR2 is fully charged whenever it is Operating. Gold [2] is a leads-to liveness property (Charging --> Operating), which is a different operator and a different requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "A[] (DockAMR3.Operating imply DockAMR3.level == FULL_CHARGE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant saying DockAMR3 is fully charged whenever it is Operating. Gold [3] is a leads-to liveness property (Charging --> Operating), so the requirement differs and so does the temporal operator."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": []
@@ -149,39 +125,21 @@
           "text": "A[] (DockAMR1.Operating imply DockAMR1.level == FULL_CHARGE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant: whenever DockAMR1 is Operating, its level is full. Gold [1] is a leads-to liveness property (Charging --> Operating), and the other gold properties concern different requirements, so none matches."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (DockAMR2.Operating imply DockAMR2.level == FULL_CHARGE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant saying DockAMR2 is fully charged whenever it is Operating. Gold [2] is a leads-to liveness property (Charging --> Operating), which is a different operator and a different requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "A[] (DockAMR3.Operating imply DockAMR3.level == FULL_CHARGE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant saying DockAMR3 is fully charged whenever it is Operating. Gold [3] is a leads-to liveness property (Charging --> Operating), so the requirement differs and so does the temporal operator."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -207,39 +165,21 @@
           "text": "(DockAMR1.Charging && DockAMR1.level == FULL_CHARGE) --> DockAMR1.Operating",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "low",
-            "reason": "The generated property adds `level == FULL_CHARGE` to the antecedent, so it is weaker than gold [1] `DockAMR1.Charging --> DockAMR1.Operating` and the two antecedents do not denote the same situation. In this model the charging self-loops force the level to reach full, so the two may have the same truth value, which is why confidence is low."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "(DockAMR2.Charging && DockAMR2.level == FULL_CHARGE) --> DockAMR2.Operating",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 2,
-            "confidence": "low",
-            "reason": "The generated property adds level == FULL_CHARGE to the antecedent of gold [2]. In this model, DockAMR2 can only leave Charging once level == FULL_CHARGE, and the invariant forces level to rise until it reaches full charge. Every Charging state therefore inevitably leads to Charging with full charge, so by transitivity of leads-to the two properties have the same truth value."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "(DockAMR3.Charging && DockAMR3.level == FULL_CHARGE) --> DockAMR3.Operating",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property adds the premise DockAMR3.level == FULL_CHARGE to the leads-to, so it is a weaker requirement than gold [3] (DockAMR3.Charging --> DockAMR3.Operating). It only constrains states where the AMR is already fully charged, not every Charging state."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -265,39 +205,21 @@
           "text": "DockAMR1.level == FULL_CHARGE --> DockAMR1.Operating",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "low",
-            "reason": "The generated premise is DockAMR1.level == FULL_CHARGE, while gold [1] uses DockAMR1.Charging. These are different state conditions: level also equals FULL_CHARGE in Operating, and Charging includes states with level below full. The two leads-to properties may share a truth value in this model, but they state different requirements."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "DockAMR2.level == FULL_CHARGE --> DockAMR2.Operating",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property's premise is DockAMR2.level == FULL_CHARGE, not DockAMR2.Charging. That premise also holds in Operating and excludes partially charged Charging states, so it is a different leads-to requirement from gold [2], even if its verdict may coincide in this model."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "DockAMR3.level == FULL_CHARGE --> DockAMR3.Operating",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property uses the premise DockAMR3.level == FULL_CHARGE instead of DockAMR3.Charging. In this model the level is FULL_CHARGE during Operating and in only part of Charging, so the premise denotes a different set of states and the requirement differs from gold [3]."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -316,52 +238,28 @@
           "text": "A[] (charging_count >= 1)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 0,
-            "confidence": "high",
-            "reason": "charging_count starts at 1, matching the single AMR (DockAMR1) that starts in Charging. It is incremented on every edge into Charging and decremented on every edge out of it, so it always equals the number of AMRs in Charging. Hence charging_count >= 1 holds exactly when at least one AMR is charging."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (DockAMR1.Operating imply DockAMR1.level == FULL_CHARGE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant: whenever DockAMR1 is Operating, its level is full. Gold [1] is a leads-to liveness property (Charging --> Operating), and the other gold properties concern different requirements, so none matches."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (DockAMR2.Operating imply DockAMR2.level == FULL_CHARGE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant saying DockAMR2 is fully charged whenever it is Operating. Gold [2] is a leads-to liveness property (Charging --> Operating), which is a different operator and a different requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "A[] (DockAMR3.Operating imply DockAMR3.level == FULL_CHARGE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant saying DockAMR3 is fully charged whenever it is Operating. Gold [3] is a leads-to liveness property (Charging --> Operating), so the requirement differs and so does the temporal operator."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": []
@@ -385,39 +283,21 @@
           "text": "A[] (DockAMR1.Operating imply DockAMR1.level == FULL_CHARGE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant: whenever DockAMR1 is Operating, its level is full. Gold [1] is a leads-to liveness property (Charging --> Operating), and the other gold properties concern different requirements, so none matches."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (DockAMR2.Operating imply DockAMR2.level == FULL_CHARGE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant saying DockAMR2 is fully charged whenever it is Operating. Gold [2] is a leads-to liveness property (Charging --> Operating), which is a different operator and a different requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "A[] (DockAMR3.Operating imply DockAMR3.level == FULL_CHARGE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant saying DockAMR3 is fully charged whenever it is Operating. Gold [3] is a leads-to liveness property (Charging --> Operating), so the requirement differs and so does the temporal operator."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -443,39 +323,21 @@
           "text": "(DockAMR1.Charging && DockAMR1.level == FULL_CHARGE) --> DockAMR1.Operating",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "low",
-            "reason": "The generated property adds `level == FULL_CHARGE` to the antecedent, so it is weaker than gold [1] `DockAMR1.Charging --> DockAMR1.Operating` and the two antecedents do not denote the same situation. In this model the charging self-loops force the level to reach full, so the two may have the same truth value, which is why confidence is low."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "(DockAMR2.Charging && DockAMR2.level == FULL_CHARGE) --> DockAMR2.Operating",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 2,
-            "confidence": "low",
-            "reason": "The generated property adds level == FULL_CHARGE to the antecedent of gold [2]. In this model, DockAMR2 can only leave Charging once level == FULL_CHARGE, and the invariant forces level to rise until it reaches full charge. Every Charging state therefore inevitably leads to Charging with full charge, so by transitivity of leads-to the two properties have the same truth value."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "(DockAMR3.Charging && DockAMR3.level == FULL_CHARGE) --> DockAMR3.Operating",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property adds the premise DockAMR3.level == FULL_CHARGE to the leads-to, so it is a weaker requirement than gold [3] (DockAMR3.Charging --> DockAMR3.Operating). It only constrains states where the AMR is already fully charged, not every Charging state."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -494,52 +356,28 @@
           "text": "A[] charging_count >= 1",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 0,
-            "confidence": "high",
-            "reason": "charging_count starts at 1 with only DockAMR1 in Charging, is incremented on every entry into Charging and decremented on every exit. So it always equals the number of AMRs in Charging, and charging_count >= 1 holds exactly when at least one AMR is charging."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (DockAMR1.Operating imply DockAMR1.level == FULL_CHARGE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant: whenever DockAMR1 is Operating, its level is full. Gold [1] is a leads-to liveness property (Charging --> Operating), and the other gold properties concern different requirements, so none matches."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (DockAMR2.Operating imply DockAMR2.level == FULL_CHARGE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant saying DockAMR2 is fully charged whenever it is Operating. Gold [2] is a leads-to liveness property (Charging --> Operating), which is a different operator and a different requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "A[] (DockAMR3.Operating imply DockAMR3.level == FULL_CHARGE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant saying DockAMR3 is fully charged whenever it is Operating. Gold [3] is a leads-to liveness property (Charging --> Operating), so the requirement differs and so does the temporal operator."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": []
@@ -556,52 +394,28 @@
           "text": "A[] (charging_count >= 1)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 0,
-            "confidence": "high",
-            "reason": "charging_count starts at 1, matching the single AMR (DockAMR1) that starts in Charging. It is incremented on every edge into Charging and decremented on every edge out of it, so it always equals the number of AMRs in Charging. Hence charging_count >= 1 holds exactly when at least one AMR is charging."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (DockAMR1.Operating imply DockAMR1.level == FULL_CHARGE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant: whenever DockAMR1 is Operating, its level is full. Gold [1] is a leads-to liveness property (Charging --> Operating), and the other gold properties concern different requirements, so none matches."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (DockAMR2.Operating imply DockAMR2.level == FULL_CHARGE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant saying DockAMR2 is fully charged whenever it is Operating. Gold [2] is a leads-to liveness property (Charging --> Operating), which is a different operator and a different requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "A[] (DockAMR3.Operating imply DockAMR3.level == FULL_CHARGE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant saying DockAMR3 is fully charged whenever it is Operating. Gold [3] is a leads-to liveness property (Charging --> Operating), so the requirement differs and so does the temporal operator."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": []
@@ -625,39 +439,21 @@
           "text": "A[] (DockAMR1.Operating imply DockAMR1.level == FULL_CHARGE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant: whenever DockAMR1 is Operating, its level is full. Gold [1] is a leads-to liveness property (Charging --> Operating), and the other gold properties concern different requirements, so none matches."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (DockAMR2.Operating imply DockAMR2.level == FULL_CHARGE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant saying DockAMR2 is fully charged whenever it is Operating. Gold [2] is a leads-to liveness property (Charging --> Operating), which is a different operator and a different requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "A[] (DockAMR3.Operating imply DockAMR3.level == FULL_CHARGE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant saying DockAMR3 is fully charged whenever it is Operating. Gold [3] is a leads-to liveness property (Charging --> Operating), so the requirement differs and so does the temporal operator."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": [
@@ -676,52 +472,28 @@
           "text": "A[] (charging_count >= 1)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "equivalent",
-            "gold_index": 0,
-            "confidence": "high",
-            "reason": "charging_count starts at 1, matching the single AMR (DockAMR1) that starts in Charging. It is incremented on every edge into Charging and decremented on every edge out of it, so it always equals the number of AMRs in Charging. Hence charging_count >= 1 holds exactly when at least one AMR is charging."
-          }
+          "gold_index": null
         },
         {
           "index": 1,
           "text": "A[] (DockAMR1.Operating imply DockAMR1.level == FULL_CHARGE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant: whenever DockAMR1 is Operating, its level is full. Gold [1] is a leads-to liveness property (Charging --> Operating), and the other gold properties concern different requirements, so none matches."
-          }
+          "gold_index": null
         },
         {
           "index": 2,
           "text": "A[] (DockAMR2.Operating imply DockAMR2.level == FULL_CHARGE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant saying DockAMR2 is fully charged whenever it is Operating. Gold [2] is a leads-to liveness property (Charging --> Operating), which is a different operator and a different requirement."
-          }
+          "gold_index": null
         },
         {
           "index": 3,
           "text": "A[] (DockAMR3.Operating imply DockAMR3.level == FULL_CHARGE)",
           "syntax_status": "valid",
           "label": "wrong",
-          "gold_index": null,
-          "hh_evaluation": {
-            "verdict": "not_equivalent",
-            "gold_index": -1,
-            "confidence": "high",
-            "reason": "The generated property is a safety invariant saying DockAMR3 is fully charged whenever it is Operating. Gold [3] is a leads-to liveness property (Charging --> Operating), so the requirement differs and so does the temporal operator."
-          }
+          "gold_index": null
         }
       ],
       "gold_covered": []
